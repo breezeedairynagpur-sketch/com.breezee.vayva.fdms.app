@@ -1,0 +1,650 @@
+
+/* =========================================================
+   VAYVA FDMS
+   MANAGER CASH SETTLEMENT
+   PREMIUM NAVY + METALLIC GOLD THEME
+========================================================= */
+
+.managerCashSettlementPage {
+    background: #f5f7fb !important;
+}
+
+.managerCashSettlementPage .sapMPageEnableScrolling {
+    background:
+        radial-gradient(circle at 5% 0%, rgba(234, 177, 59, 0.07), transparent 25%),
+        linear-gradient(145deg, #f8f9fc 0%, #f1f4f9 100%) !important;
+}
+
+.managerCashSettlementPage .sapMPageCont {
+    background: transparent !important;
+}
+
+.managerCashSettlementPage .mcsPageContent {
+    box-sizing: border-box;
+    padding: 10px 14px 5px;
+    max-width: 1700px;
+    margin: 0 auto;
+}
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.managerCashSettlementPage .mcsPageHeader {
+    padding: 10px 18px;
+    margin-bottom: 28px;
+    border-radius: 20px;
+
+    background:
+        radial-gradient(circle at 90% 10%, rgba(234, 177, 59, 0.18), transparent 32%),
+        linear-gradient(125deg, #071a35 0%, #102b50 55%, #173b74 100%);
+
+    box-shadow:
+        0 12px 30px rgba(7, 26, 53, 0.17),
+        0 3px 8px rgba(7, 26, 53, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+    border: 1px solid rgba(234, 177, 59, 0.22);
+}
+
+.managerCashSettlementPage .mcsPageHeaderLeft {
+    gap: 17px;
+}
+
+.managerCashSettlementPage .mcsMainIcon {
+    width: 62px;
+    height: 62px;
+    border-radius: 17px;
+
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(145deg, #f8d77e, #d69a20);
+
+    box-shadow:
+        0 7px 16px rgba(0, 0, 0, 0.28),
+        inset 0 2px 3px rgba(255, 255, 255, 0.65),
+        inset 0 -3px 5px rgba(112, 69, 0, 0.22);
+}
+
+.managerCashSettlementPage .mcsMainIcon .sapUiIcon {
+    color: #102b50 !important;
+    text-shadow: 0 2px 2px rgba(255, 255, 255, 0.4);
+}
+
+.managerCashSettlementPage .mcsPageTitle {
+    color: #fffdf7 !important;
+    font-size: 1.65rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+}
+
+.managerCashSettlementPage .mcsPageSubtitle {
+    color: #d7e1f0 !important;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+.managerCashSettlementPage .mcsRefreshButton .sapMBtnInner {
+    height: 2.75rem;
+    border-radius: 11px !important;
+    padding: 0 19px;
+
+    background: linear-gradient(145deg, #f8d77e, #eab13b) !important;
+    border: 1px solid #f7d783 !important;
+
+    color: #102b50 !important;
+    font-weight: 800 !important;
+
+    box-shadow:
+        0 5px 12px rgba(0, 0, 0, 0.22),
+        inset 0 1px 2px rgba(255, 255, 255, 0.6);
+}
+
+.managerCashSettlementPage .mcsRefreshButton:hover .sapMBtnInner {
+    background: linear-gradient(145deg, #ffe7a4, #f3c45c) !important;
+    transform: translateY(-2px);
+}
+.managerCashSettlementPage .sapMBtnInner .sapMBtnIcon {
+ color: #102b50 !important;
+   }
+
+/* =========================================================
+   ICON TAB BAR
+========================================================= */
+
+.managerCashSettlementPage .mcsTabBar {
+    background: transparent !important;
+    border: none !important;
+}
+
+.managerCashSettlementPage .mcsTabBar .sapMITH {
+    background: #ffffff !important;
+    border: 1px solid #e7eaf0 !important;
+    border-radius: 16px !important;
+    overflow: hidden;
+
+    box-shadow:
+        0 5px 17px rgba(16, 43, 80, 0.07),
+        inset 0 1px 0 #ffffff;
+
+    margin-bottom: 6px;
+}
+
+.managerCashSettlementPage .mcsTabBar .sapMITHWrapper {
+   
+}
+
+.managerCashSettlementPage .mcsTabBar .sapMITBHead {
+    margin: 0 !important;
+}
+
+.managerCashSettlementPage .mcsTabBar .sapMITBFilter {
+    margin: 0 12px !important;
+}
+
+.managerCashSettlementPage .mcsTabBar .sapMITBText {
+    color: #64748b !important;
+    font-weight: 700 !important;
+    font-size: 0.88rem !important;
+}
+
+.managerCashSettlementPage .mcsTabBar .sapMITBFilter .sapUiIcon {
+    color: #64748b !important;
+    font-size: 1.15rem !important;
+}
+
+.managerCashSettlementPage .mcsTabBar .sapMITBSelected .sapMITBText,
+.managerCashSettlementPage .mcsTabBar .sapMITBSelected .sapUiIcon {
+    color: #173b74 !important;
+}
+
+.managerCashSettlementPage .mcsTabBar .sapMITBSelected {
+    border-bottom: 3px solid #eab13b !important;
+}
+
+.managerCashSettlementPage .mcsTabBar .sapMITBContent {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+.managerCashSettlementPage .mcsTabBar .sapMITBContainerContent {
+    border: none !important;
+    background: transparent !important;
+}
+
+/* =========================================================
+   SECTION CARDS
+========================================================= */
+
+.managerCashSettlementPage .mcsSectionCard {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 25px;
+    margin-bottom: 22px;
+
+    background: linear-gradient(145deg, #ffffff, #fdfdfd);
+    border: 1px solid #e7eaf0;
+    border-radius: 19px;
+
+    box-shadow:
+        0 9px 25px rgba(16, 43, 80, 0.065),
+        0 2px 6px rgba(16, 43, 80, 0.035),
+        inset 0 1px 0 #ffffff;
+
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.managerCashSettlementPage .mcsSectionCard:hover {
+    box-shadow:
+        0 14px 32px rgba(16, 43, 80, 0.095),
+        0 3px 8px rgba(16, 43, 80, 0.04);
+}
+
+.managerCashSettlementPage .mcsSectionHeader {
+    margin-bottom: 19px;
+    gap: 15px;
+}
+
+.managerCashSettlementPage .mcsSectionHeaderLeft {
+    gap: 13px;
+}
+
+.managerCashSettlementPage .mcsSectionIcon {
+    width: 49px;
+    height: 49px;
+    flex-shrink: 0;
+
+    border-radius: 14px;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(145deg, #e5edfa, #cbdaf0);
+
+    box-shadow:
+        0 4px 9px rgba(23, 59, 116, 0.12),
+        inset 0 1px 2px #ffffff;
+}
+
+.managerCashSettlementPage .mcsSectionIcon .sapUiIcon {
+    color: #173b74 !important;
+    font-size: 1.3rem !important;
+}
+
+.managerCashSettlementPage .mcsAdminIcon {
+    background: linear-gradient(145deg, #fff0c8, #f0d18a);
+}
+
+.managerCashSettlementPage .mcsAdminIcon .sapUiIcon {
+    color: #94630d !important;
+}
+
+.managerCashSettlementPage .mcsSectionTitle {
+    color: #102b50 !important;
+    font-size: 1.22rem !important;
+    font-weight: 800 !important;
+}
+
+.managerCashSettlementPage .mcsSectionSubtitle {
+    color: #778398 !important;
+    font-size: 0.84rem;
+    margin-top: 3px;
+}
+
+.managerCashSettlementPage .mcsDescription {
+    color: #64748b !important;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    margin-bottom: 19px;
+}
+
+/* =========================================================
+   SECTION STATUS
+========================================================= */
+
+.managerCashSettlementPage .mcsSectionStatus {
+    padding: 8px 13px;
+    border-radius: 20px;
+    background: #fff8e7;
+    border: 1px solid #f2dfb3;
+}
+
+.managerCashSettlementPage .mcsAdminSection .mcsSectionStatus {
+    background: #edf8f1;
+    border-color: #ccebd6;
+}
+
+.managerCashSettlementPage .mcsSectionStatus .sapMObjStatusText {
+    font-size: 0.76rem !important;
+    font-weight: 700 !important;
+}
+
+/* =========================================================
+   TABLE DESIGN
+========================================================= */
+ 
+
+.managerCashSettlementPage .mcsTable .sapMListTblHeader {
+    background: linear-gradient(110deg, #102b50, #173b74) !important;
+}
+
+.managerCashSettlementPage .mcsTable .sapMListTblHeaderCell {
+    background: transparent !important;
+    border-bottom: 2px solid #d69a20 !important;
+    padding: 14px 12px !important;
+}
+
+.managerCashSettlementPage .mcsTable .sapMListTblHeaderCell .sapMText {
+    color: #0a203f !important;
+    font-size: 0.78rem !important;
+    font-weight: 800 !important;
+}
+
+.managerCashSettlementPage .mcsTable .sapMListTblRow {
+    background: #ffffff !important;
+    transition: background 0.2s ease;
+}
+
+.managerCashSettlementPage .mcsTable .sapMListTblRow:nth-child(even) {
+    background: #f8fafd !important;
+}
+
+.managerCashSettlementPage .mcsTable .sapMListTblRow:hover {
+    background: #fff9eb !important;
+}
+
+.managerCashSettlementPage .mcsTable .sapMListTblCell {
+    padding: 15px 12px !important;
+    border-bottom: 1px solid #edf0f5 !important;
+    vertical-align: middle;
+}
+
+.managerCashSettlementPage .mcsTable .sapMText {
+    color: #475569 !important;
+    font-size: 0.83rem;
+}
+
+.managerCashSettlementPage .mcsReferenceNumber {
+    color: #173b74 !important;
+    font-weight: 800 !important;
+}
+
+.managerCashSettlementPage .mcsAmount .sapMObjectNumberText {
+    color: #173b74 !important;
+    font-weight: 800 !important;
+    font-size: 0.9rem !important;
+}
+
+.managerCashSettlementPage .mcsAmount .sapMObjectNumberUnit {
+    color: #9a741e !important;
+    font-weight: 700 !important;
+    font-size: 0.72rem !important;
+}
+
+/* Selection checkbox */
+
+.managerCashSettlementPage .mcsTable .sapMCbBg {
+    border-radius: 5px;
+    border-color: #a7b4c7;
+}
+
+.managerCashSettlementPage .mcsTable .sapMCbMarkChecked:before {
+    color: #ffffff !important;
+}
+
+.managerCashSettlementPage .mcsTable .sapMCbBg.sapMCbMarkChecked {
+    background: #173b74 !important;
+    border-color: #173b74 !important;
+}
+
+/* =========================================================
+   ACTION / TOTAL PANEL
+========================================================= */
+
+.managerCashSettlementPage .mcsActionPanel {
+    box-sizing: border-box;
+    padding: 19px 21px;
+    gap: 17px;
+
+    border-radius: 15px;
+
+    background:
+        radial-gradient(circle at 90% 0%, rgba(234, 177, 59, 0.14), transparent 30%),
+        linear-gradient(120deg, #f4f7fc, #fffdf8);
+
+    border: 1px solid #e5e9f0;
+
+    box-shadow:
+        0 5px 13px rgba(16, 43, 80, 0.055),
+        inset 0 1px 0 #ffffff;
+}
+
+.managerCashSettlementPage .mcsTotalBlock {
+    gap: 14px;
+}
+
+.managerCashSettlementPage .mcsTotalIcon {
+    width: 47px;
+    height: 47px;
+    border-radius: 13px;
+
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(145deg, #f8d77e, #d69a20);
+
+    box-shadow:
+        0 5px 12px rgba(165, 112, 18, 0.2),
+        inset 0 1px 2px rgba(255, 255, 255, 0.7);
+}
+
+.managerCashSettlementPage .mcsTotalIcon .sapUiIcon {
+    color: #102b50 !important;
+    font-size: 1.25rem !important;
+}
+
+.managerCashSettlementPage .mcsTotalLabel {
+    color: #64748b !important;
+    font-size: 0.76rem !important;
+    font-weight: 700 !important;
+}
+
+.managerCashSettlementPage .mcsTotalValue {
+    color: #173b74 !important;
+    font-size: 1.45rem !important;
+    font-weight: 900 !important;
+    margin-top: 3px;
+    text-shadow: 0 1px 1px rgba(23, 59, 116, 0.12);
+}
+
+/* =========================================================
+   PRIMARY BUTTONS
+========================================================= */
+
+.managerCashSettlementPage .mcsPrimaryAction .sapMBtnInner {
+    min-height: 2.85rem;
+    height: 2.85rem;
+    padding: 0 20px;
+
+    border-radius: 11px !important;
+    border: 1px solid #f5d17b !important;
+
+    background: linear-gradient(145deg, #f8d77e 0%, #eab13b 60%, #d69a20 100%) !important;
+
+    color: #102b50 !important;
+    font-weight: 800 !important;
+
+    box-shadow:
+        0 5px 12px rgba(165, 112, 18, 0.2),
+        inset 0 1px 2px rgba(255, 255, 255, 0.65);
+
+    transition: all 0.22s ease;
+}
+
+.managerCashSettlementPage .mcsPrimaryAction .sapMBtnIcon,
+.managerCashSettlementPage .mcsPrimaryAction .sapMBtnContent {
+    color: #102b50 !important;
+    font-weight: 800 !important;
+}
+
+.managerCashSettlementPage .mcsPrimaryAction:hover .sapMBtnInner {
+    background: linear-gradient(145deg, #ffe6a3, #f3c45c) !important;
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 17px rgba(165, 112, 18, 0.27),
+        inset 0 1px 2px #ffffff;
+}
+
+.managerCashSettlementPage .mcsPrimaryAction:active .sapMBtnInner {
+    transform: translateY(0);
+}
+
+/* =========================================================
+   BRAND FOOTER
+========================================================= */
+
+.managerCashSettlementPage .mcsBrandFooter {
+    padding: 27px 15px;
+    margin-top: 20px;
+    border-radius: 15px;
+
+    background: linear-gradient(120deg, #071a35, #102b50);
+}
+
+.managerCashSettlementPage .mcsBrandName {
+    font-size: 1.65rem !important;
+    font-weight: 900 !important;
+    letter-spacing: 8px;
+
+    background: linear-gradient(
+        180deg,
+        #fff5c9 0%,
+        #f8d77e 25%,
+        #eab13b 55%,
+        #a96e0d 100%
+    );
+
+    color: #eab13b !important;
+    text-shadow:
+        0 1px 0 #fff0b0,
+        0 2px 0 #c68a19,
+        0 4px 5px rgba(0, 0, 0, 0.6);
+}
+
+.managerCashSettlementPage .mcsBrandTagline {
+    color: #f3c45c !important;
+    font-size: 0.62rem !important;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-top: 7px;
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 1024px) {
+
+    .managerCashSettlementPage .mcsPageContent {
+        padding: 23px 20px 35px;
+    }
+
+    .managerCashSettlementPage .mcsSectionCard {
+        padding: 20px;
+    }
+
+    .managerCashSettlementPage .mcsPageTitle {
+        font-size: 1.4rem !important;
+    }
+}
+
+@media (max-width: 767px) {
+
+    .managerCashSettlementPage .mcsPageContent {
+        padding: 14px 11px 28px;
+    }
+
+    .managerCashSettlementPage .mcsPageHeader {
+        padding: 19px 15px;
+        gap: 17px;
+        border-radius: 15px;
+    }
+
+    .managerCashSettlementPage .mcsMainIcon {
+        width: 47px;
+        height: 47px;
+        border-radius: 12px;
+    }
+
+    .managerCashSettlementPage .mcsPageHeaderLeft {
+        gap: 11px;
+    }
+
+    .managerCashSettlementPage .mcsPageTitle {
+        font-size: 1.12rem !important;
+    }
+
+    .managerCashSettlementPage .mcsPageSubtitle {
+        font-size: 0.76rem;
+        line-height: 1.45;
+    }
+
+    .managerCashSettlementPage .mcsRefreshButton {
+        width: 100%;
+    }
+
+    .managerCashSettlementPage .mcsRefreshButton .sapMBtnInner {
+        width: 100%;
+    }
+
+    .managerCashSettlementPage .mcsSectionCard {
+        padding: 15px 12px;
+        border-radius: 15px;
+    }
+
+    .managerCashSettlementPage .mcsSectionHeader {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .managerCashSettlementPage .mcsSectionHeaderLeft {
+        gap: 10px;
+    }
+
+    .managerCashSettlementPage .mcsSectionIcon {
+        width: 41px;
+        height: 41px;
+    }
+
+    .managerCashSettlementPage .mcsSectionTitle {
+        font-size: 1rem !important;
+    }
+
+    .managerCashSettlementPage .mcsSectionSubtitle {
+        font-size: 0.75rem;
+    }
+
+    .managerCashSettlementPage .mcsDescription {
+        font-size: 0.8rem;
+    }
+
+    .managerCashSettlementPage .mcsTabBar .sapMITBFilter {
+        margin: 0 3px !important;
+        padding: 10px 5px !important;
+    }
+
+    .managerCashSettlementPage .mcsTabBar .sapMITBText {
+        font-size: 0.72rem !important;
+    }
+
+    .managerCashSettlementPage .mcsTabBar .sapMITBFilter .sapUiIcon {
+        font-size: 1rem !important;
+    }
+
+    .managerCashSettlementPage .mcsActionPanel {
+        padding: 15px 12px;
+        align-items: stretch;
+    }
+
+    .managerCashSettlementPage .mcsTotalBlock {
+        gap: 10px;
+    }
+
+    .managerCashSettlementPage .mcsTotalValue {
+        font-size: 1.25rem !important;
+    }
+
+    .managerCashSettlementPage .mcsPrimaryAction {
+        width: 100%;
+    }
+
+    .managerCashSettlementPage .mcsPrimaryAction .sapMBtnInner {
+        width: 100%;
+    }
+
+    .managerCashSettlementPage .mcsSectionStatus {
+        margin-top: 4px;
+    }
+
+    .managerCashSettlementPage .mcsTable {
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .managerCashSettlementPage .mcsPageTitle {
+        font-size: 1rem !important;
+    }
+
+    .managerCashSettlementPage .mcsTabBar .sapMITBText {
+        font-size: 0.66rem !important;
+    }
+
+    .managerCashSettlementPage .mcsSectionCard {
+        padding: 12px 9px;
+    }
+}

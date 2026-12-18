@@ -1,0 +1,278 @@
+
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        title="Employee Details"
+        contentWidth="750px"
+        contentHeight="85%"
+        stretchOnPhone="true"
+        draggable="true"
+        resizable="true"
+        verticalScrolling="true"
+        class="vayvaadminEmployeeFormDialog">
+
+        <content>
+            <VBox class="vayvaadminEmployeeFormContent">
+
+                <!-- Hero Header -->
+                <VBox class="vayvaadminEmployeeFormHero">
+                    <HBox alignItems="Center">
+                        <VBox class="vayvaadminEmployeeFormHeroIconBox">
+                            <core:Icon
+                                src="sap-icon://add-employee"
+                                class="vayvaadminEmployeeFormHeroIcon"/>
+                        </VBox>
+
+                        <VBox class="vayvaadminEmployeeFormHeroText">
+                            <Title
+                                text="Employee Registration"
+                                level="H2"
+                                class="vayvaadminEmployeeFormHeroTitle"/>
+
+                            <HBox class="vayvaadminEmployeeFormHeroBadge">
+                        <core:Icon src="sap-icon://shield"/>
+                        <Text text="ADMIN CONTROLLED EMPLOYEE MANAGEMENT"/>
+                    </HBox>
+                        </VBox>
+                    </HBox>
+
+                   
+                </VBox>
+
+                <!-- Personal Details -->
+                <VBox class="vayvaadminEmployeeFormSection">
+
+                    <HBox
+                        alignItems="Center"
+                        class="vayvaadminEmployeeFormSectionHeader">
+
+                        <core:Icon
+                            src="sap-icon://person-placeholder"
+                            class="vayvaadminEmployeeFormSectionIcon"/>
+
+                        <VBox>
+                            <Title
+                                text="Personal Details"
+                                level="H3"
+                                class="vayvaadminEmployeeFormSectionTitle"/>
+                            <Text
+                                text="Enter employee contact and personal information"
+                                class="vayvaadminEmployeeFormSectionSubtitle"/>
+                        </VBox>
+                    </HBox>
+
+                    <VBox class="vayvaadminEmployeeFormField">
+                        <Label text="First Name *"/>
+                        <Input
+                            placeholder="Enter first name"
+                            value="{employee>/form/first_name}"
+                            width="100%"/>
+                    </VBox>
+
+                    <VBox class="vayvaadminEmployeeFormField">
+                        <Label text="Last Name"/>
+                        <Input
+                            placeholder="Enter last name"
+                            value="{employee>/form/last_name}"
+                            width="100%"/>
+                    </VBox>
+
+                    <HBox
+                        wrap="Wrap"
+                        class="vayvaadminEmployeeFormFieldGrid">
+
+                        <VBox class="vayvaadminEmployeeFormField">
+                            <Label text="Mobile Number *"/>
+                            <Input
+                                placeholder="Enter mobile number"
+                                type="Tel"
+                                value="{employee>/form/mobile}"
+                                width="100%"/>
+                        </VBox>
+
+                        <VBox class="vayvaadminEmployeeFormField">
+                            <Label text="Email Address"/>
+                            <Input
+                                placeholder="Enter email address"
+                                type="Email"
+                                value="{employee>/form/email}"
+                                width="100%"/>
+                        </VBox>
+
+                        <VBox class="vayvaadminEmployeeFormField">
+                            <Label text="Alternate Mobile"/>
+                            <Input
+                                placeholder="Enter alternate mobile"
+                                type="Tel"
+                                value="{employee>/form/alternate_mobile}"
+                                width="100%"/>
+                        </VBox>
+
+                    </HBox>
+
+                    <VBox class="vayvaadminEmployeeFormField">
+                        <Label text="Residential Address"/>
+                        <TextArea
+                            placeholder="Enter complete residential address"
+                            rows="3"
+                            growing="true"
+                            value="{employee>/form/address}"
+                            width="100%"/>
+                    </VBox>
+
+                </VBox>
+
+                <!-- Employment Details -->
+                <VBox class="vayvaadminEmployeeFormSection">
+
+                    <HBox
+                        alignItems="Center"
+                        class="vayvaadminEmployeeFormSectionHeader">
+
+                        <core:Icon
+                            src="sap-icon://business-card"
+                            class="vayvaadminEmployeeFormSectionIcon"/>
+
+                        <VBox>
+                            <Title
+                                text="Employment Details"
+                                level="H3"
+                                class="vayvaadminEmployeeFormSectionTitle"/>
+                            <Text
+                                text="Define employee role and employment information"
+                                class="vayvaadminEmployeeFormSectionSubtitle"/>
+                        </VBox>
+                    </HBox>
+
+                    <VBox class="vayvaadminEmployeeFormField">
+                        <Label text="Employee Role"/>
+                        <Select
+                            selectedKey="{employee>/form/employee_role}"
+                            width="100%">
+
+                            <items>
+                                <core:Item key="admin" text="Admin"/>
+                                <core:Item key="production" text="Production"/>
+                                <core:Item key="delivery" text="Delivery"/>
+                                <core:Item key="manager" text="Manager"/>
+                                <core:Item key="staff" text="Staff"/>
+                            </items>
+                        </Select>
+                    </VBox>
+
+                    <HBox
+                        wrap="Wrap"
+                        class="vayvaadminEmployeeFormFieldGrid">
+
+                        <VBox class="vayvaadminEmployeeFormField">
+                            <Label text="Designation"/>
+                            <Input
+                                placeholder="Enter designation"
+                                value="{employee>/form/designation}"
+                                width="100%"/>
+                        </VBox>
+
+                        <VBox class="vayvaadminEmployeeFormField">
+                            <Label text="Department"/>
+                            <Input
+                                placeholder="Enter department"
+                                value="{employee>/form/department}"
+                                width="100%"/>
+                        </VBox>
+
+                        <VBox class="vayvaadminEmployeeFormField">
+                            <Label text="Joining Date"/>
+                            <DatePicker
+                                placeholder="Select joining date"
+                                value="{employee>/form/joining_date}"
+                                valueFormat="yyyy-MM-dd"
+                                displayFormat="dd-MM-yyyy"
+                                width="100%"/>
+                        </VBox>
+
+                        <VBox class="vayvaadminEmployeeFormField">
+                            <Label text="Salary"/>
+                            <Input
+                                placeholder="Enter salary"
+                                type="Number"
+                                value="{employee>/form/salary}"
+                                width="100%"/>
+                        </VBox>
+
+                    </HBox>
+
+                </VBox>
+
+                <!-- Account Setup -->
+                <VBox class="vayvaadminEmployeeFormSection">
+
+                    <HBox
+                        alignItems="Center"
+                        class="vayvaadminEmployeeFormSectionHeader">
+
+                        <core:Icon
+                            src="sap-icon://shield"
+                            class="vayvaadminEmployeeFormSectionIcon"/>
+
+                        <VBox>
+                            <Title
+                                text="Account Setup"
+                                level="H3"
+                                class="vayvaadminEmployeeFormSectionTitle"/>
+                            <Text
+                                text="Configure initial employee login credentials"
+                                class="vayvaadminEmployeeFormSectionSubtitle"/>
+                        </VBox>
+                    </HBox>
+
+                    <HBox
+                        alignItems="Start"
+                        class="vayvaadminEmployeePasswordNotice">
+
+                        <core:Icon
+                            src="sap-icon://information"
+                            class="vayvaadminEmployeePasswordNoticeIcon"/>
+
+                        <Text
+                            text="Employee credentials are managed by admin. A temporary password can be generated automatically when creating an employee."
+                            wrapping="true"/>
+                    </HBox>
+
+                    <VBox class="vayvaadminEmployeeFormField">
+                        <Label text="Temporary Password"/>
+                        <Input
+                            placeholder="Enter optional temporary password"
+                            value="{employee>/form/password}"
+                            type="Password"
+                            width="100%"/>
+                    </VBox>
+
+                </VBox>
+
+                
+
+            </VBox>
+        </content>
+
+        <beginButton>
+            <Button
+                text="Save Employee"
+                icon="sap-icon://save"
+                type="Emphasized"
+                press=".onSaveEmployee"
+                class="vayvaadminEmployeeFormSaveButton"/>
+        </beginButton>
+
+        <endButton>
+            <Button
+                text="Cancel"
+                icon="sap-icon://decline"
+                press=".onCancelEdit"
+                class="vayvaadminEmployeeFormCancelButton"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

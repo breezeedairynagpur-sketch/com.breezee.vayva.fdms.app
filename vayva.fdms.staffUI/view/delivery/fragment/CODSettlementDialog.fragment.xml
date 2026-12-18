@@ -1,0 +1,289 @@
+
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        id="deliveryCODSettlementDialog"
+        title="Submit COD Settlement"
+        contentWidth="700px"
+        contentHeight="80%"
+        draggable="true"
+        resizable="true"
+        stretchOnPhone="true"
+        class="vayvaCODSettlementDialog">
+
+        <customHeader>
+            <Bar class="vayvaSettlementHeader">
+                <contentLeft>
+                    <core:Icon
+                        src="sap-icon://money-bills"
+                        class="vayvaSettlementHeaderIcon"/>
+                </contentLeft>
+
+                <contentMiddle>
+                    <Title
+                        text="COD Cash Settlement"
+                        class="vayvaSettlementHeaderTitle"/>
+                </contentMiddle>
+
+                <contentRight>
+                    <Button
+                        icon="sap-icon://decline"
+                        type="Transparent"
+                        press=".onCloseSettlementDialog"/>
+                </contentRight>
+            </Bar>
+        </customHeader>
+
+        <content>
+            <VBox class="vayvaSettlementContent" gap="15px">
+
+                <!-- SETTLEMENT HERO -->
+                <VBox class="vayvaSettlementHero" gap="12px">
+
+                    <HBox
+                        alignItems="Center"
+                        justifyContent="SpaceBetween"
+                        wrap="Wrap">
+
+                        <VBox gap="5px">
+                            <Text
+                                text="CASH HANDOVER REQUEST"
+                                class="vayvaSettlementEyebrow"/>
+
+                            <Title
+                                text="{settlement>/settlementId}"
+                                level="H2"
+                                class="vayvaSettlementId"/>
+                        </VBox>
+
+                        <core:Icon
+                            src="sap-icon://wallet"
+                            class="vayvaSettlementHeroIcon"/>
+                    </HBox>
+
+                    <VBox gap="3px">
+                        <Text
+                            text="TOTAL CASH SUBMISSION"
+                            class="vayvaSettlementAmountLabel"/>
+
+                        <ObjectNumber
+                            number="{settlement>/totalAmount}"
+                            unit="INR"
+                            emphasized="true"
+                            class="vayvaSettlementHeroAmount"/>
+                    </VBox>
+
+                    <HBox
+                        justifyContent="SpaceBetween"
+                        alignItems="Center">
+
+                        <Text
+                            text="Settlement Status"
+                            class="vayvaSettlementStatusLabel"/>
+
+                        <ObjectStatus
+                            text="Pending Manager Verification"
+                            state="Warning"
+                            class="vayvaSettlementStatus"/>
+                    </HBox>
+
+                </VBox>
+
+                <!-- DELIVERY PERSON -->
+                <Panel
+                    headerText="Delivery Person Information"
+                    class="vayvaSettlementPanel"
+                    expandable="false">
+
+                    <HBox
+                        alignItems="Center"
+                        class="vayvaPersonCard"
+                        gap="14px">
+
+                        <core:Icon
+                            src="sap-icon://employee"
+                            class="vayvaPersonIcon"/>
+
+                        <VBox gap="4px">
+                            <Text
+                                text="{settlement>/deliveryPersonName}"
+                                class="vayvaPersonName"/>
+
+                            <Text
+                                text="{settlement>/deliveryPersonId}"
+                                class="vayvaPersonId"/>
+
+                            <Text
+                                text="Cash submitted by delivery personnel"
+                                class="vayvaPersonCaption"/>
+                        </VBox>
+
+                    </HBox>
+                </Panel>
+
+                <!-- SELECTED COD ORDERS -->
+                <Panel
+                    headerText="Selected COD Orders"
+                    class="vayvaSettlementPanel"
+                    expandable="false">
+
+                    <Table
+                        items="{settlement>/orders}"
+                        class="vayvaSettlementTable"
+                        growing="true"
+                        growingScrollToLoad="false"
+                        noDataText="No COD orders selected">
+
+                        <columns>
+                            <Column width="25%">
+                                <Text text="Order"/>
+                            </Column>
+
+                            <Column width="25%">
+                                <Text text="Customer"/>
+                            </Column>
+
+                            <Column hAlign="End" width="27%">
+                                <Text text="COD Amount"/>
+                            </Column>
+
+                            <Column hAlign="Center" width="23%">
+                                <Text text="Status"/>
+                            </Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem vAlign="Middle">
+                                <cells>
+
+                                    <Text
+                                        text="{settlement>orderId}"
+                                        class="vayvaSettlementOrderId"/>
+
+                                    <Text
+                                        text="{settlement>customerName}"
+                                        wrapping="true"/>
+
+                                    <ObjectNumber
+                                        number="{settlement>codAmount}"
+                                        unit="₹"
+                                        emphasized="true"
+                                        class="vayvaSettlementOrderAmount"/>
+
+                                    <ObjectStatus
+                                        text="{settlement>codStatus}"
+                                        state="Success"/>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+
+                    </Table>
+                </Panel>
+
+                <!-- FINANCIAL SUMMARY -->
+                <Panel
+                    headerText="Settlement Summary"
+                    class="vayvaSettlementPanel"
+                    expandable="false">
+
+                    <VBox
+                        class="vayvaSettlementSummary"
+                        gap="13px">
+
+                        <HBox
+                            justifyContent="SpaceBetween"
+                            alignItems="Center">
+
+                            <HBox alignItems="Center" gap="8px">
+                                <core:Icon
+                                    src="sap-icon://list"
+                                    class="vayvaSummaryIcon"/>
+
+                                <Text text="Number of Orders"/>
+                            </HBox>
+
+                            <ObjectNumber
+                                number="{settlement>/orderCount}"
+                                emphasized="true"/>
+                        </HBox>
+
+                        <HBox
+                            justifyContent="SpaceBetween"
+                            alignItems="Center"
+                            class="vayvaSummaryTotal">
+
+                            <VBox gap="3px">
+                                <Text text="Total Cash Submitted"/>
+                                <Text
+                                    text="Amount to be handed over"
+                                    class="vayvaSummaryCaption"/>
+                            </VBox>
+
+                            <ObjectNumber
+                                number="{settlement>/totalAmount}"
+                                unit="₹"
+                                emphasized="true"
+                                class="vayvaSummaryAmount"/>
+                        </HBox>
+
+                        <VBox gap="7px">
+                            <Label
+                                text="Submission Notes"
+                                class="vayvaSettlementLabel"/>
+
+                            <TextArea
+                                value="{settlement>/remarks}"
+                                placeholder="Enter cash handover notes..."
+                                rows="3"
+                                growing="true"
+                                growingMaxLines="6"
+                                width="100%"
+                                class="vayvaSettlementRemarks"/>
+                        </VBox>
+
+                    </VBox>
+                </Panel>
+
+                <!-- IMPORTANT INFORMATION -->
+                <MessageStrip
+                    text="After submission, this settlement will be sent to your manager for cash verification. It is not settled until the manager confirms receipt."
+                    type="Warning"
+                    showIcon="true"
+                    showCloseButton="false"
+                    class="vayvaSettlementWarning"/>
+
+                <!-- BRAND SIGNATURE -->
+                <HBox
+                    justifyContent="Center"
+                    class="vayvaSettlementSignature">
+
+                    <Text
+                        text="POWERED BY VAYVA"
+                        class="vayvaSettlementSignatureText"/>
+
+                </HBox>
+
+            </VBox>
+        </content>
+
+        <beginButton>
+            <Button
+                text="Submit to Manager"
+                type="Emphasized"
+                icon="sap-icon://paper-plane"
+                press=".onConfirmSettlementDialog"
+                class="vayvaSettlementSubmitButton"/>
+        </beginButton>
+
+        <endButton>
+            <Button
+                text="Cancel"
+                icon="sap-icon://decline"
+                press=".onCloseSettlementDialog"
+                class="vayvaSettlementCancelButton"/>
+        </endButton>
+
+    </Dialog>
+</core:FragmentDefinition>

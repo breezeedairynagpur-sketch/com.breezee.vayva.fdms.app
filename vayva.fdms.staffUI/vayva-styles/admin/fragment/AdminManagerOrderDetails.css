@@ -1,0 +1,292 @@
+
+/* ==========================================================
+   VAYVA MANAGER ORDER DETAILS
+   Premium Navy + Metallic Gold
+   Unique namespace: vayva-manager-order-dialog
+========================================================== */
+
+/* DIALOG */
+
+.vayva-manager-order-dialog .sapMDialog {
+    border-radius: 18px !important;
+    overflow: hidden;
+    box-shadow: 0 25px 65px rgba(4, 20, 43, 0.28) !important;
+}
+
+.vayva-manager-order-dialog .sapMDialogTitleGroup {
+    background: linear-gradient(110deg, #071A35, #102B50 65%, #173B74) !important;
+    border-bottom: 2px solid #D6A33B !important;
+}
+
+.vayva-manager-order-dialog .sapMDialogTitle {
+    color: #FFFFFF !important;
+    font-size: 17px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.3px;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.vayva-manager-order-dialog .sapMDialogSection {
+    background: #F3F5F9 !important;
+}
+
+.vayva-manager-order-dialog .sapMDialogScrollCont {
+    padding: 0 !important;
+    background: #F3F5F9 !important;
+}
+
+/* CONTENT */
+
+.vayva-manager-order-dialog__content {
+    box-sizing: border-box;
+    padding: 23px;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(234,177,59,0.07), transparent 25%),
+        linear-gradient(145deg, #F7F8FB, #EFF2F7);
+}
+
+/* ORDER HERO */
+
+.vayva-manager-order-dialog__hero {
+    padding: 24px 26px;
+    border-radius: 16px;
+    background:
+        radial-gradient(circle at 90% 15%, rgba(234,177,59,0.2), transparent 30%),
+        linear-gradient(115deg, #071A35 0%, #102B50 55%, #173B74 100%);
+    box-shadow:
+        0 12px 25px rgba(7,26,53,0.2),
+        inset 0 1px 0 rgba(255,255,255,0.14),
+        inset 0 -2px 0 rgba(0,0,0,0.13);
+}
+
+.vayva-manager-order-dialog__eyebrow {
+    color: #F3C45C !important;
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    letter-spacing: 2.5px;
+    margin-bottom: 7px;
+}
+
+.vayva-manager-order-dialog__order-number {
+    color: #FFFFFF !important;
+    font-size: 23px !important;
+    font-weight: 800 !important;
+    text-shadow: 0 3px 7px rgba(0,0,0,0.25);
+}
+
+.vayva-manager-order-dialog__order-id {
+    color: #B9C9DF !important;
+    font-size: 11px !important;
+    margin-top: 5px;
+}
+
+.vayva-manager-order-dialog__hero-status {
+    gap: 11px;
+}
+
+.vayva-manager-order-dialog__hero-status .sapMObjStatusText {
+    color: #FFE5A0 !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+}
+
+.vayva-manager-order-dialog__amount .sapMObjectNumberText,
+.vayva-manager-order-dialog__amount .sapMObjectNumberUnit {
+    color: #F3D17B !important;
+    font-size: 23px !important;
+    font-weight: 900 !important;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* PANELS */
+
+.vayva-manager-order-dialog__panel {
+    overflow: hidden;
+    border: 1px solid #E3E8F0 !important;
+    border-radius: 13px !important;
+    background: #FFFFFF !important;
+    box-shadow:
+        0 5px 15px rgba(16,43,80,0.055),
+        inset 0 1px 0 #FFFFFF;
+}
+
+.vayva-manager-order-dialog__panel .sapMPanelHdr {
+    height: auto !important;
+    padding: 15px 19px !important;
+    color: #173B74 !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    background: linear-gradient(90deg, #F2F5FA, #FFFFFF) !important;
+    border-bottom: 1px solid #E8EDF4 !important;
+}
+
+.vayva-manager-order-dialog__panel .sapMPanelContent {
+    padding: 12px 17px 15px !important;
+    border-bottom: none !important;
+    background: #FFFFFF !important;
+}
+
+/* SIMPLE FORM */
+
+.vayva-manager-order-dialog__form {
+    background: transparent !important;
+}
+
+.vayva-manager-order-dialog__form .sapMLabel {
+    color: #8995A6 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+}
+
+.vayva-manager-order-dialog__form .sapMText {
+    color: #263B56 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1.6;
+}
+
+.vayva-manager-order-dialog__form .sapMObjectNumberText {
+    color: #173B74 !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+}
+
+.vayva-manager-order-dialog__form .sapMObjectNumberUnit {
+    color: #A47B2A !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+}
+
+.vayva-manager-order-dialog__form .sapMObjStatusText {
+    font-size: 11px !important;
+    font-weight: 800 !important;
+}
+
+.vayva-manager-order-dialog__form .sapUiFormResGridCont {
+    padding-bottom: 0 !important;
+}
+
+.vayva-manager-order-dialog__form .sapUiFormResGridMain {
+    padding: 0 !important;
+}
+
+/* GOLD COD PANEL */
+
+.vayva-manager-order-dialog__panel--gold {
+    border-color: #E8D5A9 !important;
+    box-shadow:
+        0 6px 17px rgba(177,131,38,0.09),
+        inset 0 1px 0 #FFFFFF;
+}
+
+.vayva-manager-order-dialog__panel--gold .sapMPanelHdr {
+    color: #795516 !important;
+    background: linear-gradient(90deg, #FFF3D5, #FFFCF5) !important;
+    border-bottom-color: #F0E2C3 !important;
+}
+
+.vayva-manager-order-dialog__panel--gold .sapMObjectNumberText {
+    color: #936613 !important;
+}
+
+/* CLOSE BUTTON */
+
+.vayva-manager-order-dialog .sapMDialogFooter {
+    background: #FFFFFF !important;
+    border-top: 1px solid #E7EBF1 !important;
+    box-shadow: 0 -4px 12px rgba(16,43,80,0.035);
+}
+
+.vayva-manager-order-dialog__close-btn .sapMBtnInner {
+    min-width: 105px !important;
+    height: 37px !important;
+    border-radius: 9px !important;
+    background: linear-gradient(135deg, #173B74, #102B50) !important;
+    border: 1px solid #244B83 !important;
+    box-shadow:
+        0 4px 9px rgba(16,43,80,0.2),
+        inset 0 1px 0 rgba(255,255,255,0.12);
+}
+
+.vayva-manager-order-dialog__close-btn .sapMBtnContent,
+.vayva-manager-order-dialog__close-btn .sapMBtnIcon {
+    color: #FFFFFF !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+}
+
+/* VAYVA SIGNATURE */
+
+.vayva-manager-order-dialog__signature {
+    padding: 21px 12px;
+    border-radius: 13px;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(234,177,59,0.12), transparent 45%),
+        linear-gradient(120deg, #071A35, #102B50 55%, #071A35);
+    box-shadow:
+        0 8px 20px rgba(7,26,53,0.16),
+        inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+.vayva-manager-order-dialog__signature-label {
+    color: #C7D1E0 !important;
+    font-size: 8px !important;
+    font-weight: 800 !important;
+    letter-spacing: 2.5px;
+}
+
+.vayva-manager-order-dialog__signature-brand {
+    margin: 5px 0 2px !important;
+    font-size: 29px !important;
+    font-weight: 900 !important;
+    letter-spacing: 8px;
+    background: linear-gradient(
+        180deg,
+        #FFF8D8 0%,
+        #F3D17B 25%,
+        #D69A20 55%,
+        #FFF0B5 77%,
+        #B77B17 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 3px 2px rgba(0,0,0,0.55));
+}
+
+.vayva-manager-order-dialog__signature-tagline {
+    color: #E4C77F !important;
+    font-size: 7px !important;
+    font-weight: 700 !important;
+    letter-spacing: 2.5px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .vayva-manager-order-dialog__content {
+        padding: 12px;
+    }
+
+    .vayva-manager-order-dialog__hero {
+        padding: 19px 17px;
+    }
+
+    .vayva-manager-order-dialog__order-number {
+        font-size: 18px !important;
+    }
+
+    .vayva-manager-order-dialog__amount .sapMObjectNumberText,
+    .vayva-manager-order-dialog__amount .sapMObjectNumberUnit {
+        font-size: 18px !important;
+    }
+
+    .vayva-manager-order-dialog__panel .sapMPanelContent {
+        padding: 8px 10px 12px !important;
+    }
+
+    .vayva-manager-order-dialog__signature {
+        padding: 18px 8px;
+    }
+}

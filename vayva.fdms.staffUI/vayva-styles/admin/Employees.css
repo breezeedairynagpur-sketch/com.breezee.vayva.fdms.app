@@ -1,0 +1,751 @@
+
+/* ============================================================
+   VAYVA FDMS - EMPLOYEE MANAGEMENT
+   UNIQUE NAMESPACE: vayva-employee-hub
+
+   Premium Navy + Metallic Gold 3D Theme
+   Fully scoped page styling
+============================================================ */
+
+.vayva-employee-hub__directory-header {
+    width: 100%;
+    flex-wrap: nowrap !important;
+    gap: 1rem;
+}
+
+.vayva-employee-hub__header-actions {
+    flex-wrap: nowrap !important;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.vayva-employee-hub__directory-header > .sapMFlexItem:first-child {
+    flex-shrink: 0;
+}
+/* PAGE BACKGROUND */
+
+.vayva-employee-hub .vayva-employee-hub__page {
+    box-sizing: border-box;
+    min-height: 100%;
+    padding: 1.5rem 2rem 2rem;
+
+    background:
+        radial-gradient(
+            ellipse at 5% 0%,
+            rgba(234, 177, 59, 0.075),
+            transparent 33%
+        ),
+        linear-gradient(
+            145deg,
+            #f5f7fb 0%,
+            #fffdf7 48%,
+            #f1f4f9 100%
+        );
+}
+
+
+/* PAGE INTRO */
+
+.vayva-employee-hub .vayva-employee-hub__intro {
+    margin-bottom: 1.6rem;
+}
+
+.vayva-employee-hub .vayva-employee-hub__eyebrow {
+    color: #bd861b;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.2rem;
+    margin-bottom: 0.4rem;
+}
+
+.vayva-employee-hub .vayva-employee-hub__heading {
+    color: #102b50;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.04rem;
+
+    text-shadow:
+        0 1px 0 #ffffff,
+        0 3px 5px rgba(16, 43, 80, 0.08);
+}
+
+.vayva-employee-hub .vayva-employee-hub__subtitle {
+    color: #64748b;
+    font-size: 0.88rem;
+    margin-top: 0.35rem;
+}
+
+
+/* EMPLOYEE KPI GRID */
+
+.vayva-employee-hub .vayva-employee-hub__kpis {
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.vayva-employee-hub .vayva-employee-hub__kpi-card {
+    box-sizing: border-box;
+
+    flex: 1 1 175px;
+    min-width: 155px;
+    min-height: 135px;
+
+    padding: 1.15rem 1.2rem;
+
+    background:
+        linear-gradient(
+            145deg,
+            #ffffff 0%,
+            #f8faff 65%,
+            #f0f4fa 100%
+        );
+
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+
+    box-shadow:
+        0 3px 7px rgba(16, 43, 80, 0.035),
+        0 10px 23px rgba(16, 43, 80, 0.065),
+        inset 0 1px 0 #ffffff;
+
+    position: relative;
+    overflow: hidden;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.vayva-employee-hub .vayva-employee-hub__kpi-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        #173b74,
+        #eab13b,
+        #f3c45c
+    );
+}
+
+.vayva-employee-hub .vayva-employee-hub__kpi-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 7px 15px rgba(16, 43, 80, 0.06),
+        0 17px 32px rgba(16, 43, 80, 0.11),
+        inset 0 1px 0 #ffffff;
+}
+
+
+/* KPI LABELS */
+
+.vayva-employee-hub .vayva-employee-hub__kpi-label {
+    color: #64748b;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.vayva-employee-hub .vayva-employee-hub__kpi-icon {
+    box-sizing: content-box;
+
+    padding: 0.45rem;
+    border-radius: 9px;
+
+    color: #bd861b;
+
+    background: linear-gradient(
+        145deg,
+        #fff9e9,
+        #f8e8c3
+    );
+
+    font-size: 1.05rem;
+}
+
+
+/* KPI VALUES */
+
+.vayva-employee-hub .vayva-employee-hub__kpi-value {
+    display: block;
+    margin-top: 0.75rem;
+}
+
+.vayva-employee-hub .vayva-employee-hub__kpi-value .sapMObjectNumberText {
+    color: #102b50;
+    font-size: 1.75rem;
+    font-weight: 900;
+}
+
+.vayva-employee-hub .vayva-employee-hub__kpi-value .sapMObjectNumberUnit {
+    color: #bd861b;
+    font-weight: 700;
+}
+
+.vayva-employee-hub .vayva-employee-hub__kpi-caption {
+    color: #94a3b8;
+    font-size: 0.69rem;
+    margin-top: 0.35rem;
+}
+
+
+/* ROLE DISTRIBUTION PANEL */
+
+.vayva-employee-hub .vayva-employee-hub__role-panel {
+    padding: 1.35rem;
+
+    margin-bottom: 1.5rem;
+
+    background: linear-gradient(
+        140deg,
+        #102b50 0%,
+        #173b74 65%,
+        #102b50 100%
+    );
+
+    border: 1px solid rgba(234, 177, 59, 0.35);
+    border-radius: 16px;
+
+    box-shadow:
+        0 5px 13px rgba(7, 26, 53, 0.13),
+        0 12px 25px rgba(7, 26, 53, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.13);
+
+    position: relative;
+    overflow: hidden;
+}
+
+.vayva-employee-hub .vayva-employee-hub__role-panel::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+
+    right: -80px;
+    top: -125px;
+
+    background: radial-gradient(
+        circle,
+        rgba(234, 177, 59, 0.15),
+        transparent 70%
+    );
+
+    pointer-events: none;
+}
+
+.vayva-employee-hub .vayva-employee-hub__role-heading {
+    margin-bottom: 1.15rem;
+    position: relative;
+    z-index: 1;
+}
+
+.vayva-employee-hub .vayva-employee-hub__role-panel .vayva-employee-hub__section-title {
+    color: #fff4d6;
+    font-size: 1.08rem;
+    font-weight: 800;
+}
+
+.vayva-employee-hub .vayva-employee-hub__role-panel .vayva-employee-hub__section-subtitle {
+    color: #c2d0e2;
+    font-size: 0.75rem;
+    margin-top: 0.3rem;
+}
+
+.vayva-employee-hub .vayva-employee-hub__role-main-icon {
+    color: #f3c45c;
+    font-size: 1.5rem;
+}
+
+
+/* ROLE CARDS */
+
+.vayva-employee-hub .vayva-employee-hub__role-grid {
+    gap: 0.8rem;
+    position: relative;
+    z-index: 1;
+}
+
+.vayva-employee-hub .vayva-employee-hub__role-card {
+    box-sizing: border-box;
+
+    flex: 1 1 145px;
+    min-width: 125px;
+
+    padding: 0.95rem 1rem;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.12),
+        rgba(255, 255, 255, 0.055)
+    );
+
+    border: 1px solid rgba(243, 196, 92, 0.23);
+    border-radius: 11px;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 4px 10px rgba(0, 0, 0, 0.08);
+
+    transition: all 0.25s ease;
+}
+
+.vayva-employee-hub .vayva-employee-hub__role-card:hover {
+    transform: translateY(-4px);
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.19),
+        rgba(255, 255, 255, 0.08)
+    );
+
+    border-color: rgba(243, 196, 92, 0.55);
+}
+
+.vayva-employee-hub .vayva-employee-hub__role-icon {
+    color: #f3c45c;
+    font-size: 0.95rem;
+    margin-right: 0.55rem;
+}
+
+.vayva-employee-hub .vayva-employee-hub__role-label {
+    color: #e4eaf3;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.vayva-employee-hub .vayva-employee-hub__role-value {
+    display: block;
+    margin-top: 0.65rem;
+}
+
+.vayva-employee-hub .vayva-employee-hub__role-value .sapMObjectNumberText {
+    color: #f5d68e;
+    font-size: 1.55rem;
+    font-weight: 900;
+
+    text-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.25);
+}
+
+
+/* EMPLOYEE DIRECTORY */
+
+.vayva-employee-hub .vayva-employee-hub__directory {
+    box-sizing: border-box;
+
+    padding: 1.4rem;
+
+    background: rgba(255, 255, 255, 0.97);
+
+    border: 1px solid #e8edf4;
+    border-radius: 16px;
+
+    box-shadow:
+        0 3px 8px rgba(16, 43, 80, 0.035),
+        0 12px 30px rgba(16, 43, 80, 0.055),
+        inset 0 1px 0 #ffffff;
+}
+
+
+/* DIRECTORY HEADER */
+
+.vayva-employee-hub .vayva-employee-hub__directory-header {
+    gap: 1rem;
+    padding-bottom: 1.2rem;
+
+    border-bottom: 1px solid #edf0f5;
+}
+
+.vayva-employee-hub .vayva-employee-hub__section-title {
+    color: #102b50;
+    font-size: 1.18rem;
+    font-weight: 800;
+}
+
+.vayva-employee-hub .vayva-employee-hub__section-subtitle {
+    color: #8793a5;
+    font-size: 0.76rem;
+    margin-top: 0.3rem;
+}
+
+.vayva-employee-hub .vayva-employee-hub__header-actions {
+    gap: 0.6rem;
+}
+
+
+/* ADD EMPLOYEE BUTTON */
+
+.vayva-employee-hub .vayva-employee-hub__add-btn .sapMBtnInner {
+    height: 2.65rem;
+
+    border-radius: 9px;
+    border: 1px solid #e7b74e;
+
+    background: linear-gradient(
+        135deg,
+        #173b74,
+        #102b50 60%,
+        #071a35
+    );
+
+    color: #f6d78e;
+
+    box-shadow:
+        0 3px 8px rgba(7, 26, 53, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+
+    transition: all 0.25s ease;
+}
+
+.vayva-employee-hub .vayva-employee-hub__add-btn:hover .sapMBtnInner {
+    background: linear-gradient(
+        135deg,
+        #234d8c,
+        #173b74
+    );
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 6px 15px rgba(16, 43, 80, 0.22);
+}
+
+
+/* REFRESH BUTTON */
+
+.vayva-employee-hub .vayva-employee-hub__refresh-btn .sapMBtnInner {
+    height: 2.65rem;
+
+    border-radius: 9px;
+    border: 1px solid #e2e8f0;
+
+    background: #f8faff;
+    color: #173b74;
+
+    transition: all 0.2s ease;
+}
+
+.vayva-employee-hub .vayva-employee-hub__refresh-btn:hover .sapMBtnInner {
+    background: #fff7e6;
+    border-color: #eab13b;
+}
+
+
+/* FILTERS */
+
+.vayva-employee-hub .vayva-employee-hub__filters {
+    gap: 0.75rem;
+    padding: 1.2rem 0;
+}
+
+.vayva-employee-hub .vayva-employee-hub__search .sapMSFF {
+    border: 1px solid #e1e7ef;
+    border-radius: 8px;
+    background: #f9fafc;
+}
+
+.vayva-employee-hub .vayva-employee-hub__search .sapMSFF:focus-within {
+    border-color: #d69a20;
+    box-shadow: 0 0 0 2px rgba(234, 177, 59, 0.12);
+}
+
+.vayva-employee-hub .vayva-employee-hub__select .sapMSlt {
+    border: 1px solid #e1e7ef;
+    border-radius: 8px;
+    background: #f9fafc;
+}
+
+
+/* TABLE WRAPPER */
+
+.vayva-employee-hub .vayva-employee-hub__table-wrapper {
+    border: 1px solid #e8edf4;
+    border-radius: 11px;
+    overflow: hidden;
+}
+
+.vayva-employee-hub .vayva-employee-hub__table {
+    background: #ffffff;
+}
+
+
+/* TABLE HEADER */
+
+.vayva-employee-hub .vayva-employee-hub__table .sapMListTblHeaderCell {
+    background: linear-gradient(
+        180deg,
+        #f5f7fb,
+        #edf1f7
+    );
+
+    border-bottom: 1px solid #e1e7ef;
+
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+}
+
+.vayva-employee-hub .vayva-employee-hub__table .sapMListTblHeaderCell .sapMText {
+    color: #173b74;
+    font-size: 0.74rem;
+    font-weight: 800;
+}
+
+
+/* TABLE ROWS */
+
+.vayva-employee-hub .vayva-employee-hub__table .sapMListTblCell {
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+
+    border-bottom: 1px solid #f0f2f6;
+}
+
+.vayva-employee-hub .vayva-employee-hub__table .sapMListTblRow {
+    transition: background 0.2s ease;
+}
+
+.vayva-employee-hub .vayva-employee-hub__table .sapMListTblRow:hover {
+    background: #fffaf0;
+}
+
+
+/* EMPLOYEE DETAILS */
+
+.vayva-employee-hub .vayva-employee-hub__employee-cell {
+    gap: 0.25rem;
+}
+
+.vayva-employee-hub .vayva-employee-hub__employee-name {
+    color: #173b74;
+    font-size: 0.83rem;
+    font-weight: 800;
+}
+
+.vayva-employee-hub .vayva-employee-hub__employee-email {
+    color: #94a3b8;
+    font-size: 0.7rem;
+}
+
+.vayva-employee-hub .vayva-employee-hub__employee-code {
+    color: #bd861b;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.035rem;
+}
+
+.vayva-employee-hub .vayva-employee-hub__mobile {
+    color: #475569;
+    font-size: 0.78rem;
+}
+
+
+/* ROLE STATUS */
+
+.vayva-employee-hub .vayva-employee-hub__role-status .sapMObjStatusText {
+    font-size: 0.73rem;
+    font-weight: 700;
+}
+
+
+/* EMPLOYEE STATUS */
+
+.vayva-employee-hub .vayva-employee-hub__status .sapMObjStatusText {
+    font-size: 0.73rem;
+    font-weight: 700;
+}
+
+
+/* ACTION BUTTONS */
+
+.vayva-employee-hub .vayva-employee-hub__actions {
+    gap: 0.2rem;
+}
+
+.vayva-employee-hub .vayva-employee-hub__actions .sapMBtnInner {
+    width: 2.05rem;
+    height: 2.05rem;
+    min-width: 2.05rem;
+
+    border-radius: 7px;
+    border: 1px solid #e8edf4;
+
+    background: #f8faff;
+    color: #173b74;
+
+    transition: all 0.2s ease;
+}
+
+.vayva-employee-hub .vayva-employee-hub__actions .sapMBtn:hover .sapMBtnInner {
+    background: #fff2d4;
+    border-color: #eab13b;
+    color: #a87310;
+
+    transform: translateY(-2px);
+}
+
+
+/* VAYVA BRAND SIGNATURE */
+
+.vayva-employee-hub .vayva-employee-hub__signature {
+    margin-top: 2rem;
+    padding: 1.6rem 1rem;
+
+    background: linear-gradient(
+        135deg,
+        #071a35,
+        #102b50 55%,
+        #071a35
+    );
+
+    border: 1px solid rgba(234, 177, 59, 0.35);
+    border-radius: 13px;
+
+    box-shadow:
+        0 5px 16px rgba(7, 26, 53, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.vayva-employee-hub .vayva-employee-hub__signature-label {
+    color: #d4dce8;
+    font-size: 0.61rem;
+    font-weight: 700;
+    letter-spacing: 0.24rem;
+}
+
+.vayva-employee-hub .vayva-employee-hub__signature-brand {
+    margin: 0.2rem 0;
+
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: 0.5rem;
+
+    background: linear-gradient(
+        180deg,
+        #fff7d8 0%,
+        #f3d486 22%,
+        #eab13b 48%,
+        #bd861b 72%,
+        #f8df9b 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    filter:
+        drop-shadow(0 2px 1px rgba(0, 0, 0, 0.55))
+        drop-shadow(0 5px 5px rgba(234, 177, 59, 0.2));
+}
+
+.vayva-employee-hub .vayva-employee-hub__signature-tagline {
+    color: #e7c77e;
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.22rem;
+}
+
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 1024px) {
+
+    .vayva-employee-hub .vayva-employee-hub__page {
+        padding: 1.2rem;
+    }
+
+    .vayva-employee-hub .vayva-employee-hub__kpi-card {
+        flex-basis: 28%;
+    }
+
+    .vayva-employee-hub .vayva-employee-hub__directory {
+        padding: 1rem;
+    }
+
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 767px) {
+
+    .vayva-employee-hub .vayva-employee-hub__page {
+        padding: 0.85rem;
+    }
+
+    .vayva-employee-hub .vayva-employee-hub__heading {
+        font-size: 1.55rem;
+    }
+
+    .vayva-employee-hub .vayva-employee-hub__kpis {
+        gap: 0.65rem;
+    }
+
+    .vayva-employee-hub .vayva-employee-hub__kpi-card {
+        flex: 1 1 calc(50% - 0.65rem);
+        min-width: 130px;
+        min-height: 120px;
+        padding: 0.9rem;
+    }
+
+    .vayva-employee-hub .vayva-employee-hub__kpi-value .sapMObjectNumberText {
+        font-size: 1.4rem;
+    }
+
+    .vayva-employee-hub .vayva-employee-hub__role-panel {
+        padding: 1rem;
+    }
+
+    .vayva-employee-hub .vayva-employee-hub__role-card {
+        flex: 1 1 calc(50% - 0.8rem);
+    }
+
+    .vayva-employee-hub .vayva-employee-hub__directory {
+        padding: 0.8rem;
+    }
+
+    .vayva-employee-hub .vayva-employee-hub__directory-header {
+        align-items: flex-start;
+    }
+
+    .vayva-employee-hub .vayva-employee-hub__header-actions {
+        width: 100%;
+    }
+
+    .vayva-employee-hub .vayva-employee-hub__filters {
+        align-items: stretch;
+    }
+
+    .vayva-employee-hub .vayva-employee-hub__search {
+        width: 100% !important;
+    }
+
+    .vayva-employee-hub .vayva-employee-hub__select {
+        flex: 1 1 45%;
+    }
+
+    .vayva-employee-hub .vayva-employee-hub__signature {
+        padding: 1.3rem 0.8rem;
+    }
+
+}
+
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+
+    .vayva-employee-hub .vayva-employee-hub__kpi-card {
+        flex-basis: 100%;
+    }
+
+    .vayva-employee-hub .vayva-employee-hub__role-card {
+        flex-basis: 100%;
+    }
+
+}

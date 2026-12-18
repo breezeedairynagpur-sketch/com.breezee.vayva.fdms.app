@@ -1,0 +1,364 @@
+{
+	"_version": "1.21.0",
+	"sap.app": {
+		"id": "vayvaFDMSStaffUI",
+		"type": "application",
+		"i18n": {
+			"bundleUrl": "i18n/i18n.properties",
+			"fallbackLocale": "en",
+			"supportedLocales": [
+				"en",
+				"de"
+			]
+		},
+		"title": "{{appTitle}}",
+		"description": "{{appDescription}}",
+		"applicationVersion": {
+			"version": "1.0.0"
+		}
+	},
+	"sap.ui": {
+		"technology": "UI5",
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		},
+		"supportedThemes": [
+			"sap_hcb",
+			"sap_bluecrystal",
+			"sap_fiori_3",
+			"sap_horizon"
+		]
+	},
+	"sap.ui5": {
+		"rootView": {
+			"viewName": "vayvaFDMSStaffUI.view.App",
+			"type": "XML",
+			"id": "app"
+		},
+		"dependencies": {
+			"minUI5Version": "1.77.0",
+			"libs": {
+				"sap.m": {},
+				"sap.ui.core": {},
+				"sap.ui.layout": {}
+			}
+		},
+		"models": {},
+		"routing": {
+			"config": {
+				"routerClass": "sap.m.routing.Router",
+				"controlId": "mainContents",
+				"viewType": "XML",
+				"controlAggregation": "pages",
+				"viewPath": "vayvaFDMSStaffUI.view"
+			},
+			"routes": [
+				{
+					"pattern": "",
+					"name": "home",
+					"target": "home"
+				},
+				{
+					"name": "admin",
+					"pattern": "admin",
+					"target": "admin"
+				},
+				{
+					"name": "adminCODSettlement",
+					"pattern": "adminCODSettlement",
+					"target": "adminCODSettlement"
+				},
+				{
+					"name": "adminCODSettlementHistory",
+					"pattern": "adminCODSettlementHistory",
+					"target": "adminCODSettlementHistory"
+				},
+				{
+					"name": "AdminDeliveryPersonDetails",
+					"pattern": "admin-delivery-person/{id}",
+					"target": "AdminDeliveryPersonDetails"
+				},
+				{
+					"name": "AdminManagerPersonDetails",
+					"pattern": "admin-manager-person/{id}",
+					"target": "AdminManagerPersonDetails"
+				},
+				{
+					"name": "AdminOrderDetails",
+					"pattern": "admin/orders/{id}",
+					"target": "AdminOrderDetails"
+				},
+				{
+					"name": "AdminViewDeliveryPersons",
+					"pattern": "AdminViewDeliveryPersons",
+					"target": "AdminViewDeliveryPersons"
+				},
+				{
+					"name": "AdminViewManagerPersons",
+					"pattern": "AdminViewManagerPersons",
+					"target": "AdminViewManagerPersons"
+				},
+				{
+					"name": "AdminViewOrders",
+					"pattern": "admin/orders",
+					"target": "AdminViewOrders"
+				},
+				{
+					"name": "Coupons",
+					"pattern": "Coupons",
+					"target": "Coupons"
+				},
+				{
+					"name": "Employees",
+					"pattern": "Employees",
+					"target": "Employees"
+				},
+				{
+					"name": "SiteSettings",
+					"pattern": "SiteSettings",
+					"target": "SiteSettings"
+				},
+				{
+					"name": "manageCustomers",
+					"pattern": "manageCustomers",
+					"target": "manageCustomers"
+				},
+				{
+					"name": "ManageProducts",
+					"pattern": "ManageProducts",
+					"target": "ManageProducts"
+				},
+			 
+				{
+					"name": "deliveryCashManagement",
+					"pattern": "deliveryCashManagement",
+					"target": "deliveryCashManagement"
+				},
+				{
+					"name": "DeliveryHistory",
+					"pattern": "DeliveryHistory",
+					"target": "DeliveryHistory"
+				}, 
+			 
+				{
+					"name": "MyAssignedOrders",
+					"pattern": "MyAssignedOrders:?query:",
+					"target": "MyAssignedOrders"
+				},
+				{
+					"name": "manager",
+					"pattern": "manager",
+					"target": "manager"
+				},
+
+								
+{
+    "pattern": "ManagerOrders",
+    "name": "ManagerOrders",
+    "target": "ManagerOrders"
+},
+{
+    "name": "managerProducts",
+    "pattern": "managerProducts",
+    "target": "managerProducts"
+},
+
+				 {
+            "name": "ManagerCashSettlement",
+            "pattern": "ManagerCashSettlement",
+            "target": "ManagerCashSettlement"
+        },
+         {
+            "name": "ManagerCashHistory",
+            "pattern": "ManagerCashHistory",
+            "target": "ManagerCashHistory"
+        },
+         {
+            "name": "ManagerDeliveryPersons",
+            "pattern": "ManagerDeliveryPersons",
+            "target": "ManagerDeliveryPersons"
+        },
+
+
+
+				{
+					"name": "delivery",
+					"pattern": "delivery",
+					"target": "delivery"
+				},
+				{
+    "name": "manageBatchNumberReports",
+    "pattern": "batch-number-reports",
+    "target": "manageBatchNumberReports"
+}
+		
+			],
+			"targets": {
+				"manageBatchNumberReports": {
+    "viewType": "XML",
+    "viewName": "manager_admin.manageBatchNumberReports",
+    "viewLevel": 2
+},
+				"home": {
+					"viewId": "Login",
+					"viewName": "Login"
+				},
+				"admin": {
+					"viewId": "admin.Home",
+					"viewName": "admin.Home"
+				},
+				"adminCODSettlement": {
+					"viewName": "admin.AdminCODSettlement",
+					"viewType": "XML",
+					"viewId": "adminCODSettlement"
+				},
+				"adminCODSettlementHistory": {
+					"viewName": "admin.AdminCODSettlementHistory",
+					"viewType": "XML",
+					"viewId": "adminCODSettlementHistory"
+				},
+				"AdminDeliveryPersonDetails": {
+					"viewName": "admin.AdminDeliveryPersonDetails",
+					"viewType": "XML",
+					"viewId": "AdminDeliveryPersonDetails"
+				},
+				"AdminManagerPersonDetails": {
+					"viewName": "admin.AdminManagerPersonDetails",
+					"viewType": "XML",
+					"viewId": "AdminManagerPersonDetails"
+				},
+				"AdminOrderDetails": {
+					"viewName": "admin.AdminOrderDetails",
+					"viewType": "XML",
+					"viewId": "AdminOrderDetails"
+				},
+				"AdminViewDeliveryPersons": {
+					"viewName": "admin.AdminViewDeliveryPersons",
+					"viewType": "XML",
+					"viewId": "AdminViewDeliveryPersons"
+				},
+				"AdminViewManagerPersons": {
+					"viewName": "admin.AdminViewManagerPersons",
+					"viewType": "XML",
+					"viewId": "AdminViewManagerPersons"
+				},
+				"AdminViewOrders": {
+					"viewName": "admin.AdminViewOrders",
+					"viewType": "XML",
+					"viewId": "AdminViewOrders"
+				},
+				"SiteSettings": {
+					"viewName": "admin.SiteSettings",
+					"viewType": "XML",
+					"viewId": "SiteSettings"
+				},
+				"Coupons": {
+					"viewName": "admin.Coupons",
+					"viewType": "XML",
+					"viewId": "Coupons"
+				},
+				"Employees": {
+					"viewName": "admin.Employees",
+					"viewType": "XML",
+					"viewId": "Employees"
+				},
+				"manageCustomers": {
+					"viewName": "admin.ManageCustomers",
+					"viewType": "XML",
+					"viewId": "manageCustomers"
+				},
+				"ManageProducts": {
+					"viewType": "XML",
+					"viewName": "admin.ManageProducts",
+					"viewId": "ManageProducts",
+					"viewLevel": 2
+				},
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+				"manager": {
+					"viewId": "manager.Home",
+					"viewName": "manager.Home"
+				},
+
+"ManagerCashHistory": {
+            "viewName": "manager.ManagerCashHistory",
+            "viewType": "XML"
+        },
+"ManagerCashSettlement": {
+            "viewName": "manager.ManagerCashSettlement",
+            "viewType": "XML"
+        },
+"ManagerDeliveryPersons": {
+            "viewName": "manager.ManagerDeliveryPersons",
+            "viewType": "XML"
+        },
+
+"ManagerOrders": {
+    "viewType": "XML",
+    "viewName": "manager.ManagerOrders",
+    "viewId": "ManagerOrders",
+    "viewLevel": 2
+},
+
+ "managerProducts": {
+        "viewType": "XML",
+        "viewName": "manager.ManagerProducts",
+        "viewId": "ManagerProducts",
+        "viewLevel": 2
+    },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+				"delivery": {
+					"viewId": "delivery.Home",
+					"viewName": "delivery.Home"
+				},
+				  "MyAssignedOrders": {
+    "viewName": "delivery.MyAssignedOrders",
+    "viewType": "XML",
+    "viewId": "MyAssignedOrders"
+},
+ 
+
+"DeliveryHistory": {
+            "viewName": "delivery.DeliveryHistory",
+            "viewType": "XML"
+        },
+ 
+"deliveryCashManagement": {
+            "viewName": "delivery.deliveryCashManagement",
+            "viewType": "XML"
+        }
+
+			}
+		}
+	}
+}

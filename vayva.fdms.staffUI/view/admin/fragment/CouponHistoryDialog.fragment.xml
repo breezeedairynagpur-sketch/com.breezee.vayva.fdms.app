@@ -1,0 +1,280 @@
+
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        title="Coupon Usage History"
+        contentWidth="95%"
+        contentHeight="85%"
+        stretchOnPhone="true"
+        resizable="true"
+        draggable="true"
+        class="vayvaadminCouponHistoryDialog">
+
+        <content>
+            <VBox class="vayvaadminCouponHistoryContent">
+
+                <!-- COUPON SUMMARY -->
+                <VBox class="vayvaadminCouponHistoryHeader">
+                    <Text
+                        text="COUPON CODE"
+                        class="vayvaadminCouponHistoryEyebrow"/>
+
+                    <Title
+                        text="{history>/coupon/coupon_code}"
+                        level="H2"
+                        class="vayvaadminCouponHistoryCode"/>
+
+                    <Text
+                        text="{history>/coupon/discount_type}"
+                        class="vayvaadminCouponHistoryType"/>
+                </VBox>
+
+                <!-- KPI CARDS -->
+                <HBox
+                    wrap="Wrap"
+                    class="vayvaadminCouponHistoryKpiGrid">
+
+                    <VBox class="vayvaadminCouponHistoryKpiCard">
+                        <Text text="Total Usage"
+                            class="vayvaadminCouponHistoryKpiLabel"/>
+                        <ObjectNumber
+                            number="{history>/kpis/totalUsage}"
+                            class="vayvaadminCouponHistoryKpiValue"/>
+                    </VBox>
+
+                    <VBox class="vayvaadminCouponHistoryKpiCard">
+                        <Text text="Total Discount"
+                            class="vayvaadminCouponHistoryKpiLabel"/>
+                        <ObjectNumber
+                            number="{history>/kpis/totalDiscount}"
+                            unit="₹"
+                            class="vayvaadminCouponHistoryKpiValue"/>
+                    </VBox>
+
+                    <VBox class="vayvaadminCouponHistoryKpiCard">
+                        <Text text="Total Order Value"
+                            class="vayvaadminCouponHistoryKpiLabel"/>
+                        <ObjectNumber
+                            number="{history>/kpis/totalOrderValue}"
+                            unit="₹"
+                            class="vayvaadminCouponHistoryKpiValue"/>
+                    </VBox>
+
+                    <VBox class="vayvaadminCouponHistoryKpiCard vayvaadminCouponHistoryKpiSuccess">
+                        <Text text="Delivered Orders"
+                            class="vayvaadminCouponHistoryKpiLabel"/>
+                        <ObjectNumber
+                            number="{history>/kpis/deliveredOrders}"
+                            state="Success"
+                            class="vayvaadminCouponHistoryKpiValue"/>
+                    </VBox>
+
+                    <VBox class="vayvaadminCouponHistoryKpiCard vayvaadminCouponHistoryKpiWarning">
+                        <Text text="Cancelled Orders"
+                            class="vayvaadminCouponHistoryKpiLabel"/>
+                        <ObjectNumber
+                            number="{history>/kpis/cancelledOrders}"
+                            state="Warning"
+                            class="vayvaadminCouponHistoryKpiValue"/>
+                    </VBox>
+
+                </HBox>
+
+                <!-- FILTER SECTION -->
+                <VBox class="vayvaadminCouponHistoryFilterPanel">
+
+                    <HBox
+                        alignItems="Center"
+                        class="vayvaadminCouponHistoryFilterHeading">
+                        <Title
+                            text="Usage Records"
+                            level="H4"/>
+                        <ToolbarSpacer/>
+                        <Button
+                            text="Clear Filters"
+                            icon="sap-icon://clear-filter"
+                            type="Transparent"
+                            press=".onClearHistoryFilters"
+                            class="vayvaadminCouponHistoryClearButton"/>
+                    </HBox>
+
+                    <HBox
+                        wrap="Wrap"
+                        alignItems="Center"
+                        class="vayvaadminCouponHistoryFilters">
+
+                        <SearchField
+                            width="16rem"
+                            placeholder="Order, customer, mobile"
+                            value="{history>/search}"
+                            search=".onHistoryFilter"
+                            class="vayvaadminCouponHistorySearch"/>
+
+                        <Select
+                            width="13rem"
+                            selectedKey="{history>/orderStatus}"
+                            change=".onHistoryFilter"
+                            class="vayvaadminCouponHistorySelect">
+
+                            <items>
+                                <core:Item key="" text="All Order Status"/>
+                                <core:Item key="order_placed" text="Order Placed"/>
+                                <core:Item key="confirmed" text="Confirmed"/>
+                                <core:Item key="processing" text="Processing"/>
+                                <core:Item key="ready_for_dispatch" text="Ready for Dispatch"/>
+                                <core:Item key="assigned" text="Assigned"/>
+                                <core:Item key="accepted" text="Accepted"/>
+                                <core:Item key="picked_up" text="Picked Up"/>
+                                <core:Item key="out_for_delivery" text="Out for Delivery"/>
+                                <core:Item key="delivered" text="Delivered"/>
+                                <core:Item key="cancelled" text="Cancelled"/>
+                                <core:Item key="returned" text="Returned"/>
+                                <core:Item key="refunded" text="Refunded"/>
+                            </items>
+                        </Select>
+
+                        <Select
+                            width="12rem"
+                            selectedKey="{history>/paymentStatus}"
+                            change=".onHistoryFilter"
+                            class="vayvaadminCouponHistorySelect">
+
+                            <items>
+                                <core:Item key="" text="All Payment Status"/>
+                                <core:Item key="pending" text="Pending"/>
+                                <core:Item key="initiated" text="Initiated"/>
+                                <core:Item key="paid" text="Paid"/>
+                                <core:Item key="failed" text="Failed"/>
+                                <core:Item key="cancelled" text="Cancelled"/>
+                                <core:Item key="partially_refunded" text="Partially Refunded"/>
+                                <core:Item key="refunded" text="Refunded"/>
+                            </items>
+                        </Select>
+
+                        <DatePicker
+                            width="11rem"
+                            value="{history>/dateFrom}"
+                            valueFormat="yyyy-MM-dd"
+                            displayFormat="dd MMM yyyy"
+                            placeholder="From date"
+                            change=".onHistoryFilter"
+                            class="vayvaadminCouponHistoryDate"/>
+
+                        <DatePicker
+                            width="11rem"
+                            value="{history>/dateTo}"
+                            valueFormat="yyyy-MM-dd"
+                            displayFormat="dd MMM yyyy"
+                            placeholder="To date"
+                            change=".onHistoryFilter"
+                            class="vayvaadminCouponHistoryDate"/>
+
+                    </HBox>
+                </VBox>
+
+                <!-- HISTORY TABLE -->
+                <VBox class="vayvaadminCouponHistoryTablePanel">
+
+                    <Table
+                        items="{history>/history}"
+                        growing="true"
+                        growingThreshold="30"
+                        sticky="ColumnHeaders"
+                        class="vayvaadminCouponHistoryTable">
+
+                        <columns>
+                            <Column width="10rem">
+                                <Text text="Order Number"/>
+                            </Column>
+
+                            <Column width="11rem">
+                                <Text text="Customer"/>
+                            </Column>
+
+                            <Column width="9rem">
+                                <Text text="Mobile"/>
+                            </Column>
+
+                            <Column width="10rem">
+                                <Text text="Order Status"/>
+                            </Column>
+
+                            <Column width="9rem">
+                                <Text text="Payment"/>
+                            </Column>
+
+                            <Column hAlign="End" width="8rem">
+                                <Text text="Subtotal"/>
+                            </Column>
+
+                            <Column hAlign="End" width="9rem">
+                                <Text text="Coupon Discount"/>
+                            </Column>
+
+                            <Column hAlign="End" width="8rem">
+                                <Text text="Grand Total"/>
+                            </Column>
+
+                            <Column width="11rem">
+                                <Text text="Order Date"/>
+                            </Column>
+
+                            <Column width="11rem">
+                                <Text text="Delivery Date"/>
+                            </Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem vAlign="Middle">
+                                <cells>
+                                    <Text
+                                        text="{history>order_number}"
+                                        class="vayvaadminCouponHistoryOrderNumber"/>
+
+                                    <Text text="{history>customer_name}"/>
+
+                                    <Text text="{history>contact_mobile}"/>
+
+                                    <Text text="{history>order_status}"/>
+
+                                    <Text text="{history>payment_status}"/>
+
+                                    <ObjectNumber
+                                        number="{history>subtotal}"
+                                        unit="₹"/>
+
+                                    <ObjectNumber
+                                        number="{history>coupon_discount}"
+                                        unit="₹"
+                                        state="Success"/>
+
+                                    <ObjectNumber
+                                        number="{history>grand_total}"
+                                        unit="₹"/>
+
+                                    <Text text="{history>order_date}"/>
+
+                                    <Text text="{history>delivery_date}"/>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+
+                    </Table>
+                </VBox>
+
+            </VBox>
+        </content>
+
+        <endButton>
+            <Button
+                text="Close"
+                icon="sap-icon://decline"
+                press=".onCloseHistory"
+                class="vayvaadminCouponHistoryCloseButton"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

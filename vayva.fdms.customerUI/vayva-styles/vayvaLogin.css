@@ -1,0 +1,920 @@
+
+/* =========================================================
+   VAYVA FDMS - PREMIUM LOGIN PAGE
+   All styles are scoped to this page.
+   ========================================================= */
+
+
+/* =========================
+   PAGE FOUNDATION
+   ========================= */
+
+.vayvaLoginPage {
+    min-height: 100vh !important;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(234, 177, 59, 0.12), transparent 30%),
+        radial-gradient(circle at 90% 90%, rgba(23, 59, 116, 0.08), transparent 35%),
+        #f8f7f2 !important;
+    overflow: auto !important;
+}
+
+.vayvaLoginPage .sapMPage,
+.vayvaLoginPage .sapMPageEnableScrolling,
+.vayvaLoginPage .sapMPageScroll {
+    background: transparent !important;
+}
+
+.vayvaLoginPage .sapMPageScroll {
+    min-height: 100vh !important;
+}
+
+.vayvaLoginPage,
+.vayvaLoginPage * {
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   MAIN LAYOUT
+   ========================= */
+
+.vayvaLoginLayout {
+    min-height: 100vh !important;
+    width: 100%;
+    padding: 30px;
+    gap: 30px;
+    align-items: stretch;
+}
+
+
+/* =========================
+   BRAND PANEL
+   ========================= */
+
+.vayvaLoginBrand {
+    position: relative;
+    overflow: hidden;
+    width: 45%;
+    min-height: 92vh;
+    padding: 65px;
+    border-radius: 32px;
+    background:
+        radial-gradient(circle at 85% 10%, rgba(255, 255, 255, 0.13), transparent 30%),
+        linear-gradient(145deg, #173b74 0%, #102b54 55%, #071a35 100%);
+    box-shadow:
+        0 25px 70px rgba(13, 35, 70, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.vayvaLoginBrand::before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    top: -180px;
+    right: -160px;
+}
+
+.vayvaLoginBrand::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    bottom: -120px;
+    left: -80px;
+}
+
+.vayvaLoginBrandContent {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.vayvaLoginLogoRow {
+    gap: 16px;
+    margin-bottom: 50px;
+}
+
+.vayvaLoginBrandIcon {
+    color: #f3c45c !important;
+}
+
+.vayvaLoginBrandTitle {
+    color: #ffffff !important;
+    font-size: 30px !important;
+    font-weight: 800 !important;
+    letter-spacing: -1px;
+}
+
+.vayvaLoginBrandHeading {
+    color: #ffffff !important;
+    font-size: 46px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    max-width: 550px;
+    margin-bottom: 22px !important;
+}
+
+.vayvaLoginBrandDescription {
+    color: rgba(255, 255, 255, 0.78) !important;
+    font-size: 16px !important;
+    line-height: 1.9 !important;
+    max-width: 550px;
+}
+
+.vayvaLoginFeatures {
+    margin-top: 38px;
+    gap: 18px;
+}
+
+.vayvaLoginFeature {
+    gap: 16px;
+    padding: 15px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.07);
+    transition: all 0.3s ease;
+}
+
+.vayvaLoginFeature:hover {
+    background: rgba(255, 255, 255, 0.13);
+    transform: translateX(5px);
+}
+
+.vayvaLoginFeature .sapUiIcon {
+    color: #f3c45c !important;
+    font-size: 20px !important;
+}
+
+.vayvaLoginFeature .sapMText {
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+}
+
+.vayvaLoginBrandFooter {
+    position: relative;
+    z-index: 2;
+    margin-top: auto !important;
+    padding-top: 40px;
+    color: rgba(255, 255, 255, 0.55) !important;
+    font-size: 12px !important;
+}
+
+
+/* =========================
+   AUTH PANEL
+   ========================= */
+
+.vayvaLoginAuthPanel {
+    width: 55%;
+    padding: 30px;
+    justify-content: center;
+    align-items: center;
+}
+
+.vayvaLoginAuthContainer {
+    width: 100%;
+    max-width: 540px;
+}
+
+
+/* =========================
+   AUTH CARD
+   ========================= */
+
+.vayvaLoginCard {
+    width: 100%;
+    padding: 45px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow:
+        0 20px 60px rgba(20, 40, 75, 0.08),
+        0 3px 10px rgba(20, 40, 75, 0.03);
+    backdrop-filter: blur(18px);
+    animation: vayvaLoginAppear 0.45s ease;
+}
+
+.vayvaLoginSignupCard {
+    max-height: none;
+}
+
+.vayvaLoginTitle {
+    color: #173b74 !important;
+    font-size: 34px !important;
+    font-weight: 800 !important;
+    letter-spacing: -1px;
+    line-height: 1.3 !important;
+    margin-bottom: 8px !important;
+}
+
+.vayvaLoginSubtitle {
+    color: #7b8494 !important;
+    font-size: 15px !important;
+    margin-bottom: 35px !important;
+    line-height: 1.7 !important;
+}
+
+
+/* =========================
+   LABELS
+   ========================= */
+
+.vayvaLoginLabel {
+    color: #243753 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    margin-bottom: 10px !important;
+}
+
+.vayvaLoginLabelGap {
+    margin-top: 22px !important;
+}
+
+
+/* =========================
+   INPUT FIELDS
+   ========================= */
+
+.vayvaLoginInput {
+    width: 100%;
+}
+
+.vayvaLoginInput .sapMInputBaseContentWrapper {
+    min-height: 54px !important;
+    border: 1px solid #e5e9f0 !important;
+    border-radius: 14px !important;
+    background: #f9fafc !important;
+    box-shadow: none !important;
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.vayvaLoginInput .sapMInputBaseInner {
+    height: 52px !important;
+    padding: 0 16px !important;
+    color: #173b74 !important;
+    font-size: 15px !important;
+    background: transparent !important;
+    border-radius: 14px !important;
+}
+
+.vayvaLoginInput .sapMInputBaseInner::placeholder {
+    color: #a1a9b6 !important;
+}
+
+.vayvaLoginInput .sapMInputBaseContentWrapper:hover {
+    border-color: #b9c7dc !important;
+    background: #ffffff !important;
+}
+
+.vayvaLoginInput.sapMFocus .sapMInputBaseContentWrapper,
+.vayvaLoginInput .sapMInputBaseContentWrapper:focus-within {
+    border-color: #173b74 !important;
+    background: #ffffff !important;
+    box-shadow: 0 0 0 4px rgba(23, 59, 116, 0.09) !important;
+}
+
+.vayvaLoginInput.sapMInputBaseError .sapMInputBaseContentWrapper {
+    border-color: #e54848 !important;
+}
+
+
+/* =========================
+   BUTTONS
+   ========================= */
+
+.vayvaLoginPrimaryButton {
+    margin-top: 25px !important;
+    width: 100% !important;
+}
+
+.vayvaLoginPrimaryButton .sapMBtnInner {
+    height: 54px !important;
+    min-height: 54px !important;
+    border: none !important;
+    border-radius: 15px !important;
+    background: linear-gradient(135deg, #173b74, #0e2a52) !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 10px 25px rgba(23, 59, 116, 0.2) !important;
+    transition: all 0.25s ease !important;
+}
+
+.vayvaLoginPrimaryButton .sapMBtnContent {
+    line-height: 52px !important;
+    color: #ffffff !important;
+}
+
+.vayvaLoginPrimaryButton:hover .sapMBtnInner {
+    background: linear-gradient(135deg, #214d8d, #173b74) !important;
+    box-shadow: 0 14px 30px rgba(23, 59, 116, 0.27) !important;
+    transform: translateY(-2px);
+}
+
+.vayvaLoginPrimaryButton:active .sapMBtnInner {
+    transform: scale(0.98);
+}
+
+.vayvaLoginPrimaryButton.sapMBtnDisabled .sapMBtnInner {
+    opacity: 0.55;
+    box-shadow: none !important;
+}
+
+
+/* =========================
+   SECONDARY BUTTON
+   ========================= */
+
+.vayvaLoginSecondaryButton {
+    margin-top: 18px !important;
+    width: 100% !important;
+}
+
+.vayvaLoginSecondaryButton .sapMBtnInner {
+    height: 50px !important;
+    min-height: 50px !important;
+    border: 1px solid #dce3ed !important;
+    border-radius: 15px !important;
+    background: #ffffff !important;
+    color: #173b74 !important;
+    transition: all 0.25s ease !important;
+}
+
+.vayvaLoginSecondaryButton .sapMBtnContent {
+    line-height: 48px !important;
+    color: #173b74 !important;
+    font-weight: 700 !important;
+}
+
+.vayvaLoginSecondaryButton:hover .sapMBtnInner {
+    background: #f5f8fc !important;
+    border-color: #173b74 !important;
+}
+
+
+/* =========================
+   VERIFY BUTTON
+   ========================= */
+
+.vayvaLoginVerifyButton {
+    margin-left: 12px !important;
+    flex-shrink: 0;
+}
+
+.vayvaLoginVerifyButton .sapMBtnInner {
+    height: 50px !important;
+    min-height: 50px !important;
+    border-radius: 13px !important;
+    border: none !important;
+    background: #eab13b !important;
+    color: #173b74 !important;
+    font-weight: 700 !important;
+}
+
+.vayvaLoginVerifyButton .sapMBtnContent {
+    line-height: 48px !important;
+    color: #173b74 !important;
+}
+
+.vayvaLoginVerifyButton:hover .sapMBtnInner {
+    background: #f2c45e !important;
+}
+
+
+/* =========================
+   LINKS
+   ========================= */
+
+.vayvaLoginLink .sapMLnk {
+    color: #173b74 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    transition: color 0.2s ease;
+}
+
+.vayvaLoginLink:hover .sapMLnk {
+    color: #d39b28 !important;
+    text-decoration: underline !important;
+}
+
+.vayvaLoginForgotRow {
+    margin-top: 15px;
+}
+
+.vayvaLoginBottomText {
+    gap: 6px;
+    margin-top: 28px !important;
+    align-items: center;
+}
+
+.vayvaLoginBottomText .sapMText {
+    color: #7b8494 !important;
+    font-size: 13px !important;
+}
+
+.vayvaLoginInlineLink {
+    margin-left: 5px !important;
+}
+
+
+/* =========================
+   NESTED SECTIONS
+   ========================= */
+
+.vayvaLoginNestedSection {
+    margin-top: 22px !important;
+    padding: 20px;
+    border-radius: 18px;
+    background: #f7f9fc;
+    border: 1px solid #e9edf4;
+}
+
+.vayvaLoginNestedSection .vayvaLoginPrimaryButton {
+    margin-top: 18px !important;
+}
+
+.vayvaLoginMobileRow {
+    gap: 10px;
+}
+
+.vayvaLoginMobileRow .vayvaLoginInput {
+    flex: 1;
+    min-width: 0;
+}
+
+.vayvaLoginVerified {
+    gap: 10px;
+    margin-top: 15px !important;
+    padding: 13px 16px;
+    background: #ecfdf3;
+    border: 1px solid #c8f0d6;
+    border-radius: 12px;
+}
+
+.vayvaLoginVerified .sapMText {
+    color: #16803c !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+
+
+/* =========================
+   ANIMATIONS
+   ========================= */
+
+@keyframes vayvaLoginAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================
+   LARGE DESKTOP
+   ========================= */
+
+@media (min-width: 1600px) {
+
+    .vayvaLoginLayout {
+        padding: 40px;
+        gap: 40px;
+    }
+
+    .vayvaLoginBrand {
+        padding: 85px;
+    }
+
+    .vayvaLoginBrandHeading {
+        font-size: 58px !important;
+    }
+
+    .vayvaLoginAuthContainer {
+        max-width: 600px;
+    }
+
+    .vayvaLoginCard {
+        padding: 55px;
+    }
+}
+
+
+/* =========================
+   LAPTOP
+   ========================= */
+
+@media (max-width: 1200px) {
+
+    .vayvaLoginLayout {
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .vayvaLoginBrand {
+        padding: 45px;
+    }
+
+    .vayvaLoginBrandHeading {
+        font-size: 38px !important;
+    }
+
+    .vayvaLoginAuthPanel {
+        padding: 20px;
+    }
+
+    .vayvaLoginCard {
+        padding: 35px;
+    }
+}
+
+
+/* =========================
+   TABLET
+   ========================= */
+
+@media (max-width: 900px) {
+
+    .vayvaLoginLayout {
+        flex-direction: column !important;
+        min-height: auto !important;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .vayvaLoginBrand,
+    .vayvaLoginAuthPanel {
+        width: 100% !important;
+    }
+
+    .vayvaLoginBrand {
+        min-height: auto;
+        padding: 45px;
+        border-radius: 26px;
+    }
+
+    .vayvaLoginBrandHeading {
+        font-size: 40px !important;
+        max-width: 100%;
+    }
+
+    .vayvaLoginLogoRow {
+        margin-bottom: 30px;
+    }
+
+    .vayvaLoginFeatures {
+        margin-top: 25px;
+    }
+
+    .vayvaLoginBrandFooter {
+        margin-top: 35px !important;
+    }
+
+    .vayvaLoginAuthPanel {
+        padding: 20px 0;
+    }
+
+    .vayvaLoginAuthContainer {
+        max-width: 650px;
+    }
+
+    .vayvaLoginCard {
+        padding: 40px;
+    }
+}
+
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 600px) {
+
+    .vayvaLoginLayout {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .vayvaLoginBrand {
+        padding: 28px 24px;
+        border-radius: 22px;
+    }
+
+    .vayvaLoginBrandTitle {
+        font-size: 24px !important;
+    }
+
+    .vayvaLoginBrandHeading {
+        font-size: 32px !important;
+        margin-bottom: 15px !important;
+    }
+
+    .vayvaLoginBrandDescription {
+        font-size: 14px !important;
+        line-height: 1.8 !important;
+    }
+
+    .vayvaLoginLogoRow {
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+
+    .vayvaLoginBrandIcon {
+        font-size: 24px !important;
+    }
+
+    .vayvaLoginFeatures {
+        gap: 12px;
+    }
+
+    .vayvaLoginFeature {
+        padding: 13px 15px;
+        gap: 12px;
+    }
+
+    .vayvaLoginFeature .sapMText {
+        font-size: 13px !important;
+    }
+
+    .vayvaLoginBrandFooter {
+        padding-top: 25px;
+        font-size: 11px !important;
+    }
+
+    .vayvaLoginAuthPanel {
+        padding: 5px 0;
+    }
+
+    .vayvaLoginCard {
+        padding: 26px 22px;
+        border-radius: 23px;
+    }
+
+    .vayvaLoginTitle {
+        font-size: 28px !important;
+    }
+
+    .vayvaLoginSubtitle {
+        font-size: 14px !important;
+        margin-bottom: 25px !important;
+    }
+
+    .vayvaLoginLabel {
+        font-size: 12px !important;
+    }
+
+    .vayvaLoginInput .sapMInputBaseContentWrapper {
+        min-height: 50px !important;
+    }
+
+    .vayvaLoginInput .sapMInputBaseInner {
+        height: 48px !important;
+        font-size: 14px !important;
+    }
+
+    .vayvaLoginPrimaryButton .sapMBtnInner {
+        height: 50px !important;
+        min-height: 50px !important;
+    }
+
+    .vayvaLoginPrimaryButton .sapMBtnContent {
+        line-height: 48px !important;
+    }
+
+    .vayvaLoginSecondaryButton .sapMBtnInner {
+        height: 48px !important;
+        min-height: 48px !important;
+    }
+
+    .vayvaLoginSecondaryButton .sapMBtnContent {
+        line-height: 46px !important;
+    }
+
+    .vayvaLoginBottomText {
+        margin-top: 23px !important;
+    }
+
+    .vayvaLoginBottomText .sapMText {
+        font-size: 12px !important;
+    }
+
+    .vayvaLoginMobileRow {
+        gap: 8px;
+    }
+
+    .vayvaLoginVerifyButton {
+        margin-left: 5px !important;
+    }
+
+    .vayvaLoginVerifyButton .sapMBtnInner {
+        height: 48px !important;
+        min-height: 48px !important;
+    }
+
+    .vayvaLoginVerifyButton .sapMBtnContent {
+        line-height: 46px !important;
+    }
+
+    .vayvaLoginNestedSection {
+        padding: 15px;
+    }
+}
+
+
+/* =========================
+   SMALL MOBILE
+   ========================= */
+
+@media (max-width: 380px) {
+
+    .vayvaLoginLayout {
+        padding: 8px;
+    }
+
+    .vayvaLoginBrand {
+        padding: 23px 18px;
+    }
+
+    .vayvaLoginBrandHeading {
+        font-size: 27px !important;
+    }
+
+    .vayvaLoginBrandTitle {
+        font-size: 21px !important;
+    }
+
+    .vayvaLoginCard {
+        padding: 22px 17px;
+    }
+
+    .vayvaLoginTitle {
+        font-size: 25px !important;
+    }
+
+    .vayvaLoginMobileRow {
+        flex-wrap: wrap;
+    }
+
+    .vayvaLoginVerifyButton {
+        margin-left: 0 !important;
+    }
+}
+
+
+/* =========================
+   ACCESSIBILITY
+   ========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vayvaLoginPage *,
+    .vayvaLoginPage *::before,
+    .vayvaLoginPage *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =====================================================
+   LOGIN RESPONSIVE BRAND PANEL
+   Scoped exclusively to vayvaLoginPage
+===================================================== */
+
+/* Laptop: compact content to fit available height */
+@media screen and (min-width: 1024px) and (max-height: 850px) {
+
+    .vayvaLoginPage .vayvaLoginBrandContent {
+        gap: 0.8rem;
+    }
+
+    .vayvaLoginPage .vayvaLoginBrandHeading {
+        font-size: 2rem !important;
+        line-height: 1.2 !important;
+        max-width: 480px;
+    }
+
+    .vayvaLoginPage .vayvaLoginBrandDescription {
+        font-size: 0.95rem !important;
+        line-height: 1.5 !important;
+        max-width: 430px;
+    }
+
+    .vayvaLoginPage .vayvaLoginFeatures {
+        gap: 0.65rem !important;
+    }
+
+    .vayvaLoginPage .vayvaLoginFeature {
+        padding: 0.55rem 0.8rem !important;
+    }
+
+    .vayvaLoginPage .vayvaLoginBrandTitle {
+        font-size: 1.5rem !important;
+    }
+
+    .vayvaLoginPage .vayvaLoginBrandFooter {
+        font-size: 0.75rem !important;
+    }
+}
+
+
+/* Smaller laptop screens */
+@media screen and (min-width: 1024px) and (max-height: 700px) {
+
+    .vayvaLoginPage .vayvaLoginBrandContent {
+        gap: 0.5rem !important;
+    }
+
+    .vayvaLoginPage .vayvaLoginBrandHeading {
+        font-size: 1.65rem !important;
+    }
+
+    .vayvaLoginPage .vayvaLoginBrandDescription {
+        font-size: 0.85rem !important;
+    }
+
+    .vayvaLoginPage .vayvaLoginFeatures {
+        gap: 0.4rem !important;
+    }
+
+    .vayvaLoginPage .vayvaLoginFeature {
+        padding: 0.4rem 0.65rem !important;
+    }
+
+    .vayvaLoginPage .vayvaLoginBrandTitle {
+        font-size: 1.3rem !important;
+    }
+}
+
+
+/* Tablet and mobile: hide brand panel completely */
+@media screen and (max-width: 1023px) {
+
+    .vayvaLoginPage .vayvaLoginBrand {
+        display: none !important;
+    }
+
+    .vayvaLoginPage .vayvaLoginBrandContent {
+        display: none !important;
+    }
+
+    .vayvaLoginPage .vayvaLoginBrandFooter {
+        display: none !important;
+    }
+
+    .vayvaLoginPage .vayvaLoginLayout {
+        grid-template-columns: 1fr !important;
+    }
+
+    .vayvaLoginPage .vayvaLoginAuthPanel {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+}
+
+
+/* Mobile: login page optimized for small screens */
+@media screen and (max-width: 600px) {
+
+    .vayvaLoginPage .vayvaLoginAuthContainer {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 1rem !important;
+    }
+
+    .vayvaLoginPage .vayvaLoginCard {
+        border-radius: 18px !important;
+    }
+
+    .vayvaLoginPage .vayvaLoginTitle {
+        font-size: 1.6rem !important;
+    }
+}
+
+
+/* Very small mobile */
+@media screen and (max-width: 380px) {
+
+    .vayvaLoginPage .vayvaLoginAuthContainer {
+        padding: 0.7rem !important;
+    }
+
+    .vayvaLoginPage .vayvaLoginTitle {
+        font-size: 1.4rem !important;
+    }
+}

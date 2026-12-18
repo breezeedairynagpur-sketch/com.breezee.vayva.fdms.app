@@ -1,0 +1,181 @@
+. API request examples
+A. Place COD order
+POST
+ /orders/placeOrder
+
+
+json
+{
+    "user_id": 1,
+    "payment_type": "cod",
+    "coupon_code": null,
+    "address": {
+        "address_type": "home",
+        "first_name": "ttest checkout",
+        "last_name": "Prvn",
+        "contact_name": "",
+        "contact_mobile": "962983434",
+        "alternative_mobile": null,
+        "address_line1": "PRVN appartmenrt ttest checkout",
+        "address_line2": null,
+        "landmark": null,
+        "city": "erode",
+        "state": "TN",
+        "country": "India",
+        "pincode": "638109",
+        "latitude": "12.9502975",
+        "longitude": "77.6440700",
+        "map_location_url": "https://www.google.com/maps?q=12.9502975,77.6440700",
+        "location_accuracy_meters": "76.00",
+        "location_captured_at": "2026-11-26T08:01:40.000Z",
+        "location_source": "gps",
+        "delivery_instructions": null
+    },
+    "items": [
+        {
+            "product_id": 5,
+            "qty": 4
+        }
+    ]
+}
+Example response:
+
+
+json
+{
+    "success": true,
+    "message": "COD order placed successfully",
+    "data": {
+        "order_id": 101,
+        "order_number": "ORD...",
+        "payment_type": "cod",
+        "order_status": "confirmed",
+        "payment_status": "pending",
+        "subtotal": 920,
+        "discount": 0,
+        "delivery_charge": 0,
+        "grand_total": 920,
+        "payment_transaction_id": 201,
+        "payment_url": null
+    }
+}
+B. Place online order
+Use the same request, changing:
+
+
+json
+{
+    "payment_type": "online"
+}
+Example response:
+
+
+json
+{
+    "success": true,
+    "message": "Order created. Proceed to online payment",
+    "data": {
+        "order_id": 102,
+        "order_number": "ORD...",
+        "payment_type": "online",
+        "order_status": "payment_pending",
+        "payment_status": "initiated",
+        "subtotal": 920,
+        "discount": 0,
+        "delivery_charge": 0,
+        "grand_total": 920,
+        "payment_transaction_id": 202,
+        "payment_url": "http://localhost:3000/vayava/pkpamentu?order_id=102&transaction_id=202"
+    }
+}
+Your frontend opens payment_url in the payment popup.
+
+C. Payment success
+POST
+ /orders/paymentSuccess
+
+
+json
+{
+    "order_id": 102,
+    "transaction_id": 202,
+    "gateway_payment_id": "PAY123456",
+    "gateway_signature": "GATEWAY_SIGNATURE"
+}
+Header:
+
+
+text
+x-payment-callback-secret: YOUR_CALLBACK_SECRET
+Result:
+
+Order status → confirmed
+
+Payment status → paid
+
+Transaction status → success
+
+Paid amount → 920
+
+Payment due → 0
+
+Status history updated.
+
+D. Payment failed
+POST
+ /orders/paymentFailed
+
+
+json
+{
+    "order_id": 102,
+    "transaction_id": 202,
+    "failure_reason": "Payment declined"
+}
+Header:
+
+
+text
+x-payment-callback-secret: YOUR_CALLBACK_SECRET
+Result:
+
+Order status → payment_failed
+
+Payment status → failed
+
+Transaction status → failed
+
+Failure reason saved.
+
+Status history updated.
+
+The callback secret is an additional authentication check. You must also integrate your actual gateway's signature verification before accepting payment success. The gateway has not yet been specified, so that integration remains to be completed.
+
+E. Get order details
+POST
+ /orders/getOrderDetails
+
+
+json
+{
+    "user_id": 1,
+    "order_id": 102
+}
+Returns:
+
+
+json
+{
+    "success": true,
+    "message": "Order details fetched successfully",
+    "data": {
+        "order": {},
+        "address": {},
+        "items": [],
+        "payments": [],
+        "cod_collections": [],
+        "cod_settlements": [],
+        "status_history": []
+    }
+}
+The API checks customer_id against user_id, so customers cannot retrieve another customer's order simply by changing the order ID.

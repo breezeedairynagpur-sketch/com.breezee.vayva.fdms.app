@@ -1,0 +1,600 @@
+
+/* =========================================================
+   VAYVA FDMS - DELIVERY DASHBOARD
+   COMPACT PREMIUM NAVY + GOLD THEME
+========================================================= */
+
+.deliveryHomePage {
+    background: #f4f6fa !important;
+}
+
+.deliveryHomePage .sapMPageEnableScrolling {
+    background:
+        radial-gradient(circle at 5% 0%, rgba(234,177,59,0.055), transparent 25%),
+        linear-gradient(145deg, #f8f9fc, #f1f4f9) !important;
+}
+
+.deliveryHomePage .sapMPageCont {
+    background: transparent !important;
+}
+
+/* PAGE CONTENT */
+
+.deliveryHomePage .dhPageContent {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 13px 20px 18px;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.deliveryHomePage .dhHeader {
+    padding: 13px 19px;
+    margin-bottom: 12px;
+    border-radius: 13px;
+    gap: 12px;
+
+    background:
+        radial-gradient(circle at 90% 10%, rgba(234,177,59,0.17), transparent 30%),
+        linear-gradient(115deg, #071a35, #102b50 55%, #173b74);
+
+    border: 1px solid rgba(234,177,59,0.23);
+
+    box-shadow:
+        0 5px 15px rgba(7,26,53,0.14),
+        inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+.deliveryHomePage .dhHeaderLeft {
+    gap: 12px;
+}
+
+.deliveryHomePage .dhHeaderIcon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+
+    background: linear-gradient(145deg, #f8d77e, #d69a20);
+
+    box-shadow:
+        0 4px 9px rgba(0,0,0,0.23),
+        inset 0 1px 2px rgba(255,255,255,0.65);
+}
+
+.deliveryHomePage .dhHeaderIcon .sapUiIcon {
+    color: #102b50 !important;
+}
+
+.deliveryHomePage .dhPageTitle {
+    color: #fffdf7 !important;
+    font-size: 1.22rem !important;
+    font-weight: 800 !important;
+    margin: 0 !important;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.deliveryHomePage .dhPageSubtitle {
+    color: #d7e1f0 !important;
+    font-size: 0.76rem !important;
+    margin-top: 3px;
+}
+
+.deliveryHomePage .dhRefreshButton .sapMBtnInner {
+    height: 2.35rem;
+    border-radius: 9px !important;
+    padding: 0 14px;
+
+    background: linear-gradient(145deg, #f8d77e, #eab13b) !important;
+    border: 1px solid #f5d17b !important;
+
+    color: #102b50 !important;
+    font-weight: 800 !important;
+
+    box-shadow:
+        0 3px 8px rgba(0,0,0,0.2),
+        inset 0 1px 2px rgba(255,255,255,0.6);
+}
+
+.deliveryHomePage .dhRefreshButton .sapMBtnIcon,
+.deliveryHomePage .dhRefreshButton .sapMBtnContent {
+    color: #102b50 !important;
+    font-weight: 800 !important;
+}
+
+/* =========================================================
+   SECTION HEADINGS
+========================================================= */
+
+.deliveryHomePage .dhSectionHeading {
+    gap: 8px;
+    margin: 12px 0 7px;
+}
+
+.deliveryHomePage .dhHeadingAccent {
+    width: 4px;
+    height: 19px;
+    min-width: 4px;
+    border-radius: 5px;
+
+    background: linear-gradient(180deg, #f3c45c, #c58b19);
+
+    box-shadow: 0 2px 4px rgba(165,112,18,0.2);
+}
+
+.deliveryHomePage .dhSectionTitle {
+    color: #102b50 !important;
+    font-size: 0.98rem !important;
+    font-weight: 800 !important;
+    margin: 0 !important;
+}
+
+/* =========================================================
+   KPI GRID
+========================================================= */
+
+.deliveryHomePage .dhKpiGrid,
+.deliveryHomePage .dhCodGrid {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.deliveryHomePage .dhKpiGrid > div,
+.deliveryHomePage .dhCodGrid > div {
+    box-sizing: border-box;
+}
+
+.deliveryHomePage .dhKpiCard {
+    box-sizing: border-box;
+    min-height: 83px;
+    width: 100%;
+    padding: 10px 11px;
+    margin: 3px;
+
+    border-radius: 11px;
+    border: 1px solid #e6eaf0;
+
+    background: linear-gradient(145deg, #ffffff, #fafbfd);
+
+    box-shadow:
+        0 3px 9px rgba(16,43,80,0.055),
+        inset 0 1px 0 #ffffff;
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.deliveryHomePage .dhKpiCard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 14px rgba(16,43,80,0.09);
+}
+
+.deliveryHomePage .dhKpiTop {
+    gap: 7px;
+    align-items: center;
+}
+
+.deliveryHomePage .dhKpiIcon {
+    font-size: 0.9rem !important;
+    flex-shrink: 0;
+}
+
+.deliveryHomePage .dhBlueIcon {
+    color: #173b74 !important;
+}
+
+.deliveryHomePage .dhGoldIcon {
+    color: #bd8617 !important;
+}
+
+.deliveryHomePage .dhGreenIcon {
+    color: #188454 !important;
+}
+
+.deliveryHomePage .dhRedIcon {
+    color: #c05b45 !important;
+}
+
+.deliveryHomePage .dhKpiLabel {
+    color: #64748b !important;
+    font-size: 0.70rem !important;
+    font-weight: 700 !important;
+    line-height: 1.3;
+}
+
+.deliveryHomePage .dhKpiNumber {
+    margin-top: 6px;
+}
+
+.deliveryHomePage .dhKpiNumber .sapMObjectNumberText {
+    color: #102b50 !important;
+    font-size: 1.3rem !important;
+    font-weight: 900 !important;
+}
+
+.deliveryHomePage .dhKpiNumber .sapMObjectNumberUnit {
+    color: #94630d !important;
+    font-size: 0.78rem !important;
+    font-weight: 800 !important;
+}
+
+/* =========================================================
+   COD SUMMARY
+========================================================= */
+
+.deliveryHomePage .dhCodHeading {
+    margin-top: 13px;
+}
+
+.deliveryHomePage .dhCodCard {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 85px;
+    padding: 11px 14px;
+    margin: 3px;
+
+    border-radius: 11px;
+    border: 1px solid #e6eaf0;
+
+    background:
+        radial-gradient(circle at 95% 5%, rgba(234,177,59,0.09), transparent 35%),
+        linear-gradient(145deg, #ffffff, #fafbfd);
+
+    box-shadow:
+        0 3px 9px rgba(16,43,80,0.055),
+        inset 0 1px 0 #ffffff;
+}
+
+.deliveryHomePage .dhCodNumber {
+    margin-top: 5px;
+}
+
+.deliveryHomePage .dhCodNumber .sapMObjectNumberText {
+    color: #173b74 !important;
+    font-size: 1.3rem !important;
+    font-weight: 900 !important;
+}
+
+.deliveryHomePage .dhCodNumber .sapMObjectNumberUnit {
+    color: #94630d !important;
+    font-size: 0.76rem !important;
+    font-weight: 800 !important;
+}
+
+.deliveryHomePage .dhCodIcon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(145deg, #fff0c9, #f0d18a);
+
+    box-shadow:
+        0 3px 7px rgba(165,112,18,0.12),
+        inset 0 1px 1px #ffffff;
+}
+
+.deliveryHomePage .dhCodIcon .sapUiIcon {
+    color: #94630d !important;
+    font-size: 1rem !important;
+}
+
+.deliveryHomePage .dhCodIcon.dhGreenIcon {
+    background: linear-gradient(145deg, #dcf5e6, #a8dfbe);
+}
+
+.deliveryHomePage .dhCodIcon.dhGreenIcon .sapUiIcon {
+    color: #16764b !important;
+}
+
+.deliveryHomePage .dhCodCaption {
+    color: #8490a3 !important;
+    font-size: 0.68rem !important;
+    margin-top: 5px;
+}
+
+/* =========================================================
+   RECENT ORDERS HEADER
+========================================================= */
+
+.deliveryHomePage .dhRecentHeader {
+    margin: 13px 0 7px;
+    gap: 8px;
+}
+
+.deliveryHomePage .dhRecentTitleGroup {
+    gap: 8px;
+    align-items: center;
+}
+
+.deliveryHomePage .dhRecentActions {
+    gap: 5px;
+}
+
+.deliveryHomePage .dhViewAllButton .sapMBtnInner,
+.deliveryHomePage .dhHistoryButton .sapMBtnInner {
+    height: 2.15rem;
+    border-radius: 8px !important;
+    background: #ffffff !important;
+    border: 1px solid #e0e6ef !important;
+}
+
+.deliveryHomePage .dhViewAllButton .sapMBtnContent,
+.deliveryHomePage .dhViewAllButton .sapMBtnIcon,
+.deliveryHomePage .dhHistoryButton .sapMBtnIcon {
+    color: #173b74 !important;
+    font-weight: 800 !important;
+}
+
+.deliveryHomePage .dhViewAllButton:hover .sapMBtnInner,
+.deliveryHomePage .dhHistoryButton:hover .sapMBtnInner {
+    background: #fff7e5 !important;
+    border-color: #eab13b !important;
+}
+
+/* =========================================================
+   RECENT ORDERS TABLE
+========================================================= */
+
+.deliveryHomePage .dhRecentTable {
+    width: 100%;
+    background: #ffffff !important;
+
+    border: 1px solid #e6eaf0;
+    border-radius: 11px;
+    overflow: hidden;
+
+    box-shadow:
+        0 3px 9px rgba(16,43,80,0.045),
+        inset 0 1px 0 #ffffff;
+}
+
+.deliveryHomePage .dhRecentTable .sapMListTblHeader {
+    background: linear-gradient(110deg, #102b50, #173b74) !important;
+}
+
+.deliveryHomePage .dhRecentTable .sapMListTblHeaderCell {
+    background: transparent !important;
+    padding: 9px 9px !important;
+    border-bottom: 2px solid #d69a20 !important;
+}
+
+.deliveryHomePage .dhRecentTable .sapMListTblHeaderCell .sapMText {
+    color: #fff4d7 !important;
+    font-size: 0.72rem !important;
+    font-weight: 800 !important;
+}
+ 
+
+.deliveryHomePage .dhRecentTable .sapMListTblRow:nth-child(even) {
+    background: #f8fafd !important;
+}
+
+.deliveryHomePage .dhRecentTable .sapMListTblRow:hover {
+    background: #fff9eb !important;
+} 
+
+.deliveryHomePage .dhRecentTable .sapMText {
+    color: #475569 !important;
+    font-size: 0.75rem !important;
+}
+
+.deliveryHomePage .dhOrderNumber {
+    color: #173b74 !important;
+    font-weight: 800 !important;
+}
+
+.deliveryHomePage .dhRecentTable .sapMObjectNumberText {
+    color: #173b74 !important;
+    font-size: 0.78rem !important;
+    font-weight: 800 !important;
+}
+
+.deliveryHomePage .dhRecentTable .sapMObjectNumberUnit {
+    color: #94630d !important;
+    font-size: 0.68rem !important;
+    font-weight: 700 !important;
+}
+
+.deliveryHomePage .dhViewButton .sapMBtnInner {
+    height: 1.9rem;
+    min-width: 3.5rem;
+    padding: 0 7px;
+
+    border-radius: 7px !important;
+    border: 1px solid #e9d39c !important;
+
+    background: linear-gradient(145deg, #fff8e8, #f8e7bb) !important;
+}
+
+.deliveryHomePage .dhViewButton .sapMBtnContent,
+.deliveryHomePage .dhViewButton .sapMBtnIcon {
+    color: #173b74 !important;
+    font-size: 0.7rem !important;
+    font-weight: 800 !important;
+}
+
+/* =========================================================
+   BRAND FOOTER
+========================================================= */
+
+.deliveryHomePage .dhBrandFooter {
+    gap: 7px;
+    margin-top: 13px;
+    padding: 9px 12px;
+
+    border-radius: 9px;
+    background: linear-gradient(110deg, #071a35, #102b50);
+
+    box-shadow:
+        0 3px 9px rgba(7,26,53,0.12),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+.deliveryHomePage .dhBrandLabel {
+    color: #c4d0e0 !important;
+    font-size: 0.58rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px;
+}
+
+.deliveryHomePage .dhBrandName {
+    color: #f3c45c !important;
+    font-size: 0.85rem !important;
+    font-weight: 900 !important;
+    letter-spacing: 3px;
+
+    text-shadow:
+        0 1px 0 #fff0b0,
+        0 2px 0 #c68a19,
+        0 3px 4px rgba(0,0,0,0.55);
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1024px) {
+
+    .deliveryHomePage .dhPageContent {
+        padding: 12px 13px 16px;
+    }
+
+    .deliveryHomePage .dhKpiCard {
+        min-height: 79px;
+        padding: 9px;
+    }
+
+    .deliveryHomePage .dhKpiLabel {
+        font-size: 0.67rem !important;
+    }
+
+    .deliveryHomePage .dhKpiNumber .sapMObjectNumberText {
+        font-size: 1.2rem !important;
+    }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .deliveryHomePage .dhPageContent {
+        padding: 9px 8px 14px;
+    }
+
+    .deliveryHomePage .dhHeader {
+        padding: 11px;
+        border-radius: 11px;
+    }
+
+    .deliveryHomePage .dhHeaderIcon {
+        width: 37px;
+        height: 37px;
+    }
+
+    .deliveryHomePage .dhPageTitle {
+        font-size: 1rem !important;
+    }
+
+    .deliveryHomePage .dhPageSubtitle {
+        font-size: 0.67rem !important;
+    }
+
+    .deliveryHomePage .dhRefreshButton .sapMBtnInner {
+        height: 2.1rem;
+        padding: 0 9px;
+    }
+
+    .deliveryHomePage .dhRefreshButton .sapMBtnContent {
+        font-size: 0.7rem;
+    }
+
+    .deliveryHomePage .dhKpiCard {
+        min-height: 76px;
+        padding: 8px;
+        margin: 2px;
+        border-radius: 9px;
+    }
+
+    .deliveryHomePage .dhKpiTop {
+        gap: 5px;
+    }
+
+    .deliveryHomePage .dhKpiLabel {
+        font-size: 0.64rem !important;
+    }
+
+    .deliveryHomePage .dhKpiNumber .sapMObjectNumberText {
+        font-size: 1.12rem !important;
+    }
+
+    .deliveryHomePage .dhCodCard {
+        min-height: 80px;
+        padding: 10px;
+        margin: 2px;
+    }
+
+    .deliveryHomePage .dhCodNumber .sapMObjectNumberText {
+        font-size: 1.12rem !important;
+    }
+
+    .deliveryHomePage .dhSectionTitle {
+        font-size: 0.9rem !important;
+    }
+
+    .deliveryHomePage .dhRecentHeader {
+        align-items: center;
+    }
+
+    .deliveryHomePage .dhRecentActions {
+        gap: 3px;
+    }
+
+    .deliveryHomePage .dhRecentTable .sapMListTblCell {
+        padding: 8px 6px !important;
+    }
+
+    .deliveryHomePage .dhRecentTable .sapMListTblHeaderCell {
+        padding: 8px 6px !important;
+    }
+}
+
+/* =========================================================
+   EXTRA SMALL DEVICES
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .deliveryHomePage .dhPageContent {
+        padding: 7px 5px;
+    }
+
+    .deliveryHomePage .dhPageTitle {
+        font-size: 0.9rem !important;
+    }
+
+    .deliveryHomePage .dhPageSubtitle {
+        font-size: 0.62rem !important;
+    }
+
+    .deliveryHomePage .dhKpiLabel {
+        font-size: 0.59rem !important;
+    }
+
+    .deliveryHomePage .dhKpiNumber .sapMObjectNumberText {
+        font-size: 1rem !important;
+    }
+
+    .deliveryHomePage .dhCodNumber .sapMObjectNumberText {
+        font-size: 1rem !important;
+    }
+}

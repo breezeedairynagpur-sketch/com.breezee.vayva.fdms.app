@@ -1,0 +1,120 @@
+{
+	"_version": "1.21.0",
+	"sap.app": {
+		"id": "vayvaFDMSCustomerUI",
+		"type": "application",
+		"i18n": {
+			"bundleUrl": "i18n/i18n.properties",
+			"fallbackLocale": "en",
+			"supportedLocales": ["en", "de"]
+		},
+		"title": "{{appTitle}}",
+		"description": "{{appDescription}}",
+		"applicationVersion": {
+			"version": "1.0.0"
+		}
+	},
+	"sap.ui": {
+		"technology": "UI5",
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		},
+		"supportedThemes": [
+			"sap_hcb",
+			"sap_bluecrystal",
+			"sap_fiori_3",
+			"sap_horizon"
+		]
+	},
+	"sap.ui5": {
+		"rootView": {
+			"viewName": "vayvaFDMSCustomerUI.view.App",
+			"type": "XML",
+			"id": "app"
+		},
+		"dependencies": {
+			"minUI5Version": "1.77.0",
+			"libs": {
+				"sap.m": {},				
+				"sap.ui.core": {},
+				"sap.ui.layout": {}			
+			}
+		},
+		"models": {
+			
+			
+		},
+		"routing": {
+			"config": {
+				"routerClass": "sap.m.routing.Router",
+				"controlId": "mainContents",
+				"viewType": "XML",
+				"controlAggregation": "pages",
+				"viewPath": "vayvaFDMSCustomerUI.view"
+			},
+			"routes": [
+				{
+					"pattern": "",
+					"name": "home",
+					"target": "home"
+				},
+				 
+				
+{
+    "name": "customerCheckout",
+    "pattern": "customerCheckout",
+    "target": "customerCheckout"
+},
+{
+    "name": "customerOrders",
+    "pattern": "customerOrders",
+    "target": "customerOrders"
+},
+
+{
+    "pattern": "CustomerOrderDetails/{orderId}",
+    "name": "CustomerOrderDetails",
+    "target": "CustomerOrderDetails"
+},
+ {
+                    "pattern": "login",
+                    "name": "login",
+                    "target": "login"
+                }
+				
+				 
+			],
+			"targets": {
+				"login": {
+                    "viewName": "Login",
+                    "viewId": "login"
+                },
+				"home": {
+					"viewId": "home",
+					"viewName": "Home"
+				},
+				"customerCheckout": {
+					"viewId": "customerCheckout",
+					"viewName": "customerCheckout"
+				},
+				 
+	 
+"customerOrders": {
+    "viewName": "CustomerOrders",
+    "viewType": "XML",
+    "viewLevel": 2
+},
+"CustomerOrderDetails": {
+    "viewType": "XML",
+    "viewName": "CustomerOrderDetails",
+    "viewId": "CustomerOrderDetails",
+    "viewLevel": 2
+}
+			 
+			 
+			}
+		}
+	}
+}

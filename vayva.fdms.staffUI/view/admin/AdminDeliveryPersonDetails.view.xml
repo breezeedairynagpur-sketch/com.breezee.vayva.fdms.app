@@ -1,0 +1,339 @@
+
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.admin.AdminDeliveryPersonDetails"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout">
+
+    <Page
+        title="Delivery Intelligence"
+        showNavButton="true"
+        navButtonPress=".onNavBack"
+        class="vayva-delivery-intel">
+
+        <content>
+            <VBox class="vayva-delivery-intel-content">
+
+                <!-- PROFILE HEADER --> 
+                <VBox class="vdi-profile-card">
+                    <HBox
+                        alignItems="Center"
+                        justifyContent="SpaceBetween"
+                        wrap="Wrap">
+
+                        <HBox
+                            alignItems="Center"
+                            class="vdi-profile-main">
+
+                            <VBox class="vdi-profile-avatar">
+                                <core:Icon
+                                    src="sap-icon://shipping-status"
+                                    size="2rem"/>
+                            </VBox>
+
+                            <VBox class="vdi-profile-info">
+                                <Text
+                                    text="DELIVERY PERSON PROFILE"
+                                    class="vdi-eyebrow"/>
+
+                                <Title
+                                    text="{deliveryDetail>/profile/fullName}"
+                                    level="H2"
+                                    class="vdi-profile-name"/>
+
+                                <Text
+                                    text="Delivery Person ID: {deliveryDetail>/profile/id}"
+                                    class="vdi-profile-meta"/>
+
+                                <Text
+                                    text="Mobile: {deliveryDetail>/profile/mobile}"
+                                    class="vdi-profile-meta"/>
+
+                               
+                            </VBox>
+                        </HBox>
+ <ObjectStatus
+                                    text="{deliveryDetail>/profile/status}"
+                                    state="{deliveryDetail>/profile/statusState}"
+                                    class="vdi-profile-status"/>
+                        <Button
+                            icon="sap-icon://refresh"
+                            text="Refresh Data"
+                            type="Emphasized"
+                            press=".onRefresh"
+                            class="vdi-refresh-button"/>
+                    </HBox>
+
+                    
+                </VBox>
+
+                <!-- PERFORMANCE -->
+                <VBox class="vdi-section">
+                    <HBox
+                        alignItems="Center"
+                        class="vdi-section-heading">
+
+                        <VBox class="vdi-section-icon">
+                            <core:Icon src="sap-icon://business-objects-experience"/>
+                        </VBox>
+
+                        <VBox>
+                            <Title text="Delivery Performance" level="H3"/>
+                            <Text text="Operational activity and delivery outcomes"/>
+                        </VBox>
+                    </HBox>
+
+                    <l:Grid
+                       defaultSpan="XL2 L2 M4 S12"
+                        class="vdi-kpi-grid">
+
+                        <VBox class="vdi-kpi-card vdi-kpi-navy">
+                            <Text text="TOTAL ASSIGNED" class="vdi-kpi-label"/>
+                            <ObjectNumber
+                                number="{deliveryDetail>/performance/totalAssigned}"
+                                class="vdi-kpi-number"/>
+                            <Text text="Orders assigned" class="vdi-kpi-caption"/>
+                        </VBox>
+
+                        <VBox class="vdi-kpi-card vdi-kpi-blue">
+                            <Text text="ACCEPTED" class="vdi-kpi-label"/>
+                            <ObjectNumber
+                                number="{deliveryDetail>/performance/accepted}"
+                                state="Information"
+                                class="vdi-kpi-number"/>
+                            <Text text="Accepted assignments" class="vdi-kpi-caption"/>
+                        </VBox>
+
+                        <VBox class="vdi-kpi-card vdi-kpi-gold">
+                            <Text text="OUT FOR DELIVERY" class="vdi-kpi-label"/>
+                            <ObjectNumber
+                                number="{deliveryDetail>/performance/outForDelivery}"
+                                state="Information"
+                                class="vdi-kpi-number"/>
+                            <Text text="Currently in transit" class="vdi-kpi-caption"/>
+                        </VBox>
+
+                        <VBox class="vdi-kpi-card vdi-kpi-success">
+                            <Text text="DELIVERED" class="vdi-kpi-label"/>
+                            <ObjectNumber
+                                number="{deliveryDetail>/performance/delivered}"
+                                state="Success"
+                                class="vdi-kpi-number"/>
+                            <Text text="Successfully completed" class="vdi-kpi-caption"/>
+                        </VBox>
+
+                        <VBox class="vdi-kpi-card vdi-kpi-warning">
+                            <Text text="FAILED" class="vdi-kpi-label"/>
+                            <ObjectNumber
+                                number="{deliveryDetail>/performance/failed}"
+                                state="Warning"
+                                class="vdi-kpi-number"/>
+                            <Text text="Failed delivery attempts" class="vdi-kpi-caption"/>
+                        </VBox>
+
+                        <VBox class="vdi-kpi-card vdi-kpi-danger">
+                            <Text text="RETURNED" class="vdi-kpi-label"/>
+                            <ObjectNumber
+                                number="{deliveryDetail>/performance/returned}"
+                                state="Error"
+                                class="vdi-kpi-number"/>
+                            <Text text="Returned orders" class="vdi-kpi-caption"/>
+                        </VBox>
+                    </l:Grid>
+                </VBox>
+
+                <!-- COD SUMMARY -->
+                <VBox class="vdi-section">
+                    <HBox
+                        alignItems="Center"
+                        class="vdi-section-heading">
+
+                        <VBox class="vdi-section-icon vdi-gold-icon">
+                            <core:Icon src="sap-icon://money-bills"/>
+                        </VBox>
+
+                        <VBox>
+                            <Title text="COD Collection Summary" level="H3"/>
+                            <Text text="Cash collection and settlement overview"/>
+                        </VBox>
+                    </HBox>
+
+                    <l:Grid
+                         defaultSpan="XL2 L2 M4 S12"
+                        class="vdi-kpi-grid">
+
+                        <VBox class="vdi-cod-card vdi-cod-total">
+                            <Text text="TOTAL COD" class="vdi-kpi-label"/>
+                            <ObjectNumber
+                                number="{deliveryDetail>/codSummary/totalCOD}"
+                                unit="₹"
+                                class="vdi-kpi-number"/>
+                            <Text text="Total COD order value" class="vdi-kpi-caption"/>
+                        </VBox>
+
+                        <VBox class="vdi-cod-card vdi-cod-collected">
+                            <Text text="COLLECTED" class="vdi-kpi-label"/>
+                            <ObjectNumber
+                                number="{deliveryDetail>/codSummary/collected}"
+                                unit="₹"
+                                state="Success"
+                                class="vdi-kpi-number"/>
+                            <Text text="Cash collected" class="vdi-kpi-caption"/>
+                        </VBox>
+
+                        <VBox class="vdi-cod-card vdi-cod-pending">
+                            <Text text="CASH WITH PERSON" class="vdi-kpi-label"/>
+                            <ObjectNumber
+                                number="{deliveryDetail>/codSummary/cashWithPerson}"
+                                unit="₹"
+                                state="Warning"
+                                class="vdi-kpi-number"/>
+                            <Text text="Awaiting handover" class="vdi-kpi-caption"/>
+                        </VBox>
+
+                        <VBox class="vdi-cod-card vdi-cod-handed">
+                            <Text text="HANDED OVER" class="vdi-kpi-label"/>
+                            <ObjectNumber
+                                number="{deliveryDetail>/codSummary/handedOver}"
+                                unit="₹"
+                                state="Success"
+                                class="vdi-kpi-number"/>
+                            <Text text="Submitted cash" class="vdi-kpi-caption"/>
+                        </VBox>
+
+                        <VBox class="vdi-cod-card vdi-cod-not-collected">
+                            <Text text="NOT COLLECTED" class="vdi-kpi-label"/>
+                            <ObjectNumber
+                                number="{deliveryDetail>/codSummary/notCollected}"
+                                unit="₹"
+                                state="Error"
+                                class="vdi-kpi-number"/>
+                            <Text text="Outstanding COD amount" class="vdi-kpi-caption"/>
+                        </VBox>
+                    </l:Grid>
+                </VBox>
+
+                <!-- ASSIGNED ORDERS -->
+                <VBox class="vdi-section vdi-table-section">
+                    <HBox
+                        alignItems="Center"
+                        justifyContent="SpaceBetween"
+                        wrap="Wrap"
+                        class="vdi-section-heading">
+
+                        <VBox>
+                            <Title text="Assigned Orders" level="H3"/>
+                            <Text text="Orders allocated to this delivery person"/>
+                        </VBox>
+
+                        <ObjectStatus
+                            text="Order Directory"
+                            state="Information"/>
+                    </HBox>
+
+                    <Table
+                        items="{deliveryDetail>/assignedOrders}"
+                        growing="true"
+                        growingThreshold="10"
+                        class="vdi-table">
+
+                        <columns>
+                            <Column><Text text="Order"/></Column>
+                            <Column><Text text="Customer"/></Column>
+                            <Column><Text text="Phone"/></Column>
+                            <Column hAlign="End"><Text text="Amount"/></Column>
+                            <Column><Text text="Payment"/></Column>
+                            <Column><Text text="Order Status"/></Column>
+                            <Column><Text text="Assignment"/></Column>
+                            <Column><Text text="Assigned By"/></Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem
+                                type="Active"
+                                press=".onViewOrderDetails">
+
+                                <cells>
+                                    <Text text="{deliveryDetail>order_number}"/>
+                                    <Text text="{deliveryDetail>customerName}"/>
+                                    <Text text="{deliveryDetail>contact_mobile}"/>
+
+                                    <ObjectNumber
+                                        number="{deliveryDetail>grand_total}"
+                                        unit="₹"/>
+
+                                    <Text text="{deliveryDetail>payment_method}"/>
+
+                                    <ObjectStatus
+                                        text="{deliveryDetail>order_status}"
+                                        state="{deliveryDetail>orderState}"/>
+
+                                    <ObjectStatus
+                                        text="{deliveryDetail>assignment_status}"/>
+
+                                    <Text text="{deliveryDetail>assignedByName}"/>
+                                </cells>
+
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </VBox>
+
+                <!-- DELIVERY HISTORY -->
+                <VBox class="vdi-section vdi-table-section">
+                    <HBox
+                        alignItems="Center"
+                        class="vdi-section-heading">
+
+                        <VBox class="vdi-section-icon">
+                            <core:Icon src="sap-icon://history"/>
+                        </VBox>
+
+                        <VBox>
+                            <Title text="Delivery History" level="H3"/>
+                            <Text text="Delivery events and activity records"/>
+                        </VBox>
+                    </HBox>
+
+                    <Table
+                        items="{deliveryDetail>/deliveryHistory}"
+                        growing="true"
+                        growingThreshold="15"
+                        class="vdi-table">
+
+                        <columns>
+                            <Column><Text text="Order ID"/></Column>
+                            <Column><Text text="Event"/></Column>
+                            <Column><Text text="Attempt"/></Column>
+                            <Column><Text text="Failure Reason"/></Column>
+                            <Column><Text text="Remarks"/></Column>
+                            <Column><Text text="Event Date"/></Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{deliveryDetail>order_id}"/>
+                                    <Text text="{deliveryDetail>event_type}"/>
+                                    <Text text="{deliveryDetail>attempt_number}"/>
+                                    <Text text="{deliveryDetail>failure_reason}"/>
+                                    <Text text="{deliveryDetail>remarks}"/>
+                                    <Text text="{deliveryDetail>event_time}"/>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </VBox>
+
+                <!-- BRAND SIGNATURE -->
+                <VBox class="vdi-brand-signature" alignItems="Center" visible="false">
+                    <Text text="DEVELOPED &amp; MAINTAINED BY" class="vdi-brand-overline"/>
+                    <Title text="VAYVA" level="H1" class="vdi-brand-name"/>
+                    <Text text="CRAFTING DIGITAL EXPERIENCES" class="vdi-brand-tagline"/>
+                </VBox>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

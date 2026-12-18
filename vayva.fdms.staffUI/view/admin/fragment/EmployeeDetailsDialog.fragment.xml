@@ -1,0 +1,269 @@
+
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        title="Employee Profile"
+        contentWidth="750px"
+        contentHeight="85%"
+        stretchOnPhone="true"
+        draggable="true"
+        resizable="true"
+        verticalScrolling="true"
+        class="vayvaadminEmployeeDetailDialog">
+
+        <content>
+            <VBox class="vayvaadminEmployeeDetailContent">
+
+                <!-- Profile Hero -->
+                <VBox class="vayvaadminEmployeeHero">
+
+                    <HBox
+                        alignItems="Center"
+                        class="vayvaadminEmployeeHeroContent">
+
+                        <VBox class="vayvaadminEmployeeAvatar">
+                            <core:Icon
+                                src="sap-icon://employee"
+                                class="vayvaadminEmployeeAvatarIcon"/>
+                        </VBox>
+
+                        <VBox class="vayvaadminEmployeeHeroInfo">
+                            <Title
+                                text="{employee>/selectedEmployee/full_name}"
+                                level="H2"
+                                class="vayvaadminEmployeeHeroName"/>
+
+                            <Text
+                                text="{employee>/selectedEmployee/designation}"
+                                class="vayvaadminEmployeeHeroDesignation"/>
+
+                            <ObjectStatus
+                                text="{employee>/selectedEmployee/display_status}"
+                                class="vayvaadminEmployeeStatus"/>
+                        </VBox>
+                         <HBox
+                        wrap="Wrap"
+                        class="vayvaadminEmployeeHeroMeta">
+
+                        <HBox alignItems="Center">
+                            <core:Icon src="sap-icon://badge"/>
+                            <Text
+                                text="{employee>/selectedEmployee/employee_code}"/>
+                        </HBox>
+
+                        <HBox alignItems="Center">
+                            <core:Icon src="sap-icon://call"/>
+                            <Text
+                                text="{employee>/selectedEmployee/mobile}"/>
+                        </HBox>
+
+                    </HBox>
+
+                    </HBox>
+
+                   
+
+                </VBox>
+
+                <!-- Personal Information -->
+                <VBox class="vayvaadminEmployeeSection">
+
+                    <HBox
+                        alignItems="Center"
+                        class="vayvaadminEmployeeSectionHeader">
+
+                        <core:Icon
+                            src="sap-icon://person-placeholder"
+                            class="vayvaadminEmployeeSectionIcon"/>
+
+                        <Title
+                            text="Personal Information"
+                            level="H3"
+                            class="vayvaadminEmployeeSectionTitle"/>
+
+                    </HBox>
+
+                    <HBox
+                        wrap="Wrap"
+                        class="vayvaadminEmployeeInfoGrid">
+
+                        <VBox class="vayvaadminEmployeeInfoCard">
+                            <Label text="Employee Code"/>
+                            <Text
+                                text="{employee>/selectedEmployee/employee_code}"/>
+                        </VBox>
+
+                        <VBox class="vayvaadminEmployeeInfoCard">
+                            <Label text="Mobile Number"/>
+                            <Text
+                                text="{employee>/selectedEmployee/mobile}"/>
+                        </VBox>
+
+                        <VBox class="vayvaadminEmployeeInfoCard">
+                            <Label text="Email Address"/>
+                            <Text
+                                text="{employee>/selectedEmployee/email}"
+                                wrapping="true"/>
+                        </VBox>
+
+                        <VBox class="vayvaadminEmployeeInfoCard">
+                            <Label text="Alternate Mobile"/>
+                            <Text
+                                text="{employee>/selectedEmployee/alternate_mobile}"/>
+                        </VBox>
+
+                        <VBox class="vayvaadminEmployeeInfoCard vayvaadminEmployeeInfoCardFull">
+                            <Label text="Residential Address"/>
+                            <Text
+                                text="{employee>/selectedEmployee/address}"
+                                wrapping="true"/>
+                        </VBox>
+
+                    </HBox>
+
+                </VBox>
+
+                <!-- Employment -->
+                <VBox class="vayvaadminEmployeeSection">
+
+                    <HBox
+                        alignItems="Center"
+                        class="vayvaadminEmployeeSectionHeader">
+
+                        <core:Icon
+                            src="sap-icon://business-card"
+                            class="vayvaadminEmployeeSectionIcon"/>
+
+                        <Title
+                            text="Employment Information"
+                            level="H3"
+                            class="vayvaadminEmployeeSectionTitle"/>
+
+                    </HBox>
+
+                    <HBox
+                        wrap="Wrap"
+                        class="vayvaadminEmployeeInfoGrid">
+
+                        <VBox class="vayvaadminEmployeeInfoCard">
+                            <Label text="Employee Role"/>
+                            <Text
+                                text="{employee>/selectedEmployee/employee_role}"/>
+                        </VBox>
+
+                        <VBox class="vayvaadminEmployeeInfoCard">
+                            <Label text="Designation"/>
+                            <Text
+                                text="{employee>/selectedEmployee/designation}"/>
+                        </VBox>
+
+                        <VBox class="vayvaadminEmployeeInfoCard">
+                            <Label text="Department"/>
+                            <Text
+                                text="{employee>/selectedEmployee/department}"/>
+                        </VBox>
+
+                        <VBox class="vayvaadminEmployeeInfoCard">
+                            <Label text="Joining Date"/>
+                            <Text
+                                text="{employee>/selectedEmployee/joining_date}"/>
+                        </VBox>
+
+                        <VBox class="vayvaadminEmployeeInfoCard">
+                            <Label text="Salary"/>
+                            <Text
+                                text="{employee>/selectedEmployee/salary}"/>
+                        </VBox>
+
+                        <VBox class="vayvaadminEmployeeInfoCard">
+                            <Label text="Employment Status"/>
+                            <Text
+                                text="{employee>/selectedEmployee/employment_status}"/>
+                        </VBox>
+
+                    </HBox>
+
+                </VBox>
+
+                <!-- Account Information -->
+                <VBox class="vayvaadminEmployeeSection">
+
+                    <HBox
+                        alignItems="Center"
+                        class="vayvaadminEmployeeSectionHeader">
+
+                        <core:Icon
+                            src="sap-icon://shield"
+                            class="vayvaadminEmployeeSectionIcon"/>
+
+                        <Title
+                            text="Account Information"
+                            level="H3"
+                            class="vayvaadminEmployeeSectionTitle"/>
+
+                    </HBox>
+
+                    <HBox
+                        wrap="Wrap"
+                        class="vayvaadminEmployeeInfoGrid">
+
+                        <VBox class="vayvaadminEmployeeInfoCard">
+                            <Label text="User Role"/>
+                            <Text
+                                text="{employee>/selectedEmployee/user_role}"/>
+                        </VBox>
+
+                        <VBox class="vayvaadminEmployeeInfoCard">
+                            <Label text="Account Status"/>
+                            <Text
+                                text="{employee>/selectedEmployee/user_status}"/>
+                        </VBox>
+
+                        <VBox class="vayvaadminEmployeeInfoCard">
+                            <Label text="Account Type"/>
+                            <Text
+                                text="{employee>/selectedEmployee/account_type}"/>
+                        </VBox>
+
+                        <VBox class="vayvaadminEmployeeInfoCard">
+                            <Label text="Last Login"/>
+                            <Text
+                                text="{
+        path: 'employee>/selectedEmployee/auth_last_login',
+        formatter: '.formatter.formatDateTime'
+    }"
+                                wrapping="true"/>
+                        </VBox>
+
+                        <VBox class="vayvaadminEmployeeInfoCard vayvaadminEmployeeInfoCardFull">
+                            <Label text="Account Created At"/>
+                            <Text
+                                text="{
+        path: 'employee>/selectedEmployee/created_at',
+        formatter: '.formatter.formatDateTime'
+    }"
+                                wrapping="true"/>
+                        </VBox>
+
+                    </HBox>
+
+                </VBox>
+
+              
+
+            </VBox>
+        </content>
+
+        <endButton>
+            <Button
+                text="Close"
+                icon="sap-icon://decline"
+                press=".onCloseDetails"
+                class="vayvaadminEmployeeCloseButton"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

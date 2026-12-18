@@ -1,0 +1,832 @@
+
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.admin.AdminOrderDetails"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout">
+
+    <Page
+        title="Order Details"
+        showNavButton="true"
+        navButtonPress=".onNavBack"
+        class="vayvaAOD-page">
+
+        <content>
+            <VBox class="vayvaAOD-container" width="100%">
+
+                <!-- ORDER HERO -->
+
+                <HBox
+                    class="vayvaAOD-hero"
+                    alignItems="Center"
+                    justifyContent="SpaceBetween"
+                    wrap="Wrap">
+
+                    <VBox class="vayvaAOD-heroInfo">
+                        <Text text="ORDER MANAGEMENT" class="vayvaAOD-eyebrow"/>
+
+                        <Title
+                            text="{order>/order/order_number}"
+                            level="H1"
+                            class="vayvaAOD-heroTitle"/>
+
+                        <Text
+                            text="{= 'Order ID: ' + (${order>/order/id} || '-') }"
+                            class="vayvaAOD-heroMeta"/>
+
+                        <Text
+                            text="Order intelligence, payment and delivery tracking"
+                            class="vayvaAOD-heroDescription"/>
+
+                        <Text
+                            text="Expected Delivery Date - Delivery Date"
+                            class="vayvaAOD-heroMeta"/>
+                        <Title
+                            text="{ path: 'order>/order/expected_delivery_date', formatter: '.formatter.formatDateText'} - { path: 'order>/order/delivery_date', formatter: '.formatter.formatDateText'}"
+                            class="vayvaAOD-heroDescription"/>
+
+                    </VBox>
+
+                    <VBox class="vayvaAOD-heroStatus">
+                        <Text text="ORDER STATUS" class="vayvaAOD-statusCaption"/>
+                        <ObjectStatus
+                            text="{ path: 'order>/order/order_status', formatter: '.formatter.formatOrderStatus'}"
+                            state="Information"
+                            class="vayvaAOD-statusPill"/>
+
+                        <Text text="PAYMENT STATUS" class="vayvaAOD-statusCaption"/>
+                        <ObjectStatus
+                            text="{ path: 'order>/order/payment_status', formatter: '.formatter.formatPaymentStatus'}"
+                            state="Success"
+                            class="vayvaAOD-statusPill"/>
+                       
+                    </VBox>
+
+                </HBox>
+
+                <!-- ACTION BAR -->
+
+                <HBox
+                    class="vayvaAOD-actionBar"
+                    alignItems="Center"
+                    justifyContent="SpaceBetween"
+                    wrap="Wrap">
+
+                    <VBox>
+                        <Title text="Order Overview" level="H3" class="vayvaAOD-sectionTitle"/>
+                        <Text text="Review and manage this order" class="vayvaAOD-sectionSubtitle"/>
+                    </VBox>
+
+                    <HBox wrap="Wrap" class="vayvaAOD-actionButtons">
+                        <Button
+                            text="Refresh"
+                            icon="sap-icon://refresh"
+                            press=".onRefresh"
+                            class="vayvaAOD-button vayvaAOD-buttonSecondary"/>
+
+                        <Button
+                            text="Inspect Payment"
+                            icon="sap-icon://money-bills"
+                            press=".onInspectPayment"
+                            class="vayvaAOD-button vayvaAOD-buttonGold"/>
+                    </HBox>
+
+                </HBox>
+
+                <!-- TABS -->
+
+                <IconTabBar
+                    expandable="false"
+                    selectedKey="overview"
+                    class="vayvaAOD-tabs">
+
+                    <items>
+
+                        <!-- OVERVIEW -->
+
+                        <IconTabFilter
+                            key="overview"
+                            text="Overview"
+                            icon="sap-icon://detail">
+
+                            <VBox class="vayvaAOD-tabContent">
+
+                                <Panel
+                                    headerText="Customer Information"
+                                    class="vayvaAOD-panel">
+
+                                    <l:Grid
+                                        defaultSpan="XL4 L4 M6 S12"
+                                        hSpacing="2"
+                                        vSpacing="2"
+                                        class="vayvaAOD-infoGrid">
+
+                                        <VBox class="vayvaAOD-infoItem">
+                                            <Label text="Customer Name" class="vayvaAOD-label"/>
+                                            <Text text="{order>/order/contact_name}" class="vayvaAOD-value"/>
+                                        </VBox>
+
+                                        <VBox class="vayvaAOD-infoItem">
+                                            <Label text="Mobile Number" class="vayvaAOD-label"/>
+                                            <Text text="{order>/order/contact_mobile}" class="vayvaAOD-value"/>
+                                        </VBox>
+
+                                        <VBox class="vayvaAOD-infoItem">
+                                            <Label text="Order Number" class="vayvaAOD-label"/>
+                                            <Text text="{order>/order/order_number}" class="vayvaAOD-value"/>
+                                        </VBox>
+
+                                        <VBox class="vayvaAOD-infoItem">
+                                            <Label text="Order Status" class="vayvaAOD-label"/>
+                                            <ObjectStatus text="{order>/order/order_status}" class="vayvaAOD-infoStatus"/>
+                                        </VBox>
+
+                                        <VBox class="vayvaAOD-infoItem">
+                                            <Label text="Order Date" class="vayvaAOD-label"/>
+                                            <Text text="{ path: 'order>/order/order_date', formatter: '.formatter.formatDateTime'}" class="vayvaAOD-value"/>
+                                           
+                                        </VBox>
+
+                                        <VBox class="vayvaAOD-infoItem">
+                                            <Label text="Payment Method" class="vayvaAOD-label"/>
+                                            <Text text="{order>/order/payment_method}" class="vayvaAOD-value"/>
+                                        </VBox>
+
+                                    </l:Grid>
+                                </Panel>
+
+                                
+<Panel
+    headerText="Delivery Address"
+    class="vayvaAOD-panel"
+    visible="{= !!(${order>/order/address_line1} || ${order>/order/address_snapshot}) }">
+
+    <VBox class="vayvaAOD-addressContent">
+
+        <!-- ADDRESS TYPE AND CONTACT -->
+        <HBox
+            alignItems="Center"
+            justifyContent="SpaceBetween"
+            wrap="Wrap"
+            class="vayvaAOD-addressTop">
+
+            <ObjectStatus
+                text="{order>/order/address_type}"
+                icon="sap-icon://home"
+                state="Information"
+                class="vayvaAOD-addressType"/>
+
+            <Text
+                text="{order>/order/contact_name}"
+                class="vayvaAOD-addressContact"/>
+
+        </HBox>
+
+        <!-- CUSTOMER DETAILS -->
+        <VBox class="vayvaAOD-addressBlock">
+
+            <Label
+                text="CONTACT INFORMATION"
+                class="vayvaAOD-addressHeading"/>
+
+            <HBox
+                alignItems="Center"
+                wrap="Wrap"
+                class="vayvaAOD-addressContactRow">
+
+                <core:Icon
+                    src="sap-icon://call"
+                    class="vayvaAOD-addressIcon"/>
+
+                <Text
+                    text="{order>/order/contact_mobile}"
+                    class="vayvaAOD-addressMain"/>
+
+            </HBox>
+
+            <HBox
+                alignItems="Center"
+                wrap="Wrap"
+                class="vayvaAOD-addressContactRow"
+                visible="{= !!${order>/order/alternative_mobile} }">
+
+                <core:Icon
+                    src="sap-icon://iphone"
+                    class="vayvaAOD-addressIcon"/>
+
+                <Text
+                    text="{order>/order/alternative_mobile}"
+                    class="vayvaAOD-value"/>
+
+                <Text
+                    text="(Alternative)"
+                    class="vayvaAOD-cellMuted"/>
+
+            </HBox>
+
+        </VBox>
+
+        <!-- FULL ADDRESS -->
+        <VBox class="vayvaAOD-addressBlock">
+
+            <Label
+                text="DELIVERY ADDRESS"
+                class="vayvaAOD-addressHeading"/>
+
+            <Text
+                text="{order>/order/first_name}"
+                class="vayvaAOD-value"
+                visible="{= !!${order>/order/first_name} }"/>
+
+            <Text
+                text="{order>/order/address_line1}"
+                wrapping="true"
+                class="vayvaAOD-addressMain"
+                visible="{= !!${order>/order/address_line1} }"/>
+
+            <Text
+                text="{order>/order/address_line2}"
+                wrapping="true"
+                class="vayvaAOD-value"
+                visible="{= !!${order>/order/address_line2} }"/>
+
+            <Text
+                text="{= 'Landmark: ' + ${order>/order/landmark} }"
+                wrapping="true"
+                class="vayvaAOD-value"
+                visible="{= !!${order>/order/landmark} }"/>
+
+            <Text
+                text="{= ${order>/order/city} + ', ' + ${order>/order/state} + ', ' + ${order>/order/country} }"
+                wrapping="true"
+                class="vayvaAOD-addressMain"
+                visible="{= !!${order>/order/city} || !!${order>/order/state} || !!${order>/order/country} }"/>
+
+            <Text
+                text="{= 'PIN Code: ' + ${order>/order/pincode} }"
+                class="vayvaAOD-value"
+                visible="{= !!${order>/order/pincode} }"/>
+
+        </VBox>
+
+        <!-- LOCATION COORDINATES -->
+        <VBox
+            class="vayvaAOD-addressBlock"
+            visible="{= !!${order>/order/latitude} &amp;&amp; !!${order>/order/longitude} }">
+
+            <Label
+                text="GEO LOCATION"
+                class="vayvaAOD-addressHeading"/>
+
+            <HBox
+                alignItems="Center"
+                wrap="Wrap"
+                class="vayvaAOD-coordinateRow">
+
+                <core:Icon
+                    src="sap-icon://map"
+                    class="vayvaAOD-addressIcon"/>
+
+                <Text
+                    text="{= 'Latitude: ' + ${order>/order/latitude} }"
+                    class="vayvaAOD-value"/>
+
+                <Text
+                    text="{= 'Longitude: ' + ${order>/order/longitude} }"
+                    class="vayvaAOD-value"/>
+
+            </HBox>
+
+            <Text
+                text="{= 'Accuracy: ' + ${order>/order/location_accuracy_meters} + ' metres' }"
+                class="vayvaAOD-cellMuted"
+                visible="{= !!${order>/order/location_accuracy_meters} }"/>
+
+            <Text
+                text="{= 'Source: ' + ${order>/order/location_source} }"
+                class="vayvaAOD-cellMuted"
+                visible="{= !!${order>/order/location_source} }"/>
+
+            <Text
+                text="{= 'Captured: ' + ${order>/order/location_captured_at} }"
+                class="vayvaAOD-cellMuted"
+                visible="{= !!${order>/order/location_captured_at} }"/>
+
+            <Link
+                text="Open Google Maps Location"
+                href="{order>/order/map_location_url}"
+                target="_blank"
+                visible="{= !!${order>/order/map_location_url} }"
+                class="vayvaAOD-mapLink"/>
+
+        </VBox>
+
+        <!-- DELIVERY INSTRUCTIONS -->
+        <VBox
+            class="vayvaAOD-instructionBox"
+            visible="{= !!${order>/order/delivery_instructions} }">
+
+            <Label
+                text="DELIVERY INSTRUCTIONS"
+                class="vayvaAOD-addressHeading"/>
+
+            <Text
+                text="{order>/order/delivery_instructions}"
+                wrapping="true"
+                class="vayvaAOD-value"/>
+
+        </VBox>
+
+    </VBox>
+</Panel>
+
+
+                                <Panel
+                                    headerText="Order Amount Breakdown"
+                                    class="vayvaAOD-panel">
+
+                                    <l:Grid
+                                        defaultSpan="XL4 L4 M6 S12"
+                                        hSpacing="2"
+                                        vSpacing="2"
+                                        class="vayvaAOD-infoGrid">
+
+                                        <VBox class="vayvaAOD-amountItem">
+                                            <Label text="Subtotal" class="vayvaAOD-label"/>
+                                            <ObjectNumber number="{order>/order/subtotal}" unit="₹" class="vayvaAOD-amount"/>
+                                        </VBox>
+
+                                        <VBox class="vayvaAOD-amountItem">
+                                            <Label text="Discount" class="vayvaAOD-label"/>
+                                            <ObjectNumber number="{order>/order/discount_amount}" unit="₹" class="vayvaAOD-amount"/>
+                                        </VBox>
+
+                                        <VBox class="vayvaAOD-amountItem">
+                                            <Label text="Delivery Charge" class="vayvaAOD-label"/>
+                                            <ObjectNumber number="{order>/order/delivery_charge}" unit="₹" class="vayvaAOD-amount"/>
+                                        </VBox>
+
+                                        <VBox class="vayvaAOD-amountItem vayvaAOD-grandTotal">
+                                            <Label text="Grand Total" class="vayvaAOD-label"/>
+                                            <ObjectNumber number="{order>/order/grand_total}" unit="₹" class="vayvaAOD-amount"/>
+                                        </VBox>
+
+                                        <VBox class="vayvaAOD-amountItem">
+                                            <Label text="COD Amount" class="vayvaAOD-label"/>
+                                            <ObjectNumber number="{order>/order/cod_amount}" unit="₹" class="vayvaAOD-amount"/>
+                                        </VBox>
+
+                                        <VBox class="vayvaAOD-amountItem">
+                                            <Label text="Payment Due" class="vayvaAOD-label"/>
+                                            <ObjectNumber number="{order>/order/payment_due_amount}" unit="₹" class="vayvaAOD-amount"/>
+                                        </VBox>
+
+                                    </l:Grid>
+                                </Panel>
+
+                            </VBox>
+                        </IconTabFilter>
+
+                        <!-- DELIVERY -->
+
+                        <IconTabFilter
+                            key="delivery"
+                            text="Delivery"
+                            icon="sap-icon://shipping-status">
+
+                            <VBox class="vayvaAOD-tabContent">
+
+                                <Panel
+                                    headerText="Delivery Assignments"
+                                    class="vayvaAOD-panel vayvaAOD-tablePanel">
+
+                                    <Table
+                                        items="{order>/assignments}"
+                                        noDataText="No delivery assignments found"
+                                        class="vayvaAOD-table">
+
+                                        <columns>
+                                            <Column><Text text="Assignment"/></Column>
+                                            <Column><Text text="Delivery Person"/></Column>
+                                            <Column><Text text="Mobile"/></Column>
+                                            <Column><Text text="Assigned By"/></Column>
+                                            <Column><Text text="Status"/></Column>
+                                            <Column><Text text="Assigned At"/></Column>
+                                        </columns>
+
+                                        <items>
+                                            <ColumnListItem class="vayvaAOD-tableRow">
+                                                <cells>
+                                                    <Text text="{order>assignment_number}" class="vayvaAOD-cellText"/>
+                                                    <Text text="{order>deliveryPersonName}" class="vayvaAOD-cellText"/>
+                                                    <Text text="{order>deliveryPersonMobile}" class="vayvaAOD-cellText"/>
+                                                    <VBox>
+                                                        <Text text="{order>assignedByName}" class="vayvaAOD-cellText"/>
+                                                        <Text text="{order>assignedByMobile}" class="vayvaAOD-cellMuted"/>
+                                                    </VBox>
+                                                    <ObjectStatus text="{order>assignment_status}" class="vayvaAOD-cellStatus"/>
+                                                    <Text text="{ path: 'order>assigned_at', formatter: '.formatter.formatDateTime'}" class="vayvaAOD-cellMuted"/>
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+                                    </Table>
+                                </Panel>
+
+                                <Panel
+                                    headerText="Delivery Events &amp; Activity"
+                                    class="vayvaAOD-panel vayvaAOD-tablePanel">
+
+                                    <Table
+                                        items="{order>/deliveryHistory}"
+                                        noDataText="No delivery events found"
+                                        class="vayvaAOD-table">
+
+                                        <columns>
+                                            <Column><Text text="Event"/></Column>
+                                            <Column><Text text="Delivery Person"/></Column>
+                                            <Column><Text text="Remarks"/></Column>
+                                            <Column><Text text="Event Time"/></Column>
+                                        </columns>
+
+                                        <items>
+                                            <ColumnListItem class="vayvaAOD-tableRow">
+                                                <cells>
+                                                    <ObjectStatus text="{order>event_type}" class="vayvaAOD-cellStatus"/>
+                                                    <Text text="{order>deliveryPersonName}" class="vayvaAOD-cellText"/>
+                                                    <Text text="{order>remarks}" wrapping="true" class="vayvaAOD-cellText"/>
+                                                    <Text text="{ path: 'order>event_time', formatter: '.formatter.formatDateTime'}" class="vayvaAOD-cellMuted"/>
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+                                    </Table>
+                                </Panel>
+
+                            </VBox>
+                        </IconTabFilter>
+
+                        <!-- PAYMENT -->
+
+                        <IconTabFilter
+                            key="payment"
+                            text="Payment"
+                            icon="sap-icon://money-bills">
+
+                            <VBox class="vayvaAOD-tabContent">
+
+                                <Panel
+                                    headerText="Payment Information"
+                                    class="vayvaAOD-panel">
+
+                                    <l:Grid
+                                        defaultSpan="XL4 L4 M6 S12"
+                                        hSpacing="2"
+                                        vSpacing="2"
+                                        class="vayvaAOD-infoGrid">
+
+                                        <VBox class="vayvaAOD-infoItem">
+                                            <Label text="Payment Method" class="vayvaAOD-label"/>
+                                            <Text text="{order>/order/payment_method}" class="vayvaAOD-value"/>
+                                        </VBox>
+
+                                        <VBox class="vayvaAOD-infoItem">
+                                            <Label text="Payment Status" class="vayvaAOD-label"/>
+                                            <ObjectStatus text="{order>/order/payment_status}" class="vayvaAOD-infoStatus"/>
+                                        </VBox>
+
+                                        <VBox class="vayvaAOD-infoItem">
+                                            <Label text="Order Amount" class="vayvaAOD-label"/>
+                                            <ObjectNumber number="{order>/order/grand_total}" unit="₹" class="vayvaAOD-amount"/>
+                                        </VBox>
+
+                                        <VBox class="vayvaAOD-infoItem">
+                                            <Label text="COD Amount" class="vayvaAOD-label"/>
+                                            <ObjectNumber number="{order>/order/cod_amount}" unit="₹" class="vayvaAOD-amount"/>
+                                        </VBox>
+
+                                        <VBox class="vayvaAOD-infoItem">
+                                            <Label text="COD Collected" class="vayvaAOD-label"/>
+                                            <ObjectNumber number="{order>/codCollected}" unit="₹" class="vayvaAOD-amount"/>
+                                        </VBox>
+
+                                        <VBox class="vayvaAOD-infoItem">
+                                            <Label text="Payment Received" class="vayvaAOD-label"/>
+                                            <ObjectNumber number="{order>/order/payment_received_amount}" unit="₹" class="vayvaAOD-amount"/>
+                                        </VBox>
+
+                                        <VBox class="vayvaAOD-infoItem">
+                                            <Label text="Payment Due" class="vayvaAOD-label"/>
+                                            <ObjectNumber number="{order>/order/payment_due_amount}" unit="₹" class="vayvaAOD-amount"/>
+                                        </VBox>
+
+                                        <VBox class="vayvaAOD-infoItem">
+                                            <Label text="Payment Reference" class="vayvaAOD-label"/>
+                                            <Text text="{order>/order/payment_reference}" class="vayvaAOD-value"/>
+                                        </VBox>
+
+                                        <VBox class="vayvaAOD-infoItem">
+                                            <Label text="Collection Status" class="vayvaAOD-label"/>
+                                            <ObjectStatus text="{order>/order/payment_collection_status}" class="vayvaAOD-infoStatus"/>
+                                        </VBox>
+
+                                    </l:Grid>
+                                </Panel>
+
+                                <Panel
+                                    headerText="Payment Transaction History"
+                                    class="vayvaAOD-panel vayvaAOD-tablePanel">
+
+                                    <Table
+                                        items="{order>/paymentTransactions}"
+                                        noDataText="No payment transactions found"
+                                        class="vayvaAOD-table">
+
+                                        <columns>
+                                            <Column><Text text="Transaction ID"/></Column>
+                                            <Column><Text text="Attempt"/></Column>
+                                            <Column><Text text="Amount"/></Column>
+                                            <Column><Text text="Method"/></Column>
+                                            <Column><Text text="Transaction Status"/></Column>
+                                            <Column><Text text="Settlement Status"/></Column>
+                                            <Column><Text text="Gateway Reference"/></Column>
+                                            <Column><Text text="Recorded By"/></Column>
+                                            <Column><Text text="Remarks"/></Column>
+                                            <Column><Text text="Date"/></Column>
+                                        </columns>
+
+                                        <items>
+                                            <ColumnListItem class="vayvaAOD-tableRow">
+                                                <cells>
+                                                    <Text text="{order>id}" class="vayvaAOD-cellText"/>
+                                                    <Text text="{order>attempt_number}" class="vayvaAOD-cellText"/>
+                                                    <ObjectNumber number="{order>amount}" unit="₹" class="vayvaAOD-cellAmount"/>
+                                                    <Text text="{order>payment_method}" class="vayvaAOD-cellText"/>
+                                                    <ObjectStatus text="{order>transaction_status}" class="vayvaAOD-cellStatus"/>
+                                                    <ObjectStatus text="{order>settlement_status}" class="vayvaAOD-cellStatus"/>
+                                                    <Text text="{order>gateway_payment_id}" class="vayvaAOD-cellMuted"/>
+                                                    <Text text="{order>recorded_by_name}" class="vayvaAOD-cellText"/>
+                                                    <Text text="{order>remarks}" wrapping="true" class="vayvaAOD-cellText"/>
+                                                    <Text text="{ path: 'order>initiated_at', formatter: '.formatter.formatDateTime'}" class="vayvaAOD-cellMuted"/>
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+                                    </Table>
+                                </Panel>
+
+                                <!-- CANCELLATION AND REFUND -->
+
+                                <Panel
+                                    headerText="Cancellation &amp; Refund Management"
+                                    class="vayvaAOD-panel"
+                                    visible="{= ['cancelled','refund_initiated','refunded'].includes(String(${order>/order/order_status} || '').toLowerCase()) }">
+
+                                    <VBox class="vayvaAOD-refundContent">
+
+                                        <MessageStrip
+                                            text="Review the refund record and update its processing status after verifying the payment."
+                                            type="Information"
+                                            showIcon="true"
+                                            class="vayvaAOD-message"/>
+
+                                        <l:Grid
+                                            defaultSpan="XL4 L4 M6 S12"
+                                            hSpacing="2"
+                                            vSpacing="2"
+                                            class="vayvaAOD-infoGrid">
+
+                                            <VBox class="vayvaAOD-infoItem">
+                                                <Label text="Order Status" class="vayvaAOD-label"/>
+                                                <ObjectStatus text="{order>/order/order_status}" class="vayvaAOD-infoStatus"/>
+                                            </VBox>
+
+                                            <VBox class="vayvaAOD-infoItem">
+                                                <Label text="Payment Status" class="vayvaAOD-label"/>
+                                                <ObjectStatus text="{order>/order/payment_status}" class="vayvaAOD-infoStatus"/>
+                                            </VBox>
+
+                                            <VBox class="vayvaAOD-infoItem">
+                                                <Label text="Refund Status" class="vayvaAOD-label"/>
+                                                <ObjectStatus text="{order>/refunds/0/refund_status}" class="vayvaAOD-infoStatus"/>
+                                            </VBox>
+
+                                            <VBox class="vayvaAOD-infoItem">
+                                                <Label text="Refund Amount" class="vayvaAOD-label"/>
+                                                <ObjectNumber number="{order>/refunds/0/refund_amount}" unit="₹" class="vayvaAOD-amount"/>
+                                            </VBox>
+
+                                            <VBox class="vayvaAOD-infoItem">
+                                                <Label text="Refund Reference" class="vayvaAOD-label"/>
+                                                <Text text="{order>/refunds/0/refund_reference}" class="vayvaAOD-value"/>
+                                            </VBox>
+
+                                            <VBox class="vayvaAOD-infoItem">
+                                                <Label text="Refund Method" class="vayvaAOD-label"/>
+                                                <Text text="{order>/refunds/0/refund_method}" class="vayvaAOD-value"/>
+                                            </VBox>
+
+                                        </l:Grid>
+
+                                        <HBox wrap="Wrap" class="vayvaAOD-refundActions">
+
+                                            <Button
+                                                text="Mark Refund Processing"
+                                                icon="sap-icon://pending"
+                                                press=".onRefundProcessing"
+                                                class="vayvaAOD-button vayvaAOD-buttonGold"
+                                                visible="{= String(${order>/order/order_status} || '').toLowerCase() === 'cancelled' &amp;&amp; ['paid','completed','success','successful'].includes(String(${order>/order/payment_status} || '').toLowerCase()) &amp;&amp; String(${order>/refunds/0/refund_status} || '').toLowerCase() === 'pending' }"/>
+
+                                            <Button
+                                                text="Refund Successful"
+                                                icon="sap-icon://accept"
+                                                press=".onRefundSuccess"
+                                                class="vayvaAOD-button vayvaAOD-buttonSuccess"
+                                                visible="{= String(${order>/order/order_status} || '').toLowerCase() === 'cancelled' &amp;&amp; ['paid','completed','success','successful'].includes(String(${order>/order/payment_status} || '').toLowerCase()) &amp;&amp; String(${order>/refunds/0/refund_status} || '').toLowerCase() === 'processing' }"/>
+
+                                        </HBox>
+
+                                        <MessageStrip
+                                            text="Refund successfully completed."
+                                            type="Success"
+                                            showIcon="true"
+                                            visible="{= String(${order>/refunds/0/refund_status} || '').toLowerCase() === 'refunded' }"
+                                            class="vayvaAOD-message"/>
+
+                                    </VBox>
+                                </Panel>
+
+                                <!-- REFUND HISTORY -->
+
+                                <Panel
+                                    headerText="Refund History"
+                                    class="vayvaAOD-panel vayvaAOD-tablePanel"
+                                    visible="{= ['cancelled','refund_initiated','refunded'].includes(String(${order>/order/order_status} || '').toLowerCase()) }">
+
+                                    <Table
+                                        items="{order>/refunds}"
+                                        noDataText="No refund records found"
+                                        class="vayvaAOD-table">
+
+                                        <columns>
+                                            <Column><Text text="Refund Number"/></Column>
+                                            <Column><Text text="Amount"/></Column>
+                                            <Column><Text text="Method"/></Column>
+                                            <Column><Text text="Status"/></Column>
+                                            <Column><Text text="Reference"/></Column>
+                                            <Column><Text text="Processed By"/></Column>
+                                            <Column><Text text="Processed At"/></Column>
+                                        </columns>
+
+                                        <items>
+                                            <ColumnListItem class="vayvaAOD-tableRow">
+                                                <cells>
+                                                    <Text text="{order>refund_number}" class="vayvaAOD-cellText"/>
+                                                    <ObjectNumber number="{order>refund_amount}" unit="₹" class="vayvaAOD-cellAmount"/>
+                                                    <Text text="{order>refund_method}" class="vayvaAOD-cellText"/>
+                                                    <ObjectStatus text="{order>refund_status}" class="vayvaAOD-cellStatus"/>
+                                                    <Text text="{order>refund_reference}" class="vayvaAOD-cellMuted"/>
+                                                    <Text text="{order>processed_by_name}" class="vayvaAOD-cellText"/>
+                                                    <Text text="{order>processed_at}" class="vayvaAOD-cellMuted"/>
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+                                    </Table>
+                                </Panel>
+
+                                <!-- COD COLLECTIONS -->
+
+                                <Panel
+                                    headerText="Cash on Delivery Collections"
+                                    class="vayvaAOD-panel vayvaAOD-tablePanel">
+
+                                    <Table
+                                        items="{order>/codCollections}"
+                                        noDataText="No COD collections found"
+                                        class="vayvaAOD-table">
+
+                                        <columns>
+                                            <Column><Text text="Delivery Person"/></Column>
+                                            <Column><Text text="Expected Amount"/></Column>
+                                            <Column><Text text="Collected Amount"/></Column>
+                                            <Column><Text text="Pending Amount"/></Column>
+                                            <Column><Text text="Collection Status"/></Column>
+                                        </columns>
+
+                                        <items>
+                                            <ColumnListItem class="vayvaAOD-tableRow">
+                                                <cells>
+                                                    <Text text="{order>deliveryPersonName}" class="vayvaAOD-cellText"/>
+                                                    <ObjectNumber number="{order>expected_amount}" unit="₹" class="vayvaAOD-cellAmount"/>
+                                                    <ObjectNumber number="{order>collected_amount}" unit="₹" class="vayvaAOD-cellAmount"/>
+                                                    <ObjectNumber number="{order>pending_amount}" unit="₹" class="vayvaAOD-cellAmount"/>
+                                                    <ObjectStatus text="{order>collection_status}" class="vayvaAOD-cellStatus"/>
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+                                    </Table>
+                                </Panel>
+
+                            </VBox>
+                        </IconTabFilter>
+
+                        <!-- HISTORY -->
+
+                        <IconTabFilter
+                            key="history"
+                            text="History"
+                            icon="sap-icon://history">
+
+                            <VBox class="vayvaAOD-tabContent">
+
+                                <Panel
+                                    headerText="Order Status History"
+                                    class="vayvaAOD-panel vayvaAOD-tablePanel">
+
+                                    <Table
+                                        items="{order>/statusHistory}"
+                                        noDataText="No order status history found"
+                                        class="vayvaAOD-table">
+
+                                        <columns>
+                                            <Column><Text text="Previous Status"/></Column>
+                                            <Column><Text text="New Status"/></Column>
+                                            <Column><Text text="Changed By"/></Column>
+                                            <Column><Text text="Remarks"/></Column>
+                                            <Column><Text text="Date &amp; Time"/></Column>
+                                        </columns>
+
+                                        <items>
+                                            <ColumnListItem class="vayvaAOD-tableRow">
+                                                <cells>
+                                                    <Text text="{order>old_status}" class="vayvaAOD-cellMuted"/>
+                                                    <ObjectStatus text="{order>new_status}" class="vayvaAOD-cellStatus"/>
+                                                    <Text text="{order>changedByName}" class="vayvaAOD-cellText"/>
+                                                    <Text text="{order>remarks}" wrapping="true" class="vayvaAOD-cellText"/>
+                                                    <Text text="{ path: 'order>created_at', formatter: '.formatter.formatDateTime'}" class="vayvaAOD-cellMuted"/>
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+                                    </Table>
+                                </Panel>
+
+                                <Panel
+                                    headerText="Cash Settlement History"
+                                    class="vayvaAOD-panel vayvaAOD-tablePanel">
+
+                                    <Table
+                                        items="{order>/settlementHistory}"
+                                        noDataText="No settlement records found"
+                                        class="vayvaAOD-table">
+
+                                        <columns>
+                                            <Column><Text text="Settlement Number"/></Column>
+                                            <Column><Text text="Settlement Type"/></Column>
+                                            <Column><Text text="Submitted Amount"/></Column>
+                                            <Column><Text text="Received Amount"/></Column>
+                                            <Column><Text text="Status"/></Column>
+                                            <Column><Text text="Sender"/></Column>
+                                            <Column><Text text="Receiver"/></Column>
+                                        </columns>
+
+                                        <items>
+                                            <ColumnListItem class="vayvaAOD-tableRow">
+                                                <cells>
+                                                    <Text text="{order>settlement_number}" class="vayvaAOD-cellText"/>
+                                                    <Text text="{order>settlement_type}" class="vayvaAOD-cellText"/>
+                                                    <ObjectNumber number="{order>submitted_amount}" unit="₹" class="vayvaAOD-cellAmount"/>
+                                                    <ObjectNumber number="{order>received_amount}" unit="₹" class="vayvaAOD-cellAmount"/>
+                                                    <ObjectStatus text="{order>settlement_status}" class="vayvaAOD-cellStatus"/>
+                                                    <Text text="{order>senderName}" class="vayvaAOD-cellText"/>
+                                                    <Text text="{order>receiverName}" class="vayvaAOD-cellText"/>
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+                                    </Table>
+                                </Panel>
+
+                            </VBox>
+                        </IconTabFilter>
+
+                    </items>
+                </IconTabBar>
+
+                <!-- BRAND FOOTER -->
+
+                <VBox visible="false"
+                    class="vayvaAOD-footer"
+                    alignItems="Center"
+                    justifyContent="Center">
+
+                    <Text
+                        text="DEVELOPED &amp; MAINTAINED BY VAYVA"
+                        class="vayvaAOD-footerBrand"/>
+
+                    <Text
+                        text="Crafting Digital Experiences"
+                        class="vayvaAOD-footerTagline"/>
+
+                </VBox>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

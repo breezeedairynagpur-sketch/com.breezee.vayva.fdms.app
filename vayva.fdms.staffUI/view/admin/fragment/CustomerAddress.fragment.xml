@@ -1,0 +1,257 @@
+
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        title="Manage Customer Addresses"
+        contentWidth="750px"
+        contentHeight="85%"
+        resizable="true"
+        draggable="true"
+        stretchOnPhone="true"
+        class="vayvaadminCustomerAddressDialog">
+
+        <content>
+            <ScrollContainer
+                height="100%"
+                width="100%"
+                vertical="true"
+                horizontal="false">
+
+                <VBox class="vayvaadminAddressContent">
+
+                    <!-- HERO -->
+                    <HBox
+                        alignItems="Center"
+                        class="vayvaadminAddressHero">
+
+                        <core:Icon
+                            src="sap-icon://map"
+                            size="2rem"
+                            class="vayvaadminAddressHeroIcon"/>
+
+                        <VBox>
+                            <Title
+                                text="Customer Address Book"
+                                level="H2"
+                                class="vayvaadminAddressHeroTitle"/>
+
+                            <Text
+                                text="Manage customer saved delivery locations"
+                                wrapping="true"
+                                class="vayvaadminAddressHeroSubtitle"/>
+                        </VBox>
+
+                    </HBox>
+
+                    <!-- SECTION HEADER -->
+                    <HBox
+                        alignItems="Center"
+                        class="vayvaadminAddressSectionHeader">
+
+                        <core:Icon
+                            src="sap-icon://home"
+                            class="vayvaadminAddressSectionIcon"/>
+
+                        <VBox>
+                            <Title
+                                text="Saved Addresses"
+                                level="H3"
+                                class="vayvaadminAddressSectionTitle"/>
+
+                            <Text
+                                text="Customer delivery address records"
+                                class="vayvaadminAddressSectionSubtitle"/>
+                        </VBox>
+
+                    </HBox>
+
+                    <!-- ADDRESS LIST -->
+                    <List
+                        items="{addresses>/}"
+                        growing="true"
+                        growingThreshold="10"
+                        showSeparators="None"
+                        class="vayvaadminAddressList"
+                        noDataText="No saved addresses available">
+
+                        <CustomListItem>
+
+                            <VBox class="vayvaadminAddressCard">
+
+                                <!-- ADDRESS TYPE -->
+                                <HBox
+                                    justifyContent="SpaceBetween"
+                                    alignItems="Center"
+                                    wrap="Wrap"
+                                    class="vayvaadminAddressCardHeader">
+
+                                    <HBox
+                                        alignItems="Center"
+                                        class="vayvaadminAddressTypeWrap">
+
+                                        <core:Icon
+                                            src="sap-icon://map-2"
+                                            class="vayvaadminAddressTypeIcon"/>
+
+                                        <Title
+                                            text="{addresses>address_type}"
+                                            level="H4"
+                                            class="vayvaadminAddressType"/>
+
+                                    </HBox>
+
+                                    <ObjectStatus
+                                        text="Default Address"
+                                        state="Success"
+                                        visible="{addresses>is_default}"
+                                        class="vayvaadminAddressDefaultBadge"/>
+
+                                </HBox>
+
+                                <!-- CUSTOMER DETAILS -->
+                                <VBox class="vayvaadminAddressDetails">
+
+                                    <HBox
+                                        alignItems="Center"
+                                        class="vayvaadminAddressInfoRow">
+
+                                        <core:Icon src="sap-icon://person-placeholder"/>
+
+                                        <Text
+                                            text="{addresses>contact_name}"
+                                            class="vayvaadminAddressContactName"/>
+
+                                    </HBox>
+
+                                    <HBox
+                                        alignItems="Center"
+                                        class="vayvaadminAddressInfoRow">
+
+                                        <core:Icon src="sap-icon://call"/>
+
+                                        <Text
+                                            text="{addresses>contact_mobile}"
+                                            class="vayvaadminAddressInfoText"/>
+
+                                    </HBox>
+
+                                    <HBox
+                                        alignItems="Start"
+                                        class="vayvaadminAddressInfoRow">
+
+                                        <core:Icon src="sap-icon://home"/>
+
+                                        <VBox class="vayvaadminAddressTextGroup">
+
+                                            <Text
+                                                text="{addresses>address_line1}"
+                                                wrapping="true"
+                                                class="vayvaadminAddressInfoText"/>
+
+                                            <Text
+                                                text="{addresses>address_line2}"
+                                                wrapping="true"
+                                                class="vayvaadminAddressInfoText"/>
+
+                                            <Text
+                                                text="{addresses>landmark}"
+                                                wrapping="true"
+                                                class="vayvaadminAddressInfoText"/>
+
+                                        </VBox>
+
+                                    </HBox>
+
+                                    <HBox
+                                        alignItems="Center"
+                                        class="vayvaadminAddressInfoRow">
+
+                                        <core:Icon src="sap-icon://map-2"/>
+
+                                        <Text
+                                            text="{addresses>city} - {addresses>pincode}"
+                                            class="vayvaadminAddressInfoText"/>
+
+                                    </HBox>
+
+                                    <Text
+                                        text="{addresses>state}"
+                                        class="vayvaadminAddressSecondaryText"/>
+
+                                    <Text
+                                        text="{addresses>country}"
+                                        class="vayvaadminAddressSecondaryText"/>
+
+                                </VBox>
+
+                                <!-- GPS -->
+                                <HBox
+                                    alignItems="Center"
+                                    justifyContent="SpaceBetween"
+                                    wrap="Wrap"
+                                    class="vayvaadminAddressGPS"
+                                    visible="{= !!${addresses>latitude} &amp;&amp; !!${addresses>longitude} }">
+
+                                    <HBox alignItems="Center">
+
+                                        <core:Icon
+                                            src="sap-icon://map"
+                                            class="vayvaadminAddressGPSIcon"/>
+
+                                        <Text
+                                            text="GPS location saved"
+                                            class="vayvaadminAddressGPSText"/>
+
+                                    </HBox>
+
+                                    <Button
+                                        text="Open Map"
+                                        icon="sap-icon://map"
+                                        type="Transparent"
+                                        press="onOpenAddressMap"
+                                        class="vayvaadminAddressMapButton"/>
+
+                                </HBox>
+
+                                
+
+                            </VBox>
+
+                        </CustomListItem>
+
+                    </List>
+
+                    <!-- BRAND FOOTER -->
+                    <HBox visible="false"
+                        justifyContent="Center"
+                        alignItems="Center"
+                        class="vayvaadminAddressBrandFooter">
+
+                        <Text
+                            text="DEVELOPED &amp; MAINTAINED BY"
+                            class="vayvaadminAddressBrandLabel"/>
+
+                        <Text
+                            text="VAYVA"
+                            class="vayvaadminAddressBrandName"/>
+
+                    </HBox>
+
+                </VBox>
+
+            </ScrollContainer>
+        </content>
+
+        <endButton>
+            <Button
+                text="Close"
+                icon="sap-icon://decline"
+                press="onCloseAddress"
+                class="vayvaadminAddressCloseButton"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

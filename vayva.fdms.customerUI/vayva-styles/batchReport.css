@@ -1,0 +1,303 @@
+
+/* =========================================================
+   BREEZEE Dairy Farms
+   VAYVA - BATCH REPORT DIALOG
+   Premium Responsive Design
+========================================================= */
+
+:root {
+    --vayva-report-navy: #103b70;
+    --vayva-report-blue: #1766a6;
+    --vayva-report-green: #269b65;
+    --vayva-report-light-green: #eaf6ef;
+    --vayva-report-bg: #f5f8fc;
+    --vayva-report-border: #e2eaf2;
+    --vayva-report-text: #26384c;
+}
+
+/* DIALOG */
+
+.vayvaBatchReportDialog .sapMDialog {
+    border-radius: 18px !important;
+    overflow: hidden;
+}
+
+.vayvaBatchReportDialog .sapMDialogTitleGroup {
+    background: #ffffff;
+    border-bottom: 1px solid var(--vayva-report-border);
+}
+
+.vayvaBatchReportDialog .sapMDialogTitle {
+    color: var(--vayva-report-navy);
+    font-weight: 700;
+}
+
+.vayvaBatchReportDialog .sapMDialogScrollCont {
+    padding: 0 !important;
+    background: var(--vayva-report-bg);
+}
+
+/* MAIN CONTENT */
+
+.vayvaBatchReportContent {
+    padding: 24px;
+    box-sizing: border-box;
+    background: var(--vayva-report-bg);
+}
+
+/* INTRO */
+
+.vayvaReportIntro {
+    padding: 20px;
+    border-radius: 14px;
+    background: linear-gradient(
+        120deg,
+        #103b70,
+        #1766a6
+    );
+    margin-bottom: 20px;
+}
+
+.vayvaReportMainIcon {
+    color: #ffffff;
+    font-size: 2rem;
+}
+
+.vayvaReportHeading {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+.vayvaReportSubheading {
+    color: #dceafa !important;
+    font-size: 0.82rem;
+}
+
+/* INFORMATION CARD */
+
+.vayvaReportInfoCard {
+    background: #ffffff;
+    padding: 20px;
+    border: 1px solid var(--vayva-report-border);
+    border-radius: 14px;
+    margin-bottom: 22px;
+}
+
+.vayvaReportSectionTitle {
+    color: var(--vayva-report-navy) !important;
+    font-weight: 700 !important;
+}
+
+.vayvaReportInfoItem {
+    padding: 11px 0;
+    border-bottom: 1px solid #edf1f5;
+}
+
+.vayvaReportInfoItem:last-child {
+    border-bottom: none;
+}
+
+.vayvaReportInfoItem .sapMLabel {
+    color: #718096;
+    font-size: 0.76rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.vayvaReportInfoValue {
+    color: var(--vayva-report-text) !important;
+    font-size: 0.95rem !important;
+    font-weight: 700 !important;
+    overflow-wrap: anywhere;
+}
+
+/* PDF SECTION */
+
+.vayvaPdfSection {
+    width: 100%;
+}
+
+.vayvaPdfSectionHeader {
+    margin-bottom: 14px;
+}
+
+.vayvaPdfSectionIcon {
+    color: #d93636;
+    font-size: 1.35rem;
+}
+
+/* PDF CARD */
+
+.vayvaPdfCard {
+    background: #ffffff;
+    padding: 17px;
+    border: 1px solid var(--vayva-report-border);
+    border-radius: 14px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 12px rgba(16, 59, 112, 0.045);
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.vayvaManufacturingPdfCard {
+    border-top: 3px solid var(--vayva-report-green);
+}
+
+.vayvaPdfTitle {
+    color: var(--vayva-report-navy) !important;
+    font-weight: 700 !important;
+}
+
+.vayvaPdfTitleArea {
+    flex: 1 1 180px;
+    min-width: 0;
+}
+
+.vayvaPdfFileName {
+    color: #718096 !important;
+    font-size: 0.78rem !important;
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+}
+
+/* PDF PREVIEW */
+
+.vayvaPdfFrame {
+    display: block;
+    width: 100%;
+    height: 420px;
+    border: 1px solid var(--vayva-report-border);
+    border-radius: 9px;
+    background: #eef2f7;
+    margin-top: 15px;
+    box-sizing: border-box;
+}
+
+/* BUTTON */
+
+.vayvaPdfOpenButton {
+    margin-top: 12px;
+}
+
+.vayvaPdfOpenButton .sapMBtnInner {
+    border-radius: 9px !important;
+    font-weight: 700;
+    min-height: 2.75rem;
+}
+
+.vayvaReportCloseButton .sapMBtnInner {
+    border-radius: 8px !important;
+    color: var(--vayva-report-navy) !important;
+    font-weight: 700;
+}
+
+/* FOOTER */
+
+.vayvaReportFooter {
+    padding: 18px 5px 5px;
+    gap: 7px;
+}
+
+.vayvaFooterIcon {
+    color: var(--vayva-report-green);
+}
+
+.vayvaFooterText {
+    color: var(--vayva-report-navy) !important;
+    font-size: 0.72rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 1px;
+}
+
+/* =========================================================
+   MOBILE RESPONSIVE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .vayvaBatchReportDialog.sapMDialog {
+        border-radius: 0 !important;
+    }
+
+    .vayvaBatchReportContent {
+        padding: 13px;
+    }
+
+    .vayvaReportIntro {
+        padding: 15px;
+        border-radius: 11px;
+        margin-bottom: 14px;
+    }
+
+    .vayvaReportMainIcon {
+        font-size: 1.6rem;
+    }
+
+    .vayvaReportHeading {
+        font-size: 1.1rem !important;
+    }
+
+    .vayvaReportSubheading {
+        font-size: 0.72rem;
+    }
+
+    .vayvaReportInfoCard {
+        padding: 15px;
+        border-radius: 11px;
+        margin-bottom: 17px;
+    }
+
+    .vayvaReportInfoItem {
+        padding: 9px 0;
+    }
+
+    .vayvaReportInfoValue {
+        font-size: 0.88rem !important;
+    }
+
+    .vayvaPdfCard {
+        padding: 12px;
+        border-radius: 11px;
+        margin-bottom: 14px;
+    }
+
+    .vayvaPdfTitle {
+        font-size: 0.95rem !important;
+    }
+
+    .vayvaPdfFileName {
+        font-size: 0.72rem !important;
+    }
+
+    .vayvaPdfFrame {
+        height: 360px;
+        margin-top: 12px;
+    }
+
+    .vayvaPdfOpenButton .sapMBtnInner {
+        min-height: 2.8rem;
+    }
+
+    .vayvaReportFooter {
+        padding-top: 12px;
+    }
+
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+
+    .vayvaBatchReportContent {
+        padding: 10px;
+    }
+
+    .vayvaPdfCard {
+        padding: 10px;
+    }
+
+    .vayvaPdfFrame {
+        height: 300px;
+    }
+
+}

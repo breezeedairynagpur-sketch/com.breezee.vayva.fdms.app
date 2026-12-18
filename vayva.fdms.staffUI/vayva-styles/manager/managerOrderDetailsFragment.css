@@ -1,0 +1,334 @@
+
+/* =================================================
+   VAYVA MANAGER ORDER DETAILS
+   Unique prefix: vayvaMOD
+   Premium Navy + Metallic Gold
+================================================= */
+
+/* DIALOG */
+
+.vayvaMODDialog .sapMDialog {
+    border-radius: 13px !important;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(7, 26, 53, 0.25);
+}
+ 
+ 
+ 
+
+.vayvaMODDialog .sapMDialogSection,
+.vayvaMODDialog .sapMDialogScroll {
+    background: #f4f6fa !important;
+}
+
+.vayvaMODDialog .sapMDialogFooter {
+    background: #ffffff;
+    border-top: 1px solid #e5e9f0;
+}
+
+/* MAIN CONTENT */
+
+.vayvaMODContent {
+    width: 97%;
+    padding: 0.65rem;
+    box-sizing: border-box;
+}
+
+/* ORDER HEADER */
+
+.vayvaMODOrderHeader {
+    padding: 0.75rem 0.9rem;
+    margin-bottom: 0.6rem;
+    border-radius: 9px;
+
+background: linear-gradient(115deg, #2e75cc91, #173b7400);
+    box-shadow: 0 3px 9px rgba(7, 26, 53, 0.15);
+}
+
+.vayvaMODOrderNumber {
+    color: #173b74 !important;
+    font-size: 1.2rem !important;
+    font-weight: 800 !important;
+}
+
+.vayvaMODDate {
+    color: #173b74 !important;
+    font-size: 0.75rem !important;
+}
+
+.vayvaMODMainStatus  {
+    color: #173b74 !important;
+     padding: 0.35rem 0.7rem;
+    border-radius: 20px;
+    background: rgb(198 26 26 / 12%);
+}
+
+/* SECTION TOOLBARS */
+
+.vayvaMODSectionToolbar {
+    min-height: 2.35rem !important;
+    margin: 0.45rem 0;
+    padding: 0 0.5rem !important;
+
+    background: linear-gradient(110deg, #edf2f9, #ffffff) !important;
+    border-left: 3px solid #d6a32f;
+    border-radius: 5px;
+}
+
+.vayvaMODSectionToolbar .sapMTitle {
+    color: #173b74 !important;
+    font-size: 0.88rem !important;
+    font-weight: 800 !important;
+}
+
+.vayvaMODSectionIcon {
+    color: #c28b19;
+    font-size: 0.95rem;
+    margin-right: 0.45rem;
+}
+
+/* MANAGER ACTIONS */
+
+.vayvaMODActionsSection {
+    margin-bottom: 0.45rem;
+}
+
+.vayvaMODActionButtons {
+    padding: 0.3rem 0.1rem;
+    gap: 0.35rem;
+}
+
+.vayvaMODPrimaryButton .sapMBtnInner {
+    background: linear-gradient(135deg, #173b74, #102b50) !important;
+    border: 1px solid #d6a32f !important;
+    border-radius: 6px !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+.vayvaMODPrimaryButton .sapMBtnIcon,
+.vayvaMODPrimaryButton .sapMBtnContent {
+    color: #ffffff !important;
+}
+
+.vayvaMODCancelButton .sapMBtnInner {
+    border-radius: 6px !important;
+}
+
+/* ASSIGNMENT */
+
+.vayvaMODAssignmentSection {
+    margin-bottom: 0.55rem;
+}
+
+.vayvaMODAssignmentForm {
+    padding: 0.6rem;
+    background: #ffffff;
+    border: 1px solid #e5e9f0;
+    border-radius: 8px;
+}
+
+.vayvaMODAssignmentForm .sapMLabel,
+.vayvaMODPanelContent .sapMLabel {
+    color: #475569;
+    font-weight: 700;
+    font-size: 0.76rem;
+}
+
+.vayvaMODAssignmentForm .sapMInputBaseContentWrapper,
+.vayvaMODAssignmentForm .sapMSlt,
+.vayvaMODPanelContent .sapMInputBaseContentWrapper,
+.vayvaMODPanelContent .sapMSlt {
+    border-radius: 6px;
+}
+
+/* REASSIGNMENT PANELS */
+
+.vayvaMODReassignmentLayout {
+    gap: 0.5rem;
+}
+
+.vayvaMODPanel {
+    border: 1px solid #e5e9f0 !important;
+    border-radius: 8px !important;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.vayvaMODPanel .sapMPanelHdr {
+    background: #edf2f9 !important;
+    color: #173b74 !important;
+    font-weight: 800 !important;
+    font-size: 0.82rem !important;
+    border-bottom: 2px solid #eab13b !important;
+}
+
+.vayvaMODPanelContent {
+    padding: 0.65rem;
+    gap: 0.4rem;
+}
+
+.vayvaMODPanelContent .sapMObjectAttributeTitle,
+.vayvaMODPanelContent .sapMObjectAttributeText {
+    font-size: 0.74rem;
+}
+
+.vayvaMODViewOnly {
+    margin: 0.4rem 0;
+    border-radius: 6px;
+}
+
+/* ICON TAB BAR */
+
+.vayvaMODTabBar {
+    margin-top: 0.5rem;
+    background: #ffffff;
+    border: 1px solid #e5e9f0;
+    border-radius: 9px;
+    overflow: hidden;
+    box-shadow: 0 2px 7px rgba(16, 43, 80, 0.06);
+}
+
+ 
+
+.vayvaMODTabBar .sapMITBText {
+    font-size: 0.73rem !important;
+    font-weight: 700 !important;
+}
+
+.vayvaMODTabBar .sapMITBFilter .sapUiIcon {
+    color: #d6a32f !important;
+}
+
+.vayvaMODTabBar .sapMITBSelected .sapMITBText,
+.vayvaMODTabBar .sapMITBSelected .sapUiIcon {
+}
+
+.vayvaMODTabBar .sapMITBSelected {
+    border-bottom: 3px solid #eab13b !important;
+}
+
+.vayvaMODTabBar .sapMITBContainerContent {
+    background: #ffffff;
+    border-top: 1px solid #e5e9f0;
+}
+
+.vayvaMODTabContent {
+    padding: 0.6rem;
+    box-sizing: border-box;
+}
+
+/* FORM */
+
+.vayvaMODSubTitle {
+    color: #173b74 !important;
+    font-size: 0.95rem !important;
+    font-weight: 800 !important;
+    margin: 0.2rem 0 0.45rem;
+}
+
+.vayvaMODSimpleForm .sapMLabel {
+    color: #64748b !important;
+    font-size: 0.74rem !important;
+    font-weight: 700 !important;
+}
+
+.vayvaMODSimpleForm .sapMText,
+.vayvaMODSimpleForm .sapMLnk {
+    color: #183b68 !important;
+    font-size: 0.77rem !important;
+}
+
+.vayvaMODSimpleForm .sapMObjectNumberText {
+    color: #173b74;
+    font-weight: 800;
+}
+
+/* TABLES */
+
+.vayvaMODDataTable {
+    border: 1px solid #e5e9f0;
+    border-radius: 7px;
+    overflow: hidden;
+    margin-bottom: 0.55rem;
+}
+
+.vayvaMODDataTable .sapMListTblHeaderCell {
+    background: #edf2f9;
+    border-bottom: 2px solid #d6a32f;
+}
+
+.vayvaMODDataTable .sapMListTblHeaderCell .sapMText {
+    color: #173b74 !important;
+    font-size: 0.72rem !important;
+    font-weight: 800 !important;
+}
+
+.vayvaMODDataTable .sapMListTblCell {
+    padding: 0.45rem 0.4rem;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.vayvaMODDataTable .sapMText {
+    color: #334155;
+    font-size: 0.74rem;
+}
+
+.vayvaMODDataTable .sapMObjectNumberText {
+    color: #173b74;
+    font-weight: 800;
+}
+
+/* CLOSE BUTTON */
+
+.vayvaMODCloseButton .sapMBtnInner {
+    border-radius: 6px !important;
+    color: #173b74 !important;
+    font-weight: 700 !important;
+}
+
+/* TABLET */
+
+@media (max-width: 800px) {
+    .vayvaMODDialog .sapMDialog {
+        width: 96% !important;
+    }
+
+    .vayvaMODContent {
+        width: 100%;
+        padding: 0.45rem;
+    }
+
+    .vayvaMODAssignmentColumn {
+        width: 100% !important;
+        margin: 0 0 0.5rem !important;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .vayvaMODDialog .sapMDialog {
+        border-radius: 0 !important;
+    }
+
+    .vayvaMODOrderHeader {
+        padding: 0.6rem;
+    }
+
+    .vayvaMODOrderNumber {
+        font-size: 1rem !important;
+    }
+
+    .vayvaMODTabContent {
+        padding: 0.3rem;
+    }
+
+    .vayvaMODTabBar .sapMITBText {
+        font-size: 0.65rem !important;
+    }
+
+    .vayvaMODActionButtons .sapMBtn {
+        margin-bottom: 0.25rem;
+    }
+}

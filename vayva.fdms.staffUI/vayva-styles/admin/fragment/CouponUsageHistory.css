@@ -1,0 +1,253 @@
+
+/* =========================================
+   VAYVA ADMIN - COUPON USAGE HISTORY
+   Premium Navy + Metallic Gold
+========================================= */
+
+.vayvaadminCouponHistoryDialog .sapMDialog {
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.vayvaadminCouponHistoryDialog .sapMDialogTitleGroup {
+    background: linear-gradient(115deg, #082747, #123f69);
+    border-bottom: 2px solid #c69b42;
+}
+
+.vayvaadminCouponHistoryDialog .sapMDialogTitle {
+    color: #ffffff !important;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+}
+
+.vayvaadminCouponHistoryContent {
+    padding: 1rem 1.2rem;
+    gap: 1rem;
+    background: #f4f7fb;
+}
+
+/* COUPON SUMMARY */
+
+.vayvaadminCouponHistoryHeader {
+    padding: 1rem 1.2rem;
+    border-radius: 13px;
+    background: linear-gradient(115deg, #092b4d, #174c78);
+    border: 1px solid rgba(213, 174, 91, 0.65);
+    box-shadow: 0 5px 14px rgba(8, 39, 71, 0.18);
+}
+
+.vayvaadminCouponHistoryEyebrow {
+    color: #e4c47e !important;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.vayvaadminCouponHistoryCode {
+    color: #ffffff !important;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    margin-top: 0.2rem;
+}
+
+.vayvaadminCouponHistoryType {
+    color: #e5d5b1 !important;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* KPI CARDS */
+
+.vayvaadminCouponHistoryKpiGrid {
+    gap: 0.7rem;
+}
+
+.vayvaadminCouponHistoryKpiCard {
+    flex: 1 1 145px;
+    min-width: 135px;
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #ffffff, #edf2f8);
+    border: 1px solid #dce4ed;
+    border-bottom: 3px solid #c69b42;
+    box-shadow:
+        0 4px 10px rgba(15, 45, 75, 0.07),
+        inset 0 1px 0 #ffffff;
+    gap: 0.4rem;
+}
+
+.vayvaadminCouponHistoryKpiLabel {
+    color: #61748a !important;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.vayvaadminCouponHistoryKpiValue .sapMObjectNumberText {
+    color: #123b61;
+    font-size: 1.35rem;
+    font-weight: 900;
+}
+
+.vayvaadminCouponHistoryKpiSuccess {
+    border-bottom-color: #23966b;
+}
+
+.vayvaadminCouponHistoryKpiWarning {
+    border-bottom-color: #d69b35;
+}
+
+/* FILTER PANEL */
+
+.vayvaadminCouponHistoryFilterPanel {
+    padding: 1rem;
+    border: 1px solid #dce4ed;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 3px 10px rgba(15, 45, 75, 0.05);
+    gap: 0.8rem;
+}
+
+.vayvaadminCouponHistoryFilterHeading {
+    width: 100%;
+}
+
+.vayvaadminCouponHistoryFilterHeading .sapMTitle {
+    color: #123b61;
+    font-weight: 800;
+}
+
+.vayvaadminCouponHistoryFilters {
+    gap: 0.65rem;
+}
+
+.vayvaadminCouponHistorySearch,
+.vayvaadminCouponHistorySelect,
+.vayvaadminCouponHistoryDate {
+    margin: 0 !important;
+}
+
+.vayvaadminCouponHistoryClearButton .sapMBtnInner {
+    color: #a87924;
+    font-weight: 700;
+    border-radius: 8px;
+}
+
+.vayvaadminCouponHistoryClearButton .sapMBtnIcon {
+    color: #b58a3b;
+}
+
+/* INPUT FIELDS */
+
+.vayvaadminCouponHistoryDialog .sapMInputBaseContentWrapper {
+    border-radius: 8px;
+    border-color: #d3dce7;
+    background: #ffffff;
+}
+
+.vayvaadminCouponHistoryDialog .sapMInputBaseContentWrapper:hover {
+    border-color: #b38a3c;
+}
+
+.vayvaadminCouponHistoryDialog .sapMInputBaseContentWrapper:focus-within {
+    border-color: #b58a3b;
+    box-shadow: 0 0 0 2px rgba(181, 138, 59, 0.13);
+}
+
+/* TABLE */
+
+.vayvaadminCouponHistoryTablePanel {
+    padding: 0.35rem;
+    border: 1px solid #dce4ed;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 3px 10px rgba(15, 45, 75, 0.05);
+    overflow: hidden;
+}
+
+.vayvaadminCouponHistoryTable .sapMListTblHeaderCell {
+    background: linear-gradient(180deg, #123b61, #0b2d4d);
+    border-bottom: 2px solid #c69b42;
+}
+
+.vayvaadminCouponHistoryTable .sapMListTblHeaderCell .sapMText {
+    color: #ffffff !important;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.vayvaadminCouponHistoryTable .sapMListTblCell {
+    border-bottom: 1px solid #e8edf3;
+    vertical-align: middle;
+}
+
+.vayvaadminCouponHistoryTable .sapMListTblRow:nth-child(even) {
+    background: #f7f9fc;
+}
+
+.vayvaadminCouponHistoryTable .sapMListTblRow:hover {
+    background: #fff9eb;
+}
+
+.vayvaadminCouponHistoryTable .sapMText {
+    color: #344b63;
+    font-size: 0.78rem;
+}
+
+.vayvaadminCouponHistoryOrderNumber {
+    color: #174c78 !important;
+    font-weight: 800 !important;
+}
+
+.vayvaadminCouponHistoryTable .sapMObjectNumberText {
+    color: #173e63;
+    font-weight: 800;
+    font-size: 0.8rem;
+}
+
+.vayvaadminCouponHistoryTable .sapMObjectNumberUnit {
+    color: #6a7d91;
+    font-size: 0.7rem;
+}
+
+/* CLOSE BUTTON */
+
+.vayvaadminCouponHistoryCloseButton .sapMBtnInner {
+    min-width: 6rem;
+    border-radius: 8px;
+    color: #ffffff;
+    font-weight: 700;
+    background: linear-gradient(135deg, #123b61, #082747);
+    border: 1px solid #c69b42;
+    box-shadow: 0 3px 7px rgba(8, 39, 71, 0.18);
+}
+
+.vayvaadminCouponHistoryCloseButton .sapMBtnIcon {
+    color: #e5c477;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .vayvaadminCouponHistoryContent {
+        padding: 0.65rem;
+        gap: 0.7rem;
+    }
+
+    .vayvaadminCouponHistoryKpiCard {
+        flex: 1 1 42%;
+        min-width: 120px;
+    }
+
+    .vayvaadminCouponHistoryFilters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .vayvaadminCouponHistoryFilters > * {
+        width: 100% !important;
+    }
+
+    .vayvaadminCouponHistoryFilterPanel {
+        padding: 0.75rem;
+    }
+}

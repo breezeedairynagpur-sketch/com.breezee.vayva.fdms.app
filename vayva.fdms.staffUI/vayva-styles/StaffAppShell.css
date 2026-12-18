@@ -1,0 +1,382 @@
+
+/* =========================================================
+   VAYVA FDMS - PREMIUM STAFF APP SHELL
+   Theme: Ivory + Navy + Gold
+   Scope: .vayvaStaffAppShell only
+========================================================= */
+
+/* =========================
+   MAIN TOOL PAGE
+========================= */
+
+.vayvaStaffAppShell.sapTntToolPage {
+    background: #f4f6fa !important;
+    min-height: 100vh;
+}
+
+.vayvaStaffAppShell,
+.vayvaStaffAppShell * {
+    box-sizing: border-box;
+}
+
+/* =========================
+   TOP HEADER
+========================= */
+
+.vayvaStaffAppShell .sapTntToolHeader {
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 24px !important;
+
+    background: #ffffff !important;
+    border-bottom: 1px solid #e8edf4 !important;
+
+    box-shadow: 0 2px 12px rgba(16, 43, 80, 0.04) !important;
+    position: relative;
+    z-index: 5;
+}
+
+.vayvaStaffAppShell .vayvaStaffAppBrand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+}
+
+/* .vayvaStaffAppShell .vayvaStaffAppLogo {
+    width: 44px !important;
+    height: 44px !important;
+    object-fit: contain !important;
+
+    background: #fffdf7 !important;
+    border-radius: 12px !important;
+    padding: 4px !important;
+    border: 1px solid #f0e8d5 !important;
+} */
+
+.vayvaStaffAppShell .vayvaStaffAppHeaderTitle {
+    color: #173b74 !important;
+    font-weight: 800 !important;
+    font-size: 1.05rem !important;
+    letter-spacing: -0.3px !important;
+}
+
+.vayvaStaffAppShell .sapTntToolHeader .sapMTitle {
+    color: #173b74 !important;
+    font-weight: 700 !important;
+}
+
+.vayvaStaffAppShell .sapTntToolHeader .sapMText {
+    color: #64748b !important;
+}
+
+/* Header Buttons */
+
+.vayvaStaffAppShell .vayvaStaffHeaderAction {
+    border-radius: 12px !important;
+    transition: all 0.25s ease !important;
+}
+
+.vayvaStaffAppShell .vayvaStaffHeaderAction .sapMBtnInner {
+    border-radius: 12px !important;
+    border: 1px solid #e6ebf3 !important;
+    background: #ffffff !important;
+    color: #173b74 !important;
+}
+
+.vayvaStaffAppShell .vayvaStaffHeaderAction .sapMBtnIcon {
+    color: #173b74 !important;
+}
+
+.vayvaStaffAppShell .vayvaStaffHeaderAction:hover .sapMBtnInner {
+    background: #f4f7fc !important;
+    border-color: #d5dfed !important;
+}
+
+/* Header separator */
+
+.vayvaStaffAppShell .sapTntToolHeader .sapMTBSeparator {
+    border-color: #e5eaf1 !important;
+}
+
+/* =========================
+   LEFT SIDEBAR
+========================= */
+
+.vayvaStaffAppShell .sapTntSideNavigation {
+    width: 260px !important;
+    min-width: 260px !important;
+
+    background: #fffdf8 !important;
+    border-right: 1px solid #e9e5db !important;
+
+    padding: 16px 12px !important;
+    box-shadow: 3px 0 15px rgba(16, 43, 80, 0.025) !important;
+}
+
+.vayvaStaffAppShell .vayvaStaffSideNav {
+    background: #fffdf8 !important;
+}
+
+/* Side Navigation inner */
+
+.vayvaStaffAppShell .sapTntSideNavigationFlexible,
+.vayvaStaffAppShell .sapTntSideNavigationFixed {
+    background: #fffdf8 !important;
+}
+
+.vayvaStaffAppShell .sapTntNavLI {
+    background: transparent !important;
+    padding: 0 !important;
+}
+
+/* =========================
+   MENU BUTTONS
+========================= */
+
+.vayvaStaffAppShell .sapTntNavLIItem {
+    margin: 5px 4px !important;
+    min-height: 46px !important;
+
+    border-radius: 12px !important;
+    border: 1px solid #e7eaf0 !important;
+
+    background: #ffffff !important;
+
+    transition:
+        background 0.25s ease,
+        border 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.2s ease !important;
+
+    overflow: hidden !important;
+}
+
+/* Menu text */
+
+.vayvaStaffAppShell .sapTntNavLIItem .sapTntNavLIText,
+.vayvaStaffAppShell .sapTntNavLIItem .sapMText {
+    color: #475569 !important;
+    font-weight: 600 !important;
+    font-size: 0.88rem !important;
+}
+
+/* Menu icons */
+
+.vayvaStaffAppShell .sapTntNavLIItem .sapUiIcon {
+    color: #173b74 !important;
+    transition: color 0.25s ease !important;
+}
+
+/* =========================
+   HOVER MENU
+========================= */
+
+.vayvaStaffAppShell .sapTntNavLIItem:hover {
+    background: #edf3fb !important;
+    border-color: #cbd9eb !important;
+
+    transform: translateX(2px) !important;
+    box-shadow: 0 3px 8px rgba(23, 59, 116, 0.06) !important;
+}
+
+.vayvaStaffAppShell .sapTntNavLIItem:hover .sapTntNavLIText,
+.vayvaStaffAppShell .sapTntNavLIItem:hover .sapMText {
+    color: #173b74 !important;
+}
+
+.vayvaStaffAppShell .sapTntNavLIItem:hover .sapUiIcon {
+    color: #d69a20 !important;
+}
+
+/* =========================
+   SELECTED MENU
+========================= */
+
+.vayvaStaffAppShell .sapTntNavLIItem.sapTntNavLIItemSelected,
+.vayvaStaffAppShell .sapTntNavLIItem.sapTntNavLIItemSelected:hover,
+.vayvaStaffAppShell .sapTntNavLIItem[aria-selected="true"] {
+    background: #173b74 !important;
+    border: 1px solid #d9a632 !important;
+
+    box-shadow:
+        0 5px 14px rgba(23, 59, 116, 0.17),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.05) !important;
+
+    transform: none !important;
+}
+
+/* Selected text */
+
+.vayvaStaffAppShell .sapTntNavLIItem.sapTntNavLIItemSelected .sapTntNavLIText,
+.vayvaStaffAppShell .sapTntNavLIItem.sapTntNavLIItemSelected .sapMText,
+.vayvaStaffAppShell .sapTntNavLIItem[aria-selected="true"] .sapTntNavLIText {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+/* Selected icon */
+
+.vayvaStaffAppShell .sapTntNavLIItem.sapTntNavLIItemSelected .sapUiIcon,
+.vayvaStaffAppShell .sapTntNavLIItem[aria-selected="true"] .sapUiIcon {
+    color: #eab13b !important;
+}
+
+/* Selected menu indicator */
+
+.vayvaStaffAppShell .sapTntNavLIItem.sapTntNavLIItemSelected::before,
+.vayvaStaffAppShell .sapTntNavLIItem[aria-selected="true"]::before {
+    content: "" !important;
+
+    position: absolute !important;
+    left: 0 !important;
+    top: 10px !important;
+    bottom: 10px !important;
+
+    width: 3px !important;
+    border-radius: 0 4px 4px 0 !important;
+    background: #eab13b !important;
+}
+
+/* =========================
+   NAV ITEM FOCUS
+========================= */
+
+.vayvaStaffAppShell .sapTntNavLIItem:focus {
+    outline: none !important;
+}
+
+.vayvaStaffAppShell .sapTntNavLIItem:focus-visible {
+    outline: 2px solid #eab13b !important;
+    outline-offset: 2px !important;
+}
+
+/* =========================
+   MENU GROUPS
+========================= */
+
+.vayvaStaffAppShell .sapTntNavLIGroup {
+    background: transparent !important;
+}
+
+.vayvaStaffAppShell .sapTntNavLIGroupItem {
+    border-radius: 12px !important;
+}
+
+/* =========================
+   SIDE NAV SCROLLBAR
+========================= */
+
+.vayvaStaffAppShell .sapTntSideNavigation::-webkit-scrollbar {
+    width: 5px !important;
+}
+
+.vayvaStaffAppShell .sapTntSideNavigation::-webkit-scrollbar-track {
+    background: #fffdf8 !important;
+}
+
+.vayvaStaffAppShell .sapTntSideNavigation::-webkit-scrollbar-thumb {
+    background: #d7deea !important;
+    border-radius: 10px !important;
+}
+
+.vayvaStaffAppShell .sapTntSideNavigation::-webkit-scrollbar-thumb:hover {
+    background: #b7c5d9 !important;
+}
+
+/* =========================
+   COLLAPSED SIDEBAR
+========================= */
+
+.vayvaStaffAppShell .sapTntSideNavigation.sapTntSideNavigationNotExpanded {
+    width: 72px !important;
+    min-width: 72px !important;
+}
+
+.vayvaStaffAppShell .sapTntSideNavigationNotExpanded .sapTntNavLIItem {
+    margin: 6px 4px !important;
+    border-radius: 12px !important;
+}
+
+/* =========================
+   MAIN CONTENT WORKSPACE
+========================= */
+
+.vayvaStaffAppShell .sapTntToolPageMain {
+    background: #f4f6fa !important;
+}
+
+.vayvaStaffAppShell .sapTntToolPageMainContent {
+    background: #f4f6fa !important;
+}
+
+.vayvaStaffAppShell .vayvaStaffAppWorkspace {
+    background: #f4f6fa !important;
+    min-height: calc(100vh - 72px) !important;
+}
+
+/* =========================
+   RESPONSIVE - TABLET
+========================= */
+
+@media (max-width: 1024px) {
+
+    .vayvaStaffAppShell .sapTntToolHeader {
+        padding: 0 16px !important;
+        height: 64px !important;
+        min-height: 64px !important;
+    }
+
+    .vayvaStaffAppShell .sapTntSideNavigation {
+        width: 235px !important;
+        min-width: 235px !important;
+    }
+
+    .vayvaStaffAppShell .vayvaStaffAppLogo {
+        width: 38px !important;
+        height: 38px !important;
+    }
+}
+
+/* =========================
+   RESPONSIVE - MOBILE
+========================= */
+
+@media (max-width: 767px) {
+
+    .vayvaStaffAppShell .sapTntToolHeader {
+        padding: 0 10px !important;
+        height: 58px !important;
+        min-height: 58px !important;
+    }
+
+    .vayvaStaffAppShell .vayvaStaffAppLogo {
+        width: 34px !important;
+        height: 34px !important;
+    }
+
+    .vayvaStaffAppShell .vayvaStaffAppHeaderTitle {
+        font-size: 0.9rem !important;
+    }
+
+    .vayvaStaffAppShell .sapTntSideNavigation {
+        padding: 10px 6px !important;
+    }
+
+    .vayvaStaffAppShell .sapTntNavLIItem {
+        margin: 4px 2px !important;
+        min-height: 44px !important;
+    }
+}
+
+/* =========================
+   MOTION ACCESSIBILITY
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vayvaStaffAppShell * {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+    }
+}

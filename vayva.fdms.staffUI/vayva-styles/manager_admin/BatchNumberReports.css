@@ -1,0 +1,526 @@
+
+/* =====================================================
+   VAYVA BATCH NUMBER REPORTS
+   Premium Navy + Metallic Gold
+   Scoped CSS
+===================================================== */
+
+.vayvaBatchReportsPage {
+    background: #F3F5F9 !important;
+}
+
+.vayvaBatchReportsPage .sapMPageEnableScrolling {
+    background: #F3F5F9 !important;
+}
+
+.vayvaBatchReportsContainer {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px 25px;
+    gap: 15px;
+}
+
+/* =====================================================
+   PAGE HEADER
+===================================================== */
+
+.vayvaBatchReportsHeader {
+    width: 100%;
+    gap: 12px;
+    padding: 4px 2px 8px;
+}
+
+.vayvaBatchReportsHeading {
+    gap: 4px;
+}
+
+.vayvaBatchReportsEyebrow {
+    color: #B58A32 !important;
+    font-size: 9px !important;
+    font-weight: 900 !important;
+    letter-spacing: 2px;
+}
+
+.vayvaBatchReportsTitle {
+    color: #102B50 !important;
+    font-size: 25px !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.5px;
+}
+
+.vayvaBatchReportsSubtitle {
+    color: #78869A !important;
+    font-size: 11px !important;
+}
+
+.vayvaBatchReportsAddButton .sapMBtnInner {
+    min-height: 38px;
+    padding: 0 16px;
+    border: 1px solid #D69A20 !important;
+    border-radius: 9px !important;
+    background: linear-gradient(135deg, #F3C45C, #D69A20) !important;
+    box-shadow: 0 4px 10px rgba(180,130,30,0.17);
+}
+
+.vayvaBatchReportsAddButton .sapMBtnContent,
+.vayvaBatchReportsAddButton .sapMBtnIcon {
+    color: #102B50 !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    text-shadow: none !important;
+}
+
+/* =====================================================
+   MAIN CARD
+===================================================== */
+
+.vayvaBatchReportsCard {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #E5EAF1;
+    border-radius: 14px;
+    background: #FFFFFF;
+    box-shadow: 0 6px 22px rgba(16,43,80,0.055);
+}
+
+/* =====================================================
+   TOOLBAR
+===================================================== */
+
+.vayvaBatchReportsToolbar {
+    width: 100%;
+    gap: 12px;
+    padding: 17px 19px;
+    box-sizing: border-box;
+    border-bottom: 1px solid #EDF0F5;
+}
+
+.vayvaBatchReportsTableHeading {
+    gap: 3px;
+}
+
+.vayvaBatchReportsSectionTitle {
+    color: #173B74 !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+}
+
+.vayvaBatchReportsSectionSubtitle {
+    color: #8995A7 !important;
+    font-size: 10px !important;
+}
+
+.vayvaBatchReportsSearchActions {
+    gap: 8px;
+}
+
+.vayvaBatchReportsSearch .sapMSFF {
+    border: 1px solid #E0E6EF !important;
+    border-radius: 8px !important;
+    background: #FAFBFD !important;
+}
+
+.vayvaBatchReportsSearch .sapMSFI {
+    font-size: 11px !important;
+}
+
+.vayvaBatchReportsRefresh .sapMBtnInner {
+    min-width: 37px;
+    border: 1px solid #E0E6EF !important;
+    border-radius: 8px !important;
+    background: #FFFFFF !important;
+}
+
+.vayvaBatchReportsRefresh .sapMBtnIcon {
+    color: #173B74 !important;
+}
+
+/* =====================================================
+   SUMMARY
+===================================================== */
+
+.vayvaBatchReportsSummary {
+    gap: 10px;
+    padding: 11px 19px;
+    background: #FAFBFD;
+    border-bottom: 1px solid #E9EDF3;
+}
+
+.vayvaBatchReportsCount {
+    padding: 5px 10px;
+    border: 1px solid #DCE5F2;
+    border-radius: 20px;
+    background: #F0F5FC;
+}
+
+.vayvaBatchReportsCount .sapMObjStatusText,
+.vayvaBatchReportsCount .sapMObjStatusIcon {
+    color: #173B74 !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+}
+
+.vayvaBatchReportsSummaryInfo {
+    gap: 7px;
+}
+
+.vayvaBatchReportsSummaryInfo .sapUiIcon {
+    color: #D69A20;
+    font-size: 12px;
+}
+
+.vayvaBatchReportsSummaryInfo .sapMText {
+    color: #8490A2;
+    font-size: 10px;
+}
+
+/* =====================================================
+   TABLE
+===================================================== */
+
+.vayvaBatchReportsTable {
+    width: 100% !important;
+    min-width: 0 !important;
+    background: #FFFFFF;
+}
+
+.vayvaBatchReportsTable .sapMListTbl {
+    width: 100% !important;
+    table-layout: fixed !important;
+}
+
+.vayvaBatchReportsTable .sapMListTblHeaderCell {
+    padding: 12px 8px !important;
+    background: #F5F7FB !important;
+    border-bottom: 1px solid #E5E9F0 !important;
+}
+
+.vayvaBatchReportsTable .sapMListTblHeaderCell .sapMText {
+    color: #536783 !important;
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    line-height: 1.3;
+    white-space: normal !important;
+}
+
+.vayvaBatchReportsTable .sapMListTblCell {
+    padding: 11px 8px !important;
+    border-bottom: 1px solid #EDF0F5 !important;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.vayvaBatchReportsRow {
+    transition: background 0.2s ease;
+}
+
+.vayvaBatchReportsTable .sapMListTblRow:hover {
+    background: #FFFCF4 !important;
+}
+
+/* Batch number */
+
+.vayvaBatchNumberIdentifier .sapMObjectIdentifierTitle {
+    color: #173B74 !important;
+    font-size: 11px !important;
+    font-weight: 900 !important;
+    overflow-wrap: anywhere;
+}
+
+/* Manufacturing */
+
+.vayvaBatchManufacturing {
+    color: #475569 !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    overflow-wrap: anywhere;
+}
+
+/* Report title */
+
+.vayvaBatchReportTitle {
+    color: #263F61 !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    overflow-wrap: anywhere;
+}
+
+/* Contents and status */
+
+.vayvaBatchContentsStatus .sapMObjStatusText,
+.vayvaBatchStatus .sapMObjStatusText {
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    white-space: normal !important;
+}
+
+/* PDF buttons */
+
+.vayvaBatchPDFActions {
+    gap: 2px;
+}
+
+.vayvaBatchPDFButton {
+    width: 100%;
+}
+
+.vayvaBatchPDFButton .sapMBtnInner {
+    min-height: 29px;
+    padding: 0 5px !important;
+    border-radius: 6px !important;
+}
+
+.vayvaBatchPDFButton .sapMBtnContent {
+    color: #173B74 !important;
+    font-size: 9px !important;
+    font-weight: 700 !important;
+}
+
+.vayvaBatchPDFButton .sapMBtnIcon {
+    color: #D69A20 !important;
+    font-size: 11px !important;
+}
+
+/* Row actions */
+
+.vayvaBatchRowActions {
+    gap: 2px;
+}
+
+.vayvaBatchActionButton .sapMBtnInner,
+.vayvaBatchDeleteButton .sapMBtnInner {
+    min-width: 30px;
+    border-radius: 7px !important;
+}
+
+.vayvaBatchActionButton .sapMBtnIcon {
+    color: #173B74 !important;
+    font-size: 13px;
+}
+
+.vayvaBatchDeleteButton .sapMBtnIcon {
+    color: #C24141 !important;
+    font-size: 13px;
+}
+
+/* =====================================================
+   POP-IN DETAILS
+===================================================== */
+
+.vayvaBatchReportsTable .sapMListTblSubCnt {
+    padding: 9px 12px !important;
+    background: #F8FAFD !important;
+}
+
+.vayvaBatchReportsTable .sapMListTblSubCntHdr {
+    color: #64748B !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+}
+
+.vayvaBatchReportsTable .sapMListTblSubCntVal {
+    color: #173B74 !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.vayvaBatchReportsFooter {
+    width: 100%;
+    gap: 10px;
+    padding: 12px 18px;
+    box-sizing: border-box;
+    border-top: 1px solid #E8EDF3;
+    background: #FAFBFD;
+}
+
+.vayvaBatchReportsFooterInfo {
+    gap: 7px;
+}
+
+.vayvaBatchReportsFooterInfo .sapUiIcon {
+    color: #D69A20;
+    font-size: 12px;
+}
+
+.vayvaBatchReportsFooterInfo .sapMText {
+    color: #64748B;
+    font-size: 10px;
+}
+
+.vayvaBatchReportsFooterCount .sapMObjStatusText {
+    color: #173B74 !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+}
+
+/* =====================================================
+   VAYVA BRAND FOOTER
+===================================================== */
+
+.vayvaBatchReportsBrandFooter {
+    padding: 10px;
+}
+
+.vayvaBatchReportsBrandFooter .sapMText {
+    color: #A17B31 !important;
+    font-size: 9px !important;
+    font-weight: 900 !important;
+    letter-spacing: 1.5px;
+    text-shadow: 0 1px 0 #FFFFFF, 0 2px 3px rgba(16,43,80,0.15);
+}
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1024px) {
+
+    .vayvaBatchReportsContainer {
+        padding: 15px;
+    }
+
+    .vayvaBatchReportsToolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .vayvaBatchReportsSearchActions {
+        width: 100%;
+    }
+
+    .vayvaBatchReportsSearch {
+        flex: 1;
+    }
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .vayvaBatchReportsContainer {
+        padding: 9px;
+        gap: 11px;
+    }
+
+    .vayvaBatchReportsHeader {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 4px 2px;
+    }
+
+    .vayvaBatchReportsTitle {
+        font-size: 20px !important;
+    }
+
+    .vayvaBatchReportsAddButton {
+        width: 100%;
+    }
+
+    .vayvaBatchReportsAddButton .sapMBtnInner {
+        width: 100%;
+    }
+
+    .vayvaBatchReportsCard {
+        border-radius: 11px;
+    }
+
+    .vayvaBatchReportsToolbar {
+        padding: 13px 11px;
+        gap: 10px;
+    }
+
+    .vayvaBatchReportsSearchActions {
+        width: 100%;
+        gap: 6px;
+    }
+
+    .vayvaBatchReportsSearch {
+        width: auto !important;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .vayvaBatchReportsRefresh {
+        flex-shrink: 0;
+    }
+
+    .vayvaBatchReportsSummary {
+        padding: 10px 11px;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .vayvaBatchReportsSummaryInfo {
+        align-items: flex-start;
+    }
+
+    .vayvaBatchReportsTable,
+    .vayvaBatchReportsTable .sapMListTblCnt {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+    }
+
+    .vayvaBatchReportsTable .sapMListTbl {
+        width: 100% !important;
+        table-layout: fixed !important;
+    }
+
+    .vayvaBatchReportsTable .sapMListTblHeaderCell {
+        padding: 9px 5px !important;
+    }
+
+    .vayvaBatchReportsTable .sapMListTblHeaderCell .sapMText {
+        font-size: 9px !important;
+    }
+
+    .vayvaBatchReportsTable .sapMListTblCell {
+        padding: 9px 5px !important;
+    }
+
+    .vayvaBatchNumberIdentifier .sapMObjectIdentifierTitle {
+        font-size: 10px !important;
+    }
+
+    .vayvaBatchReportTitle {
+        font-size: 9px !important;
+    }
+
+    .vayvaBatchReportsTable .sapMObjStatusText {
+        font-size: 8px !important;
+    }
+
+    .vayvaBatchPDFButton .sapMBtnInner {
+        min-height: 27px;
+    }
+
+    .vayvaBatchPDFButton .sapMBtnContent {
+        font-size: 8px !important;
+    }
+
+    .vayvaBatchRowActions {
+        gap: 0;
+    }
+
+    .vayvaBatchActionButton .sapMBtnInner,
+    .vayvaBatchDeleteButton .sapMBtnInner {
+        min-width: 27px;
+        padding: 0 3px !important;
+    }
+
+    .vayvaBatchReportsFooter {
+        padding: 10px;
+    }
+
+    .vayvaBatchReportsBrandFooter .sapMText {
+        font-size: 8px !important;
+        text-align: center;
+    }
+}

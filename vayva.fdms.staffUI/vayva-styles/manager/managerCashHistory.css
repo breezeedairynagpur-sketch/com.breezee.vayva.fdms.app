@@ -1,0 +1,686 @@
+
+/* =========================================================
+   VAYVA FDMS
+   MANAGER CASH HISTORY
+   PREMIUM NAVY + METALLIC GOLD 3D DESIGN
+========================================================= */
+
+.managerCashHistoryPage {
+    background: #f5f7fb !important;
+}
+
+.managerCashHistoryPage .sapMPageEnableScrolling {
+    background:
+        radial-gradient(circle at 5% 0%, rgba(234, 177, 59, 0.07), transparent 26%),
+        linear-gradient(145deg, #f8f9fc, #f1f4f9) !important;
+}
+
+.managerCashHistoryPage .sapMPageCont {
+    background: transparent !important;
+}
+
+.managerCashHistoryPage .mchPageContent {
+    box-sizing: border-box;
+    max-width: 1700px;
+    margin: 0 auto;
+    padding: 10px 14px 15px;
+}
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.managerCashHistoryPage .mchPageHeader {
+    padding: 15px 18px;
+    margin-bottom: 5px;
+    gap: 18px;
+    border-radius: 20px;
+
+    background:
+        radial-gradient(circle at 90% 10%, rgba(234, 177, 59, 0.19), transparent 32%),
+        linear-gradient(125deg, #071a35, #102b50 55%, #173b74);
+
+    border: 1px solid rgba(234, 177, 59, 0.23);
+
+    box-shadow:
+        0 12px 30px rgba(7, 26, 53, 0.17),
+        0 3px 8px rgba(7, 26, 53, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.managerCashHistoryPage .mchHeaderLeft {
+    gap: 16px;
+}
+
+.managerCashHistoryPage .mchMainIcon {
+    width: 62px;
+    height: 62px;
+    flex-shrink: 0;
+    border-radius: 17px;
+
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(145deg, #f8d77e, #d69a20);
+
+    box-shadow:
+        0 7px 16px rgba(0, 0, 0, 0.27),
+        inset 0 2px 3px rgba(255, 255, 255, 0.65),
+        inset 0 -3px 5px rgba(112, 69, 0, 0.22);
+}
+
+.managerCashHistoryPage .mchMainIcon .sapUiIcon {
+    color: #102b50 !important;
+    text-shadow: 0 2px 2px rgba(255, 255, 255, 0.4);
+}
+
+.managerCashHistoryPage .mchPageTitle {
+    color: #fffdf7 !important;
+    font-size: 1.65rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.5px;
+
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+}
+
+.managerCashHistoryPage .mchPageSubtitle {
+    color: #d7e1f0 !important;
+    font-size: 0.88rem;
+    margin-top: 5px;
+    line-height: 1.5;
+}
+
+.managerCashHistoryPage .mchRefreshButton .sapMBtnInner {
+    height: 2.75rem;
+    padding: 0 19px;
+    border-radius: 11px !important;
+
+    background: linear-gradient(145deg, #f8d77e, #eab13b) !important;
+    border: 1px solid #f7d783 !important;
+
+    color: #102b50 !important;
+    font-weight: 800 !important;
+
+    box-shadow:
+        0 5px 12px rgba(0, 0, 0, 0.22),
+        inset 0 1px 2px rgba(255, 255, 255, 0.6);
+
+    transition: all 0.2s ease;
+}
+
+.managerCashHistoryPage .mchRefreshButton .sapMBtnIcon,
+.managerCashHistoryPage .mchRefreshButton .sapMBtnContent {
+    color: #102b50 !important;
+    font-weight: 800 !important;
+}
+
+.managerCashHistoryPage .mchRefreshButton:hover .sapMBtnInner {
+    transform: translateY(-2px);
+    background: linear-gradient(145deg, #ffe6a3, #f3c45c) !important;
+}
+
+/* =========================================================
+   KPI CONTAINER
+========================================================= */
+
+.managerCashHistoryPage .mchKpiContainer {
+    width: 100%;
+    gap: 20px;
+    margin-bottom: 7px;
+}
+
+.managerCashHistoryPage .mchKpiCard {
+    box-sizing: border-box;
+    flex: 1 1 300px;
+    min-width: 260px;
+
+    padding: 13px 14px;
+    border-radius: 18px;
+    overflow: hidden;
+
+    position: relative;
+
+    background: linear-gradient(145deg, #ffffff, #fdfdfd);
+    border: 1px solid #e7eaf0;
+
+    box-shadow:
+        0 9px 24px rgba(16, 43, 80, 0.075),
+        0 2px 6px rgba(16, 43, 80, 0.035),
+        inset 0 1px 0 #ffffff;
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.managerCashHistoryPage .mchKpiCard:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 15px 32px rgba(16, 43, 80, 0.12),
+        0 4px 8px rgba(16, 43, 80, 0.05);
+}
+
+.managerCashHistoryPage .mchReceivedCard {
+    border-left: 4px solid #d69a20;
+}
+
+.managerCashHistoryPage .mchSubmittedCard {
+    border-left: 4px solid #173b74;
+}
+
+.managerCashHistoryPage .mchKpiLabel {
+    color: #64748b !important;
+    font-size: 0.82rem !important;
+    font-weight: 700 !important;
+}
+
+.managerCashHistoryPage .mchKpiValue {
+    color: #102b50 !important;
+    font-size: 1.8rem !important;
+    font-weight: 900 !important;
+
+    text-shadow: 0 2px 2px rgba(16, 43, 80, 0.08);
+}
+
+.managerCashHistoryPage .mchKpiIcon {
+    width: 57px;
+    height: 57px;
+    border-radius: 16px;
+
+    align-items: center;
+    justify-content: center;
+}
+
+.managerCashHistoryPage .mchReceivedIcon {
+    background: linear-gradient(145deg, #ffeab5, #eab13b);
+
+    box-shadow:
+        0 5px 13px rgba(165, 112, 18, 0.17),
+        inset 0 1px 2px #ffffff;
+}
+
+.managerCashHistoryPage .mchSubmittedIcon {
+    background: linear-gradient(145deg, #dce8fb, #a9c2e8);
+
+    box-shadow:
+        0 5px 13px rgba(23, 59, 116, 0.14),
+        inset 0 1px 2px #ffffff;
+}
+
+.managerCashHistoryPage .mchReceivedIcon .sapUiIcon {
+    color: #95630d !important;
+    font-size: 1.4rem !important;
+}
+
+.managerCashHistoryPage .mchSubmittedIcon .sapUiIcon {
+    color: #173b74 !important;
+    font-size: 1.4rem !important;
+}
+
+.managerCashHistoryPage .mchKpiFooter {
+    gap: 7px;
+      border-top: 1px solid #edf0f5;
+}
+
+.managerCashHistoryPage .mchKpiFooterIcon {
+    color: #c18b1d !important;
+    font-size: 0.8rem !important;
+}
+
+.managerCashHistoryPage .mchKpiFooterText {
+    color: #8490a3 !important;
+    font-size: 0.75rem !important;
+}
+
+/* =========================================================
+   HISTORY CARD
+========================================================= */
+
+.managerCashHistoryPage .mchHistoryCard {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 15px;
+
+    border-radius: 19px;
+    border: 1px solid #e7eaf0;
+
+    background: linear-gradient(145deg, #ffffff, #fdfdfd);
+
+    box-shadow:
+        0 9px 25px rgba(16, 43, 80, 0.065),
+        0 2px 6px rgba(16, 43, 80, 0.035),
+        inset 0 1px 0 #ffffff;
+}
+
+.managerCashHistoryPage .mchHistoryHeader {
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.managerCashHistoryPage .mchHistoryHeaderLeft {
+    gap: 13px;
+}
+
+.managerCashHistoryPage .mchHistoryIcon {
+    width: 49px;
+    height: 49px;
+    flex-shrink: 0;
+
+    border-radius: 14px;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(145deg, #f8d77e, #eab13b);
+
+    box-shadow:
+        0 5px 12px rgba(165, 112, 18, 0.16),
+        inset 0 1px 2px rgba(255, 255, 255, 0.7);
+}
+
+.managerCashHistoryPage .mchHistoryIcon .sapUiIcon {
+    color: #102b50 !important;
+    font-size: 1.25rem !important;
+}
+
+.managerCashHistoryPage .mchSectionTitle {
+    color: #102b50 !important;
+    font-size: 1.22rem !important;
+    font-weight: 800 !important;
+}
+
+.managerCashHistoryPage .mchSectionSubtitle {
+    color: #778398 !important;
+    font-size: 0.83rem;
+    margin-top: 4px;
+}
+
+.managerCashHistoryPage .mchHistoryStatus {
+    padding: 8px 13px;
+    border-radius: 20px;
+
+    background: #eef4ff;
+    border: 1px solid #d9e5fa;
+}
+
+.managerCashHistoryPage .mchHistoryStatus .sapMObjStatusText {
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+}
+
+/* =========================================================
+   FILTER TAB BAR
+========================================================= */
+
+.managerCashHistoryPage .mchFilterTabs {
+    background: transparent !important;
+    border: none !important;
+    margin-bottom: 15px;
+}
+
+.managerCashHistoryPage .mchFilterTabs .sapMITH {
+    background: #f6f8fc !important;
+    border: 1px solid #e8ecf2 !important;
+    border-radius: 13px !important;
+    overflow: hidden;
+}
+
+.managerCashHistoryPage .mchFilterTabs .sapMITBHead {
+    margin: 0 !important;
+}
+
+.managerCashHistoryPage .mchFilterTabs .sapMITBFilter {
+    margin: 0 9px !important;
+    padding: 12px 8px !important;
+}
+
+.managerCashHistoryPage .mchFilterTabs .sapMITBText {
+    color: #64748b !important;
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+}
+
+.managerCashHistoryPage .mchFilterTabs .sapMITBFilter .sapUiIcon {
+    color: #64748b !important;
+    font-size: 1.05rem !important;
+}
+
+.managerCashHistoryPage .mchFilterTabs .sapMITBSelected .sapMITBText,
+.managerCashHistoryPage .mchFilterTabs .sapMITBSelected .sapUiIcon {
+    color: #173b74 !important;
+}
+
+.managerCashHistoryPage .mchFilterTabs .sapMITBSelected {
+    border-bottom: 3px solid #eab13b !important;
+}
+
+/* =========================================================
+   HISTORY TABLE
+========================================================= */
+
+.managerCashHistoryPage .mchHistoryTable {
+    width: 100%;
+    background: #ffffff !important;
+    border: 1px solid #e8ecf2;
+    border-radius: 13px;
+    overflow: hidden;
+}
+ 
+.ma 
+.managerCashHistoryPage .mchHistoryTable .sapMListTblRow:nth-child(even) {
+    background: #f8fafd !important;
+}
+
+.managerCashHistoryPage .mchHistoryTable .sapMListTblRow:hover {
+    background: #fff9eb !important;
+}
+
+.managerCashHistoryPage .mchHistoryTable .sapMListTblCell {
+    padding: 14px 11px !important;
+    border-bottom: 1px solid #edf0f5 !important;
+    vertical-align: middle;
+}
+
+.managerCashHistoryPage .mchHistoryTable .sapMText {
+    color: #475569 !important;
+    font-size: 0.8rem;
+}
+
+.managerCashHistoryPage .mchReferenceNumber {
+    color: #173b74 !important;
+    font-weight: 800 !important;
+}
+
+.managerCashHistoryPage .mchDirectionText {
+    color: #94630d !important;
+    font-weight: 700 !important;
+}
+
+.managerCashHistoryPage .mchAmount .sapMObjectNumberText {
+    color: #173b74 !important;
+    font-size: 0.83rem !important;
+    font-weight: 800 !important;
+}
+
+.managerCashHistoryPage .mchAmount .sapMObjectNumberUnit {
+    color: #9a741e !important;
+    font-size: 0.68rem !important;
+    font-weight: 700 !important;
+}
+
+/* =========================================================
+   DETAIL BUTTON
+========================================================= */
+
+.managerCashHistoryPage .mchDetailButton .sapMBtnInner {
+    width: 2.25rem;
+    height: 2.25rem;
+    min-width: 2.25rem;
+
+    border-radius: 9px !important;
+    border: 1px solid #e9d39c !important;
+
+    background: linear-gradient(145deg, #fff8e8, #f8e7bb) !important;
+
+    box-shadow:
+        0 3px 7px rgba(165, 112, 18, 0.11),
+        inset 0 1px 1px #ffffff;
+
+    transition: all 0.2s ease;
+}
+
+.managerCashHistoryPage .mchDetailButton .sapMBtnIcon {
+    color: #173b74 !important;
+}
+
+.managerCashHistoryPage .mchDetailButton:hover .sapMBtnInner {
+    background: linear-gradient(145deg, #ffe6a3, #f3c45c) !important;
+    transform: translateY(-2px);
+}
+
+/* =========================================================
+   TABLE FOOTER
+========================================================= */
+
+.managerCashHistoryPage .mchTableFooter {
+    gap: 9px;
+    margin-top: 17px;
+    padding: 13px 15px;
+
+    background: #f6f8fc;
+    border: 1px solid #e9edf3;
+    border-radius: 10px;
+}
+
+.managerCashHistoryPage .mchFooterIcon {
+    color: #c18b1d !important;
+    font-size: 0.95rem !important;
+}
+
+.managerCashHistoryPage .mchFooterText {
+    color: #778398 !important;
+    font-size: 0.75rem !important;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   VAYVA BRAND SIGNATURE
+========================================================= */
+
+.managerCashHistoryPage .mchBrandFooter {
+    padding: 27px 15px;
+    margin-top: 25px;
+    border-radius: 16px;
+
+    background:
+        radial-gradient(circle at 50% 0%, rgba(234, 177, 59, 0.12), transparent 60%),
+        linear-gradient(120deg, #071a35, #102b50);
+
+    border: 1px solid rgba(234, 177, 59, 0.2);
+
+    box-shadow:
+        0 8px 20px rgba(7, 26, 53, 0.13),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.managerCashHistoryPage .mchBrandName {
+    color: #eab13b !important;
+    font-size: 1.8rem !important;
+    font-weight: 900 !important;
+    letter-spacing: 9px;
+
+    text-shadow:
+        0 1px 0 #fff0b0,
+        0 2px 0 #d69a20,
+        0 3px 0 #a96e0d,
+        0 5px 7px rgba(0, 0, 0, 0.65);
+}
+
+.managerCashHistoryPage .mchBrandTagline {
+    color: #f3c45c !important;
+    font-size: 0.65rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 2px;
+    margin-top: 7px;
+}
+
+.managerCashHistoryPage .mchBrandCaption {
+    color: #b9c6d9 !important;
+    font-size: 0.58rem !important;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+/* =========================================================
+   RESPONSIVE TABLET
+========================================================= */
+
+@media (max-width: 1024px) {
+
+    .managerCashHistoryPage .mchPageContent {
+        padding: 23px 20px 35px;
+    }
+
+    .managerCashHistoryPage .mchHistoryCard {
+        padding: 20px;
+    }
+
+    .managerCashHistoryPage .mchPageTitle {
+        font-size: 1.4rem !important;
+    }
+
+    .managerCashHistoryPage .mchKpiValue {
+        font-size: 1.55rem !important;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE MOBILE
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .managerCashHistoryPage .mchPageContent {
+        padding: 14px 11px 28px;
+    }
+
+    .managerCashHistoryPage .mchPageHeader {
+        padding: 19px 15px;
+        border-radius: 15px;
+        gap: 16px;
+    }
+
+    .managerCashHistoryPage .mchHeaderLeft {
+        gap: 11px;
+    }
+
+    .managerCashHistoryPage .mchMainIcon {
+        width: 47px;
+        height: 47px;
+        border-radius: 12px;
+    }
+
+    .managerCashHistoryPage .mchPageTitle {
+        font-size: 1.1rem !important;
+    }
+
+    .managerCashHistoryPage .mchPageSubtitle {
+        font-size: 0.74rem;
+    }
+
+    .managerCashHistoryPage .mchRefreshButton {
+        width: 100%;
+    }
+
+    .managerCashHistoryPage .mchRefreshButton .sapMBtnInner {
+        width: 100%;
+    }
+
+    .managerCashHistoryPage .mchKpiContainer {
+        gap: 12px;
+    }
+
+    .managerCashHistoryPage .mchKpiCard {
+        flex: 1 1 100%;
+        min-width: 0;
+        padding: 19px 16px;
+        border-radius: 15px;
+    }
+
+    .managerCashHistoryPage .mchKpiValue {
+        font-size: 1.45rem !important;
+    }
+
+    .managerCashHistoryPage .mchKpiIcon {
+        width: 47px;
+        height: 47px;
+        border-radius: 13px;
+    }
+
+    .managerCashHistoryPage .mchHistoryCard {
+        padding: 15px 11px;
+        border-radius: 15px;
+    }
+
+    .managerCashHistoryPage .mchHistoryHeader {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .managerCashHistoryPage .mchHistoryHeaderLeft {
+        gap: 10px;
+    }
+
+    .managerCashHistoryPage .mchHistoryIcon {
+        width: 41px;
+        height: 41px;
+    }
+
+    .managerCashHistoryPage .mchSectionTitle {
+        font-size: 1rem !important;
+    }
+
+    .managerCashHistoryPage .mchSectionSubtitle {
+        font-size: 0.73rem;
+    }
+
+    .managerCashHistoryPage .mchFilterTabs .sapMITBFilter {
+        margin: 0 3px !important;
+        padding: 10px 4px !important;
+    }
+
+    .managerCashHistoryPage .mchFilterTabs .sapMITBText {
+        font-size: 0.68rem !important;
+    }
+
+    .managerCashHistoryPage .mchFilterTabs .sapMITBFilter .sapUiIcon {
+        font-size: 0.95rem !important;
+    }
+
+    .managerCashHistoryPage .mchHistoryTable .sapMListTblCell {
+        padding: 11px 8px !important;
+    }
+
+    .managerCashHistoryPage .mchHistoryTable .sapMListTblHeaderCell {
+        padding: 11px 8px !important;
+    }
+
+    .managerCashHistoryPage .mchTableFooter {
+        align-items: flex-start;
+        padding: 11px;
+    }
+
+    .managerCashHistoryPage .mchBrandFooter {
+        margin-top: 18px;
+        padding: 23px 12px;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .managerCashHistoryPage .mchPageTitle {
+        font-size: 0.98rem !important;
+    }
+
+    .managerCashHistoryPage .mchKpiLabel {
+        font-size: 0.74rem !important;
+    }
+
+    .managerCashHistoryPage .mchKpiValue {
+        font-size: 1.25rem !important;
+    }
+
+    .managerCashHistoryPage .mchHistoryCard {
+        padding: 12px 8px;
+    }
+
+    .managerCashHistoryPage .mchFilterTabs .sapMITBText {
+        font-size: 0.62rem !important;
+    }
+
+    .managerCashHistoryPage .mchBrandName {
+        font-size: 1.5rem !important;
+    }
+}

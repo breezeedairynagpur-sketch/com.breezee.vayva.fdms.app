@@ -1,0 +1,254 @@
+
+/* ==========================================================
+   VAYVA FDMS - PRODUCT CREATE / EDIT FORM
+   Unique scope: vayvaProductForm
+========================================================== */
+
+/* DIALOG */
+
+.vayvaProductFormDialog .sapMDialogTitle {
+    color: #173B74 !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.3px;
+}
+
+.vayvaProductForm {
+    padding: 12px 17px 16px;
+    box-sizing: border-box;
+    background: #F5F7FB;
+}
+
+/* SIMPLE FORM */
+
+.vayvaProductSimpleForm {
+    background: transparent !important;
+}
+
+.vayvaProductSimpleForm .sapUiFormResGrid {
+    padding: 0 !important;
+}
+
+.vayvaProductSimpleForm .sapUiFormResGridCont {
+    padding-bottom: 4px !important;
+}
+
+.vayvaProductSimpleForm .sapUiFormTitle {
+    color: #173B74 !important;
+    font-size: 0.88rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.25px;
+    padding: 9px 11px !important;
+    margin: 9px 0 5px !important;
+    background: linear-gradient(
+        100deg,
+        #EAF0F9,
+        #FFFDF7
+    ) !important;
+    border-left: 3px solid #EAB13B;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(16, 43, 80, 0.04);
+}
+
+/* LABELS */
+
+.vayvaProductSimpleForm .sapMLabel {
+    color: #475569 !important;
+    font-size: 0.77rem !important;
+    font-weight: 700 !important;
+    padding-top: 5px !important;
+}
+
+/* INPUTS */
+
+.vayvaProductSimpleForm .sapMInputBaseContentWrapper,
+.vayvaProductSimpleForm .sapMSlt,
+.vayvaProductSimpleForm .sapMTextArea .sapMInputBaseContentWrapper {
+    border: 1px solid #DCE3ED !important;
+    border-radius: 6px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 1px 3px rgba(16, 43, 80, 0.035);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.vayvaProductSimpleForm .sapMInputBaseInner,
+.vayvaProductSimpleForm .sapMSltLabel {
+    color: #173B74 !important;
+    font-size: 0.82rem !important;
+    font-weight: 600;
+}
+
+.vayvaProductSimpleForm .sapMInputBaseContentWrapper:hover,
+.vayvaProductSimpleForm .sapMSlt:hover {
+    border-color: #D6A12E !important;
+}
+
+.vayvaProductSimpleForm .sapMInputBaseContentWrapper:focus-within {
+    border-color: #D69A20 !important;
+    box-shadow: 0 0 0 2px rgba(234, 177, 59, 0.13);
+}
+
+/* TEXT AREAS */
+
+.vayvaProductSimpleForm .sapMTextAreaInner {
+    color: #173B74 !important;
+    font-size: 0.82rem !important;
+    line-height: 1.5;
+    padding: 7px !important;
+    border-radius: 6px !important;
+}
+
+/* SELECT */
+
+.vayvaProductSimpleForm .sapMSltArrow {
+    color: #B9851D !important;
+}
+
+/* SWITCH */
+
+.vayvaProductSimpleForm .sapMSwt {
+    margin-top: 3px;
+}
+
+.vayvaProductSimpleForm .sapMSwtOn:not(.sapMSwtAcceptReject) {
+    background: #173B74 !important;
+}
+
+/* UPLOAD SECTION */
+
+.vayvaProductUploadSection {
+    margin-top: 12px;
+    padding: 14px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(16, 43, 80, 0.055);
+    box-sizing: border-box;
+}
+
+.vayvaProductUploadHeading {
+    gap: 9px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #E9EDF3;
+}
+
+.vayvaProductUploadHeading .sapUiIcon {
+    color: #D69A20 !important;
+}
+
+.vayvaProductUploadHeading .sapMTitle {
+    color: #173B74 !important;
+    font-size: 0.95rem !important;
+    font-weight: 800 !important;
+}
+
+.vayvaProductUploadHint {
+    color: #64748B !important;
+    font-size: 0.76rem !important;
+    line-height: 1.5;
+    margin: 9px 0;
+}
+
+/* FILE UPLOADER */
+
+.vayvaProductUploader {
+    padding: 9px;
+    background: #F5F7FB;
+    border: 1px dashed #D6A12E;
+    border-radius: 7px;
+}
+
+.vayvaProductUploader .sapMBtnInner {
+    background: linear-gradient(
+        135deg,
+        #173B74,
+        #102B50
+    ) !important;
+    border: 1px solid #D69A20 !important;
+    border-radius: 6px !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+.vayvaProductUploader .sapMBtnIcon {
+    color: #F3C45C !important;
+}
+
+.vayvaProductSelectedImages {
+    color: #173B74 !important;
+    font-size: 0.78rem !important;
+    font-weight: 700;
+    margin-top: 9px;
+    line-height: 1.5;
+}
+
+/* DIALOG FOOTER */
+
+.vayvaProductFormDialog .sapMDialogBeginButton .sapMBtnInner {
+    background: linear-gradient(
+        135deg,
+        #173B74,
+        #102B50
+    ) !important;
+    border: 1px solid #D69A20 !important;
+    color: #FFFFFF !important;
+    border-radius: 7px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 3px 8px rgba(16, 43, 80, 0.15);
+}
+
+.vayvaProductFormDialog .sapMDialogBeginButton .sapMBtnIcon {
+    color: #F3C45C !important;
+}
+
+.vayvaProductFormDialog .sapMDialogEndButton .sapMBtnInner {
+    border-radius: 7px !important;
+    font-weight: 700 !important;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .vayvaProductForm {
+        padding: 8px;
+    }
+
+    .vayvaProductSimpleForm .sapUiFormTitle {
+        margin-top: 7px !important;
+        padding: 8px !important;
+    }
+
+    .vayvaProductUploadSection {
+        padding: 10px;
+        margin-top: 8px;
+    }
+
+    .vayvaProductSimpleForm .sapMLabel {
+        padding-top: 3px !important;
+    }
+
+}
+
+
+.vayvaAdminDisplayProductTextLabelHighlight  span{
+    color: #ff0000 !important;
+    font-weight: 600 !important;
+}
+.vayvaProductExistingImages {
+    gap: 14px;
+    margin-top: 12px;
+}
+
+.vayvaProductImageCard {
+    padding: 10px;
+    border: 1px solid #dce5ed;
+    border-radius: 10px;
+    background: #ffffff;
+    gap: 6px;
+}
+
+.vayvaProductExistingImage {
+    object-fit: contain;
+    border-radius: 7px;
+    background: #f5f7fa;
+}

@@ -1,0 +1,583 @@
+
+/* =====================================================
+   VAYVA FDMS - DELIVERY CASH MANAGEMENT
+   Premium Navy + Metallic Gold
+   Mobile First Responsive Design
+===================================================== */
+
+.dcmPage,
+.dcmPage .sapMPageBgStandard {
+    background: #F4F6FA !important;
+}
+
+.dcmContent {
+    width: 100%;
+    max-width: 1350px;
+    margin: 0 auto;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+/* HEADER */
+.dcmHeader {
+    padding: 5px 2px 15px;
+}
+
+.dcmTitle {
+    color: #102B50 !important;
+    font-size: 1.35rem !important;
+    font-weight: 900 !important;
+}
+
+.dcmSubtitle {
+    color: #8491A3 !important;
+    font-size: .72rem !important;
+    margin-top: 3px;
+}
+
+.dcmRefresh {
+    background: linear-gradient(145deg, #FFFFFF, #F2F5FA) !important;
+    border: 1px solid #E1E7F0 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 4px 10px rgba(16,43,80,.08);
+}
+
+.dcmRefresh .sapMBtnIcon {
+    color: #B4872E !important;
+}
+
+/* KPI GRID */
+.dcmKpiGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.dcmKpiCard {
+    flex: 1 1 calc(50% - 8px);
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 12px 10px;
+    background: linear-gradient(145deg, #FFFFFF, #F9FAFD);
+    border: 1px solid #E5EAF2;
+    border-radius: 13px;
+    box-shadow:
+        0 4px 13px rgba(16,43,80,.055),
+        inset 0 1px 0 #FFFFFF;
+    position: relative;
+    overflow: hidden;
+}
+
+.dcmKpiCard::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #173B74, #D69A20, #F3C45C);
+}
+
+.dcmKpiLabel {
+    color: #66758A !important;
+    font-size: .66rem !important;
+    font-weight: 800 !important;
+}
+
+.dcmKpiIcon {
+    color: #B4872E !important;
+    font-size: .95rem !important;
+}
+
+.dcmKpiIcon.dcmWarning {
+    color: #C28A22 !important;
+}
+
+.dcmKpiIcon.dcmGreen {
+    color: #23865B !important;
+}
+
+.dcmKpiValue {
+    margin-top: 6px;
+}
+
+.dcmKpiValue .sapMObjectNumberText {
+    color: #173B74 !important;
+    font-size: 1.25rem !important;
+    font-weight: 900 !important;
+}
+
+.dcmKpiValue .sapMObjectNumberUnit {
+    color: #B4872E !important;
+    font-size: .72rem !important;
+    font-weight: 800 !important;
+}
+
+.dcmKpiHint {
+    color: #98A2B1 !important;
+    font-size: .59rem !important;
+    margin-top: 3px;
+}
+
+/* MAIN CARD */
+.dcmMainCard {
+    padding: 12px;
+    background: #FFFFFF;
+    border: 1px solid #E5EAF2;
+    border-radius: 14px;
+    box-shadow: 0 5px 16px rgba(16,43,80,.055);
+}
+
+.dcmSectionHeader {
+    margin-bottom: 12px;
+}
+
+.dcmSectionTitle {
+    color: #102B50 !important;
+    font-size: 1.02rem !important;
+    font-weight: 900 !important;
+}
+
+.dcmSectionSubtitle {
+    color: #8A95A5 !important;
+    font-size: .68rem !important;
+    margin-top: 3px;
+}
+
+/* SEGMENTED FILTER */
+.dcmFilterContainer {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.dcmSegmented {
+    width: 100%;
+    min-width: 260px;
+}
+
+.dcmSegmented .sapMSegB {
+    background: #F1F4F8 !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 9px !important;
+    padding: 3px;
+}
+
+.dcmSegmented .sapMSegBBtn div {
+    color: #64748B !important;
+    font-size: .68rem !important;
+    font-weight: 800 !important;
+    border-radius: 7px !important;
+}
+
+.dcmSegmented .sapMSegBBtn.sapMSegBBtnSel div {
+    color: #FFFFFF !important;
+    background: linear-gradient(135deg, #173B74, #102B50) !important;
+    border: 0px solid #D6A13A !important;
+    box-shadow: 0 3px 8px rgba(16,43,80,.16);
+}
+
+/* TABLE */
+.dcmTable,
+.dcmTable .sapMListTbl {
+    background: #FFFFFF !important;
+}
+
+.dcmTable .sapMListTblHeader,
+.dcmTable .sapMListTblHeaderCell {
+    background: #e7b242ad !important;
+}
+
+.dcmTable .sapMListTblHeaderCell {
+    border-bottom: 2px solid #D6A13A !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+}
+.dcmTable .sapMTableTH  {
+    border-bottom: 2px solid #D6A13A !important;
+    
+}
+ 
+.dcmTable .sapMListTblHeaderCell .sapMText,
+.dcmTable .sapMListTblHeaderCell .sapMLabel {
+    color: #173b74 !important;
+    font-size: .68rem !important;
+    font-weight: 800 !important;
+}
+
+.dcmTable .sapMListTblCell {
+    border-bottom: 1px solid #EDF0F5 !important;
+    vertical-align: middle;
+}
+
+.dcmTable .sapMListTblRow {
+    background: #FFFFFF !important;
+}
+
+.dcmTable .sapMListTblRow:nth-child(even) {
+    background: #F8FAFD !important;
+}
+
+.dcmTable .sapMListTblCell .sapMText {
+    font-size: .71rem !important;
+}
+
+.dcmTable .sapMObjectNumberText {
+    color: #173B74 !important;
+    font-size: .8rem !important;
+    font-weight: 900 !important;
+}
+
+.dcmTable .sapMObjectNumberUnit {
+    color: #B4872E !important;
+    font-size: .65rem !important;
+    font-weight: 800 !important;
+}
+
+.dcmTable .sapMObjStatusText {
+    font-size: .67rem !important;
+    font-weight: 800 !important;
+}
+
+/* SELECTION SUMMARY */
+.dcmSelectionBox {
+    margin-top: 13px;
+    padding: 11px;
+    background: linear-gradient(120deg, #F5F7FB, #FFFFFF);
+    border: 1px solid #E6EAF1;
+    border-radius: 10px;
+}
+
+.dcmSelectionMessage {
+    color: #64748B !important;
+    font-size: .72rem !important;
+    line-height: 1.4 !important;
+    margin-bottom: 9px;
+}
+
+/* SUBMIT BUTTON */
+.dcmSubmitButton {
+    width: 100%;
+}
+
+.dcmSubmitButton .sapMBtnInner {
+    min-height: 2.65rem !important;
+    border-radius: 9px !important;
+    border: 1px solid #D6A13A !important;
+    background: linear-gradient(135deg, #173B74, #102B50) !important;
+    box-shadow: 0 4px 10px rgba(16,43,80,.17);
+}
+
+.dcmSubmitButton .sapMBtnContent,
+.dcmSubmitButton .sapMBtnIcon {
+    color: #FFFFFF !important;
+    font-size: .76rem !important;
+    font-weight: 800 !important;
+}
+
+/* BRAND FOOTER */
+.dcmBrandFooter {
+    gap: 4px;
+    padding: 14px 4px 5px;
+}
+
+.dcmBrandCaption {
+    color: #9AA5B5 !important;
+    font-size: .55rem !important;
+    letter-spacing: .8px;
+}
+
+.dcmBrandName {
+    color: #B4872E !important;
+    font-size: .72rem !important;
+    font-weight: 900 !important;
+    letter-spacing: 1px;
+}
+
+/* TABLET */
+@media (min-width: 600px) {
+    .dcmContent {
+        padding: 18px 20px;
+    }
+
+    .dcmKpiCard {
+        flex: 1 1 calc(25% - 8px);
+        padding: 14px;
+    }
+
+    .dcmKpiValue .sapMObjectNumberText {
+        font-size: 1.45rem !important;
+    }
+
+    .dcmMainCard {
+        padding: 16px;
+    }
+
+    .dcmSubmitButton {
+        width: auto;
+        min-width: 260px;
+    }
+}
+
+/* DESKTOP */
+@media (min-width: 1024px) {
+    .dcmContent {
+        padding: 20px 25px;
+    }
+
+    .dcmTitle {
+        font-size: 1.55rem !important;
+    }
+
+    .dcmKpiCard {
+        padding: 16px;
+    }
+
+    .dcmKpiCard:hover {
+        transform: translateY(-2px);
+        border-color: #D8B45D;
+        box-shadow: 0 9px 20px rgba(16,43,80,.09);
+    }
+
+    .dcmMainCard {
+        padding: 20px;
+    }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+    .dcmContent {
+        padding: 9px;
+    }
+
+    .dcmTitle {
+        font-size: 1.16rem !important;
+    }
+
+    .dcmKpiGrid {
+        gap: 6px;
+    }
+
+    .dcmKpiCard {
+        padding: 9px 8px;
+    }
+
+    .dcmKpiLabel {
+        font-size: .61rem !important;
+    }
+
+    .dcmKpiValue .sapMObjectNumberText {
+        font-size: 1.1rem !important;
+    }
+
+    .dcmKpiHint {
+        font-size: .54rem !important;
+    }
+
+    .dcmMainCard {
+        padding: 9px;
+    }
+
+    .dcmSegmented .sapMSegBBtn {
+        font-size: .62rem !important;
+    }
+}
+
+
+/* Segmented Button - Full Text */
+.dcmSegmented {
+    width: 100% !important;
+}
+
+.dcmSegmented .sapMSegBBtn {
+    min-width: 0 !important;
+    width: 25% !important;
+}
+
+.dcmSegmented .sapMSegBBtnInner {
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    font-size: 0.85rem !important;
+    font-weight: 700 !important;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .dcmSegmented .sapMSegBBtnInner {
+        font-size: 0.72rem !important;
+        padding-left: 2px !important;
+        padding-right: 2px !important;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================================
+   VAYVA PREMIUM CASH HANDOVER
+========================================== */
+ 
+
+.vayvaHandoverDialog .sapMDialogSection {
+    background: #F5F7FB !important;
+}
+
+.vayvaHandoverContent {
+    padding: 10px;
+    gap: 8px;
+}
+
+/* Hero */
+
+.vayvaHandoverHero {
+    padding: 18px;
+    gap: 14px;
+    align-items: center;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #071A35, #173B74);
+    box-shadow: 0 8px 20px rgba(7, 26, 53, 0.20);
+}
+
+.vayvaHandoverHeroIcon {
+    color: #F3C45C !important;
+    background: rgba(255, 255, 255, 0.10);
+    padding: 13px;
+    border: 1px solid rgba(243, 196, 92, 0.45);
+    border-radius: 13px;
+}
+
+.vayvaHandoverHeroTitle {
+    color: #FFFFFF !important;
+    font-weight: 800 !important;
+}
+
+.vayvaHandoverHeroSubtitle {
+    color: #DCE6F5 !important;
+    font-size: 0.78rem !important;
+}
+
+/* Cash summary */
+
+.vayvaHandoverSummary {
+    padding: 20px;
+    gap: 10px;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #FFFFFF, #FFF8E6);
+    border: 1px solid #EAD9AD;
+    box-shadow: 0 5px 15px rgba(16, 43, 80, 0.07);
+}
+
+.vayvaHandoverLabel {
+    color: #64748B !important;
+    font-size: 0.70rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 1px;
+}
+
+.vayvaHandoverAmount .sapMObjectNumberText,
+.vayvaHandoverAmount .sapMObjectNumberUnit {
+    color: #A8750C !important;
+    font-size: 1.3rem !important;
+    font-weight: 900 !important;
+}
+
+.vayvaHandoverHint {
+    color: #64748B !important;
+    font-size: 0.78rem !important;
+}
+
+/* Manager selection */
+
+.vayvaHandoverForm {
+    padding: 18px;
+    gap: 12px;
+    border-radius: 15px;
+    background: #FFFFFF;
+    border: 1px solid #E5E9F0;
+    box-shadow: 0 5px 16px rgba(16, 43, 80, 0.06);
+}
+
+.vayvaHandoverFieldLabel {
+    color: #173B74 !important;
+    font-weight: 800 !important;
+}
+
+.vayvaHandoverSelect.sapMSlt {
+    height: 2.8rem;
+    border: 1px solid #D9E0EA !important;
+    border-radius: 10px !important;
+    background: #FAFBFD !important;
+}
+
+.vayvaHandoverSelect .sapMSltLabel {
+    line-height: 2.7rem !important;
+    color: #102B50 !important;
+    font-weight: 600 !important;
+}
+
+.vayvaHandoverInfo {
+    color: #64748B !important;
+    font-size: 0.78rem !important;
+    line-height: 1.4;
+}
+
+/* Footer */
+
+.vayvaHandoverDialog .sapMDialogFooter {
+    background: #FFFFFF !important;
+    border-top: 1px solid #E5E9F0 !important;
+}
+
+.vayvaHandoverSubmitButton .sapMBtnInner {
+    background: linear-gradient(135deg, #173B74, #071A35) !important;
+    border: 1px solid #D69A20 !important;
+    border-radius: 9px !important;
+    box-shadow: 0 4px 10px rgba(7, 26, 53, 0.20);
+}
+
+.vayvaHandoverSubmitButton .sapMBtnContent,
+.vayvaHandoverSubmitButton .sapMBtnIcon {
+    color: #F3C45C !important;
+    font-weight: 800 !important;
+}
+
+.vayvaHandoverCancelButton .sapMBtnInner {
+    border-radius: 9px !important;
+    border: 1px solid #D9E0EA !important;
+    background: #FFFFFF !important;
+}
+
+.vayvaHandoverCancelButton .sapMBtnContent {
+    color: #475569 !important;
+    font-weight: 700 !important;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .vayvaHandoverContent {
+        padding: 12px;
+        gap: 13px;
+    }
+
+    .vayvaHandoverHero,
+    .vayvaHandoverSummary,
+    .vayvaHandoverForm {
+        padding: 14px;
+    }
+}

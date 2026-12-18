@@ -1,0 +1,395 @@
+
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        title="Delivery Person Details"
+        contentWidth="1050px"
+        contentHeight="700px"
+        resizable="true"
+        draggable="true"
+        stretchOnPhone="true"
+        class="vayvaDeliveryDetailDialog">
+
+        <content>
+
+            <VBox class="vddPage" width="100%">
+
+                <!-- ==================================
+                     DELIVERY PERSON PROFILE
+                =================================== -->
+
+                <HBox
+                    alignItems="Center"
+                    justifyContent="SpaceBetween"
+                    wrap="Wrap"
+                    class="vddProfileHeader">
+
+                    <HBox
+                        alignItems="Center"
+                        class="vddProfileLeft">
+
+                        <VBox
+                            alignItems="Center"
+                            justifyContent="Center"
+                            class="vddProfileIcon">
+
+                            <core:Icon
+                                src="sap-icon://shipping-status"
+                                size="2rem"/>
+
+                        </VBox>
+
+                        <VBox class="vddProfileInfo">
+
+                            <Text
+                                text="DELIVERY PERSON PROFILE"
+                                class="vddEyebrow"/>
+
+                            <Title
+                                text="{deliveryDetail>/person/full_name}"
+                                level="H2"
+                                class="vddPersonName"/>
+
+                            <Text
+                                text="{deliveryDetail>/person/id}"
+                                class="vddPersonId"/>
+
+                        </VBox>
+
+                    </HBox>
+
+                    <VBox
+                        alignItems="End"
+                        justifyContent="Center"
+                        class="vddProfileRight">
+
+                        <Text
+                            text="CONTACT NUMBER"
+                            class="vddRightLabel"/>
+
+                        <Text
+                            text="{deliveryDetail>/person/mobile}"
+                            class="vddPhone"/>
+
+                        <ObjectStatus
+                            text="{deliveryDetail>/person/status}"
+                            state="Success"
+                            class="vddPersonStatus"/>
+
+                    </VBox>
+
+                </HBox>
+
+
+                <!-- ==================================
+                     DELIVERY PERFORMANCE
+                =================================== -->
+
+                <VBox class="vddSection">
+
+                    <HBox
+                        alignItems="Center"
+                        class="vddSectionHeading">
+
+                    
+
+                        <VBox>
+                            <Title
+                                text="Delivery Performance"
+                                level="H3"
+                                class="vddSectionTitle"/>
+ 
+                        </VBox>
+
+                    </HBox>
+
+
+                   
+<HBox wrap="Wrap" class="vddKpiGrid">
+
+    <VBox class="vddKpiCard vddKpiNavy">
+        <HBox justifyContent="SpaceBetween" alignItems="Center">
+            <Text text="TOTAL ASSIGNED" class="vddKpiLabel"/>
+            <core:Icon src="sap-icon://shipping-status" class="vddKpiIcon"/>
+        </HBox>
+        <Title text="{deliveryDetail>/summary/assigned}" class="vddKpiValue"/>
+    </VBox>
+
+    <VBox class="vddKpiCard vddKpiBlue">
+        <HBox justifyContent="SpaceBetween" alignItems="Center">
+            <Text text="ACCEPTED" class="vddKpiLabel"/>
+            <core:Icon src="sap-icon://accept" class="vddKpiIcon"/>
+        </HBox>
+        <Title text="{deliveryDetail>/summary/accepted}" class="vddKpiValue"/>
+    </VBox>
+
+    <VBox class="vddKpiCard vddKpiGold">
+        <HBox justifyContent="SpaceBetween" alignItems="Center">
+            <Text text="OUT FOR DELIVERY" class="vddKpiLabel"/>
+            <core:Icon src="sap-icon://customer" class="vddKpiIcon"/>
+        </HBox>
+        <Title text="{deliveryDetail>/summary/out_for_delivery}" class="vddKpiValue"/>
+    </VBox>
+
+    <VBox class="vddKpiCard vddKpiGreen">
+        <HBox justifyContent="SpaceBetween" alignItems="Center">
+            <Text text="DELIVERED" class="vddKpiLabel"/>
+            <core:Icon src="sap-icon://complete" class="vddKpiIcon"/>
+        </HBox>
+        <Title text="{deliveryDetail>/summary/delivered}" class="vddKpiValue"/>
+    </VBox>
+
+    <VBox class="vddKpiCard vddKpiRed">
+        <HBox justifyContent="SpaceBetween" alignItems="Center">
+            <Text text="FAILED" class="vddKpiLabel"/>
+            <core:Icon src="sap-icon://alert" class="vddKpiIcon"/>
+        </HBox>
+        <Title text="{deliveryDetail>/summary/failed}" class="vddKpiValue"/>
+    </VBox>
+
+    <VBox class="vddKpiCard vddKpiSlate">
+        <HBox justifyContent="SpaceBetween" alignItems="Center">
+            <Text text="RETURNED" class="vddKpiLabel"/>
+            <core:Icon src="sap-icon://undo" class="vddKpiIcon"/>
+        </HBox>
+        <Title text="{deliveryDetail>/summary/returned}" class="vddKpiValue"/>
+    </VBox>
+
+</HBox>
+
+
+                </VBox>
+
+
+                <!-- ==================================
+                     COD COLLECTION SUMMARY
+                =================================== -->
+
+                <VBox class="vddSection">
+
+                    <HBox
+                        alignItems="Center"
+                        class="vddSectionHeading">
+
+                        
+
+                        <VBox>
+                            <Title
+                                text="COD Collection Summary"
+                                level="H3"
+                                class="vddSectionTitle"/>
+ 
+                        </VBox>
+
+                    </HBox>
+
+
+                    
+<HBox wrap="Wrap" class="vddKpiGrid">
+
+    <VBox class="vddKpiCard vddMoneyCard">
+        <HBox justifyContent="SpaceBetween" alignItems="Center">
+            <Text text="TOTAL COD" class="vddKpiLabel"/>
+            <core:Icon src="sap-icon://wallet" class="vddKpiIcon"/>
+        </HBox>
+        <ObjectNumber number="{deliveryDetail>/summary/total_cod}" unit="INR" class="vddMoneyValue"/>
+    </VBox>
+
+    <VBox class="vddKpiCard vddMoneyCard">
+        <HBox justifyContent="SpaceBetween" alignItems="Center">
+            <Text text="COLLECTED" class="vddKpiLabel"/>
+            <core:Icon src="sap-icon://accept" class="vddKpiIcon"/>
+        </HBox>
+        <ObjectNumber number="{deliveryDetail>/summary/collected}" unit="INR" class="vddMoneyValue"/>
+    </VBox>
+
+    <VBox class="vddKpiCard vddMoneyCard">
+        <HBox justifyContent="SpaceBetween" alignItems="Center">
+            <Text text="CASH WITH PERSON" class="vddKpiLabel"/>
+            <core:Icon src="sap-icon://customer" class="vddKpiIcon"/>
+        </HBox>
+        <ObjectNumber number="{deliveryDetail>/summary/with_person}" unit="INR" class="vddMoneyValue"/>
+    </VBox>
+
+    <VBox class="vddKpiCard vddMoneyCard">
+        <HBox justifyContent="SpaceBetween" alignItems="Center">
+            <Text text="HANDED OVER" class="vddKpiLabel"/>
+            <core:Icon src="sap-icon://complete" class="vddKpiIcon"/>
+        </HBox>
+        <ObjectNumber number="{deliveryDetail>/summary/handed_over}" unit="INR" class="vddMoneyValue"/>
+    </VBox>
+
+    <VBox class="vddKpiCard vddMoneyCard">
+        <HBox justifyContent="SpaceBetween" alignItems="Center">
+            <Text text="NOT COLLECTED" class="vddKpiLabel"/>
+            <core:Icon src="sap-icon://alert" class="vddKpiIcon"/>
+        </HBox>
+        <ObjectNumber number="{deliveryDetail>/summary/not_collected}" unit="INR" class="vddMoneyValue"/>
+    </VBox>
+
+</HBox>
+
+
+                </VBox>
+
+
+                <!-- ==================================
+                     ASSIGNED ORDERS
+                =================================== -->
+
+                <VBox class="vddSection vddOrdersSection">
+
+                    <HBox
+                        alignItems="Center"
+                        justifyContent="SpaceBetween"
+                        wrap="Wrap"
+                        class="vddSectionHeading">
+
+                        <VBox>
+                            <Title
+                                text="Assigned Orders"
+                                level="H3"
+                                class="vddSectionTitle"/>
+
+                            <Text
+                                text="Orders assigned to this delivery person"
+                                class="vddSectionSubtitle"/>
+                        </VBox>
+
+                        <ObjectStatus
+                            text="Order Details"
+                            state="Information"
+                            icon="sap-icon://list"
+                            class="vddOrdersStatus"/>
+
+                    </HBox>
+
+
+                    <Table
+                        items="{deliveryDetail>/assignedOrders}"
+                        growing="true"
+                        growingThreshold="10"
+                        class="vddOrdersTable"
+                        width="100%">
+
+                        <columns>
+
+                            <Column width="8rem">
+                                <Text text="Order Number"/>
+                            </Column>
+
+                            <Column width="8rem">
+                                <Text text="Customer Mobile"/>
+                            </Column>
+
+                            <Column width="7rem" hAlign="End">
+                                <Text text="Amount"/>
+                            </Column>
+
+                            <Column width="6rem">
+                                <Text text="Payment"/>
+                            </Column>
+
+                            <Column width="7rem" hAlign="End">
+                                <Text text="COD Collected"/>
+                            </Column>
+
+                            <Column width="7rem" hAlign="End">
+                                <Text text="Handed Over"/>
+                            </Column>
+
+                            <Column width="8rem">
+                                <Text text="Assignment Status"/>
+                            </Column>
+
+                        </columns>
+
+
+                        <items>
+
+                            <ColumnListItem vAlign="Middle">
+
+                                <cells>
+
+                                    <Text
+                                        text="{deliveryDetail>order_number}"
+                                        class="vddOrderNumber"/>
+
+                                    <Text
+                                        text="{deliveryDetail>contact_mobile}"/>
+
+                                    <ObjectNumber
+                                        number="{deliveryDetail>grand_total}"
+                                        unit="INR"/>
+
+                                    <Text
+                                        text="{deliveryDetail>payment_method}"/>
+
+                                    <ObjectNumber
+                                        number="{deliveryDetail>collected_amount}"
+                                        unit="INR"
+                                        state="Success"/>
+
+                                    <ObjectNumber
+                                        number="{deliveryDetail>handed_over_amount}"
+                                        unit="INR"
+                                        state="Information"/>
+
+                                    <ObjectStatus
+                                        text="{deliveryDetail>assignment_status}"
+                                        state="Information"/>
+
+                                </cells>
+
+                            </ColumnListItem>
+
+                        </items>
+
+                    </Table>
+
+                </VBox>
+
+
+                <!-- ==================================
+                     VAYVA SIGNATURE
+                =================================== -->
+
+                <VBox visible="false"
+                    alignItems="Center"
+                    class="vddBrandFooter">
+
+                    <Text
+                        text="VAYVA"
+                        class="vddBrandName"/>
+
+                    <Text
+                        text="DEVELOPED &amp; MAINTAINED BY VAYVA"
+                        class="vddBrandTagline"/>
+
+                </VBox>
+
+            </VBox>
+
+        </content>
+
+
+        <!-- ==================================
+             DIALOG FOOTER
+        =================================== -->
+
+        <endButton>
+
+            <Button
+                text="Close"
+                icon="sap-icon://decline"
+                type="Emphasized"
+                press=".onCloseDeliveryPersonDetail"
+                class="vddCloseButton"/>
+
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

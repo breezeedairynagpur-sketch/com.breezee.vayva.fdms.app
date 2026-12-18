@@ -1,0 +1,331 @@
+
+/* =====================================================
+   VAYVA - COMPACT PREMIUM PINCODE DIALOG
+   Navy + Luxury Gold
+===================================================== */
+
+.vayvaPincodeDialog {
+    --vp-navy: #173B74;
+    --vp-dark: #102B50;
+    --vp-midnight: #071A35;
+    --vp-gold: #EAB13B;
+    --vp-soft-gold: #FFF5DC;
+    --vp-white: #FFFFFF;
+    --vp-bg: #F6F8FC;
+    --vp-slate: #64748B;
+    --vp-border: #E5EAF2;
+}
+
+/* DIALOG */
+ 
+.vayvaPincodeDialog .sapMDialog {
+    border-radius: 17px !important;
+    overflow: hidden !important;
+    box-shadow: 0 16px 45px rgba(7,26,53,.20) !important;
+}
+
+.vayvaPincodeDialog .sapMDialogSection {
+    background: #FFFFFF !important;
+}
+
+.vayvaPincodeDialog .sapMDialogScrollCont {
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+/* HEADER */
+
+.vayvaPincodeDialog .vayvaPincodeHeaderBar {
+    height: 54px !important;
+    background: var(--vp-dark) !important;
+    border-bottom: 2px solid var(--vp-gold) !important;
+    padding: 0 12px !important;
+}
+
+.vayvaPincodeDialog .vayvaPincodeHeaderIconWrap {
+    width: 32px;
+    height: 32px;
+    justify-content: center;
+    border-radius: 9px;
+    background: rgba(234,177,59,.15);
+}
+
+.vayvaPincodeDialog .vayvaPincodeHeaderIcon {
+    color: var(--vp-gold) !important;
+    font-size: 1rem !important;
+}
+
+.vayvaPincodeDialog .vayvaPincodeHeaderTitle {
+    color: #FFFFFF !important;
+    font-size: .95rem !important;
+    font-weight: 700 !important;
+}
+
+.vayvaPincodeDialog .vayvaPincodeHeaderClose,
+.vayvaPincodeDialog .vayvaPincodeHeaderClose .sapMBtnIcon {
+    color: #FFFFFF !important;
+}
+
+/* CONTENT */
+
+.vayvaPincodeDialog .vayvaPincodeContent {
+    padding: 19px 22px 17px !important;
+    box-sizing: border-box;
+    background: #FFFFFF;
+}
+
+/* HERO */
+
+.vayvaPincodeDialog .vayvaPincodeHero {
+    gap: 13px;
+    margin-bottom: 16px !important;
+}
+
+.vayvaPincodeDialog .vayvaPincodeIconCircle {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    border-radius: 14px;
+    background: linear-gradient(145deg,#FFF8E8,#F6E5BC);
+    border: 1px solid rgba(214,154,32,.3);
+    box-shadow: 0 4px 12px rgba(214,154,32,.12);
+}
+
+.vayvaPincodeDialog .vayvaPincodeMainIcon {
+    color: var(--vp-navy) !important;
+    font-size: 1.45rem !important;
+}
+
+.vayvaPincodeDialog .vayvaPincodeHeroText {
+    gap: 3px;
+}
+
+.vayvaPincodeDialog .vayvaPincodeHeading {
+    color: var(--vp-midnight) !important;
+    font-size: 1rem !important;
+    font-weight: 800 !important;
+    margin: 0 !important;
+}
+
+.vayvaPincodeDialog .vayvaPincodeDescription {
+    color: var(--vp-slate) !important;
+    font-size: .78rem !important;
+    line-height: 1.4 !important;
+}
+
+/* LOCATION CARD */
+
+.vayvaPincodeDialog .vayvaPincodeLocationCard {
+    padding: 11px;
+    border-radius: 12px;
+    background: var(--vp-bg);
+    border: 1px solid var(--vp-border);
+}
+
+.vayvaPincodeDialog .vayvaPincodeLocationButton {
+    border-radius: 9px !important;
+}
+
+.vayvaPincodeDialog .vayvaPincodeLocationButton .sapMBtnInner {
+    height: 40px !important;
+    min-height: 40px !important;
+    border-radius: 9px !important;
+    background: var(--vp-navy) !important;
+    border: 1px solid var(--vp-navy) !important;
+    color: #FFFFFF !important;
+    font-size: .83rem !important;
+    font-weight: 700 !important;
+}
+
+.vayvaPincodeDialog .vayvaPincodeLocationButton .sapMBtnIcon {
+    color: var(--vp-gold) !important;
+}
+
+.vayvaPincodeDialog .vayvaPincodeLocationButton:hover .sapMBtnInner {
+    background: var(--vp-dark) !important;
+}
+
+.vayvaPincodeDialog .vayvaPincodeLocationHint {
+    color: var(--vp-slate) !important;
+    font-size: .7rem !important;
+    margin-top: 6px !important;
+}
+
+/* DIVIDER */
+
+.vayvaPincodeDialog .vayvaPincodeDivider {
+    gap: 10px;
+    margin: 15px 0 !important;
+}
+
+.vayvaPincodeDialog .vayvaPincodeDividerLine {
+    height: 1px;
+    background: var(--vp-border);
+    flex: 1;
+}
+
+.vayvaPincodeDialog .vayvaPincodeDividerText {
+    color: #94A3B8 !important;
+    font-size: .62rem !important;
+    font-weight: 800 !important;
+    letter-spacing: .8px;
+}
+
+/* MANUAL INPUT */
+
+.vayvaPincodeDialog .vayvaPincodeLabel {
+    color: var(--vp-dark) !important;
+    font-size: .8rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 6px !important;
+}
+
+.vayvaPincodeDialog .vayvaPincodeInputContainer {
+    gap: 9px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 11px;
+    border: 1.5px solid var(--vp-border);
+    border-radius: 10px;
+    background: #FFFFFF;
+}
+
+.vayvaPincodeDialog .vayvaPincodeInputContainer:focus-within {
+    border-color: var(--vp-gold);
+    box-shadow: 0 0 0 3px rgba(234,177,59,.12);
+}
+
+.vayvaPincodeDialog .vayvaPincodeInputIcon {
+    color: var(--vp-navy) !important;
+    font-size: .95rem !important;
+}
+
+.vayvaPincodeDialog .vayvaPincodeInput {
+    min-height: 42px !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+.vayvaPincodeDialog .vayvaPincodeInput .sapMInputBaseContentWrapper {
+    min-height: 42px !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+.vayvaPincodeDialog .vayvaPincodeInput input {
+    min-height: 40px !important;
+    color: var(--vp-midnight) !important;
+    font-size: .9rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 1.5px;
+}
+
+.vayvaPincodeDialog .vayvaPincodeInput input::placeholder {
+    color: #94A3B8 !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+}
+
+/* MESSAGE */
+
+.vayvaPincodeDialog .vayvaPincodeMessage {
+    margin-top: 7px !important;
+    padding: 7px 10px !important;
+    border-radius: 8px !important;
+    font-size: .75rem !important;
+    background: #FFF8E9;
+    border: 1px solid #F0D9A8;
+    color: #805A12 !important;
+}
+
+/* INFO */
+
+.vayvaPincodeDialog .vayvaPincodeInfoRow {
+    gap: 7px;
+    margin-top: 10px !important;
+}
+
+.vayvaPincodeDialog .vayvaPincodeInfoIcon {
+    color: #C18A20 !important;
+    font-size: .75rem !important;
+}
+
+.vayvaPincodeDialog .vayvaPincodeInfoText {
+    color: var(--vp-slate) !important;
+    font-size: .68rem !important;
+    line-height: 1.4 !important;
+}
+
+/* FOOTER */
+
+.vayvaPincodeDialog .sapMDialogFooter {
+    border-top: 1px solid var(--vp-border) !important;
+    background: #FAFBFD !important;
+}
+
+.vayvaPincodeDialog .sapMDialogFooter .sapMBar {
+    background: transparent !important;
+    padding: 5px 10px !important;
+    box-shadow: none !important;
+}
+
+.vayvaPincodeDialog .vayvaPincodeVerifyButton .sapMBtnInner {
+    min-height: 38px !important;
+    height: 38px !important;
+    border-radius: 9px !important;
+    background: var(--vp-navy) !important;
+    border: 1px solid var(--vp-navy) !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+.vayvaPincodeDialog .vayvaPincodeVerifyButton .sapMBtnIcon {
+    color: var(--vp-gold) !important;
+}
+
+.vayvaPincodeDialog .vayvaPincodeCancelButton .sapMBtnInner {
+    min-height: 38px !important;
+    height: 38px !important;
+    border-radius: 9px !important;
+    background: #FFFFFF !important;
+    border: 1px solid var(--vp-border) !important;
+    color: var(--vp-slate) !important;
+    font-weight: 600 !important;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .vayvaPincodeDialog .vayvaPincodeContent {
+        padding: 17px 16px 15px !important;
+    }
+
+    .vayvaPincodeDialog .vayvaPincodeHero {
+        gap: 10px;
+    }
+
+    .vayvaPincodeDialog .vayvaPincodeHeading {
+        font-size: .92rem !important;
+    }
+
+    .vayvaPincodeDialog .vayvaPincodeIconCircle {
+        width: 46px;
+        height: 46px;
+        min-width: 46px;
+    }
+
+    .vayvaPincodeDialog .sapMDialogFooter .sapMBar {
+        padding: 4px 7px !important;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .vayvaPincodeDialog * {
+        transition: none !important;
+        animation: none !important;
+    }
+}

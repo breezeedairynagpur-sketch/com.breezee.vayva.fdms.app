@@ -1,0 +1,341 @@
+
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:layout="sap.ui.layout">
+
+    <Dialog
+        id="productViewDialog"
+        title="Product Overview"
+        contentWidth="850px"
+        contentHeight="85%"
+        stretchOnPhone="true"
+        resizable="true"
+        draggable="true"
+        verticalScrolling="false"
+        class="vayvaProductViewDialog">
+
+        <content>
+            <ScrollContainer
+                vertical="true"
+                horizontal="false"
+                height="100%"
+                width="100%">
+
+                <VBox class="vayvaProductView" width="100%">
+
+                    <!-- PRODUCT HEADER -->
+                    <HBox
+                        alignItems="Center"
+                        justifyContent="SpaceBetween"
+                        wrap="Wrap"
+                        class="vayvaProductHeader">
+
+                        <VBox>
+                            <Title
+                                text="{detail>/product_name}"
+                                level="H2"
+                                class="vayvaProductTitle"/>
+
+                            <HBox
+                                alignItems="Center"
+                                wrap="Wrap">
+
+                                <Text
+                                    text="{detail>/product_code}"
+                                    class="vayvaProductCode"/>
+
+                                <Text
+                                    text=" • "
+                                    class="vayvaProductSeparator"/>
+
+                                <Text
+                                    text="{detail>/sku}"
+                                    class="vayvaProductSKU"/>
+                            </HBox>
+                        </VBox>
+
+                        <ObjectStatus
+                            text="{detail>/status}"
+                            state="Success"
+                            inverted="true"
+                            class="vayvaProductStatus"/>
+                    </HBox>
+
+                    <!-- GENERAL INFORMATION -->
+                    <Panel
+                        headerText="General Information"
+                        expandable="true"
+                        expanded="true"
+                        class="vayvaProductPanel">
+
+                        <content>
+                            <layout:Grid
+                                defaultSpan="L4 M6 S12"
+                                hSpacing="1"
+                                vSpacing="0">
+
+                                <VBox class="vayvaProductField">
+                                    <Label text="Category"/>
+                                    <Text text="{detail>/category_name}"/>
+                                </VBox>
+
+                                <VBox class="vayvaProductField">
+                                    <Label text="Brand"/>
+                                    <Text text="{detail>/brand}"/>
+                                </VBox>
+
+                                <VBox class="vayvaProductField">
+                                    <Label text="Manufacturer"/>
+                                    <Text text="{detail>/manufacturer}"/>
+                                </VBox>
+
+                                <VBox class="vayvaProductField">
+                                    <Label text="Model Number"/>
+                                    <Text text="{detail>/model_number}"/>
+                                </VBox>
+
+                                <VBox class="vayvaProductField">
+                                    <Label text="SKU"/>
+                                    <Text text="{detail>/sku}"/>
+                                </VBox>
+
+                                <VBox class="vayvaProductField">
+                                    <Label text="HSN Code"/>
+                                    <Text text="{detail>/hsn_code}"/>
+                                </VBox>
+
+                                <VBox class="vayvaProductField">
+                                    <Label text="Lab Code"/>
+                                    <Text text="{detail>/lab_code}"/>
+                                </VBox>
+
+                                <VBox class="vayvaProductField">
+                                    <Label text="Unit"/>
+                                    <Text text="{detail>/unit}"/>
+                                </VBox>
+
+                            </layout:Grid>
+                        </content>
+                    </Panel>
+
+                    <!-- PRICING -->
+                    <Panel
+                        headerText="Pricing , Tax Information"
+                        expandable="true"
+                        expanded="true"
+                        class="vayvaProductPanel">
+
+                        <content>
+                            <layout:Grid
+                                defaultSpan="L4 M6 S12"
+                                hSpacing="1"
+                                vSpacing="0">
+
+                                <VBox class="vayvaProductField">
+                                    <Label text="MRP"/>
+                                    <ObjectNumber
+                                        number="{detail>/mrp}"
+                                        emphasized="true"/>
+                                </VBox>
+
+                                <VBox class="vayvaProductField">
+                                    <Label text="Selling Price"/>
+                                    <ObjectNumber
+                                        number="{detail>/selling_price}"
+                                        state="Success"
+                                        emphasized="true"/>
+                                </VBox>
+
+                                <VBox class="vayvaProductField">
+                                    <Label text="Discount Type"/>
+                                    <Text text="{detail>/discount_type}"/>
+                                </VBox>
+
+                                <VBox class="vayvaProductField">
+                                    <Label text="Discount Value"/>
+                                    <Text text="{detail>/discount_value}"/>
+                                </VBox>
+
+                                <VBox class="vayvaProductField">
+                                    <Label text="Tax Percentage"/>
+                                    <Text text="{detail>/tax_percentage}"/>
+                                </VBox>
+
+                                <VBox class="vayvaProductField">
+                                    <Label text="Tax Inclusive"/>
+                                    <Text text="{detail>/tax_inclusive}"/>
+                                </VBox>
+
+                            </layout:Grid>
+                        </content>
+                    </Panel>
+
+                    <!-- WEIGHT -->
+                    <Panel
+                        headerText="Weight Information"
+                        expandable="true"
+                        expanded="true"
+                        class="vayvaProductPanel">
+
+                        <content>
+                            <layout:Grid
+                                defaultSpan="L6 M6 S12"
+                                hSpacing="1"
+                                vSpacing="0">
+
+                                <VBox class="vayvaProductField">
+                                    <Label text="Weight"/>
+                                    <ObjectNumber
+                                        number="{detail>/weight}"
+                                        emphasized="true"/>
+                                </VBox>
+
+                                <VBox class="vayvaProductField">
+                                    <Label text="Weight Unit"/>
+                                    <Text text="{detail>/weight_unit}"/>
+                                </VBox>
+
+                            </layout:Grid>
+                        </content>
+                    </Panel>
+
+                    <!-- DESCRIPTION -->
+                    <Panel
+                        headerText="Product Description"
+                        expandable="true"
+                        expanded="true"
+                        class="vayvaProductPanel">
+
+                        <content>
+                            <VBox class="vayvaProductDescription">
+
+                                <Label text="Short Description"/>
+                                <Text
+                                    text="{detail>/short_description}"
+                                    wrapping="true"
+                                    class="vayvaProductDescriptionText"/>
+
+                                <Label text="Full Description"/>
+                                <Text
+                                    text="{detail>/description}"
+                                    wrapping="true"
+                                    class="vayvaProductDescriptionText"/>
+
+                            </VBox>
+                        </content>
+                    </Panel>
+
+                    <!-- SPECIFICATIONS -->
+                    <Panel
+                        headerText="Specifications"
+                        expandable="true"
+                        expanded="true"
+                        class="vayvaProductPanel">
+
+                        <content>
+                            <Text
+                                text="{detail>/specifications}"
+                                wrapping="true"
+                                class="vayvaProductSpecifications"/>
+                        </content>
+                    </Panel>
+
+                    <!-- PRODUCT GALLERY -->
+                    <Panel
+                        headerText="Product Gallery"
+                        expandable="true"
+                        expanded="true"
+                        class="vayvaProductPanel">
+
+                        <content>
+                            <VBox class="vayvaProductGallery">
+
+                                <Title
+                                    text="Primary Image"
+                                    level="H5"
+                                    class="vayvaProductSubTitle"/>
+
+                                <Image
+                                    src="{detail>/primary_image}"
+                                    width="100%"
+                                    height="220px"
+                                    densityAware="false"
+                                    decorative="false"
+                                    class="vayvaProductPrimaryImage"/>
+
+                                <Title
+                                    text="Additional Images"
+                                    level="H5"
+                                    class="vayvaProductSubTitle"/>
+
+                                <HBox
+                                    wrap="Wrap"
+                                    alignItems="Start"
+                                    items="{detail>/images}">
+
+                                    <VBox
+                                        width="140px"
+                                        class="vayvaProductImageItem">
+
+                                        <Image
+                                            src="{path: 'detail>image_path', formatter: '.formatter.formatProductImage'}"
+                                            width="130px"
+                                            height="105px"
+                                            densityAware="false"
+                                            decorative="false"
+                                            class="vayvaProductThumbnail"/>
+
+                                        <ObjectStatus
+                                            text="Primary Image"
+                                            state="Success"
+                                            visible="{detail>is_primary}"
+                                            class="vayvaProductImageStatus"/>
+
+                                    </VBox>
+                                </HBox>
+
+                            </VBox>
+                        </content>
+                    </Panel>
+
+                    <!-- SEO -->
+                    <Panel
+                        headerText="SEO Information"
+                        expandable="true"
+                        expanded="false"
+                        class="vayvaProductPanel">
+
+                        <content>
+                            <VBox class="vayvaProductDescription">
+
+                                <Label text="Meta Title"/>
+                                <Text
+                                    text="{detail>/meta_title}"
+                                    wrapping="true"
+                                    class="vayvaProductDescriptionText"/>
+
+                                <Label text="Meta Description"/>
+                                <Text
+                                    text="{detail>/meta_description}"
+                                    wrapping="true"
+                                    class="vayvaProductDescriptionText"/>
+
+                            </VBox>
+                        </content>
+                    </Panel>
+
+                </VBox>
+            </ScrollContainer>
+        </content>
+
+        <endButton>
+            <Button
+                text="Close"
+                icon="sap-icon://decline"
+                type="Emphasized"
+                press=".onCloseDialog"/>
+        </endButton>
+
+    </Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,242 @@
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.Login"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+
+    <Page
+        showHeader="false"
+        enableScrolling="true"
+        class="vayvaStaffLoginPage">
+
+        <content>
+
+            <VBox class="vayvaStaffLoginRoot">
+
+                <!-- TEMP TEST BUTTONS -->
+                <HBox
+                    justifyContent="End"
+                    alignItems="Center"
+                    class="vayvaStaffTestButtons">
+
+                    <Button
+                        text="Admin"
+                        icon="sap-icon://search"
+                        type="Transparent"
+                        press="admin"/>
+
+                    <Button
+                        text="Manager"
+                        icon="sap-icon://search"
+                        type="Transparent"
+                        press="manager"/>
+
+                    <Button
+                        text="Delivery"
+                        icon="sap-icon://search"
+                        type="Transparent"
+                        press="delivery"/>
+
+                </HBox>
+
+                <!-- MAIN LOGIN LAYOUT -->
+                <HBox
+                    width="100%"
+                    class="vayvaStaffLoginLayout"
+                    alignItems="Stretch">
+
+                    <!-- BRAND PANEL -->
+                    <VBox
+                        width="43%"
+                        justifyContent="Center"
+                        alignItems="Start"
+                        class="vayvaStaffBrandPanel">
+
+                        <VBox class="vayvaStaffBrandContent">
+
+                            <HBox
+                                alignItems="Center"
+                                class="vayvaStaffBrandLogoRow">
+
+                                <core:Icon
+                                    src="sap-icon://business-suite"
+                                    size="1.7rem"
+                                    color="#FFFFFF"
+                                    class="vayvaStaffBrandIcon"/>
+
+                                <Title
+                                    text="Breezee Dairy Farm"
+                                    level="H1"
+                                    class="vayvaStaffBrandTitle"/>
+
+                            </HBox>
+
+                            <Title
+                                text="Your Work. Your Impact."
+                                level="H2"
+                                class="vayvaStaffBrandHeading"/>
+
+                            <Text
+                                text="A smarter way to manage daily operations, orders and delivery across our dairy business."
+                                class="vayvaStaffBrandDescription"/>
+
+                            <VBox class="vayvaStaffBrandFeatures">
+
+                                <HBox
+                                    alignItems="Center"
+                                    class="vayvaStaffBrandFeature">
+
+                                    <core:Icon
+                                        src="sap-icon://cart"
+                                        color="#FFFFFF"/>
+
+                                    <Text text="Order Management"/>
+                                </HBox>
+
+                                <HBox
+                                    alignItems="Center"
+                                    class="vayvaStaffBrandFeature">
+
+                                    <core:Icon
+                                        src="sap-icon://shipping-status"
+                                        color="#FFFFFF"/>
+
+                                    <Text text="Delivery Operations"/>
+                                </HBox>
+
+                                <HBox
+                                    alignItems="Center"
+                                    class="vayvaStaffBrandFeature">
+
+                                    <core:Icon
+                                        src="sap-icon://business-objects-experience"
+                                        color="#FFFFFF"/>
+
+                                    <Text text="Business Operations"/>
+                                </HBox>
+
+                            </VBox>
+
+                        </VBox>
+
+                        <Text
+                            text="Breezee Dairy Farm || Powered by Vayva Technologies"
+                            class="vayvaStaffBrandFooter"/>
+
+                    </VBox>
+
+
+                    <!-- LOGIN PANEL -->
+                    <VBox
+                        width="57%"
+                        justifyContent="Center"
+                        alignItems="Center"
+                        class="vayvaStaffAuthPanel">
+
+                        <VBox
+                            width="100%"
+                            class="vayvaStaffAuthContainer">
+
+                            <VBox
+                                id="loginSection"
+                                visible="true"
+                                class="vayvaStaffAuthCard">
+
+                                <!-- LOGIN ICON -->
+                                <VBox
+                                    alignItems="Center"
+                                    class="vayvaStaffLoginIconWrap">
+
+                                    <core:Icon
+                                        src="sap-icon://employee"
+                                        size="2rem"
+                                        class="vayvaStaffLoginIcon"/>
+
+                                </VBox>
+
+                                <Title
+                                    text="Welcome Back"
+                                    level="H2"
+                                    class="vayvaStaffAuthTitle"/>
+
+                                <Text
+                                    text="Sign in to your employee account"
+                                    class="vayvaStaffAuthSubtitle"/>
+
+                                <!-- EMPLOYEE CODE -->
+                                <Label
+                                    text="Employee Code"
+                                    required="true"
+                                    class="vayvaStaffAuthLabel"/>
+
+                                <Input
+                                    id="loginId"
+                                    width="100%"
+                                    placeholder="Enter your employee code"
+                                    class="vayvaStaffAuthInput"/>
+
+                                <!-- PASSWORD -->
+                                <Label
+                                    text="Password"
+                                    required="true"
+                                    class="vayvaStaffAuthLabel vayvaStaffPasswordLabel"/>
+
+                                <Input
+                                    id="password"
+                                    width="100%"
+                                    type="Password"
+                                    placeholder="Enter your password"
+                                    class="vayvaStaffAuthInput"/>
+
+                                <!-- FORGOT PASSWORD -->
+                                <HBox
+                                    justifyContent="End"
+                                    class="vayvaStaffForgotRow">
+
+                                    <Link
+                                        text="Forgot Password?"
+                                        press="onForgotPassword"
+                                        class="vayvaStaffForgotLink"/>
+
+                                </HBox>
+
+                                <!-- LOGIN -->
+                                <Button
+                                    id="loginButton"
+                                    text="Login"
+                                    type="Emphasized"
+                                    width="100%"
+                                    press="onLogin"
+                                    class="vayvaStaffLoginButton"/>
+
+                                <HBox
+                                    justifyContent="Center"
+                                    alignItems="Center"
+                                    class="vayvaStaffSecureInfo">
+
+                                    <core:Icon
+                                        src="sap-icon://locked"
+                                        class="vayvaStaffSecureIcon"/>
+
+                                    <Text
+                                        text="Secure employee access"
+                                        class="vayvaStaffSecureText"/>
+
+                                </HBox>
+
+                            </VBox>
+
+                        </VBox>
+
+                    </VBox>
+
+                </HBox>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

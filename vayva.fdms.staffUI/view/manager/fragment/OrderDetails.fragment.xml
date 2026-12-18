@@ -1,0 +1,629 @@
+
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form">
+
+    <Dialog
+        id="managerOrderDetailsDialog"
+        title="Order Details"
+        contentWidth="900px"
+        contentHeight="650px"
+        class="vayvaMODDialog"
+        resizable="true"
+        draggable="true"
+        stretchOnPhone="true">
+
+        <content>
+            <VBox class="vayvaMODContent" width="97%">
+
+                <!-- ORDER HEADER -->
+                <HBox
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                    wrap="Wrap"
+                    class="vayvaMODOrderHeader">
+
+                    <VBox>
+                        <Title
+                            text="{selectedOrder>/order_number}"
+                            level="H3"
+                            class="vayvaMODOrderNumber"/>
+
+                        <Text
+                            text="{
+                                path: 'selectedOrder>/order_date',
+                                formatter: '.formatter.formatDate'
+                            }"
+                            class="vayvaMODDate"/>
+                        <Text
+                            text="Expected Delivery Date - Delivery Date"
+                            class="vayvaAOD-heroMeta"/>
+                        <Title
+                            text="{ path: 'selectedOrder>/expected_delivery_date', formatter: '.formatter.formatDateText'} - { path: 'selectedOrder>/delivery_date', formatter: '.formatter.formatDateText'}"
+                            class="vayvaAOD-heroDescription"/>
+                    </VBox>
+
+                    <ObjectStatus
+                        text="{
+                            path: 'selectedOrder>/order_status',
+                            formatter: '.formatter.formatOrderStatus'
+                        }"
+                        state="Information"
+                        class="vayvaMODMainStatus"/>
+                </HBox>
+
+                <!-- MANAGER ACTIONS -->
+                <VBox class="vayvaMODActionsSection">
+
+                    <Toolbar class="vayvaMODSectionToolbar">
+                        <core:Icon src="sap-icon://action" class="vayvaMODSectionIcon"/>
+                        <Title text="Manager Actions" level="H4"/>
+                    </Toolbar>
+
+                    <HBox
+                        visible="{= ${selectedOrder>/order_status} === 'order_placed' }"
+                        justifyContent="End"
+                        class="vayvaMODActionButtons">
+
+                        <Button
+                            text="Cancel Order"
+                            icon="sap-icon://decline"
+                            type="Reject"
+                            press="onCancelOrder"
+                            class="vayvaMODCancelButton sapUiTinyMarginEnd"/>
+
+                        <Button
+                            text="Confirm Order"
+                            icon="sap-icon://accept"
+                            type="Emphasized"
+                            press="onConfirmOrder"
+                            class="vayvaMODPrimaryButton"/>
+
+                    </HBox>
+
+                    <HBox
+                        visible="{= ${selectedOrder>/order_status} === 'confirmed' }"
+                        justifyContent="End"
+                        class="vayvaMODActionButtons">
+
+                        <Button
+                            text="Start Processing"
+                            icon="sap-icon://process"
+                            type="Emphasized"
+                            press="onStartProcessing"
+                            class="vayvaMODPrimaryButton"/>
+
+                    </HBox>
+
+                    <HBox
+                        visible="{= ${selectedOrder>/order_status} === 'processing' }"
+                        justifyContent="End"
+                        class="vayvaMODActionButtons">
+
+                        <Button
+                            text="Ready for Dispatch"
+                            icon="sap-icon://shipping-status"
+                            type="Emphasized"
+                            press="onReadyForDispatch"
+                            class="vayvaMODPrimaryButton"/>
+
+                    </HBox>
+
+                    <!-- DELIVERY ASSIGNMENT -->
+                    <VBox
+                        visible="{= ${selectedOrder>/order_status} === 'ready_for_dispatch'
+                            || ${selectedOrder>/order_status} === 'assigned' }"
+                        class="vayvaMODAssignmentSection">
+
+                        <Toolbar class="vayvaMODSectionToolbar">
+                            <core:Icon src="sap-icon://employee" class="vayvaMODSectionIcon"/>
+                            <Title
+                                text="{= ${selectedOrder>/order_status} === 'assigned'
+                                    ? 'Delivery Reassignment'
+                                    : 'Assign Delivery Person' }"
+                                level="H4"/>
+                        </Toolbar>
+
+                        <!-- FIRST ASSIGNMENT -->
+                        <VBox
+                            visible="{= ${selectedOrder>/order_status} === 'ready_for_dispatch' }"
+                            class="vayvaMODAssignmentForm">
+
+                            <Label text="Select Delivery Person" required="true"/>
+
+                            <Select  id="idSelectManagerAssignselect"
+                                width="100%"
+                                selectedKey="{selectedOrder>/selectedAgentId}"
+                                items="{selectedOrder>/deliveryAgents}" >
+
+                                <core:Item
+                                    key="{selectedOrder>id}"
+                                    text="{selectedOrder>full_name} - {selectedOrder>mobile}"/>
+
+                            </Select>
+
+                            <HBox justifyContent="End" class="vayvaMODActionButtons">
+                                <Button
+                                    text="Assign Delivery Person"
+                                    icon="sap-icon://employee"
+                                    type="Emphasized"
+                                    press="onAssignDeliveryPerson"
+                                    class="vayvaMODPrimaryButton"/>
+                            </HBox>
+
+                        </VBox>
+
+                        <!-- REASSIGNMENT -->
+                        <HBox
+                            visible="{= ${selectedOrder>/order_status} === 'assigned' }"
+                            width="100%"
+                            alignItems="Start"
+                            wrap="Wrap"
+                            class="vayvaMODReassignmentLayout">
+
+                            <!-- CURRENT ASSIGNMENT -->
+                            <VBox
+                                width="48%"
+                                class="vayvaMODAssignmentColumn sapUiTinyMarginEnd">
+
+                                <Panel
+                                    headerText="Current Delivery Assignment"
+                                    expandable="false"
+                                    class="vayvaMODPanel">
+
+                                    <VBox class="vayvaMODPanelContent">
+
+                                        <HBox
+                                            alignItems="Center"
+                                            justifyContent="SpaceBetween"
+                                            wrap="Wrap">
+
+                                            <Title
+                                                text="Current Delivery Person"
+                                                level="H5"/>
+
+                                            <ObjectStatus
+                                                text="{selectedOrder>/currentAssignment/assignment_status}"
+                                                state="Warning"/>
+
+                                        </HBox>
+
+                                        <ObjectAttribute
+                                            title="Assignment ID"
+                                            text="{selectedOrder>/currentAssignment/id}"/>
+
+                                        <ObjectAttribute
+                                            title="Assignment Number"
+                                            text="{selectedOrder>/currentAssignment/assignment_number}"/>
+
+                                        <ObjectAttribute
+                                            title="Delivery Person"
+                                            text="{selectedOrder>/assignedDeliveryAgent/delivery_person_name}"/>
+
+                                        <ObjectAttribute
+                                            title="Mobile"
+                                            text="{selectedOrder>/assignedDeliveryAgent/delivery_person_mobile}"/>
+
+                                        <ObjectStatus
+                                            title="Assignment Status"
+                                            text="{selectedOrder>/assignedDeliveryAgent/assignment_status}"/>
+
+                                        <ObjectAttribute
+                                            title="Assigned Date"
+                                            text="{selectedOrder>/currentAssignment/assigned_at}"/>
+
+                                        <ObjectAttribute
+                                            title="Remarks"
+                                            text="{selectedOrder>/currentAssignment/remarks}"/>
+
+                                        <MessageStrip
+                                            text="The current assignment will be cancelled when you reassign this order."
+                                            type="Warning"
+                                            showIcon="true"/>
+
+                                    </VBox>
+                                </Panel>
+                            </VBox>
+
+                            <!-- NEW ASSIGNMENT -->
+                            <VBox
+                                width="48%"
+                                class="vayvaMODAssignmentColumn">
+
+                                <Panel
+                                    headerText="New Delivery Assignment"
+                                    expandable="false"
+                                    class="vayvaMODPanel">
+
+                                    <VBox class="vayvaMODPanelContent">
+
+                                        <Label
+                                            text="Select New Delivery Person"
+                                            required="true"/>
+
+                                        <Select id="idSelectManagerRe_Assignselect"
+                                            width="100%"
+                                            selectedKey="{selectedOrder>/selectedAgentId}"
+                                            items="{selectedOrder>/deliveryAgents}"
+                                            >
+
+                                            <core:Item
+                                                key="{selectedOrder>id}"
+                                                text="{selectedOrder>full_name} - {selectedOrder>mobile}"/>
+
+                                        </Select>
+
+                                        <Label
+                                            text="Reassignment Reason"
+                                            required="true"/>
+
+                                        <TextArea
+                                            width="100%"
+                                            rows="3"
+                                            placeholder="Why are you reassigning this order?"
+                                            value="{selectedOrder>/reassignmentReason}"/>
+
+                                        <Label text="Additional Remarks"/>
+
+                                        <TextArea
+                                            width="100%"
+                                            rows="2"
+                                            placeholder="Enter additional remarks..."
+                                            value="{selectedOrder>/reassignmentRemarks}"/>
+
+                                        <ObjectStatus
+                                            text="New Assignment Status: Pending"
+                                            state="Information"/>
+
+                                        <HBox justifyContent="End">
+                                            <Button
+                                                text="Reassign Delivery Person"
+                                                icon="sap-icon://employee"
+                                                type="Emphasized"
+                                                press="onAssignDeliveryPerson"
+                                                class="vayvaMODPrimaryButton"/>
+                                        </HBox>
+
+                                    </VBox>
+                                </Panel>
+                            </VBox>
+
+                        </HBox>
+
+                    </VBox>
+
+                    <!-- VIEW ONLY -->
+                    <MessageStrip
+                        visible="{= ${selectedOrder>/order_status} !== 'order_placed'
+                            &amp;&amp; ${selectedOrder>/order_status} !== 'confirmed'
+                            &amp;&amp; ${selectedOrder>/order_status} !== 'processing'
+                            &amp;&amp; ${selectedOrder>/order_status} !== 'ready_for_dispatch'
+                            &amp;&amp; ${selectedOrder>/order_status} !== 'assigned' }"
+                        text="This order is currently in view-only mode. No manager action is available."
+                        type="Information"
+                        showIcon="true"
+                        class="vayvaMODViewOnly"/>
+
+                </VBox>
+
+                <!-- DETAILS TABS -->
+                <IconTabBar
+                    expandable="false"
+                    selectedKey="details"
+                    class="vayvaMODTabBar">
+
+                    <items>
+
+                        <!-- ORDER DETAILS -->
+                        <IconTabFilter
+                            key="details"
+                            text="Order Details"
+                            icon="sap-icon://sales-order">
+
+                            <VBox class="vayvaMODTabContent">
+                                 <Toolbar class="vayvaMODSectionToolbar">
+                                    <Title text="Ordered Products" level="H6"/>
+                                </Toolbar>
+
+                                <Table
+                                    items="{selectedOrder>/items}"
+                                    class="vayvaMODDataTable">
+
+                                    <columns>
+                                        <Column><Text text="Product"/></Column>
+                                        <Column hAlign="End"><Text text="Unit Price"/></Column>
+                                        <Column hAlign="End"><Text text="Quantity"/></Column>
+                                        <Column hAlign="End"><Text text="Total"/></Column>
+                                    </columns>
+
+                                    <items>
+                                        <ColumnListItem>
+                                            <cells>
+                                                <Text text="{selectedOrder>product_name}"/>
+                                                <ObjectNumber number="{selectedOrder>unit_price}" unit="₹"/>
+                                                <Text text="{selectedOrder>quantity}"/>
+                                                <ObjectNumber number="{selectedOrder>line_total}" unit="₹"/>
+                                            </cells>
+                                        </ColumnListItem>
+                                    </items>
+
+                                </Table>
+
+
+                                <!-- <Title text="" level="H4" class="vayvaMODSubTitle"/> -->
+
+                                <Toolbar class="vayvaMODSectionToolbar">
+                                    <Title text="Customer Information" level="H4"/>
+                                </Toolbar>
+
+                                <form:SimpleForm
+                                    editable="false"
+                                    layout="ResponsiveGridLayout"
+                                    class="vayvaMODSimpleForm">
+
+                                    <Label text="Customer Name"/>
+                                    <Text text="{selectedOrder>/first_name} {selectedOrder>/last_name}"/>
+
+                                    <Label text="Contact Name"/>
+                                    <Text text="{selectedOrder>/contact_name}"/>
+
+                                    <Label text="Mobile"/>
+                                    <Text text="{selectedOrder>/contact_mobile}"/>
+
+                                    <Label text="Alternative Mobile"/>
+                                    <Text text="{selectedOrder>/alternative_mobile}"/>
+
+                                    <Label text="Address Type"/>
+                                    <Text text="{selectedOrder>/address_type}"/>
+
+                                    <Label text="Address Line 1"/>
+                                    <Text text="{selectedOrder>/address_line1}"/>
+
+                                    <Label text="Address Line 2"/>
+                                    <Text text="{selectedOrder>/address_line2}"/>
+
+                                    <Label text="Landmark"/>
+                                    <Text text="{selectedOrder>/landmark}"/>
+
+                                    <Label text="City"/>
+                                    <Text text="{selectedOrder>/city}"/>
+
+                                    <Label text="State"/>
+                                    <Text text="{selectedOrder>/state}"/>
+
+                                    <Label text="Pincode"/>
+                                    <Text text="{selectedOrder>/pincode}"/>
+
+                                    <Label text="Delivery Instructions"/>
+                                    <Text text="{selectedOrder>/delivery_instructions}"/>
+
+                                    <Label text="Map"/>
+                                    <Link
+                                        text="Open Google Maps"
+                                        href="{selectedOrder>/map_location_url}"
+                                        target="_blank"/>
+
+                                </form:SimpleForm>
+
+                               
+
+                                <Toolbar class="vayvaMODSectionToolbar">
+                                    <Title text="Price Summary" level="H4"/>
+                                </Toolbar>
+
+                                <form:SimpleForm
+                                    editable="false"
+                                    layout="ResponsiveGridLayout"
+                                    class="vayvaMODSimpleForm">
+
+                                    <Label text="Subtotal"/>
+                                    <ObjectNumber number="{selectedOrder>/subtotal}" unit="₹"/>
+
+                                    <Label text="Discount"/>
+                                    <ObjectNumber number="{selectedOrder>/discount_amount}" unit="₹"/>
+
+                                    <Label text="Coupon"/>
+                                    <Text text="{selectedOrder>/coupon_code}"/>
+
+                                    <Label text="Coupon Discount"/>
+                                    <ObjectNumber number="{selectedOrder>/coupon_discount}" unit="₹"/>
+
+                                    <Label text="Tax"/>
+                                    <ObjectNumber number="{selectedOrder>/tax_amount}" unit="₹"/>
+
+                                    <Label text="Delivery Charge"/>
+                                    <ObjectNumber number="{selectedOrder>/delivery_charge}" unit="₹"/>
+
+                                    <Label text="COD Charge"/>
+                                    <ObjectNumber number="{selectedOrder>/cod_charge}" unit="₹"/>
+
+                                    <Label text="Grand Total"/>
+                                    <ObjectNumber
+                                        number="{selectedOrder>/grand_total}"
+                                        unit="₹"
+                                        emphasized="true"/>
+
+                                </form:SimpleForm>
+
+                            </VBox>
+                        </IconTabFilter>
+
+                        <!-- PAYMENT -->
+                        <IconTabFilter
+                            key="payment"
+                            text="Payment"
+                            icon="sap-icon://money-bills">
+
+                            <VBox class="vayvaMODTabContent">
+
+                                <Title text="Payment Information" level="H4" class="vayvaMODSubTitle"/>
+
+                                <form:SimpleForm
+                                    editable="false"
+                                    layout="ResponsiveGridLayout"
+                                    class="vayvaMODSimpleForm">
+
+                                    <Label text="Payment Method"/>
+                                    <Text text="{
+        path: 'selectedOrder>/payment_method',
+        formatter: '.formatter.formatPaymentMethodFullText'
+    }"/>
+
+                                    <Label text="Payment Status"/>
+                                    <ObjectStatus text="{
+        path: 'selectedOrder>/payment_status',
+        formatter: '.formatter.formatPaymentStatus'
+    }"/>
+
+                                    <Label text="Paid Amount"/>
+                                    <ObjectNumber number="{selectedOrder>/paid_amount}" unit="₹"/>
+
+                                    <Label text="Due Amount"/>
+                                    <ObjectNumber number="{selectedOrder>/payment_due_amount}" unit="₹"/>
+
+                                    <Label text="Received Amount"/>
+                                    <ObjectNumber number="{selectedOrder>/payment_received_amount}" unit="₹"/>
+
+                                    <Label text="Payment Reference"/>
+                                    <Text text="{selectedOrder>/payment_reference}"/>
+
+                                    <Label text="Payment Completed"/>
+                                    <Text text="{selectedOrder>/payment_completed_at}"/>
+
+                                    <Label text="Collection Status"/>
+                                    <Text text="{
+        path: 'selectedOrder>/payment_collection_status',
+        formatter: '.formatter.formatPaymentCollectionStatus'
+    }"/>
+
+                                </form:SimpleForm>
+
+                                <Toolbar class="vayvaMODSectionToolbar">
+                                    <Title text="Payment Transactions" level="H4"/>
+                                </Toolbar>
+
+                                <Table
+                                    items="{selectedOrder>/payments}"
+                                    class="vayvaMODDataTable">
+
+                                    <columns>
+                                        <Column><Text text="Transaction ID"/></Column>
+                                        <Column><Text text="Method"/></Column>
+                                        <Column hAlign="End"><Text text="Amount"/></Column>
+                                        <Column><Text text="Status"/></Column>
+                                        <Column><Text text="Date"/></Column>
+                                    </columns>
+
+                                    <items>
+                                        <ColumnListItem>
+                                            <cells>
+                                                <Text text="{selectedOrder>gateway_payment_id}"/>
+                                                <Text text="{
+        path: 'selectedOrder>payment_method',
+        formatter: '.formatter.formatPaymentMethod'
+    }"/>
+                                                <ObjectNumber number="{selectedOrder>amount}" unit="₹"/>
+                                                <ObjectStatus text="{selectedOrder>transaction_status}"/>
+                                                <Text text="{selectedOrder>completed_at}"/>
+                                            </cells>
+                                        </ColumnListItem>
+                                    </items>
+
+                                </Table>
+
+                            </VBox>
+                        </IconTabFilter>
+
+                        <!-- STATUS HISTORY -->
+                        <IconTabFilter
+                            key="history"
+                            text="Status History"
+                            icon="sap-icon://history">
+
+                            <Table
+                                items="{selectedOrder>/status_history}"
+                                class="vayvaMODDataTable">
+
+                                <columns>
+                                    <Column><Text text="Old Status"/></Column>
+                                    <Column><Text text="New Status"/></Column>
+                                    <Column><Text text="Changed By"/></Column>
+                                    <Column><Text text="Reason"/></Column>
+                                    <Column><Text text="Date"/></Column>
+                                </columns>
+
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text text="{
+                            path: 'selectedOrder>old_status',
+                            formatter: '.formatter.formatOrderStatus'
+                        }"/>
+                                            <ObjectStatus text="{
+                            path: 'selectedOrder>new_status',
+                            formatter: '.formatter.formatOrderStatus'
+                        }"/>
+                                            <Text text="{selectedOrder>changed_by_role}"/>
+                                            <Text text="{selectedOrder>reason}"/>
+                                            <Text text="{
+                            path: 'selectedOrder>created_at',
+                            formatter: '.formatter.formatDate'
+                        }"/>
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+
+                            </Table>
+                        </IconTabFilter>
+
+                        <!-- DELIVERY ASSIGNMENT HISTORY -->
+                        <IconTabFilter
+                            key="deliveryPerson"
+                            text="Delivery History"
+                            icon="sap-icon://employee">
+
+                            <Table
+                                items="{selectedOrder>/delivery_assignments}"
+                                class="vayvaMODDataTable">
+
+                                <columns>
+                                    <Column><Text text="Assignment No."/></Column>
+                                    <Column><Text text="Delivery Person"/></Column>
+                                    <Column><Text text="Status"/></Column>
+                                    <Column><Text text="Assigned Date"/></Column>
+                                    <Column><Text text="Reassignment Reason"/></Column>
+                                </columns>
+
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text text="{selectedOrder>assignment_number}"/>
+                                            <Text text="{selectedOrder>delivery_person_name}"/>
+                                            <ObjectStatus text="{selectedOrder>assignment_status}"/>
+                                            <Text text="{selectedOrder>assigned_at}"/>
+                                            <Text text="{selectedOrder>reassignment_reason}"/>
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+
+                            </Table>
+                        </IconTabFilter>
+
+                    </items>
+                </IconTabBar>
+
+            </VBox>
+        </content>
+
+        <endButton>
+            <Button
+                text="Close"
+                icon="sap-icon://decline"
+                press="onCloseOrderDetails"
+                class="vayvaMODCloseButton"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

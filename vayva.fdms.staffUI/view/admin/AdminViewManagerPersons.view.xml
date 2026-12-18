@@ -1,0 +1,223 @@
+
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.admin.AdminViewManagerPersons"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page showHeader="false"
+        showNavButton="true"
+        navButtonPress=".onNavBack"
+        enableScrolling="true"
+        class="vayva-manager-command">
+
+        <content>
+            <VBox class="vayva-manager-page sapUiResponsiveContentPadding">
+
+                <!-- PREMIUM HERO -->
+                <VBox class="vayva-manager-hero">
+
+                    <HBox
+                        justifyContent="SpaceBetween"
+                        alignItems="Center"
+                        wrap="Wrap">
+
+                        <VBox class="vayva-manager-hero-content">
+                            
+                            <Title
+                                text="Manager Details"
+                                level="H1"
+                                class="vayva-manager-hero-title"/>
+
+                            <Text
+                                text="Monitor manager performance, order operations and COD handovers from one place."
+                                wrapping="true"
+                                class="vayva-manager-hero-description"/>
+                        </VBox>
+
+                        <Button
+                            text="Refresh Data"
+                            icon="sap-icon://refresh"
+                            type="Emphasized"
+                            press=".onRefresh"
+                            class="vayva-manager-refresh"/>
+                    </HBox>
+
+                   
+                </VBox>
+
+                
+             
+
+                <!-- MANAGER TABLE -->
+                <VBox class="vayva-manager-table-panel">
+
+                    <HBox
+                    alignItems="Center"
+                    justifyContent="SpaceBetween"
+                    wrap="Wrap"
+                    class="vayva-manager-section-header">
+
+                    <VBox>
+                        <Title
+                            text="Manager Directory"
+                            level="H2"
+                            class="vayva-manager-section-title"/>
+
+                        <Text
+                            text="Review manager activity and open individual performance details."
+                            class="vayva-manager-section-subtitle"/>
+                    </VBox>
+
+                    <SearchField
+                        placeholder="Search by manager name, ID or mobile number..."
+                        liveChange=".onSearch"
+                        width="90%"
+                        class="vayva-manager-search-field sapUiMediumMarginBegin"/>
+                </HBox>
+
+                    <ScrollContainer
+                        horizontal="true"
+                        vertical="false"
+                        width="100%"
+                        focusable="true">
+
+                        <Table
+                            id="managerPersonsTable"
+                            items="{managerPersons>/items}"
+                            growing="true"
+                            growingThreshold="20"
+                            width="100%"
+                            class="vayva-manager-table">
+
+                            <columns>
+
+                                <Column width="10rem">
+                                    <Text text="Manager"/>
+                                </Column>
+
+                                <Column width="7rem">
+                                    <Text text="Mobile"/>
+                                </Column>
+
+                                <Column width="5rem" hAlign="Center">
+                                    <Text text="Assigned"/>
+                                </Column>
+
+                                <Column width="7rem" hAlign="Center">
+                                    <Text text="Confirmed"/>
+                                </Column>
+
+                                <Column width="5rem" hAlign="Center">
+                                    <Text text="Out for Delivery"/>
+                                </Column>
+
+                                <Column width="5rem" hAlign="Center">
+                                    <Text text="Delivered"/>
+                                </Column>
+
+                                <Column width="7rem" hAlign="End">
+                                    <Text text="Pending Handover"/>
+                                </Column>
+
+                                <Column width="8rem">
+                                    <Text text="Status"/>
+                                </Column>
+
+                                <Column width="6rem" hAlign="Center">
+                                    <Text text="Action"/>
+                                </Column>
+
+                            </columns>
+
+                            <items>
+                                <ColumnListItem
+                                    type="Active"
+                                    press=".onViewManager"
+                                    vAlign="Middle"
+                                    class="vayva-manager-row">
+
+                                    <cells>
+
+                                        <VBox class="vayva-manager-identity">
+                                            <Text
+                                                text="{managerPersons>fullName}"
+                                                class="vayva-manager-person-name"/>
+
+                                            <Text
+                                                text="ID: {managerPersons>id}"
+                                                class="vayva-manager-person-id"/>
+                                        </VBox>
+
+                                        <Text
+                                            text="{managerPersons>mobile}"
+                                            class="vayva-manager-mobile"/>
+
+                                        <ObjectNumber
+                                            number="{managerPersons>assignedOrders}"
+                                            class="vayva-manager-number"/>
+
+                                        <ObjectNumber
+                                            number="{managerPersons>confirmedOrders}"
+                                            class="vayva-manager-number"/>
+
+                                        <ObjectNumber
+                                            number="{managerPersons>outForDelivery}"
+                                            state="Information"
+                                            class="vayva-manager-number"/>
+
+                                        <ObjectNumber
+                                            number="{managerPersons>deliveredOrders}"
+                                            state="Success"
+                                            class="vayva-manager-number"/>
+
+                                        <ObjectNumber
+                                            number="{managerPersons>pendingCODHandover}"
+                                            unit="₹"
+                                            state="Warning"
+                                            class="vayva-manager-number"/>
+
+                                        <ObjectStatus
+                                            text="{managerPersons>status}"
+                                            state="{managerPersons>statusState}"
+                                            class="vayva-manager-status"/>
+
+                                        <Button
+                                            icon="sap-icon://detail-view"
+                                            type="Transparent"
+                                            tooltip="View Manager Details"
+                                            press=".onViewManager"
+                                            class="vayva-manager-view-button"/>
+
+                                    </cells>
+
+                                </ColumnListItem>
+                            </items>
+
+                        </Table>
+                    </ScrollContainer>
+                </VBox>
+
+                <!-- FOOTER BRAND SIGNATURE -->
+                <VBox class="vayva-manager-brand-footer" visible="false">
+
+                    <Text
+                        text="DEVELOPED &amp; MAINTAINED BY"
+                        class="vayva-manager-footer-caption"/>
+
+                    <Title
+                        text="VAYVA"
+                        level="H2"
+                        class="vayva-manager-footer-brand"/>
+
+                    <Text
+                        text="CRAFTING DIGITAL EXPERIENCES"
+                        class="vayva-manager-footer-tagline"/>
+
+                </VBox>
+
+            </VBox>
+        </content>
+
+    </Page>
+</mvc:View>

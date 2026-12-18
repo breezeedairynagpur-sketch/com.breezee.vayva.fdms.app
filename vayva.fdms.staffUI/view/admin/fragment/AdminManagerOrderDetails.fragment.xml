@@ -1,0 +1,293 @@
+
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form">
+
+    <Dialog
+        id="adminManagerOrderDetailsDialog"
+        title="Manager Order Details"
+        contentWidth="900px"
+        contentHeight="auto"
+        resizable="true"
+        draggable="true"
+        stretchOnPhone="true"
+        class="vayva-manager-order-dialog">
+
+        <content>
+            <VBox
+                class="vayva-manager-order-dialog__content"
+                width="100%"
+                gap="1rem">
+
+                <!-- ORDER HERO -->
+                <VBox class="vayva-manager-order-dialog__hero">
+
+                    <HBox
+                        alignItems="Center"
+                        justifyContent="SpaceBetween"
+                        wrap="Wrap">
+
+                        <VBox>
+                            <Text
+                                text="ORDER INTELLIGENCE"
+                                class="vayva-manager-order-dialog__eyebrow"/>
+
+                            <Title
+                                text="{orderDetail>/orderNumber}"
+                                level="H2"
+                                class="vayva-manager-order-dialog__order-number"/>
+
+                            <Text
+                                text="{orderDetail>/orderId}"
+                                class="vayva-manager-order-dialog__order-id"/>
+                        </VBox>
+
+                        <VBox
+                            alignItems="End"
+                            class="vayva-manager-order-dialog__hero-status">
+
+                            <ObjectStatus
+                                text="{orderDetail>/orderStatus}"
+                                state="{orderDetail>/orderState}"
+                                class="vayva-manager-order-dialog__status"/>
+
+                            <ObjectNumber
+                                number="{orderDetail>/orderAmount}"
+                                unit="₹"
+                                class="vayva-manager-order-dialog__amount"/>
+                        </VBox>
+
+                    </HBox>
+                </VBox>
+
+                <!-- ORDER INFORMATION -->
+                <Panel
+                    headerText="Order Information"
+                    expandable="false"
+                    class="vayva-manager-order-dialog__panel">
+
+                    <f:SimpleForm
+                        editable="false"
+                        layout="ResponsiveGridLayout"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="2"
+                        class="vayva-manager-order-dialog__form">
+
+                        <Label text="Order Number"/>
+                        <Text text="{orderDetail>/orderNumber}"/>
+
+                        <Label text="Order ID"/>
+                        <Text text="{orderDetail>/orderId}"/>
+
+                        <Label text="Order Status"/>
+                        <ObjectStatus
+                            text="{orderDetail>/orderStatus}"
+                            state="{orderDetail>/orderState}"/>
+
+                        <Label text="Order Amount"/>
+                        <ObjectNumber
+                            number="{orderDetail>/orderAmount}"
+                            unit="₹"/>
+
+                        <Label text="Payment Method"/>
+                        <Text text="{orderDetail>/paymentMethod}"/>
+
+                        <Label text="Payment Status"/>
+                        <ObjectStatus
+                            text="{orderDetail>/paymentStatus}"
+                            state="{orderDetail>/paymentState}"/>
+
+                    </f:SimpleForm>
+                </Panel>
+
+                <!-- CUSTOMER INFORMATION -->
+                <Panel
+                    headerText="Customer Information"
+                    expandable="false"
+                    class="vayva-manager-order-dialog__panel">
+
+                    <f:SimpleForm
+                        editable="false"
+                        layout="ResponsiveGridLayout"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="2"
+                        class="vayva-manager-order-dialog__form">
+
+                        <Label text="Customer Name"/>
+                        <Text text="{orderDetail>/customerName}"/>
+
+                        <Label text="Mobile"/>
+                        <Text text="{orderDetail>/customerMobile}"/>
+
+                        <Label text="Delivery Address"/>
+                        <Text
+                            text="{orderDetail>/address}"
+                            wrapping="true"/>
+
+                    </f:SimpleForm>
+                </Panel>
+
+                <!-- DELIVERY ASSIGNMENT -->
+                <Panel
+                    headerText="Delivery Assignment"
+                    expandable="false"
+                    class="vayva-manager-order-dialog__panel">
+
+                    <f:SimpleForm
+                        editable="false"
+                        layout="ResponsiveGridLayout"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="2"
+                        class="vayva-manager-order-dialog__form">
+
+                        <Label text="Delivery Person"/>
+                        <Text text="{orderDetail>/deliveryPersonName}"/>
+
+                        <Label text="Delivery Person Mobile"/>
+                        <Text text="{orderDetail>/deliveryPersonMobile}"/>
+
+                        <Label text="Assignment Status"/>
+                        <ObjectStatus
+                            text="{orderDetail>/assignmentStatus}"
+                            state="{orderDetail>/assignmentState}"/>
+
+                        <Label text="Assigned By"/>
+                        <Text text="{orderDetail>/assignedBy}"/>
+
+                        <Label text="Assigned At"/>
+                        <Text text="{orderDetail>/assignedAt}"/>
+
+                        <Label text="Assignment Number"/>
+                        <Text text="{orderDetail>/assignmentNumber}"/>
+
+                    </f:SimpleForm>
+                </Panel>
+
+                <!-- COD -->
+                <Panel
+                    headerText="Cash on Delivery"
+                    expandable="false"
+                    class="vayva-manager-order-dialog__panel vayva-manager-order-dialog__panel--gold">
+
+                    <f:SimpleForm
+                        editable="false"
+                        layout="ResponsiveGridLayout"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="2"
+                        class="vayva-manager-order-dialog__form">
+
+                        <Label text="Expected COD"/>
+                        <ObjectNumber
+                            number="{orderDetail>/expectedCOD}"
+                            unit="₹"/>
+
+                        <Label text="Collected"/>
+                        <ObjectNumber
+                            number="{orderDetail>/collectedCOD}"
+                            unit="₹"/>
+
+                        <Label text="Pending"/>
+                        <ObjectNumber
+                            number="{orderDetail>/pendingCOD}"
+                            unit="₹"/>
+
+                        <Label text="Collection Status"/>
+                        <ObjectStatus
+                            text="{orderDetail>/codStatus}"
+                            state="{orderDetail>/codState}"/>
+
+                        <Label text="Collection Method"/>
+                        <Text text="{orderDetail>/collectionMethod}"/>
+
+                        <Label text="Collection Remarks"/>
+                        <Text
+                            text="{orderDetail>/codRemarks}"
+                            wrapping="true"/>
+
+                    </f:SimpleForm>
+                </Panel>
+
+                <!-- SETTLEMENT -->
+                <Panel
+                    headerText="Settlement Information"
+                    expandable="false"
+                    class="vayva-manager-order-dialog__panel">
+
+                    <f:SimpleForm
+                        editable="false"
+                        layout="ResponsiveGridLayout"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="2"
+                        class="vayva-manager-order-dialog__form">
+
+                        <Label text="Settlement Number"/>
+                        <Text text="{orderDetail>/settlementNumber}"/>
+
+                        <Label text="Settlement Status"/>
+                        <ObjectStatus
+                            text="{orderDetail>/settlementStatus}"
+                            state="{orderDetail>/settlementState}"/>
+
+                        <Label text="Submitted Amount"/>
+                        <ObjectNumber
+                            number="{orderDetail>/submittedAmount}"
+                            unit="₹"/>
+
+                        <Label text="Received Amount"/>
+                        <ObjectNumber
+                            number="{orderDetail>/receivedAmount}"
+                            unit="₹"/>
+
+                        <Label text="Difference"/>
+                        <ObjectNumber
+                            number="{orderDetail>/settlementDifference}"
+                            unit="₹"/>
+
+                        <Label text="Receipt Number"/>
+                        <Text text="{orderDetail>/receiptNumber}"/>
+
+                    </f:SimpleForm>
+                </Panel>
+
+                <!-- BRAND SIGNATURE -->
+                <HBox
+                    justifyContent="Center"
+                    alignItems="Center"
+                    class="vayva-manager-order-dialog__signature">
+
+                    <VBox alignItems="Center">
+                        <Text
+                            text="DEVELOPED &amp; MAINTAINED BY"
+                            class="vayva-manager-order-dialog__signature-label"/>
+
+                        <Title
+                            text="VAYVA"
+                            level="H2"
+                            class="vayva-manager-order-dialog__signature-brand"/>
+
+                        <Text
+                            text="CRAFTING DIGITAL EXPERIENCES"
+                            class="vayva-manager-order-dialog__signature-tagline"/>
+                    </VBox>
+
+                </HBox>
+
+            </VBox>
+        </content>
+
+        <beginButton>
+            <Button
+                text="Close"
+                icon="sap-icon://decline"
+                press=".onCloseOrderDialog"
+                class="vayva-manager-order-dialog__close-btn"/>
+        </beginButton>
+
+    </Dialog>
+</core:FragmentDefinition>

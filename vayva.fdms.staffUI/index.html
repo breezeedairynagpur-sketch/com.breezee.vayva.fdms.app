@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Breezee Dairy Farm || VAYVA FDMS</title>
+	<script id="sap-ui-bootstrap"
+	        src="https://ui5.sap.com/resources/sap-ui-core.js"
+
+		data-sap-ui-theme="sap_horizon"
+		data-sap-ui-resourceroots='{
+			"vayvaFDMSStaffUI": "./"
+		}'
+		data-sap-ui-oninit="module:sap/ui/core/ComponentSupport"
+		data-sap-ui-compatVersion="edge"
+		data-sap-ui-async="true">
+	</script>
+</head>
+
+
+<!-- CSS - Common -->
+    <link    rel="stylesheet"     href="vayva-styles/home.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/StaffLogin.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/StaffAppShell.css"/>
+
+    
+    
+<!-- Admin - Common -->
+    <link    rel="stylesheet"     href="vayva-styles/admin/home.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/admin/AdminViewOrders.css"/>
+    <link rel="stylesheet" href="vayva-styles/admin/AdminOrderDetails.css">
+
+
+    <link    rel="stylesheet"     href="vayva-styles/admin/AdminCODSettlement.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/admin/AdminCODSettlementHistory.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/admin/Employees.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/admin/AdminDeliveryPersonDetails.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/admin/AdminManagerPersonDetails.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/admin/AdminViewDeliveryPersons.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/admin/AdminViewManagerPersons.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/admin/ManageProducts.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/admin/ManageCustomers.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/admin/SiteSettings.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/admin/Coupons.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/admin/fragment/AdminManagerOrderDetails.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/admin/fragment/adminCustomerViewFragment.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/admin/fragment/adminCustomerStatusChange.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/admin/fragment/adminCustmerAddress.css"/>
+    
+    <link    rel="stylesheet"     href="vayva-styles/admin/fragment/AdminEmployeeDetailFragment.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/admin/fragment/AdminEmployeeForm.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/admin/fragment/AdminCouponForm.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/admin/fragment/CouponUsageHistory.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/admin/fragment/CouponUsageHistory.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/admin/fragment/productView.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/admin/fragment/ProductForm.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/admin/fragment/ProductDelete.css"/>
+
+  
+
+    <link    rel="stylesheet"     href="vayva-styles/manager_admin/BatchNumberReports.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/manager_admin/BatchNumberReportForm.css"/>
+
+
+
+<!-- Manager -->
+    
+    <link    rel="stylesheet"     href="vayva-styles/manager/managerDashboard.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/manager/managerOrders.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/manager/managerOrderDetailsFragment.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/manager/managerProducts.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/manager/ProductDetailsFragment.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/manager/ManagerDeliveryPersons.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/manager/DeliveryPersonDetailsFragment.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/manager/ManagerCashSettlement.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/manager/managerCashHistory.css"/>
+
+
+<!-- Manager -->
+    
+    <link    rel="stylesheet"     href="vayva-styles/delivery/deliveryHome.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/delivery/myAssignedOrders.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/delivery/deliveryHistory.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/delivery/deliveryCashManagement.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/delivery/DeliveryOrderDetailfragment.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/delivery/deliveryAction.css"/>
+    <link    rel="stylesheet"     href="vayva-styles/delivery/DeliveryCODSettlementFragment.css"/>
+    
+    <link    rel="stylesheet"     href="vayva-styles/delivery/AssignedOrderDetailsfragment.css"/>
+    
+    <link    rel="stylesheet"     href="vayva-styles/delivery/deliveryCashManagement.css"/>
+    
+    
+    
+
+    
+    <link    rel="stylesheet"     href="vayva-styles/home.css"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- //map -->
+    <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+<style>
+    .deliveryMap {
+    width: 100%;
+    height: 450px;
+    min-height: 350px;
+    border-radius: 10px;
+    z-index: 1;
+}
+
+.deliveryMapDialog .sapMDialogScrollCont {
+    padding: 0 !important;
+}
+
+.deliveryMapInfo {
+    padding: 12px;
+    background: #ffffff;
+}
+
+.deliveryMapCoordinates {
+    font-size: 12px;
+    color: #666666;
+}
+</style>
+<script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+<!-- map end -->
+
+
+
+<body class="sapUiBody">
+	<div data-sap-ui-component data-name="vayvaFDMSStaffUI" data-id="container" data-settings='{"id" : "toolpageapp"}'></div>
+</body>
+</html>
+

@@ -1,0 +1,195 @@
+
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        id="deliveryPincodeDialog"
+        title=""
+        contentWidth="480px"
+        resizable="false"  
+        verticalScrolling="false"
+        class="deliveryPincodeDialog vayvaPincodeDialog">
+
+        <customHeader>
+            <Bar class="vayvaPincodeHeaderBar">
+                <contentLeft>
+                    <HBox
+                        alignItems="Center"
+                        class="vayvaPincodeHeaderIconWrap">
+                        <core:Icon
+                            src="sap-icon://map"
+                            class="vayvaPincodeHeaderIcon"/>
+                    </HBox>
+                </contentLeft>
+
+                <contentMiddle>
+                    <Title
+                        text="Delivery Availability"
+                        class="vayvaPincodeHeaderTitle"/>
+                </contentMiddle>
+
+                <contentRight>
+                    <Button
+                        icon="sap-icon://decline"
+                        type="Transparent"
+                        press=".onCancelPincode"
+                        class="vayvaPincodeHeaderClose"/>
+                </contentRight>
+            </Bar>
+        </customHeader>
+
+        <content>
+            <VBox
+                width="100%"
+                alignItems="Stretch"
+                class="deliveryPincodeContent vayvaPincodeContent">
+
+                <!-- Hero Section -->
+                <!-- Hero Section -->
+<HBox
+    alignItems="Center"
+    class="vayvaPincodeHero">
+
+    <VBox
+        alignItems="Center"
+        justifyContent="Center"
+        class="vayvaPincodeIconCircle">
+
+        <core:Icon
+            src="sap-icon://map"
+            class="vayvaPincodeMainIcon"/>
+
+    </VBox>
+
+    <VBox
+        width="100%"
+        justifyContent="Center"
+        class="vayvaPincodeHeroText">
+
+        <Text
+            text="Let's get your order to your doorstep!"
+            wrapping="true"
+            class="vayvaPincodeHeading"/>
+
+        <Text
+            text="Enter your pincode to check whether fresh dairy products can be delivered to your location."
+            wrapping="true"
+            class="vayvaPincodeDescription"/>
+
+    </VBox>
+
+</HBox>
+
+                <!-- Location Detection -->
+                <VBox class="vayvaPincodeLocationCard">
+
+                    <Button
+                        text="Use My Current Location"
+                        icon="sap-icon://locate-me"
+                        type="Emphasized"
+                        width="100%"
+                        press=".onDetectPincode"
+                        class="deliveryLocationButton vayvaPincodeLocationButton"/>
+
+                    <Text
+                        text="Automatically detect your delivery pincode"
+                        wrapping="true"
+                        textAlign="Center"
+                        class="vayvaPincodeLocationHint"/>
+
+                </VBox>
+
+                <!-- Divider -->
+                <HBox
+                    alignItems="Center"
+                    justifyContent="Center"
+                    class="deliveryPincodeDivider vayvaPincodeDivider">
+
+                    <HBox class="vayvaPincodeDividerLine"/>
+
+                    <Text
+                        text="OR ENTER MANUALLY"
+                        class="vayvaPincodeDividerText"/>
+
+                    <HBox class="vayvaPincodeDividerLine"/>
+
+                </HBox>
+
+                <!-- Manual Pincode -->
+                <VBox
+                    class="deliveryManualSection vayvaPincodeManualSection">
+
+                    <Label
+                        text="Delivery Pincode"
+                        labelFor="deliveryPincodeInput"
+                        class="deliveryPincodeLabel vayvaPincodeLabel"/>
+
+                    <HBox
+                        alignItems="Center"
+                        class="vayvaPincodeInputContainer">
+
+                        <core:Icon
+                            src="sap-icon://home"
+                            class="vayvaPincodeInputIcon"/>
+
+                        <Input
+                            id="deliveryPincodeInput"
+                            width="100%"
+                            placeholder="Enter your 6-digit pincode"
+                            maxLength="6"
+                            type="Number"
+                            liveChange=".onPincodeInputChange"
+                            class="deliveryPincodeInput vayvaPincodeInput"/>
+
+                    </HBox>
+
+                    <Text
+                        id="deliveryPincodeMessage"
+                        wrapping="true"
+                        visible="false"
+                        class="deliveryPincodeMessage vayvaPincodeMessage"/>
+
+                    <HBox
+                        alignItems="Center"
+                        class="vayvaPincodeInfoRow">
+
+                        <core:Icon
+                            src="sap-icon://information"
+                            class="vayvaPincodeInfoIcon"/>
+
+                        <Text
+                            text="We use your pincode to confirm delivery coverage."
+                            wrapping="true"
+                            class="vayvaPincodeInfoText"/>
+
+                    </HBox>
+
+                </VBox>
+
+            </VBox>
+        </content>
+
+        <!-- Verify -->
+        <beginButton>
+            <Button
+                id="idCheckDeliveryPincodeVerifyButton"
+                visible="false"
+                text="Verify &amp; Continue"
+                icon="sap-icon://accept"
+                type="Emphasized"
+                press=".onVerifyPincode"
+                class="deliveryVerifyButton vayvaPincodeVerifyButton"/>
+        </beginButton>
+
+        <!-- Cancel -->
+        <endButton>
+            <Button  icon="sap-icon://decline"
+                text="Cancel"
+                press=".onCancelPincode"
+                class="deliveryVerifyButton vayvaPincodeVerifyButton"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

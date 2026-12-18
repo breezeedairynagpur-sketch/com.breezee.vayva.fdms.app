@@ -1,0 +1,204 @@
+
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        id="cartDialog"
+        title=""
+        contentWidth="40rem"
+        contentHeight="auto"
+    verticalScrolling="true"
+    horizontalScrolling="false"
+        stretchOnPhone="false"
+        resizable="false"
+        class="breezeeCartDialog vayvaCartDialog">
+
+        <!-- PREMIUM HEADER -->
+        <customHeader>
+            <Bar class="vayvaCart-headerBar">
+                <contentLeft>
+                    <HBox
+                        alignItems="Center"
+                        justifyContent="Center"
+                        class="vayvaCart-headerIconWrap">
+
+                        <core:Icon
+                            src="sap-icon://cart"
+                            class="vayvaCart-headerIcon"/>
+                    </HBox>
+                </contentLeft>
+
+                <contentMiddle>
+                    <Title
+                        text="Your Shopping Cart"
+                        class="vayvaCart-headerTitle"/>
+                </contentMiddle>
+
+                <contentRight>
+                    <Button
+                        icon="sap-icon://decline"
+                        type="Transparent"
+                        press=".onCloseCart"
+                        class="vayvaCart-headerClose"/>
+                </contentRight>
+            </Bar>
+        </customHeader>
+
+        <content>
+            <VBox
+                width="100%"
+                alignItems="Stretch"
+                class="cartContent vayvaCart-content">
+
+                <!-- CART ITEMS -->
+                <List
+                    items="{cart>/items}"
+                    noDataText="Your cart is empty"
+                    class="cartList vayvaCart-list">
+
+                    <CustomListItem class="vayvaCart-listItem">
+
+                        <HBox
+                            alignItems="Center"
+                            justifyContent="SpaceBetween"
+                            class="cartItemRow vayvaCart-itemRow"
+                            wrap="Wrap">
+
+                            <!-- PRODUCT INFO -->
+                            <HBox
+                                alignItems="Center"
+                                class="cartItemInfo vayvaCart-itemInfo">
+
+                                <Image
+                                    src="{cart>imageUrl}"
+                                    width="4rem"
+                                    height="4rem"
+                                    mode="sap.ui.core.ImageMode.ScaleAspectFill"
+                                    visible="{= !!${cart>imageUrl} }"
+                                    class="vayvaCart-productImage"/>
+
+                                <VBox class="cartItemText vayvaCart-itemText">
+
+                                    <Title
+                                        text="{cart>product_name}"
+                                        level="H4"
+                                        class="vayvaCart-productName"/>
+
+                                    <HBox alignItems="Center" class="vayvaCart-priceRow">
+    <Text
+        text="{cart>priceText}"
+        class="vayvaCart-offerPrice"/>
+
+    <Text
+        text="{= '₹' + Number(${cart>mrp}).toFixed(2) }"
+        class="vayvaCart-mrpPrice"/>
+</HBox>
+
+                                    <Text
+                                        text="{cart>subtotalText}"
+                                        class="cartSubtotal vayvaCart-subtotal"/>
+
+                                </VBox>
+                            </HBox>
+
+                            <!-- QUANTITY CONTROL -->
+                            <HBox
+                                alignItems="Center"
+                                class="cartQuantityControl vayvaCart-quantityControl">
+
+                                <Button
+                                    icon="sap-icon://less"
+                                    type="Transparent"
+                                    press=".onDecreaseCartItem"
+                                    tooltip="Decrease quantity"
+                                    class="vayvaCart-quantityButton"/>
+
+                                <Text
+                                    text="{cart>quantity}"
+                                    class="productQuantity vayvaCart-quantity"/>
+
+                                <Button
+                                    icon="sap-icon://add"
+                                    type="Transparent"
+                                    press=".onIncreaseCartItem"
+                                    tooltip="Increase quantity"
+                                    class="vayvaCart-quantityButton"/>
+
+                                <Button
+                                    icon="sap-icon://delete"
+                                    type="Transparent"
+                                    press=".onRemoveCartItem"
+                                    tooltip="Remove item"
+                                    class="cartRemoveButton vayvaCart-removeButton"/>
+
+                            </HBox>
+
+                        </HBox>
+                    </CustomListItem>
+                </List>
+
+                <!-- CART SUMMARY -->
+                <VBox class="cartSummary vayvaCart-summary">
+
+                    <HBox
+                        justifyContent="SpaceBetween"
+                        alignItems="Center"
+                        class="vayvaCart-totalItemsRow">
+
+                        <Text
+                            text="Total Items"
+                            class="vayvaCart-summaryLabel"/>
+
+                        <Text
+                            text="{cart>/totalQuantity}"
+                            class="cartTotalItems vayvaCart-totalItems"/>
+
+                    </HBox>
+
+                    <HBox
+                        justifyContent="SpaceBetween"
+                        alignItems="Center"
+                        class="vayvaCart-grandTotalRow">
+
+                        <Title
+                            text="Cart Total"
+                            level="H3"
+                            class="vayvaCart-grandTotalLabel"/>
+
+                        <Title
+                            text="{cart>/totalText}"
+                            level="H2"
+                            class="cartTotalAmount vayvaCart-totalAmount"/>
+
+                    </HBox>
+
+                </VBox>
+
+            </VBox>
+        </content>
+
+        <!-- CONTINUE SHOPPING -->
+        <beginButton>
+            <Button
+                text="Continue Shopping"
+                type="Transparent"
+                press=".onCloseCart"
+                class="vayvaCart-continueButton"/>
+        </beginButton>
+
+        <!-- CHECKOUT -->
+        <endButton>
+            <Button
+                text="Checkout"
+                type="Emphasized"
+                icon="sap-icon://arrow-right"
+                iconFirst="false"
+                press=".onCheckout"
+                enabled="{= ${cart>/totalQuantity} > 0 }"
+                class="vayvaCart-checkoutButton"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

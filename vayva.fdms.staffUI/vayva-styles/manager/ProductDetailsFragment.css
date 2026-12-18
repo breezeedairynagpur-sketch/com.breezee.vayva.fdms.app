@@ -1,0 +1,522 @@
+
+/* =========================================================
+   VAYVA FDMS - PREMIUM PRODUCT DETAILS DIALOG
+   Navy + Metallic Gold 3D Theme
+   Scoped exclusively to Product Details Dialog
+========================================================= */
+
+.vayvaProductDetailsDialog {
+    --vpd-navy: #173B74;
+    --vpd-dark: #102B50;
+    --vpd-midnight: #071A35;
+    --vpd-gold: #EAB13B;
+    --vpd-soft-gold: #F3C45C;
+    --vpd-ivory: #FFFDF7;
+    --vpd-border: #E5E9F0;
+    --vpd-text: #263B59;
+    --vpd-muted: #748198;
+}
+
+/* DIALOG */
+
+.vayvaProductDetailsDialog .sapMDialog {
+    border-radius: 18px !important;
+    overflow: hidden;
+    box-shadow:
+        0 25px 65px rgba(7, 26, 53, 0.30),
+        0 8px 20px rgba(7, 26, 53, 0.15) !important;
+}
+
+.vayvaProductDetailsDialog .sapMDialogTitleGroup {
+    background: linear-gradient(
+        120deg,
+        #071A35,
+        #173B74 70%,
+        #102B50
+    ) !important;
+
+    border-bottom: 3px solid #EAB13B !important;
+}
+
+.vayvaProductDetailsDialog .sapMDialogTitle {
+    color: #FFFDF7 !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.5px;
+}
+
+.vayvaProductDetailsDialog .sapMDialogTitleGroup .sapMBtnIcon {
+    color: #F3C45C !important;
+}
+
+.vayvaProductDetailsDialog .sapMDialogSection {
+    background: #F5F7FB !important;
+}
+
+.vayvaProductDetailsDialog .sapMDialogScrollCont {
+    background: #F5F7FB !important;
+}
+
+/* MAIN CONTENT */
+
+.vpdContent {
+    padding: 18px;
+    box-sizing: border-box;
+    background: linear-gradient(
+        145deg,
+        #F8FAFD,
+        #F2F5FA
+    );
+}
+
+/* HERO */
+
+.vpdHero {
+    position: relative;
+    overflow: hidden;
+    padding: 25px 25px 18px;
+    margin-bottom: 20px;
+    border-radius: 17px;
+
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(243, 196, 92, 0.22),
+            transparent 35%
+        ),
+        linear-gradient(
+            130deg,
+            #043882,
+            #5588d8 60%,
+            #a7ccfe
+        );
+
+    border: 1px solid rgba(243, 196, 92, 0.35);
+
+    box-shadow:
+        0 12px 28px rgba(7, 26, 53, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.vpdHeroInner {
+    min-height: 95px;
+}
+
+.vpdHeroInfo {
+    width: 100%;
+}
+
+.vpdEyebrow {
+    color: #F3C45C !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 2.5px;
+    margin-bottom: 8px;
+}
+
+.vpdProductName {
+    color: #FFFFFF !important;
+    font-size: 25px !important;
+    font-weight: 800 !important;
+    text-shadow:
+        0 2px 3px rgba(0, 0, 0, 0.25),
+        0 4px 12px rgba(0, 0, 0, 0.20);
+}
+
+.vpdProductName .sapMTitle {
+    color: #FFFFFF !important;
+}
+
+.vpdProductCode {
+    color: #DCE7F8 !important;
+    font-size: 12px !important;
+    letter-spacing: 1px;
+    margin-top: 4px;
+}
+
+.vpdStatus {
+    margin-top: 12px;
+}
+
+.vpdStatus .sapMObjStatusText {
+    font-weight: 700 !important;
+}
+
+.vpdHeroFooter {
+    border-top: 1px solid rgba(255, 255, 255, 0.17);
+    padding-top: 12px;
+    margin-top: 17px;
+}
+
+.vpdLockIcon {
+    color: #F3C45C !important;
+    margin-right: 9px;
+    font-size: 13px !important;
+}
+
+.vpdHeroFooterText {
+    color: #E3EAF5 !important;
+    font-size: 11px !important;
+}
+
+/* MESSAGE STRIP */
+
+.vpdMessage {
+    border-radius: 10px !important;
+    box-shadow: 0 3px 10px rgba(23, 59, 116, 0.05);
+}
+
+/* SECTIONS */
+
+.vpdSection {
+    background: #FFFFFF;
+    padding: 19px 20px;
+    margin-bottom: 17px;
+    border-radius: 14px;
+
+    border: 1px solid #E8EDF4;
+
+    box-shadow:
+        0 5px 16px rgba(16, 43, 80, 0.055),
+        0 1px 3px rgba(16, 43, 80, 0.035);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.vpdSectionHeading {
+    padding-bottom: 13px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #EDF0F5;
+}
+
+.vpdSectionIcon {
+    color: #C38C24 !important;
+    font-size: 17px !important;
+    margin-right: 11px;
+    text-shadow: 0 2px 3px rgba(234, 177, 59, 0.25);
+}
+
+.vpdSectionTitle {
+    color: #173B74 !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+}
+
+.vpdSectionTitle .sapMTitle {
+    color: #173B74 !important;
+    font-weight: 800 !important;
+}
+
+/* FORMS */
+
+.vpdForm {
+    background: transparent !important;
+}
+
+.vpdForm .sapMLabel {
+    color: #718097 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+}
+
+.vpdForm .sapMText {
+    color: #243B5B !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    overflow-wrap: anywhere;
+}
+
+.vpdForm .sapMObjectNumberText {
+    color: #173B74 !important;
+    font-weight: 800 !important;
+    font-size: 16px !important;
+}
+
+.vpdForm .sapMObjectNumberUnit {
+    color: #718097 !important;
+    font-weight: 600 !important;
+}
+
+.vpdForm .sapUiFormResGridCont {
+    padding-bottom: 0 !important;
+}
+
+/* DESCRIPTION */
+
+.vpdDescriptionBox {
+    padding: 16px;
+    border-radius: 10px;
+    background: linear-gradient(
+        135deg,
+        #FFFDF7,
+        #FFFFFF
+    );
+    border: 1px solid #F0E8D7;
+}
+
+.vpdShortDescription {
+    color: #173B74 !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.7 !important;
+}
+
+.vpdDescription {
+    color: #52637A !important;
+    font-size: 13px !important;
+    line-height: 1.8 !important;
+    overflow-wrap: anywhere;
+}
+
+/* IMAGE GALLERY */
+
+.vpdImageGallery {
+    padding-top: 7px;
+}
+
+.vpdImageCard {
+    box-sizing: border-box;
+    padding: 8px;
+    align-items: center;
+    border-radius: 12px;
+    background: #FFFDF7;
+    border: 1px solid #E9DDBF;
+
+    box-shadow:
+        0 5px 14px rgba(16, 43, 80, 0.09),
+        inset 0 1px 0 #FFFFFF;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.vpdProductImage {
+    border-radius: 8px;
+    object-fit: cover;
+    background: #F5F7FB;
+}
+
+.vpdPrimaryStatus {
+    margin-top: 9px;
+}
+
+.vpdPrimaryStatus .sapMObjStatusText {
+    font-size: 10px !important;
+    font-weight: 800 !important;
+}
+
+/* BRAND SIGNATURE */
+
+.vpdBrandSignature {
+    margin-top: 10px;
+    padding: 22px 12px;
+    align-items: center;
+    border-radius: 13px;
+
+    background: linear-gradient(
+        135deg,
+        #071A35,
+        #102B50,
+        #071A35
+    );
+
+    border: 1px solid rgba(234, 177, 59, 0.4);
+
+    box-shadow:
+        0 9px 22px rgba(7, 26, 53, 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.vpdBrandName {
+    font-size: 25px !important;
+    font-weight: 900 !important;
+    letter-spacing: 7px;
+
+    background: linear-gradient(
+        180deg,
+        #FFF5CC 0%,
+        #F3C45C 28%,
+        #D69A20 58%,
+        #FFF0B0 78%,
+        #C58A18 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow:
+        0 2px 2px rgba(234, 177, 59, 0.15),
+        0 4px 8px rgba(0, 0, 0, 0.30);
+}
+
+.vpdBrandTagline {
+    color: #E6C77D !important;
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    letter-spacing: 2px;
+    margin-top: 6px;
+}
+
+/* FOOTER BUTTON */
+
+.vayvaProductDetailsDialog .sapMDialogFooter {
+    background: #FFFFFF !important;
+    border-top: 1px solid #E8EDF4 !important;
+}
+
+.vpdCloseButton .sapMBtnInner {
+    background: linear-gradient(
+        135deg,
+        #173B74,
+        #102B50
+    ) !important;
+
+    border: 1px solid #D69A20 !important;
+    border-radius: 9px !important;
+
+    box-shadow:
+        0 4px 10px rgba(16, 43, 80, 0.20);
+}
+
+.vpdCloseButton .sapMBtnContent,
+.vpdCloseButton .sapMBtnIcon {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+.vpdCloseButton .sapMBtnInner:hover {
+    background: linear-gradient(
+        135deg,
+        #244F8F,
+        #173B74
+    ) !important;
+}
+
+/* HOVER EFFECTS */
+
+@media (hover: hover) {
+
+    .vpdSection:hover {
+        box-shadow:
+            0 9px 24px rgba(16, 43, 80, 0.10),
+            0 2px 5px rgba(16, 43, 80, 0.05);
+    }
+
+    .vpdImageCard:hover {
+        transform: translateY(-4px);
+        box-shadow:
+            0 11px 22px rgba(16, 43, 80, 0.15);
+    }
+
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .vpdContent {
+        padding: 10px;
+    }
+
+    .vpdHero {
+        padding: 19px 16px 15px;
+        border-radius: 13px;
+    }
+
+    .vpdProductName {
+        font-size: 20px !important;
+    }
+
+    .vpdSection {
+        padding: 14px 12px;
+        margin-bottom: 12px;
+        border-radius: 11px;
+    }
+
+    .vpdSectionTitle {
+        font-size: 14px !important;
+    }
+
+    .vpdDescriptionBox {
+        padding: 12px;
+    }
+
+    .vpdImageCard {
+        margin-right: 8px !important;
+    }
+
+    .vpdBrandName {
+        font-size: 22px !important;
+    }
+
+}
+
+
+
+/* TWO-SIDED PRODUCT HERO */
+
+.vpdHeroInner {
+    width: 100%;
+    gap: 15px;
+}
+
+.vpdHeroInfo {
+    flex: 1 1 55%;
+    min-width: 180px;
+}
+
+.vpdHeroRight {
+    flex: 0 1 35%;
+    min-width: 130px;
+    text-align: right;
+}
+
+.vpdRightLabel {
+    color: #000000 !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 2px;
+}
+
+.vpdProductCode {
+    color: #1f0202 !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+.vpdStatus {
+    margin-top: 10px;
+}
+
+.vpdHeroFooter {
+    margin-top: 16px;
+    padding-top: 11px;
+    border-top: 1px solid rgba(255,255,255,0.18);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .vpdHeroInner {
+        align-items: flex-start !important;
+    }
+
+    .vpdHeroInfo {
+        flex: 1 1 100%;
+    }
+
+    .vpdHeroRight {
+        flex: 1 1 100%;
+        align-items: flex-start !important;
+        text-align: left;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255,255,255,0.18);
+    }
+
+}

@@ -1,0 +1,170 @@
+
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        id="paymentResultDialog"
+        title=""
+        contentWidth="400px"
+        draggable="true"
+        resizable="false"
+        stretchOnPhone="true"
+        class="vayvaPaymentResultDialog">
+
+        <!-- Custom Header -->
+        <customHeader>
+            <Bar class="vayvaPaymentResultHeader">
+
+                <contentLeft>
+                    <HBox
+                        alignItems="Center"
+                        class="vayvaPaymentResultHeaderIconWrap">
+
+                        <core:Icon
+                            src="sap-icon://credit-card"
+                            class="vayvaPaymentResultHeaderIcon"/>
+
+                    </HBox>
+                </contentLeft>
+
+                <contentMiddle>
+                    <Title
+                        text="Online Payment"
+                        class="vayvaPaymentResultHeaderTitle"/>
+                </contentMiddle>
+
+                <contentRight>
+                    <HBox width="2rem"/>
+                </contentRight>
+
+            </Bar>
+        </customHeader>
+
+        <!-- Content -->
+        <content>
+            <VBox
+                alignItems="Center"
+                class="vayvaPaymentResultContent">
+
+                <!-- Payment Icon -->
+                <VBox
+                    alignItems="Center"
+                    justifyContent="Center"
+                    class="vayvaPaymentResultIconCircle">
+
+                    <core:Icon
+                        src="sap-icon://wallet"
+                        class="vayvaPaymentResultMainIcon"/>
+
+                </VBox>
+
+                <!-- Heading -->
+                <Title
+                    text="Complete Payment"
+                    level="H3"
+                    class="vayvaPaymentResultHeading"/>
+
+                <Text
+                    text="Your order has been created. Please select a payment result below to simulate the payment process."
+                    wrapping="true"
+                    textAlign="Center"
+                    class="vayvaPaymentResultDescription"/>
+
+                <!-- Order Details -->
+                <VBox
+                    width="100%"
+                    class="vayvaPaymentResultDetails">
+
+                    <HBox
+                        alignItems="Center"
+                        class="vayvaPaymentResultDetailRow">
+
+                        <core:Icon
+                            src="sap-icon://sales-order"
+                            class="vayvaPaymentResultDetailIcon"/>
+
+                        <VBox
+                            class="vayvaPaymentResultDetailText">
+
+                            <Text
+                                text="Order ID"
+                                class="vayvaPaymentResultDetailLabel"/>
+
+                            <Text
+                                text="{/checkout/order/order_id}"
+                                wrapping="true"
+                                class="vayvaPaymentResultDetailValue"/>
+
+                        </VBox>
+
+                    </HBox>
+
+                    <HBox
+                        alignItems="Center"
+                        class="vayvaPaymentResultDetailRow">
+
+                        <core:Icon
+                            src="sap-icon://money"
+                            class="vayvaPaymentResultDetailIcon"/>
+
+                        <VBox
+                            class="vayvaPaymentResultDetailText">
+
+                            <Text
+                                text="Transaction ID"
+                                class="vayvaPaymentResultDetailLabel"/>
+
+                            <Text
+                                text="{/checkout/order/payment_transaction_id}"
+                                wrapping="true"
+                                class="vayvaPaymentResultDetailValue"/>
+
+                        </VBox>
+
+                    </HBox>
+
+                </VBox>
+
+                <!-- Simulation Note -->
+                <HBox
+                    alignItems="Center"
+                    class="vayvaPaymentResultNote">
+
+                    <core:Icon
+                        src="sap-icon://information"
+                        class="vayvaPaymentResultNoteIcon"/>
+
+                    <Text
+                        text="This is a development payment simulation."
+                        wrapping="true"
+                        class="vayvaPaymentResultNoteText"/>
+
+                </HBox>
+
+            </VBox>
+        </content>
+
+        <!-- Payment Success -->
+        <beginButton>
+            <Button
+                text="Payment Success"
+                type="Accept"
+                icon="sap-icon://accept"
+                press=".onManualPaymentSuccess"
+                class="vayvaPaymentSuccessButton"/>
+        </beginButton>
+
+        <!-- Payment Failed -->
+        <endButton>
+            <Button
+                text="Payment Failed"
+                type="Reject"
+                icon="sap-icon://decline"
+                press=".onManualPaymentFailed"
+                class="vayvaPaymentFailedButton"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

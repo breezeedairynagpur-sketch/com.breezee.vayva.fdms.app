@@ -1,0 +1,153 @@
+
+/* ==========================================
+   VAYVA CUSTOMER STATUS POPOVER
+   PREMIUM NAVY + METALLIC GOLD
+========================================== */
+
+.vayvaCustomerStatusPopover {
+    --vayva-navy: #071A35;
+    --vayva-blue: #173B74;
+    --vayva-gold: #EAB13B;
+    --vayva-soft-gold: #F3C45C;
+}
+
+/* Popover container */
+
+.vayvaCustomerStatusPopover .sapMPopover {
+    border-radius: 17px !important;
+    overflow: hidden !important;
+    border: 1px solid #D9B45C !important;
+    box-shadow: 0 14px 38px rgba(7, 26, 53, 0.22) !important;
+}
+
+/* Header */
+
+.vayvaCustomerStatusPopover .sapMPopoverHeader {
+    background: linear-gradient(
+        120deg,
+        #071A35,
+        #173B74
+    ) !important;
+    border-bottom: 2px solid #EAB13B !important;
+}
+
+.vayvaCustomerStatusPopover .sapMPopoverHeader .sapMTitle {
+    color: #071A35 !important;
+    font-weight: 900 !important;
+}
+
+/* Content */
+
+.vayvaStatusContent {
+    padding: 17px;
+    gap: 16px;
+    background: #FFFFFF;
+}
+
+/* Hero */
+
+.vayvaStatusHero {
+    padding: 15px;
+    gap: 13px;
+    border-radius: 13px;
+    background: linear-gradient(
+        135deg,
+        #071A35,
+        #173B74
+    );
+    box-shadow: 0 6px 15px rgba(7, 26, 53, 0.16);
+}
+
+.vayvaStatusHeroIcon {
+    color: #F3C45C !important;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(243, 196, 92, 0.45);
+    border-radius: 11px;
+    padding: 11px;
+}
+
+.vayvaStatusHeading {
+    color: #FFFFFF !important;
+    font-weight: 900 !important;
+}
+
+.vayvaStatusSubtitle {
+    color: #DCE6F5 !important;
+    font-size: 0.73rem !important;
+}
+
+/* Label */
+
+.vayvaStatusLabel {
+    color: #102B50 !important;
+    font-size: 0.78rem !important;
+    font-weight: 900 !important;
+}
+
+/* Select */
+
+.vayvaStatusSelect {
+    border: 1px solid #DCE3ED !important;
+    border-radius: 10px !important;
+    background: #F7F9FC !important;
+}
+
+.vayvaStatusSelect .sapMSltLabel {
+    color: #102B50 !important;
+    font-weight: 700 !important;
+}
+
+.vayvaStatusSelect .sapMSltArrow {
+    color: #B98216 !important;
+}
+
+/* Footer */
+
+.vayvaStatusFooter {
+    padding: 10px 12px !important;
+    background: #F8FAFD !important;
+    border-top: 1px solid #E5E9F0 !important;
+}
+
+/* Cancel */
+
+.vayvaStatusCancelButton .sapMBtnInner {
+    border-radius: 9px !important;
+    background: #FFFFFF !important;
+    border: 1px solid #DCE3ED !important;
+    color: #475569 !important;
+    font-weight: 700 !important;
+}
+
+/* Save */
+
+.vayvaStatusSaveButton .sapMBtnInner {
+    border-radius: 9px !important;
+    background: linear-gradient(
+        135deg,
+        #173B74,
+        #071A35
+    ) !important;
+    border: 1px solid #D69A20 !important;
+    color: #F3C45C !important;
+    font-weight: 900 !important;
+    box-shadow: 0 4px 10px rgba(7, 26, 53, 0.18);
+}
+
+.vayvaStatusSaveButton .sapMBtnContent,
+.vayvaStatusSaveButton .sapMBtnIcon {
+    color: #F3C45C !important;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .vayvaStatusContent {
+        padding: 13px;
+        gap: 13px;
+    }
+
+    .vayvaStatusHero {
+        padding: 12px;
+    }
+}

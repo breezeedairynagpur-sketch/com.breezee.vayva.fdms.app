@@ -1,0 +1,259 @@
+
+/* =====================================================
+   VAYVA - MANAGER PRODUCTS
+   Premium Navy + Metallic Gold Theme
+===================================================== */
+
+.managerProductsPage,
+.managerProductsPage .sapMPageBgStandard {
+    background: #f5f7fb !important;
+}
+
+.managerProductsContainer {
+    padding: 1.1rem 1.35rem 0.8rem;
+    box-sizing: border-box;
+}
+
+/* Header */
+.managerProductsHeader {
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 0.85rem;
+    border-radius: 13px;
+    background: linear-gradient(
+        120deg,
+        #ffffff 0%,
+        #fffdf7 100%
+    );
+    border: 1px solid #e8eaf0;
+    box-shadow:
+        0 3px 10px rgba(16, 43, 80, 0.045),
+        0 1px 2px rgba(16, 43, 80, 0.035);
+}
+
+.managerProductsTitle {
+    color: #173b74 !important;
+    font-size: 1.35rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.35px;
+}
+
+.managerProductsSubtitle {
+    color: #718096 !important;
+    font-size: 0.76rem !important;
+    margin-top: 0.15rem;
+}
+
+.managerProductsCount {
+    padding: 0.45rem 0.8rem;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #edf3fc, #fff8e7);
+    border: 1px solid #e8d6a8;
+    font-weight: 700;
+}
+  
+
+/* Table Card */
+.managerProductsTableCard {
+    background: #ffffff;
+    border: 1px solid #e5e9f0;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow:
+        0 5px 18px rgba(16, 43, 80, 0.055),
+        0 1px 3px rgba(16, 43, 80, 0.035);
+}
+
+.managerProductsTable {
+    background: transparent !important;
+}
+
+.managerProductsTable .sapMListTblHeader {
+    background: linear-gradient(
+        110deg,
+        #102b50,
+        #173b74
+    ) !important;
+}
+
+.managerProductsTable .sapMListTblHeaderCell {
+    background: transparent !important;
+    border-bottom: 2px solid #eab13b !important;
+    padding-top: 0.8rem !important;
+    padding-bottom: 0.8rem !important;
+}
+
+.managerProductsTable .sapMListTblHeaderCell .sapMText {
+    color: #f9e4a9 !important;
+    font-size: 0.71rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.35px;
+}
+
+.managerProductsTable .sapMListTblCell {
+    padding: 0.55rem 0.65rem !important;
+    border-bottom: 1px solid #edf0f5 !important;
+    vertical-align: middle !important;
+}
+
+.managerProductsTable .sapMLIB {
+    background: #ffffff !important;
+    transition: background 0.2s ease;
+}
+
+.managerProductsTable .sapMLIB:hover {
+    background: #fffaf0 !important;
+}
+
+.managerProductsImage {
+    object-fit: cover;
+    border-radius: 9px;
+    border: 1px solid #e5e9f0;
+    background: #f8f9fc;
+    box-shadow: 0 2px 6px rgba(16, 43, 80, 0.08);
+}
+
+.managerProductsName {
+    color: #173b74 !important;
+    font-size: 0.82rem !important;
+    font-weight: 800 !important;
+}
+
+.managerProductsSKU {
+    color: #8993a4 !important;
+    font-size: 0.68rem !important;
+    margin-top: 2px;
+}
+
+.managerProductsCode,
+.managerProductsCategory {
+    color: #53647c !important;
+    font-size: 0.76rem !important;
+}
+
+.managerProductsPrice .sapMObjectNumberText {
+    color: #173b74 !important;
+    font-size: 0.85rem !important;
+    font-weight: 800 !important;
+}
+
+.managerProductsPrice .sapMObjectNumberUnit {
+    color: #b78624 !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+}
+
+/* Availability Switch */
+.managerProductsTable .sapMSwt {
+    transform: scale(0.88);
+}
+
+/* View Button */
+.managerProductsViewButton .sapMBtnInner {
+    border: 1px solid #e6d4a9 !important;
+    border-radius: 7px !important;
+    background: linear-gradient(
+        135deg,
+        #fffdf7,
+        #fff5d9
+    ) !important;
+    color: #173b74 !important;
+    font-weight: 700 !important;
+    min-width: 4.3rem;
+    transition: all 0.2s ease;
+}
+
+.managerProductsViewButton .sapMBtnInner:hover {
+    background: linear-gradient(
+        135deg,
+        #f3e2b5,
+        #eab13b
+    ) !important;
+    box-shadow: 0 3px 9px rgba(173, 124, 27, 0.2);
+}
+
+/* Footer */
+.managerProductsFooter {
+    gap: 0.35rem;
+    padding: 0.8rem 0 0.2rem;
+}
+
+.managerProductsFooter .sapMText {
+    color: #8791a1 !important;
+    font-size: 0.66rem !important;
+}
+
+.managerProductsFooter .managerProductsBrand {
+    color: #b78624 !important;
+    font-size: 0.76rem !important;
+    font-weight: 900 !important;
+    letter-spacing: 1.5px;
+    text-shadow:
+        0 1px 0 #fff,
+        0 2px 3px rgba(16, 43, 80, 0.18);
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+    .managerProductsContainer {
+        padding: 0.65rem;
+    }
+
+    .managerProductsHeader {
+        padding: 0.75rem;
+    }
+
+    .managerProductsTitle {
+        font-size: 1.12rem !important;
+    }
+
+    .managerProductsTableCard {
+        border-radius: 9px;
+    }
+
+    .managerProductsTable .sapMListTblCell {
+        padding: 0.45rem 0.35rem !important;
+    }
+
+    .managerProductsImage {
+        width: 2.8rem !important;
+        height: 2.8rem !important;
+    }
+}
+
+
+
+.managerProductsToolbar {
+    width: 100%;
+    gap: 1rem;
+    margin-bottom: 0.85rem;
+}
+
+.managerProductsHeading {
+    flex: 1 1 auto;
+    min-width: 260px;
+}
+
+.managerProductsSearchBar {
+    flex: 0 1 24rem;
+    min-width: 220px;
+}
+
+.managerProductsSearch {
+    width: 100% !important;
+}
+
+@media (max-width: 767px) {
+    .managerProductsToolbar {
+        align-items: stretch !important;
+        flex-direction: column;
+    }
+
+    .managerProductsSearchBar {
+        width: 100%;
+        min-width: 100%;
+    }
+
+    .managerProductsSearch {
+        width: 100% !important;
+    }
+}

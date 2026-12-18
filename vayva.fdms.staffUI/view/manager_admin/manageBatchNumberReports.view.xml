@@ -1,0 +1,327 @@
+
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.manager_admin.manageBatchNumberReports"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        showHeader="false"
+        title="Batch Number Reports"
+        showNavButton="true"
+        navButtonPress=".onNavBack"
+        class="vayvaBatchReportsPage">
+
+        <content>
+
+            <VBox
+                width="100%"
+                class="vayvaBatchReportsContainer">
+
+                <!-- PAGE HEADER -->
+
+                <HBox
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                    wrap="Wrap"
+                    class="vayvaBatchReportsHeader">
+
+                    <VBox class="vayvaBatchReportsHeading">
+
+                        <Text
+                            text="LABORATORY MANAGEMENT"
+                            class="vayvaBatchReportsEyebrow"/>
+
+                        <Title
+                            text="Batch Number Reports"
+                            level="H2"
+                            class="vayvaBatchReportsTitle"/>
+
+                        <Text
+                            text="Manage laboratory reports and manufacturing details"
+                            class="vayvaBatchReportsSubtitle"/>
+
+                    </VBox>
+
+                    <Button
+                        text="Add New Report"
+                        icon="sap-icon://add"
+                        type="Emphasized"
+                        press=".onAddReport"
+                        class="vayvaBatchReportsAddButton"/>
+
+                </HBox>
+
+                <!-- MAIN CARD -->
+
+                <VBox class="vayvaBatchReportsCard" width="100%">
+
+                    <!-- SEARCH TOOLBAR -->
+
+                    <HBox
+                        justifyContent="SpaceBetween"
+                        alignItems="Center"
+                        wrap="Wrap"
+                        class="vayvaBatchReportsToolbar">
+
+                        <VBox class="vayvaBatchReportsTableHeading">
+
+                            <Title
+                                text="All Batch Reports"
+                                level="H3"
+                                class="vayvaBatchReportsSectionTitle"/>
+
+                            <Text
+                                text="View, update and manage uploaded PDF documents"
+                                class="vayvaBatchReportsSectionSubtitle"/>
+
+                        </VBox>
+
+                        <HBox
+                            alignItems="Center"
+                            class="vayvaBatchReportsSearchActions">
+
+                            <SearchField
+                                width="24rem"
+                                placeholder="Search batch, manufacturing number or title"
+                                liveChange=".onSearch"
+                                search=".onSearch"
+                                class="vayvaBatchReportsSearch"/>
+
+                            <Button
+                                icon="sap-icon://refresh"
+                                tooltip="Refresh"
+                                press=".onRefresh"
+                                class="vayvaBatchReportsRefresh"/>
+
+                        </HBox>
+
+                    </HBox>
+
+                    <!-- REPORT SUMMARY -->
+
+                    <HBox
+                        justifyContent="SpaceBetween"
+                        alignItems="Center"
+                        wrap="Wrap"
+                        class="vayvaBatchReportsSummary">
+
+                        <ObjectStatus
+                            text="{reportModel>/count} Reports"
+                            icon="sap-icon://document-text"
+                            state="Information"
+                            class="vayvaBatchReportsCount"/>
+
+                        <HBox
+                            alignItems="Center"
+                            class="vayvaBatchReportsSummaryInfo">
+
+                            <core:Icon src="sap-icon://pdf-attachment"/>
+
+                            <Text
+                                text="PDF reports available through customer number lookup"/>
+
+                        </HBox>
+
+                    </HBox>
+
+                    <!-- REPORT TABLE -->
+
+                    <Table
+                        id="reportTable"
+                        items="{reportModel>/reports}"
+                        growing="true"
+                        growingScrollToLoad="true"
+                        growingThreshold="20"
+                        mode="None"
+                        fixedLayout="true"
+                        width="100%"
+                        sticky="ColumnHeaders"
+                        noDataText="No batch reports found"
+                        class="vayvaBatchReportsTable">
+
+                        <columns>
+
+                            <Column width="14%" demandPopin="false">
+                                <Text text="Batch Number"/>
+                            </Column>
+
+                            <Column
+                                width="15%"
+                                demandPopin="true"
+                                minScreenWidth="Tablet"
+                                popinDisplay="Inline">
+                                <Text text="Manufacturing Number"/>
+                            </Column>
+
+                            <Column width="17%" demandPopin="false">
+                                <Text text="Report Title"/>
+                            </Column>
+
+                            <Column
+                                width="15%"
+                                demandPopin="true"
+                                minScreenWidth="Tablet"
+                                popinDisplay="Inline">
+                                <Text text="Report Contents"/>
+                            </Column>
+
+                            <Column
+                                width="15%"
+                                demandPopin="false">
+                                <Text text="PDF Documents"/>
+                            </Column>
+
+                            <Column
+                                width="9%"
+                                demandPopin="false">
+                                <Text text="Status"/>
+                            </Column>
+
+                            <Column
+                                width="15%"
+                                hAlign="End"
+                                demandPopin="false">
+                                <Text text="Actions"/>
+                            </Column>
+
+                        </columns>
+
+                        <items>
+
+                            <ColumnListItem
+                                vAlign="Middle"
+                                class="vayvaBatchReportsRow">
+
+                                <cells>
+
+                                    <!-- BATCH NUMBER -->
+
+                                    <ObjectIdentifier
+                                        title="{reportModel>batch_number}"
+                                        class="vayvaBatchNumberIdentifier"/>
+
+                                    <!-- MANUFACTURING NUMBER -->
+
+                                    <Text
+                                        text="{= ${reportModel>manufacturing_number} || '-' }"
+                                        class="vayvaBatchManufacturing"/>
+
+                                    <!-- TITLE -->
+
+                                    <Text
+                                        text="{= ${reportModel>report_title} || 'Lab Report' }"
+                                        wrapping="true"
+                                        class="vayvaBatchReportTitle"/>
+
+                                    <!-- CONTENTS -->
+
+                                    <ObjectStatus
+                                        text="{= Number(${reportModel>includes_manufacturing_details}) === 1 ? 'Lab + Manufacturing' : 'Lab Report Only' }"
+                                        state="{= Number(${reportModel>includes_manufacturing_details}) === 1 ? 'Success' : 'Information' }"
+                                        class="vayvaBatchContentsStatus"/>
+
+                                    <!-- PDF DOCUMENTS -->
+
+                                    <VBox class="vayvaBatchPDFActions">
+
+                                        <Button
+                                            text="Batch PDF"
+                                            icon="sap-icon://pdf-attachment"
+                                            type="Transparent"
+                                            press=".onViewBatchPDF"
+                                            class="vayvaBatchPDFButton"/>
+
+                                        <Button
+                                            text="Manufacturing PDF"
+                                            icon="sap-icon://pdf-attachment"
+                                            type="Transparent"
+                                            visible="{= Number(${reportModel>includes_manufacturing_details}) === 1 }"
+                                            press=".onViewManufacturingPDF"
+                                            class="vayvaBatchPDFButton"/>
+
+                                    </VBox>
+
+                                    <!-- STATUS -->
+
+                                    <ObjectStatus
+                                        text="{reportModel>status}"
+                                        state="{= ${reportModel>status} === 'active' ? 'Success' : 'Error' }"
+                                        class="vayvaBatchStatus"/>
+
+                                    <!-- ACTIONS -->
+
+                                    <HBox
+                                        justifyContent="End"
+                                        alignItems="Center"
+                                        class="vayvaBatchRowActions">
+
+                                        <Button
+                                            icon="sap-icon://edit"
+                                            tooltip="Edit Report"
+                                            type="Transparent"
+                                            press=".onEditReport"
+                                            class="vayvaBatchActionButton"/>
+
+                                        <Button
+                                            icon="{= ${reportModel>status} === 'active' ? 'sap-icon://decline' : 'sap-icon://accept' }"
+                                            tooltip="{= ${reportModel>status} === 'active' ? 'Deactivate Report' : 'Activate Report' }"
+                                            type="Transparent"
+                                            press=".onToggleStatus"
+                                            class="vayvaBatchActionButton"/>
+
+                                        <Button
+                                            icon="sap-icon://delete"
+                                            tooltip="Delete Report"
+                                            type="Transparent"
+                                            press=".onDeleteReport"
+                                            class="vayvaBatchDeleteButton"/>
+
+                                    </HBox>
+
+                                </cells>
+
+                            </ColumnListItem>
+
+                        </items>
+
+                    </Table>
+
+                    <!-- TABLE FOOTER -->
+
+                    <HBox
+                        justifyContent="SpaceBetween"
+                        alignItems="Center"
+                        wrap="Wrap"
+                        class="vayvaBatchReportsFooter">
+
+                        <HBox
+                            alignItems="Center"
+                            class="vayvaBatchReportsFooterInfo">
+
+                            <core:Icon src="sap-icon://database"/>
+
+                            <Text text="Batch report records"/>
+
+                        </HBox>
+
+                        <ObjectStatus
+                            text="{reportModel>/count} Total Reports"
+                            state="Information"
+                            class="vayvaBatchReportsFooterCount"/>
+
+                    </HBox>
+
+                </VBox>
+
+                <!-- BRAND FOOTER -->
+
+               
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

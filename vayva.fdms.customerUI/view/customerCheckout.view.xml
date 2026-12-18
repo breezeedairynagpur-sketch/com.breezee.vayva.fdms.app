@@ -1,0 +1,535 @@
+<mvc:View
+    controllerName="vayvaFDMSCustomerUI.controller.customerCheckout"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form">
+
+    <Page
+        title="Secure Checkout"
+        showNavButton="false"
+        navButtonPress=".onBack"
+        class="checkoutPage vayvaCheckout-page">
+
+        <content>
+            <VBox class="checkoutContainer vayvaCheckout-container" width="100%" id="idCustomerCheckoutContainer" visible="false">
+
+                <!-- STEP INDICATOR -->
+                <HBox
+                    class="checkoutSteps vayvaCheckout-steps"
+                    justifyContent="Center"
+                    alignItems="Center">
+
+                    <VBox alignItems="Center" class="vayvaCheckout-step">
+                        <core:Icon
+                            src="sap-icon://home"
+                            class="checkoutStepIcon vayvaCheckout-step-icon"
+                            color="{= ${checkout>/step} === 1 ? '#ffffff' : '#999999'}"/>
+
+                        <Text
+                            text="Checkout"
+                            class="{= ${checkout>/step} === 1 ? 'checkoutStepActive vayvaCheckout-step-active' : 'checkoutStepText vayvaCheckout-step-text'}"/>
+                    </VBox>
+
+                    <core:Icon
+                        src="sap-icon://slim-arrow-right"
+                        class="checkoutStepArrow vayvaCheckout-step-arrow"/>
+
+                    <VBox alignItems="Center" class="vayvaCheckout-step">
+                        <core:Icon
+                            src="sap-icon://accept"
+                            class="checkoutStepIcon vayvaCheckout-step-icon"
+                            color="{= ${checkout>/step} === 2 ? '#ffffff' : '#999999'}"/>
+
+                        <Text
+                            text="Success"
+                            class="{= ${checkout>/step} === 2 ? 'checkoutStepActive vayvaCheckout-step-active' : 'checkoutStepText vayvaCheckout-step-text'}"/>
+                    </VBox>
+
+                </HBox>
+
+                <!-- STEP 1: DELIVERY -->
+                <VBox visible="{= ${checkout>/step} === 1 }" class="vayvaCheckout-step-one">
+
+                    <HBox
+                        class="checkoutMainLayout vayvaCheckout-main-layout"
+                        wrap="Wrap"
+                        alignItems="Start">
+
+                        <!-- DELIVERY ADDRESS -->
+                        <VBox class="checkoutAddressSection vayvaCheckout-address-section">
+
+                            <VBox class="checkoutCard vayvaCheckout-card vayvaCheckout-address-card">
+   <!-- ESTIMATED DELIVERY DATE -->
+<HBox
+    alignItems="Center"
+    class="vayvaDeliveryEstimate sapUiSmallMarginTop sapUiSmallMarginBottom">
+
+    <core:Icon
+        src="sap-icon://shipping-status"
+        class="vayvaDeliveryEstimate-icon"/>
+
+    <VBox class="vayvaDeliveryEstimate-content">
+        <Text
+            text="EXPECTED DELIVERY"
+            class="vayvaDeliveryEstimate-label"/>
+
+        <Title
+            text="{checkout>/estimated_delivery_date}"
+            level="H3"
+            class="vayvaDeliveryEstimate-date"/>
+    </VBox>
+
+</HBox>
+
+                                <HBox alignItems="Center" class="checkoutCardHeader vayvaCheckout-card-header">
+
+                                    <core:Icon
+                                        src="sap-icon://map"
+                                        class="checkoutHeadingIcon vayvaCheckout-heading-icon"/>
+
+                                    <VBox class="vayvaCheckout-heading-content">
+                                        <Title text="Delivery Address" level="H2"/>
+                                        <Text text="Enter your details and select your delivery location."/>
+                                    </VBox>
+
+                                </HBox>
+                             
+
+                                <!-- DELIVERY LOCATION -->
+                                <Title
+                                    text="Delivery Location"
+                                    level="H3"
+                                    class="sapUiMediumMarginTop vayvaCheckout-section-title"/>
+
+                                <Text
+                                    text="Select your exact delivery location on the map."
+                                    class="checkoutMutedText vayvaCheckout-muted"/>
+
+                                <Button
+                                    text="Select Delivery Location on Map"
+                                    icon="sap-icon://map"
+                                    type="Emphasized"
+                                    width="100%"
+                                    press=".onSelectDeliveryLocation"
+                                    class="checkoutPrimaryButton sapUiSmallMarginTop vayvaCheckout-primary-button vayvaCheckout-map-select"/>
+
+                                <!-- ADDRESS DETAILS -->
+                                <Title
+                                    text="Address Details"
+                                    level="H3"
+                                    class="sapUiMediumMarginTop vayvaCheckout-section-title"/>
+
+                                <form:SimpleForm
+                                    editable="true"
+                                    layout="ResponsiveGridLayout"
+                                    labelSpanXL="3"
+                                    labelSpanL="3"
+                                    labelSpanM="3"
+                                    labelSpanS="12"
+                                    columnsXL="2"
+                                    columnsL="2"
+                                    columnsM="1"
+                                    class="checkoutForm vayvaCheckout-form">
+
+                                    <Label text="Contact Mobile"/>
+
+                                    <Input
+                                        value="{checkout>/address/contact_mobile}"
+                                        placeholder="Enter mobile number"
+                                        type="Tel"
+                                        maxLength="10"
+                                        required="true"/>
+
+                                    <Label text="Address Line 1"/>
+
+                                    <Input
+                                        value="{checkout>/address/address_line1}"
+                                        placeholder="House / Flat / Building"
+                                        required="true"/>
+
+                                    <Label text="Address Line 2"/>
+
+                                    <Input
+                                        value="{checkout>/address/address_line2}"
+                                        placeholder="Street / Area"/>
+
+                                    <Label text="Landmark"/>
+
+                                    <Input
+                                        value="{checkout>/address/landmark}"
+                                        placeholder="Nearby landmark"/>
+
+                                    <Label text="City"/>
+
+                                    <Input
+                                        value="{checkout>/address/city}"
+                                        placeholder="Enter city"
+                                        required="true"/>
+
+                                    <Label text="State"/>
+
+                                    <Input
+                                        value="{checkout>/address/state}"
+                                        placeholder="Enter state"/>
+
+                                    <Label text="Pincode"/>
+
+                                    <Input
+                                        maxLength="6"
+                                        value="{checkout>/address/pincode}"
+                                        placeholder="Enter pincode"
+                                        required="true"/>
+
+                                    <Label text="Delivery Instructions"/>
+
+                                    <TextArea
+                                        value="{checkout>/address/delivery_instructions}"
+                                        placeholder="Any special delivery instructions?"
+                                        rows="2"/>
+
+                                </form:SimpleForm>
+
+                            </VBox>
+
+                            <CheckBox
+                                text="Update and make this address my default address"
+                                selected="{checkout>/makeDefaultAddress}"
+                                class="checkoutSaveAddress sapUiSmallMarginTop vayvaCheckout-save-address"/>
+
+                        </VBox>
+
+                        <!-- ORDER SUMMARY -->
+                        <VBox class="checkoutSummarySection vayvaCheckout-summary-section">
+
+                            <VBox class="checkoutCard checkoutSummaryCard vayvaCheckout-card vayvaCheckout-summary-card">
+
+                                <Title
+                                    text="Order Summary"
+                                    level="H2"
+                                    class="vayvaCheckout-summary-title"/>
+
+                                <Text
+                                    text="Review your items before placing your order."
+                                    class="checkoutMutedText vayvaCheckout-muted"/>
+
+                                <!-- PRODUCTS -->
+                                <List
+                                    items="{cart>/}"
+                                    noDataText="Your cart is empty"
+                                    showSeparators="Inner"
+                                    class="checkoutProductList vayvaCheckout-product-list">
+
+                                    <CustomListItem class="vayvaCheckout-product-list-item">
+
+                                        <HBox
+                                            justifyContent="SpaceBetween"
+                                            alignItems="Center"
+                                            class="checkoutProductItem vayvaCheckout-product-item">
+
+                                            <VBox width="70%" class="vayvaCheckout-product-info">
+
+                                                <Text
+                                                    text="{cart>product_name}"
+                                                    class="checkoutProductName vayvaCheckout-product-name"
+                                                    wrapping="true"/>
+
+                                                <Text
+                                                    text="Qty: {cart>qty}"
+                                                    class="checkoutMutedText vayvaCheckout-muted vayvaCheckout-product-qty"/>
+
+                                                <Text
+                                                    text="₹ {cart>selling_price}"
+                                                    class="checkoutMutedText vayvaCheckout-muted vayvaCheckout-product-unit-price"/>
+
+                                            </VBox>
+
+                                            <Text
+                                                text="₹ {cart>total}"
+                                                class="checkoutProductPrice vayvaCheckout-product-total"/>
+
+                                        </HBox>
+
+                                    </CustomListItem>
+
+                                </List>
+
+                                <!-- COUPON -->
+                                <HBox class="checkoutCouponHeader vayvaCheckout-coupon-header">
+
+                                    <core:Icon
+                                        src="sap-icon://tag"
+                                        color="#167D55"
+                                        class="vayvaCheckout-coupon-icon"/>
+
+                                    <Text
+                                        text="Have a coupon?"
+                                        class="checkoutCouponTitle vayvaCheckout-coupon-title"/>
+
+                                </HBox>
+
+                                <HBox
+                                    class="checkoutCouponBox vayvaCheckout-coupon-box"
+                                    alignItems="Center">
+
+                                    <Input
+                                        value="{checkout>/couponCode}"
+                                        placeholder="Enter coupon code"
+                                        width="100%"
+                                        class="vayvaCheckout-coupon-input"/>
+
+                                    <Button
+                                        text="Apply"
+                                        type="Emphasized"
+                                        press=".onApplyCoupon"
+                                        class="vayvaCheckout-coupon-apply"/>
+
+                                </HBox>
+
+                                <!-- PRICE BREAKDOWN -->
+                                <HBox
+                                    justifyContent="SpaceBetween"
+                                    class="checkoutPriceRow vayvaCheckout-price-row">
+
+                                    <Text text="Subtotal"/>
+                                    <Text text="₹ {checkout>/subtotal}"/>
+
+                                </HBox>
+
+                                <HBox
+                                    justifyContent="SpaceBetween"
+                                    class="checkoutPriceRow vayvaCheckout-price-row">
+
+                                    <Text text="Delivery Charges"/>
+                                    <Text text="₹ {checkout>/deliveryCharge}"/>
+
+                                </HBox>
+
+                                <!-- COD CHARGE -->
+                                <HBox
+                                    justifyContent="SpaceBetween"
+                                    class="checkoutPriceRow vayvaCheckout-price-row vayvaCheckout-cod-row"
+                                    visible="{= ${checkout>/paymentMethod} === 'cod' &amp;&amp; ${checkout>/codCharge} > 0 }">
+
+                                    <Text text="COD Charge"/>
+                                    <Text text="₹ {checkout>/codCharge}"/>
+
+                                </HBox>
+
+                                <!-- FREE DELIVERY -->
+                                <HBox
+                                    alignItems="Center"
+                                    class="sapUiSmallMarginTop vayvaCheckout-free-delivery"
+                                    visible="{checkout>/freeDeliveryApplied}">
+
+                                    <core:Icon
+                                        src="sap-icon://accept"
+                                        color="#167D55"
+                                        class="vayvaCheckout-free-delivery-icon"/>
+
+                                    <Text
+                                        text="Free delivery applied!"
+                                        class="checkoutDiscount sapUiTinyMarginBegin vayvaCheckout-discount"/>
+
+                                </HBox>
+
+                                <!-- DISCOUNT -->
+                                <HBox
+                                    justifyContent="SpaceBetween"
+                                    class="checkoutPriceRow vayvaCheckout-price-row vayvaCheckout-discount-row">
+
+                                    <Text text="Discount"/>
+
+                                    <Text
+                                        text="- ₹ {checkout>/couponDiscount}"
+                                        class="checkoutDiscount vayvaCheckout-discount"/>
+
+                                </HBox>
+
+                                <!-- GRAND TOTAL -->
+                                <HBox
+                                    justifyContent="SpaceBetween"
+                                    alignItems="Center"
+                                    class="checkoutGrandTotal vayvaCheckout-grand-total">
+
+                                    <VBox class="vayvaCheckout-total-label-block">
+                                        <Title text="Total Amount" level="H3"/>
+                                        <Text text="Inclusive of applicable charges"/>
+                                    </VBox>
+
+                                    <Title
+                                        text="₹ {checkout>/total}"
+                                        level="H2"
+                                        class="checkoutTotalValue vayvaCheckout-total-value"/>
+
+                                </HBox>
+
+                                <!-- PAYMENT METHOD -->
+                                <VBox class="vayvaCheckout-payment-section">
+
+                                    <Title
+                                        text="Select Payment Method"
+                                        level="H3"
+                                        class="vayvaCheckout-payment-title"/>
+
+                                    <RadioButtonGroup
+                                        columns="1"
+                                        selectedIndex="{checkout>/paymentIndex}"
+                                        select=".onPaymentSelection"
+                                        class="vayvaCheckout-payment-group">
+
+                                        <buttons>
+
+                                            <RadioButton
+                                                text="Cash on Delivery (COD)"
+                                                enabled="{checkout>/availablePaymentMethods/cod}"
+                                                class="vayvaCheckout-payment-option"/>
+
+                                            <RadioButton
+                                                text="Online Payment"
+                                                enabled="{checkout>/availablePaymentMethods/online}"
+                                                class="vayvaCheckout-payment-option"/>
+
+                                        </buttons>
+
+                                    </RadioButtonGroup>
+
+                                </VBox>
+
+                                <!-- CONTINUE -->
+                                <Button
+                                    id="placeOrderButton"
+                                    text="{= ${checkout>/paymentMethod} === 'cod' ? 'Place Order' : 'Place Order and Pay Now' }"
+                                    icon="sap-icon://accept"
+                                    type="Emphasized"
+                                    width="100%"
+                                   
+                                    press=".onSubmitOrder"
+                                    class="checkoutPrimaryButton vayvaCheckout-primary-button vayvaCheckout-place-order"/>
+
+                                <!-- SECURE -->
+                                <HBox
+                                    justifyContent="Center"
+                                    alignItems="Center"
+                                    class="checkoutSecureInfo vayvaCheckout-secure-info">
+
+                                    <core:Icon
+                                        src="sap-icon://locked"
+                                        class="vayvaCheckout-secure-icon"/>
+
+                                    <Text text="Your information is protected"/>
+
+                                </HBox>
+
+                            </VBox>
+
+                        </VBox>
+
+                    </HBox>
+
+                </VBox>
+
+                <!-- STEP 2: SUCCESS -->
+                <VBox
+                    visible="{= ${checkout>/step} === 2 }"
+                    alignItems="Center"
+                    class="checkoutSuccessContainer vayvaCheckout-success-container">
+
+                    <VBox
+                        alignItems="Center"
+                        class="checkoutSuccessCard vayvaCheckout-success-card">
+
+                        <core:Icon
+                            src="sap-icon://accept"
+                            class="checkoutSuccessIcon vayvaCheckout-success-icon"/>
+
+                        <Title
+                            text="Order Placed Successfully!"
+                            level="H1"
+                            class="vayvaCheckout-success-title"/>
+
+                        <Text
+                            text="Thank you for shopping with us."
+                            class="checkoutMutedText vayvaCheckout-muted vayvaCheckout-success-subtitle"/>
+
+                        <!-- ORDER NUMBER -->
+                        <VBox
+                            class="checkoutOrderNumber vayvaCheckout-order-number">
+
+                            <Text
+                                text="YOUR ORDER NUMBER"
+                                class="vayvaCheckout-order-number-label"/>
+
+                            <Title
+                                text="{checkout>/order/order_number}"
+                                level="H2"
+                                class="vayvaCheckout-order-number-value"/>
+
+                        </VBox>
+
+                        <!-- ORDER DETAILS -->
+                        <VBox
+                            class="checkoutOrderDetails vayvaCheckout-success-details">
+
+                            <HBox
+                                justifyContent="SpaceBetween"
+                                class="vayvaCheckout-success-detail-row">
+
+                                <Text text="Order Status"/>
+
+                                <ObjectStatus
+                                    text="{checkout>/order/order_status}"
+                                    state="{= ${checkout>/order/order_status} === 'placed' ? 'Success' : 'Warning'}"/>
+
+                            </HBox>
+
+                            <HBox
+                                justifyContent="SpaceBetween"
+                                class="vayvaCheckout-success-detail-row">
+
+                                <Text text="Payment Status"/>
+
+                                <ObjectStatus
+                                    text="{checkout>/order/payment_status}"
+                                    state="{= ${checkout>/order/payment_status} === 'paid' ? 'Success' : 'Warning'}"/>
+
+                            </HBox>
+
+                            <HBox
+                                justifyContent="SpaceBetween"
+                                class="vayvaCheckout-success-detail-row">
+
+                                <Text text="Payment Method"/>
+
+                                <Text text="{checkout>/order/payment_method}"/>
+
+                            </HBox>
+
+                        </VBox>
+
+                         <HBox visible="{= ${checkout>/order/payment_status} === 'initiated' }"
+                                justifyContent="SpaceBetween"
+                                class="vayvaCheckout-success-detail-row">
+
+                                <Text text=" If your payment is not confirmed yet. Please visit My Orders to retry payment or check your payment status."/>
+
+                            </HBox>
+
+                        <!-- VIEW ORDERS -->
+                        <Button
+                            text="View My Orders"
+                            icon="sap-icon://shipping-status"
+                            type="Emphasized"
+                            press=".onViewOrders"
+                            class="checkoutPrimaryButton vayvaCheckout-primary-button vayvaCheckout-view-orders"/>
+
+                    </VBox>
+
+                </VBox>
+
+            </VBox>
+        </content>
+
+    </Page>
+
+</mvc:View>

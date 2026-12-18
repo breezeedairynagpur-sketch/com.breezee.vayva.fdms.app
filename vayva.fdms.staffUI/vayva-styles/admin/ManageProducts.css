@@ -1,0 +1,736 @@
+
+/* =========================================================
+   VAYVA PRODUCT MANAGEMENT
+   PREMIUM NAVY + METALLIC GOLD DESIGN
+========================================================= */
+
+.vayvaMP-page,
+.vayvaMP-page .sapMPageBgStandard,
+.vayvaMP-page .sapMPageEnableScrolling {
+    background: #f3f6fb !important;
+}
+
+.vayvaMP-container {
+    width: 100%;
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 24px 30px;
+    box-sizing: border-box;
+    gap: 20px;
+}
+
+/* =========================================================
+   COMPACT PAGE HEADER
+========================================================= */
+
+.vayvaMP-header {
+    padding: 19px 25px;
+    border-radius: 16px;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(234, 177, 59, 0.20),
+            transparent 32%
+        ),
+        linear-gradient(
+            120deg,
+            #071a35 0%,
+            #102b50 55%,
+            #173b74 100%
+        );
+    border: 1px solid rgba(234, 177, 59, 0.22);
+    box-shadow:
+        0 9px 24px rgba(7, 26, 53, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    position: relative;
+}
+
+.vayvaMP-header::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 25px;
+    width: 68px;
+    height: 3px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #fff0b8, #d69a20);
+}
+
+.vayvaMP-heading {
+    gap: 13px;
+}
+
+.vayvaMP-headingIcon {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(243, 196, 92, 0.4);
+    border-radius: 12px;
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.16),
+        rgba(255,255,255,0.045)
+    );
+    box-shadow:
+        0 5px 13px rgba(0,0,0,0.15),
+        inset 0 1px 0 rgba(255,255,255,0.15);
+}
+
+.vayvaMP-mainIcon {
+    color: #f3c45c !important;
+    font-size: 21px !important;
+    text-shadow: 0 3px 9px rgba(234,177,59,0.3);
+}
+
+.vayvaMP-headingInfo {
+    gap: 3px;
+}
+
+.vayvaMP-pageTitle {
+    color: #fffdf7 !important;
+    font-size: 22px !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.3px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+
+.vayvaMP-pageSubtitle {
+    color: #e5c77d !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   HEADER ACTIONS
+========================================================= */
+
+.vayvaMP-headerActions {
+    gap: 9px;
+}
+
+.vayvaMP-button .sapMBtnInner {
+    height: 36px !important;
+    border-radius: 9px !important;
+    padding: 0 14px !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    transition: all 0.2s ease;
+}
+
+.vayvaMP-button .sapMBtnIcon {
+    font-size: 12px !important;
+}
+
+.vayvaMP-buttonSecondary .sapMBtnInner {
+    color: #fffdf7 !important;
+    border: 1px solid rgba(255,255,255,0.25) !important;
+    background: rgba(255,255,255,0.10) !important;
+}
+
+.vayvaMP-buttonSecondary .sapMBtnIcon {
+    color: #f3c45c !important;
+}
+
+.vayvaMP-buttonSecondary:hover .sapMBtnInner {
+    background: rgba(255,255,255,0.19) !important;
+    border-color: #f3c45c !important;
+}
+
+.vayvaMP-buttonGold .sapMBtnInner {
+    color: #102b50 !important;
+    border: 1px solid #e3b64e !important;
+    background: linear-gradient(
+        135deg,
+        #f3c45c,
+        #d69a20
+    ) !important;
+    box-shadow:
+        0 5px 12px rgba(0,0,0,0.15),
+        inset 0 1px 0 rgba(255,255,255,0.45);
+}
+
+.vayvaMP-buttonGold .sapMBtnIcon {
+    color: #102b50 !important;
+}
+
+.vayvaMP-buttonGold:hover .sapMBtnInner {
+    background: linear-gradient(
+        135deg,
+        #ffdc80,
+        #eab13b
+    ) !important;
+}
+
+/* =========================================================
+   FILTER CARD
+========================================================= */
+
+.vayvaMP-toolbarCard {
+    padding: 16px 19px;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #ffffff, #f9fbfe);
+    border: 1px solid #e7ebf2;
+    box-shadow:
+        0 8px 22px rgba(16, 43, 80, 0.06),
+        inset 0 1px 0 #ffffff;
+}
+
+.vayvaMP-filterToolbar.sapMTB {
+    min-height: 38px;
+    height: auto !important;
+    padding: 0;
+    border: none !important;
+    background: transparent !important;
+    gap: 10px;
+}
+
+.vayvaMP-search .sapMSFF {
+    min-height: 38px;
+    border-radius: 9px !important;
+    border: 1px solid #dfe6ef !important;
+    background: #f8fafd !important;
+    box-shadow: inset 0 2px 4px rgba(16, 43, 80, 0.025);
+}
+
+.vayvaMP-search .sapMSFI {
+    color: #102b50 !important;
+    font-size: 11px !important;
+}
+
+.vayvaMP-search .sapMSFB {
+    color: #173b74 !important;
+}
+
+.vayvaMP-search .sapMSFF:hover {
+    border-color: #d69a20 !important;
+}
+
+.vayvaMP-statusFilter.sapMSlt {
+    height: 38px;
+    border-radius: 9px !important;
+    border: 1px solid #dfe6ef !important;
+    background: #f8fafd !important;
+}
+
+.vayvaMP-statusFilter .sapMSltLabel {
+    line-height: 36px !important;
+    color: #173b74 !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+}
+
+.vayvaMP-statusFilter .sapMSltArrow {
+    line-height: 36px !important;
+    color: #d69a20 !important;
+}
+
+.vayvaMP-statusFilter.sapMSlt:hover {
+    border-color: #d69a20 !important;
+}
+
+/* =========================================================
+   PRODUCT TABLE CARD
+========================================================= */
+
+.vayvaMP-tableCard {
+    overflow: hidden;
+    padding: 0;
+    border-radius: 17px;
+    background: #ffffff;
+    border: 1px solid #e7ebf2;
+    box-shadow:
+        0 10px 27px rgba(16, 43, 80, 0.075),
+        inset 0 1px 0 #ffffff;
+}
+
+.vayvaMP-tableHeading {
+    padding: 18px 21px;
+    border-bottom: 1px solid #edf0f5;
+    background: linear-gradient(110deg, #ffffff, #fafbfe);
+    gap: 10px;
+}
+
+.vayvaMP-sectionTitle {
+    color: #102b50 !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+}
+
+.vayvaMP-sectionSubtitle {
+    color: #8591a3 !important;
+    font-size: 10px !important;
+}
+
+/* =========================================================
+   PRODUCT TABLE
+========================================================= */
+
+.vayvaMP-table {
+    background: #ffffff !important;
+}
+
+.vayvaMP-table .sapMListTbl {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.vayvaMP-table .sapMListTblHeaderCell {
+    background: #f1f4f9 !important;
+    border-bottom: 1px solid #e1e7ef !important;
+    padding: 13px 10px !important;
+}
+
+.vayvaMP-table .sapMListTblHeaderCell .sapMText {
+    color: #475569 !important;
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.55px;
+    text-transform: uppercase;
+}
+
+.vayvaMP-table .sapMListTblCell {
+    padding: 11px 10px !important;
+    border-bottom: 1px solid #edf0f5 !important;
+    vertical-align: middle !important;
+}
+
+.vayvaMP-table .sapMLIB {
+    background: #ffffff !important;
+    transition: background 0.2s ease;
+}
+
+.vayvaMP-table .sapMLIB:hover,
+.vayvaMP-table .sapMLIBHoverable:hover {
+    background: #f8f9fc !important;
+}
+
+.vayvaMP-table .sapMListTblRow:hover > td {
+    background: #fbf8ef !important;
+}
+
+.vayvaMP-table .sapMListTblRow:last-child > td {
+    border-bottom: none !important;
+}
+
+/* =========================================================
+   PRODUCT IMAGE
+========================================================= */
+
+.vayvaMP-imageContainer {
+    align-items: center;
+    justify-content: center;
+}
+
+.vayvaMP-productImage {
+    width: 56px !important;
+    height: 56px !important;
+    object-fit: cover;
+    border: 1px solid #e5eaf1;
+    border-radius: 10px;
+    background: #f4f6f9;
+    box-shadow:
+        0 3px 9px rgba(16,43,80,0.08),
+        inset 0 1px 0 #ffffff;
+}
+
+/* =========================================================
+   PRODUCT INFORMATION
+========================================================= */
+
+.vayvaMP-productInfo {
+    gap: 4px;
+    justify-content: center;
+}
+
+.vayvaMP-productName {
+    color: #173b74 !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+}
+
+.vayvaMP-productSku {
+    color: #94a3b8 !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+}
+
+.vayvaMP-cellText {
+    color: #475569 !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+}
+
+.vayvaMP-categoryText {
+    color: #526982 !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+}
+
+/* =========================================================
+   PRODUCT PRICE
+========================================================= */
+
+.vayvaMP-price .sapMObjectNumberText {
+    color: #173b74 !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+}
+
+.vayvaMP-price .sapMObjectNumberUnit {
+    color: #d69a20 !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+}
+
+/* =========================================================
+   PRODUCT STATUS
+========================================================= */
+
+.vayvaMP-status .sapMObjStatusText {
+    display: inline-block;
+    padding: 5px 9px;
+    border: 1px solid #e2e9f1;
+    border-radius: 20px;
+    background: #f1f5fb;
+    color: #526982 !important;
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    text-transform: capitalize;
+}
+
+.vayvaMP-status.sapMObjStatusSuccess .sapMObjStatusText {
+    color: #14734e !important;
+    border-color: #c7eadb;
+    background: #eaf8f1;
+}
+
+.vayvaMP-status.sapMObjStatusWarning .sapMObjStatusText {
+    color: #996714 !important;
+    border-color: #f1dfb5;
+    background: #fff7e5;
+}
+
+.vayvaMP-status.sapMObjStatusError .sapMObjStatusText {
+    color: #b43b43 !important;
+    border-color: #f2d0d2;
+    background: #fff0f0;
+}
+
+.vayvaMP-status.sapMObjStatusInformation .sapMObjStatusText {
+    color: #245d9b !important;
+    border-color: #cfe0f5;
+    background: #edf5ff;
+}
+
+/* =========================================================
+   PRODUCT FLAGS
+========================================================= */
+
+.vayvaMP-flags {
+    gap: 12px;
+    justify-content: center;
+}
+
+.vayvaMP-flagIcon {
+    font-size: 15px !important;
+    transition: transform 0.2s ease;
+}
+
+.vayvaMP-flagIcon:hover {
+    transform: scale(1.15);
+}
+
+/* =========================================================
+   PRODUCT ACTIONS
+========================================================= */
+
+.vayvaMP-rowActions {
+    gap: 5px;
+}
+
+.vayvaMP-iconButton {
+    width: 31px;
+    height: 31px;
+}
+
+.vayvaMP-iconButton .sapMBtnInner {
+    width: 31px !important;
+    height: 31px !important;
+    min-width: 31px !important;
+    padding: 0 !important;
+    border: 1px solid #e3eaf2 !important;
+    border-radius: 8px !important;
+    background: #f7f9fc !important;
+}
+
+.vayvaMP-iconButton .sapMBtnIcon {
+    color: #31577e !important;
+    font-size: 12px !important;
+}
+
+.vayvaMP-iconButton:hover .sapMBtnInner {
+    border-color: #bdcde0 !important;
+    background: #eaf1f9 !important;
+}
+
+.vayvaMP-deleteButton .sapMBtnInner {
+    border-color: #f1dada !important;
+    background: #fff7f7 !important;
+}
+
+.vayvaMP-deleteButton .sapMBtnIcon {
+    color: #c34c52 !important;
+}
+
+.vayvaMP-deleteButton:hover .sapMBtnInner {
+    border-color: #e9bfc1 !important;
+    background: #ffeded !important;
+}
+
+/* =========================================================
+   PAGINATION
+========================================================= */
+
+.vayvaMP-pagination {
+    padding: 14px 19px;
+    border-top: 1px solid #edf0f5;
+    background: #fafbfd;
+}
+
+.vayvaMP-paginationText {
+    color: #718096 !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+}
+
+.vayvaMP-paginationButtons {
+    gap: 7px;
+}
+
+.vayvaMP-pageButton .sapMBtnInner {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    border: 1px solid #dfe6ef !important;
+    border-radius: 8px !important;
+    background: #ffffff !important;
+}
+
+.vayvaMP-pageButton .sapMBtnIcon {
+    color: #173b74 !important;
+    font-size: 12px !important;
+}
+
+.vayvaMP-pageButton.sapMBtnDisabled .sapMBtnInner {
+    opacity: 0.4;
+}
+
+/* =========================================================
+   BRAND FOOTER
+========================================================= */
+
+.vayvaMP-footer {
+    align-items: center;
+    text-align: center;
+    margin-top: 10px;
+    padding: 24px 15px;
+    border-radius: 16px;
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(234, 177, 59, 0.15),
+            transparent 48%
+        ),
+        linear-gradient(135deg, #071a35, #102b50);
+    box-shadow:
+        0 10px 25px rgba(7, 26, 53, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.vayvaMP-footerBrand {
+    color: #f3c45c !important;
+    font-size: 10px !important;
+    font-weight: 900 !important;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.vayvaMP-footerTagline {
+    color: #c7d3e4 !important;
+    font-size: 9px !important;
+    font-weight: 600 !important;
+    letter-spacing: 1.5px;
+}
+
+/* =========================================================
+   RESPONSIVE — TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .vayvaMP-container {
+        padding: 17px;
+        gap: 15px;
+    }
+
+    .vayvaMP-header {
+        padding: 17px 19px;
+    }
+
+    .vayvaMP-pageTitle {
+        font-size: 20px !important;
+    }
+
+    .vayvaMP-table .sapMListTblCell {
+        padding: 9px 7px !important;
+    }
+
+    .vayvaMP-productImage {
+        width: 48px !important;
+        height: 48px !important;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .vayvaMP-container {
+        padding: 11px 9px;
+        gap: 12px;
+    }
+
+    .vayvaMP-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 15px;
+        border-radius: 13px;
+        gap: 13px;
+    }
+
+    .vayvaMP-headingIcon {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+    }
+
+    .vayvaMP-mainIcon {
+        font-size: 19px !important;
+    }
+
+    .vayvaMP-pageTitle {
+        font-size: 19px !important;
+    }
+
+    .vayvaMP-headerActions {
+        width: 100%;
+    }
+
+    .vayvaMP-headerActions .sapMBtn {
+        flex: 1;
+    }
+
+    .vayvaMP-headerActions .sapMBtnInner {
+        width: 100%;
+    }
+
+    .vayvaMP-toolbarCard {
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    .vayvaMP-filterToolbar.sapMTB {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .vayvaMP-search,
+    .vayvaMP-statusFilter {
+        width: 100% !important;
+    }
+
+    .vayvaMP-tableCard {
+        border-radius: 13px;
+    }
+
+    .vayvaMP-tableHeading {
+        padding: 14px;
+    }
+
+    .vayvaMP-sectionTitle {
+        font-size: 14px !important;
+    }
+
+    .vayvaMP-sectionSubtitle {
+        font-size: 9px !important;
+    }
+
+    .vayvaMP-table .sapMListTblHeaderCell {
+        padding: 10px 6px !important;
+    }
+
+    .vayvaMP-table .sapMListTblHeaderCell .sapMText {
+        font-size: 8px !important;
+    }
+
+    .vayvaMP-table .sapMListTblCell {
+        padding: 7px 5px !important;
+    }
+
+    .vayvaMP-productImage {
+        width: 40px !important;
+        height: 40px !important;
+    }
+
+    .vayvaMP-productName {
+        font-size: 10px !important;
+    }
+
+    .vayvaMP-productSku,
+    .vayvaMP-cellText,
+    .vayvaMP-categoryText {
+        font-size: 9px !important;
+    }
+
+    .vayvaMP-price .sapMObjectNumberText {
+        font-size: 10px !important;
+    }
+
+    .vayvaMP-iconButton,
+    .vayvaMP-iconButton .sapMBtnInner {
+        width: 27px !important;
+        height: 27px !important;
+        min-width: 27px !important;
+    }
+
+    .vayvaMP-iconButton .sapMBtnIcon {
+        font-size: 10px !important;
+    }
+
+    .vayvaMP-rowActions {
+        gap: 2px;
+    }
+
+    .vayvaMP-pagination {
+        padding: 10px;
+    }
+}
+
+/* =========================================================
+   FOCUS
+========================================================= */
+
+.vayvaMP-page .sapMBtn:focus > .sapMFocusable,
+.vayvaMP-page .sapMSlt:focus,
+.vayvaMP-page .sapMSFF:focus-within {
+    outline: 2px solid rgba(214, 154, 32, 0.45) !important;
+    outline-offset: 2px;
+}

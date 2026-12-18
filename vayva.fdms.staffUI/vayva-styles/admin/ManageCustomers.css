@@ -1,0 +1,454 @@
+
+/* =========================================================
+   VAYVA - ADMIN CUSTOMER MANAGEMENT
+   Unique Namespace: vayva-customer-command
+   Premium Navy + Metallic Gold 3D Theme
+========================================================= */
+
+.vayva-customer-command {
+    background: #F5F7FB !important;
+}
+
+.vayva-customer-command .sapMPageBgStandard {
+    background: #F5F7FB !important;
+}
+
+.vayva-customer-page {
+    padding: 1.5rem 2rem 2rem !important;
+    box-sizing: border-box;
+}
+
+/* ================= HERO ================= */
+
+.vayva-customer-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 2rem 2.2rem;
+    margin-bottom: 2rem;
+    border-radius: 22px;
+    background:
+        radial-gradient(circle at 85% 10%, rgba(234,177,59,0.19), transparent 30%),
+        linear-gradient(125deg, #071A35 0%, #102B50 55%, #173B74 100%);
+    box-shadow:
+        0 18px 38px rgba(7,26,53,0.20),
+        inset 0 1px 0 rgba(255,255,255,0.12);
+}
+
+.vayva-customer-hero::after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    right: -75px;
+    bottom: -155px;
+    border: 1px solid rgba(243,196,92,0.25);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 22px rgba(243,196,92,0.035),
+        0 0 0 46px rgba(243,196,92,0.025);
+    pointer-events: none;
+}
+
+.vayva-customer-hero-content {
+    max-width: 680px;
+}
+ 
+
+.vayva-customer-hero-title {
+    color: #FFFDF7 !important;
+    font-size: 2rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.5px;
+    text-shadow:
+        0 2px 2px rgba(0,0,0,0.3),
+        0 5px 14px rgba(0,0,0,0.25);
+}
+
+.vayva-customer-hero-description {
+    color: #D7E1F0 !important;
+    font-size: 0.94rem !important;
+    line-height: 1.7 !important;
+    max-width: 590px;
+    margin-top: 0.6rem;
+}
+
+.vayva-customer-refresh .sapMBtnInner {
+    min-height: 2.7rem !important;
+    border: 1px solid #F3C45C !important;
+    border-radius: 10px !important;
+    background: linear-gradient(145deg, #F3C45C, #D69A20) !important;
+    color: #102B50 !important;
+    font-weight: 800 !important;
+    box-shadow:
+        0 5px 12px rgba(0,0,0,0.2),
+        inset 0 1px 0 rgba(255,255,255,0.55);
+}
+
+.vayva-customer-refresh .sapMBtnIcon {
+    color: #102B50 !important;
+}
+ 
+
+/* ================= SECTION HEADER ================= */
+
+.vayva-customer-section-header {
+    margin-bottom: 1.1rem;
+}
+
+.vayva-customer-section-title {
+    color: #102B50 !important;
+    font-size: 1.35rem !important;
+    font-weight: 800 !important;
+}
+
+.vayva-customer-section-subtitle {
+    color: #64748B !important;
+    font-size: 0.83rem !important;
+    margin-top: 0.25rem;
+}
+
+.vayva-customer-directory-status {
+    padding: 0.45rem 0.8rem;
+    border-radius: 20px;
+    background: #EDF4FF;
+}
+
+/* ================= FILTER PANEL ================= */
+
+.vayva-customer-filter-panel {
+    padding: 1.3rem 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid #E5E9F0;
+    border-radius: 17px;
+    background: #FFFFFF;
+    box-shadow: 0 7px 22px rgba(16,43,80,0.055);
+}
+
+.vayva-customer-panel-heading {
+    margin-bottom: 1rem;
+}
+
+.vayva-customer-panel-icon {
+    color: #D69A20 !important;
+    font-size: 1.1rem !important;
+    margin-right: 0.65rem;
+}
+
+.vayva-customer-panel-title {
+    color: #102B50 !important;
+    font-size: 1rem !important;
+    font-weight: 800 !important;
+}
+
+.vayva-customer-filter-controls {
+    gap: 1.2rem;
+}
+
+.vayva-customer-search-box {
+    flex: 1 1 300px;
+    max-width: 550px;
+}
+
+.vayva-customer-status-box {
+    flex: 0 1 220px;
+}
+
+.vayva-customer-filter-panel .sapMLabel {
+    color: #475569 !important;
+    font-size: 0.76rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 0.4rem;
+}
+
+.vayva-customer-filter-panel .sapMSFF,
+.vayva-customer-filter-panel .sapMSlt {
+    height: 2.8rem !important;
+    border: 1px solid #E1E6EF !important;
+    border-radius: 10px !important;
+    background: #F8FAFD !important;
+}
+
+.vayva-customer-filter-panel .sapMSFI,
+.vayva-customer-filter-panel .sapMSltLabel {
+    color: #102B50 !important;
+    font-size: 0.85rem !important;
+}
+
+/* ================= TABLE PANEL ================= */
+
+.vayva-customer-table-panel {
+    overflow: hidden;
+    padding: 1.3rem 1.4rem 1rem;
+    border: 1px solid #E5E9F0;
+    border-radius: 18px;
+    background: #FFFFFF;
+    box-shadow: 0 10px 28px rgba(16,43,80,0.07);
+}
+
+.vayva-customer-table-heading {
+    margin-bottom: 1rem;
+}
+
+.vayva-customer-table-title {
+    color: #102B50 !important;
+    font-size: 1.13rem !important;
+    font-weight: 800 !important;
+}
+
+.vayva-customer-table-subtitle {
+    color: #8490A2 !important;
+    font-size: 0.78rem !important;
+    margin-top: 0.25rem;
+}
+
+.vayva-customer-table-heading-icon {
+    color: #D69A20 !important;
+    font-size: 1.55rem !important;
+    padding: 0.8rem;
+    border-radius: 12px;
+    background: #FFF8E8;
+}
+
+/* ================= TABLE ================= */
+
+.vayva-customer-table {
+    background: transparent !important;
+}
+
+.vayva-customer-table .sapMListTbl {
+    border-collapse: separate !important;
+    border-spacing: 0 5px !important;
+}
+
+.vayva-customer-table .sapMListTblHeaderCell {
+    height: 3.2rem !important;
+    background: #F3F6FB !important;
+    border-bottom: 1px solid #E5E9F0 !important;
+}
+
+.vayva-customer-table .sapMListTblHeaderCell .sapMText {
+    color: #475569 !important;
+    font-size: 0.72rem !important;
+    font-weight: 800 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.vayva-customer-table .sapMListTblCell {
+    padding-top: 0.85rem !important;
+    padding-bottom: 0.85rem !important;
+    border-bottom: 1px solid #EDF0F5 !important;
+    background: #FFFFFF;
+}
+
+.vayva-customer-table .sapMLIB {
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vayva-customer-table .sapMLIB:hover {
+    background: #FFFDF7 !important;
+    box-shadow: 0 3px 12px rgba(16,43,80,0.055);
+}
+
+/* ================= CUSTOMER DETAILS ================= */
+
+.vayva-customer-code {
+    color: #A97714 !important;
+    font-size: 0.78rem !important;
+    font-weight: 800 !important;
+}
+
+.vayva-customer-identity {
+    gap: 0.3rem;
+}
+
+.vayva-customer-name {
+    color: #102B50 !important;
+    font-size: 0.86rem !important;
+    font-weight: 800 !important;
+}
+
+.vayva-customer-id {
+    color: #94A0B1 !important;
+    font-size: 0.7rem !important;
+    font-weight: 600 !important;
+}
+
+.vayva-customer-mobile,
+.vayva-customer-email,
+.vayva-customer-date {
+    color: #475569 !important;
+    font-size: 0.79rem !important;
+    font-weight: 500 !important;
+}
+
+.vayva-customer-status {
+    font-size: 0.77rem !important;
+}
+
+/* ================= ACTION BUTTONS ================= */
+
+.vayva-customer-actions {
+    gap: 0.2rem;
+}
+
+.vayva-customer-action-button .sapMBtnInner {
+    width: 2.2rem !important;
+    height: 2.2rem !important;
+    border: 1px solid #E8D39C !important;
+    border-radius: 8px !important;
+    background: linear-gradient(145deg, #FFF9E9, #F8EDCE) !important;
+}
+
+.vayva-customer-action-button .sapMBtnIcon {
+    color: #A97714 !important;
+}
+
+.vayva-customer-action-button:hover .sapMBtnInner {
+    background: linear-gradient(145deg, #F3C45C, #D69A20) !important;
+}
+
+.vayva-customer-action-button:hover .sapMBtnIcon {
+    color: #102B50 !important;
+}
+
+/* ================= PAGINATION ================= */
+
+.vayva-customer-pagination {
+    padding: 1rem 0.2rem 0.1rem;
+    border-top: 1px solid #EDF0F5;
+    margin-top: 0.7rem;
+}
+
+.vayva-customer-pagination-text {
+    color: #64748B !important;
+    font-size: 0.8rem !important;
+    font-weight: 600 !important;
+}
+
+.vayva-customer-pagination-actions {
+    gap: 0.4rem;
+}
+
+.vayva-customer-page-button .sapMBtnInner {
+    width: 2.45rem !important;
+    height: 2.45rem !important;
+    border: 1px solid #E5E9F0 !important;
+    border-radius: 9px !important;
+    background: #F8FAFD !important;
+}
+
+.vayva-customer-page-button .sapMBtnIcon {
+    color: #173B74 !important;
+}
+
+.vayva-customer-page-button.sapMBtnDisabled .sapMBtnIcon {
+    color: #AAB3C0 !important;
+}
+
+/* ================= FOOTER SIGNATURE ================= */
+
+.vayva-customer-brand-footer {
+    align-items: center;
+    justify-content: center;
+    margin-top: 2.2rem;
+    padding: 1.6rem 1rem;
+    border-radius: 16px;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(234,177,59,0.13), transparent 55%),
+        linear-gradient(135deg, #071A35, #102B50);
+    box-shadow:
+        0 12px 25px rgba(7,26,53,0.16),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+.vayva-customer-footer-caption {
+    color: #D7E1F0 !important;
+    font-size: 0.62rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 3px;
+}
+
+.vayva-customer-footer-brand {
+    margin: 0.25rem 0 !important;
+    color: #F3C45C !important;
+    font-size: 2rem !important;
+    font-weight: 900 !important;
+    letter-spacing: 8px;
+    text-shadow:
+        0 1px 0 #FFF1B8,
+        0 3px 0 #C38B24,
+        0 5px 0 #8C6218,
+        0 8px 14px rgba(0,0,0,0.55);
+}
+
+.vayva-customer-footer-tagline {
+    color: #C7D3E5 !important;
+    font-size: 0.61rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 3px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+
+    .vayva-customer-page {
+        padding: 1rem !important;
+    }
+
+    .vayva-customer-hero {
+        padding: 1.5rem;
+        border-radius: 17px;
+    }
+
+    .vayva-customer-hero-title {
+        font-size: 1.55rem !important;
+    }
+
+    .vayva-customer-refresh {
+        margin-top: 1rem;
+    }
+
+    .vayva-customer-section-title {
+        font-size: 1.15rem !important;
+    }
+
+    .vayva-customer-filter-panel {
+        padding: 1rem;
+    }
+
+    .vayva-customer-search-box,
+    .vayva-customer-status-box {
+        flex: 1 1 100%;
+        max-width: none;
+    }
+
+    .vayva-customer-table-panel {
+        padding: 1rem 0.7rem;
+    }
+
+    .vayva-customer-brand-footer {
+        margin-top: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .vayva-customer-hero-meta {
+        gap: 0.8rem;
+    }
+
+    .vayva-customer-footer-brand {
+        font-size: 1.65rem !important;
+    }
+
+    .vayva-customer-footer-caption,
+    .vayva-customer-footer-tagline {
+        letter-spacing: 1.7px;
+    }
+
+    .vayva-customer-pagination {
+        gap: 0.7rem;
+    }
+}

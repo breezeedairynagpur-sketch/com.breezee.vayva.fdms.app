@@ -1,0 +1,218 @@
+
+/* ==========================================
+   VAYVA - MANAGER ORDERS
+   Premium Navy + Gold Compact Theme
+========================================== */
+
+.managerOrdersPage {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    padding: 0.55rem 0.75rem;
+    background: #f4f6fa;
+}
+
+/* KPI GRID */
+
+.managerOrdersKpiGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 0.30rem;
+}
+
+/* KPI CARD */
+
+.managerOrdersKpiCard {
+    box-sizing: border-box;
+    flex: 1 1 145px;
+    min-width: 120px;
+    max-width: 220px;
+    /* min-height: 83px; */
+    padding: 0.45rem 0.65rem;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #f4f6fb
+    );
+
+    border: 1px solid #e5e9f0;
+    border-left: 3px solid #d6a32f;
+    border-radius: 8px;
+
+    box-shadow:
+        0 2px 5px rgba(16, 43, 80, 0.07),
+        0 1px 2px rgba(16, 43, 80, 0.04);
+
+    transition: all 0.2s ease;
+}
+
+.managerOrdersKpiCard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(16, 43, 80, 0.12);
+}
+
+.managerOrdersKpiLabel {
+    color: #64748b !important;
+    font-size: 0.7rem !important;
+    font-weight: 700 !important;
+}
+
+/* .managerOrdersKpiValue {
+    margin: 0.05rem 0 !important;
+    color: #173b74 !important;
+    font-size: 1.35rem !important;
+    font-weight: 800 !important;
+} */
+
+.managerOrdersKpiCard .sapMObjStatus {
+    font-size: 0.65rem;
+}
+
+.managerOrdersKpiHint {
+    color: #94a3b8 !important;
+    font-size: 0.65rem !important;
+}
+
+/* TOOLBAR */
+
+.managerOrdersToolbar {
+    min-height: 2.8rem !important;
+    padding: 0 0.35rem !important;
+    margin-bottom: 0.45rem;
+
+    background: linear-gradient(
+        110deg,
+        #071a35,
+        #173b74
+    ) !important;
+
+    border: none !important;
+    border-radius: 8px;
+    box-shadow: 0 3px 8px rgba(7, 26, 53, 0.12);
+}
+
+.managerOrdersSectionTitle {
+    color: #ffffff !important;
+    font-size: 1rem !important;
+    font-weight: 800 !important;
+}
+
+.managerOrdersToolbar .sapMInputBaseContentWrapper {
+    border-radius: 6px !important;
+}
+
+.managerOrdersToolbar .sapMBtnInner {
+    border-radius: 6px !important;
+}
+
+.managerOrdersToolbar .sapMBtnIcon {
+    color: #f3c45c !important;
+}
+
+/* TABLE */
+
+.managerOrdersTable {
+    background: #ffffff;
+    border: 1px solid #e5e9f0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(16, 43, 80, 0.06);
+}
+
+.managerOrdersTable .sapMListTblHeaderCell {
+    background: #edf2f9;
+    border-bottom: 2px solid #d6a32f;
+}
+
+.managerOrdersTable .sapMListTblHeaderCell .sapMText {
+    color: #173b74 !important;
+    font-weight: 800 !important;
+    font-size: 0.73rem !important;
+}
+
+.managerOrdersTable .sapMListTblCell {
+    padding: 0.55rem 0.45rem;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.managerOrdersTable .sapMListTblRow {
+    background: #ffffff;
+    transition: background 0.2s ease;
+}
+
+.managerOrdersTable .sapMListTblRow:hover {
+    background: #f7f9fd;
+}
+
+.managerOrdersTable .sapMText {
+    color: #334155;
+    font-size: 0.76rem;
+}
+
+.managerOrdersTable .sapMObjectNumberText {
+    color: #173b74;
+    font-weight: 800;
+}
+
+.managerOrdersTable .sapMObjStatus {
+    font-size: 0.72rem;
+}
+
+.managerOrdersTable .sapMBtnInner {
+    border-radius: 6px;
+}
+
+.managerOrdersTable .sapMBtnIcon {
+    color: #173b74;
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+    .managerOrdersPage {
+        padding: 0.45rem;
+    }
+
+    .managerOrdersKpiCard {
+        flex: 1 1 125px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .managerOrdersPage {
+        padding: 0.35rem;
+    }
+
+    .managerOrdersKpiGrid {
+        gap: 0.4rem;
+    }
+
+    .managerOrdersKpiCard {
+        flex: 1 1 calc(33.33% - 0.4rem);
+        min-width: 95px;
+        min-height: 75px;
+        padding: 0.4rem;
+    }
+
+    .managerOrdersKpiLabel {
+        font-size: 0.64rem !important;
+    }
+
+    .managerOrdersKpiValue {
+        font-size: 1.15rem !important;
+    }
+
+    .managerOrdersToolbar {
+        height: auto !important;
+        min-height: 2.8rem !important;
+        flex-wrap: wrap;
+    }
+
+    .managerOrdersToolbar .sapMInputBase {
+        max-width: 100%;
+    }
+}

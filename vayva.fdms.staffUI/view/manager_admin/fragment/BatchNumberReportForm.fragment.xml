@@ -1,0 +1,328 @@
+
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:unified="sap.ui.unified">
+
+    <Dialog
+        id="batchReportDialog"
+        title="{= ${reportModel>/form/id} ? 'Edit Batch Report' : 'Add Batch Report' }"
+        contentWidth="550px"
+        contentHeight="auto"
+        draggable="true"
+        resizable="true"
+        stretchOnPhone="true"
+        verticalScrolling="true"
+        class="vayvaBatchDialog">
+
+        <content>
+
+            <VBox class="vayvaBatchDialogContent">
+
+                <!-- DIALOG INTRO -->
+
+                <VBox class="vayvaBatchDialogIntro">
+
+                    <HBox
+                        alignItems="Center"
+                        class="vayvaBatchDialogIntroIcon">
+
+                        <core:Icon src="sap-icon://document-text"/>
+
+                    </HBox>
+
+                    <VBox class="vayvaBatchDialogIntroText">
+
+                        <Title
+                            text="Laboratory Report Details"
+                            level="H4"
+                            class="vayvaBatchDialogIntroTitle"/>
+
+                        <Text
+                            text="Enter batch information and upload the required PDF documents."
+                            wrapping="true"
+                            class="vayvaBatchDialogIntroDescription"/>
+
+                    </VBox>
+
+                </VBox>
+
+                <!-- BATCH INFORMATION -->
+
+                <VBox class="vayvaBatchDialogSection">
+
+                    <HBox
+                        alignItems="Center"
+                        class="vayvaBatchDialogSectionHeading">
+
+                        <core:Icon src="sap-icon://bar-code"/>
+
+                        <Title
+                            text="Batch Information"
+                            level="H5"/>
+
+                    </HBox>
+
+                    <!-- BATCH NUMBER -->
+
+                    <Label
+                        text="Batch Number"
+                        required="true"
+                        class="vayvaBatchDialogLabel"/>
+
+                    <Input
+                        id="batchNumberInput"
+                        placeholder="Enter batch number"
+                        maxLength="100"
+                        class="vayvaBatchDialogInput"/>
+
+                    <!-- MANUFACTURING NUMBER -->
+
+                    <Label
+                        text="Manufacturing Number (Optional)"
+                        class="vayvaBatchDialogLabel"/>
+
+                    <Input
+                        id="manufacturingNumberInput"
+                        placeholder="Enter manufacturing number"
+                        maxLength="100"
+                        class="vayvaBatchDialogInput"/>
+
+                    <!-- REPORT TITLE -->
+
+                    <Label
+                        text="Report Title"
+                        class="vayvaBatchDialogLabel"/>
+
+                    <Input
+                        id="reportTitleInput"
+                        placeholder="Enter report title"
+                        class="vayvaBatchDialogInput"/>
+
+                </VBox>
+
+                <!-- LAB REPORT PDF -->
+
+                <VBox class="vayvaBatchDialogSection">
+
+                    <HBox
+                        alignItems="Center"
+                        class="vayvaBatchDialogSectionHeading">
+
+                        <core:Icon src="sap-icon://pdf-attachment"/>
+
+                        <Title
+                            text="Laboratory Report PDF"
+                            level="H5"/>
+
+                    </HBox>
+
+                    <Label
+                        text="Batch Number / Lab Report PDF"
+                        required="true"
+                        class="vayvaBatchDialogLabel"/>
+
+                    <VBox class="vayvaBatchUploadBox">
+
+                        <unified:FileUploader
+                            id="batchReportUploader"
+                            name="batch_report_pdf"
+                            fileType="pdf"
+                            mimeType="application/pdf"
+                            maximumFileSize="20"
+                            placeholder="Select batch report PDF"
+                            buttonText="Browse PDF"
+                            change=".onBatchPdfChange"
+                            width="100%"/>
+
+                        <HBox
+                            alignItems="Center"
+                            class="vayvaBatchUploadInfo">
+
+                            <core:Icon src="sap-icon://information"/>
+
+                            <Text
+                                id="batchPdfText"
+                                text="Batch report PDF is required"
+                                wrapping="true"/>
+
+                        </HBox>
+
+                        <Text
+                            text="Accepted format: PDF | Maximum size: 20 MB"
+                            class="vayvaBatchUploadHint"/>
+
+                    </VBox>
+
+                </VBox>
+
+                <!-- MANUFACTURING DETAILS -->
+
+                <VBox class="vayvaBatchDialogSection">
+
+                    <HBox
+                        alignItems="Center"
+                        class="vayvaBatchDialogSectionHeading">
+
+                        <core:Icon src="sap-icon://factory"/>
+
+                        <Title
+                            text="Manufacturing Details"
+                            level="H5"/>
+
+                    </HBox>
+
+                    <HBox
+                        justifyContent="SpaceBetween"
+                        alignItems="Center"
+                        class="vayvaBatchSwitchCard">
+
+                        <VBox class="vayvaBatchSwitchText">
+
+                            <Text
+                                text="Include Manufacturing Details?"
+                                class="vayvaBatchDialogLabel"/>
+
+                            <Text
+                                text="Enable this if a separate manufacturing PDF is available."
+                                wrapping="true"
+                                class="vayvaBatchSwitchDescription"/>
+
+                        </VBox>
+
+                        <Switch
+                            id="manufacturingDetailsSwitch"
+                            state="false"
+                            customTextOn="Yes"
+                            customTextOff="No"
+                            change=".onManufacturingFlagChange"/>
+
+                    </HBox>
+
+                    <!-- MANUFACTURING PDF -->
+
+                    <VBox
+                        id="manufacturingPdfContainer"
+                        visible="false"
+                        class="vayvaBatchManufacturingUpload">
+
+                        <Label
+                            text="Manufacturing Details PDF"
+                            required="true"
+                            class="vayvaBatchDialogLabel"/>
+
+                        <VBox class="vayvaBatchUploadBox">
+
+                            <unified:FileUploader
+                                id="manufacturingPdfUploader"
+                                name="manufacturing_details_pdf"
+                                fileType="pdf"
+                                mimeType="application/pdf"
+                                maximumFileSize="20"
+                                placeholder="Select manufacturing details PDF"
+                                buttonText="Browse PDF"
+                                change=".onManufacturingPdfChange"
+                                width="100%"/>
+
+                            <HBox
+                                alignItems="Center"
+                                class="vayvaBatchUploadInfo">
+
+                                <core:Icon src="sap-icon://information"/>
+
+                                <Text
+                                    id="manufacturingPdfText"
+                                    text="Manufacturing PDF is required when enabled"
+                                    wrapping="true"/>
+
+                            </HBox>
+
+                            <Text
+                                text="Accepted format: PDF | Maximum size: 20 MB"
+                                class="vayvaBatchUploadHint"/>
+
+                        </VBox>
+
+                    </VBox>
+
+                </VBox>
+
+                <!-- REPORT STATUS -->
+
+                <VBox class="vayvaBatchDialogSection">
+
+                    <HBox
+                        alignItems="Center"
+                        class="vayvaBatchDialogSectionHeading">
+
+                        <core:Icon src="sap-icon://activity-2"/>
+
+                        <Title
+                            text="Report Settings"
+                            level="H5"/>
+
+                    </HBox>
+
+                    <Label
+                        text="Report Status"
+                        class="vayvaBatchDialogLabel"/>
+
+                    <Select
+                        id="reportStatusSelect"
+                        width="100%"
+                        class="vayvaBatchDialogSelect">
+
+                        <core:Item
+                            key="active"
+                            text="Active"/>
+
+                        <core:Item
+                            key="inactive"
+                            text="Inactive"/>
+
+                    </Select>
+
+                </VBox>
+
+                <!-- SECURITY / FORMAT NOTE -->
+
+                <HBox
+                    alignItems="Center"
+                    class="vayvaBatchDialogNote">
+
+                    <core:Icon src="sap-icon://shield"/>
+
+                    <Text
+                        text="Please verify the batch number and uploaded documents before saving."
+                        wrapping="true"/>
+
+                </HBox>
+
+            </VBox>
+
+        </content>
+
+        <beginButton>
+
+            <Button
+                text="Save Report"
+                icon="sap-icon://save"
+                type="Emphasized"
+                press=".onSaveReport"
+                class="vayvaBatchDialogSave"/>
+
+        </beginButton>
+
+        <endButton>
+
+            <Button
+                text="Cancel"
+                icon="sap-icon://decline"
+                press=".onCloseDialog"
+                class="vayvaBatchDialogCancel"/>
+
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

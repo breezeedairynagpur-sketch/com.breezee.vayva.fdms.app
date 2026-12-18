@@ -1,0 +1,596 @@
+
+/* =====================================================
+   VAYVA FDMS
+   DELIVERY PERSON DETAILS DIALOG
+   PREMIUM NAVY + METALLIC GOLD 3D THEME
+===================================================== */
+
+/* =========================================
+   DIALOG
+========================================= */
+
+.vayvaDeliveryDetailDialog .sapMDialog {
+    border-radius: 17px !important;
+    overflow: hidden !important;
+}
+
+.vayvaDeliveryDetailDialog .sapMDialogTitleGroup {
+    background: linear-gradient(
+        120deg,
+        #071A35,
+        #173B74
+    ) !important;
+}
+
+.vayvaDeliveryDetailDialog .sapMDialogTitle {
+    color: #FFFFFF !important;
+    font-weight: 800 !important;
+}
+
+.vayvaDeliveryDetailDialog .sapMDialogTitleGroup .sapMTitle {
+    color: #FFFFFF !important;
+}
+
+.vayvaDeliveryDetailDialog .sapMDialogSection {
+    background: #F3F6FA !important;
+}
+
+.vayvaDeliveryDetailDialog .sapMDialogScrollCont {
+    padding: 0 !important;
+}
+
+/* =========================================
+   MAIN PAGE
+========================================= */
+
+.vddPage {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+
+    background: linear-gradient(
+        145deg,
+        #F5F7FB,
+        #EEF2F8
+    );
+}
+
+/* =========================================
+   PROFILE HEADER
+========================================= */
+
+.vddProfileHeader {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 23px;
+    margin-bottom: 23px;
+
+   background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(243, 196, 92, 0.22),
+            transparent 35%
+        ),
+        linear-gradient(
+            130deg,
+            #043882,
+            #5588d8 60%,
+            #a7ccfe
+        );
+
+    border: 1px solid #D69A20;
+    border-radius: 16px;
+
+    box-shadow:
+        0 9px 23px rgba(7, 26, 53, 0.22),
+        inset 0 1px 0 rgba(255,255,255,0.16);
+}
+
+.vddProfileLeft {
+    gap: 17px;
+    flex: 1 1 60%;
+    min-width: 200px;
+}
+
+.vddProfileIcon {
+    width: 64px;
+    height: 64px;
+
+    border-radius: 17px;
+
+    background: linear-gradient(
+        145deg,
+        #F3C45C,
+        #D69A20
+    );
+
+    border: 1px solid #FFF0B0;
+
+    box-shadow:
+        0 5px 13px rgba(0,0,0,0.22),
+        inset 0 2px 3px rgba(255,255,255,0.45);
+}
+
+.vddProfileIcon .sapUiIcon {
+    color: #102B50 !important;
+}
+
+.vddProfileInfo {
+    min-width: 0;
+}
+
+.vddEyebrow {
+    color: #F3C45C !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 2px;
+}
+
+.vddPersonName {
+    color: #FFFFFF !important;
+    font-size: 24px !important;
+    font-weight: 900 !important;
+    margin-top: 5px;
+}
+
+.vddPersonName .sapMTitle {
+    color: #FFFFFF !important;
+    font-weight: 900 !important;
+}
+
+.vddPersonId {
+    color: #D7E4F5 !important;
+    font-size: 12px !important;
+    margin-top: 4px;
+}
+
+.vddProfileRight {
+    flex: 0 1 auto;
+    min-width: 130px;
+    padding-left: 15px;
+}
+
+.vddRightLabel {
+    color: #F3C45C !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.4px;
+}
+
+.vddPhone {
+    color: #FFFFFF !important;
+    font-size: 17px !important;
+    font-weight: 800 !important;
+    margin-top: 5px;
+}
+
+.vddPersonStatus {
+    margin-top: 10px;
+    padding: 5px 10px;
+
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(243,196,92,0.45);
+    border-radius: 20px;
+}
+
+/* =========================================
+   SECTIONS
+========================================= */
+
+.vddSection {
+    margin-bottom: 25px;
+}
+
+.vddSectionHeading {
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.vddSectionIcon {
+    width: 39px;
+    height: 39px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        145deg,
+        #173B74,
+        #071A35
+    );
+
+    border: 1px solid #D69A20;
+    border-radius: 11px;
+
+    box-shadow:
+        0 4px 9px rgba(16,43,80,0.17);
+}
+
+.vddSectionIcon .sapUiIcon {
+    color: #F3C45C !important;
+    font-size: 16px !important;
+}
+
+.vddMoneyIcon {
+    background: linear-gradient(
+        145deg,
+        #D69A20,
+        #A86F0A
+    );
+}
+
+.vddMoneyIcon .sapUiIcon {
+    color: #FFFFFF !important;
+}
+
+.vddSectionTitle {
+    color: #102B50 !important;
+    font-size: 17px !important;
+    font-weight: 900 !important;
+}
+
+.vddSectionTitle .sapMTitle {
+    color: #102B50 !important;
+    font-weight: 900 !important;
+}
+
+.vddSectionSubtitle {
+    color: #7B899E !important;
+    font-size: 11px !important;
+    margin-top: 3px;
+}
+
+/* =========================================
+   KPI GRID
+========================================= */
+
+.vddKpiGrid {
+    width: 100%;
+    gap: 12px;
+}
+
+.vddKpiCard {
+    position: relative;
+    flex: 1 1 145px;
+     
+    box-sizing: border-box;
+    overflow: hidden;
+
+    padding: 2px 10px;
+
+    border-radius: 13px;
+    border: 1px solid #E5E9F0;
+
+    background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #F7F9FC
+    );
+
+    box-shadow:
+        0 5px 13px rgba(16,43,80,0.06),
+        0 1px 3px rgba(16,43,80,0.03),
+        inset 0 1px 0 #FFFFFF;
+}
+
+.vddKpiLabel {
+    position: relative;
+    z-index: 1;
+
+    color: #77869B !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.6px;
+}
+
+.vddKpiValue {
+    position: relative;
+    z-index: 1;
+
+    color: #102B50 !important;
+    font-size: 27px !important;
+    font-weight: 900 !important;
+    margin-top: 8px;
+}
+
+.vddKpiValue .sapMTitle {
+    color: #102B50 !important;
+    font-size: 27px !important;
+    font-weight: 900 !important;
+}
+
+.vddKpiIcon {
+    
+
+    color: rgb(183 125 17) !important;
+    font-size: 29px !important;
+}
+
+/* KPI ACCENTS */
+
+.vddKpiNavy {
+    border-top: 3px solid #173B74;
+}
+
+.vddKpiBlue {
+    border-top: 3px solid #4387CB;
+}
+
+.vddKpiGold {
+    border-top: 3px solid #EAB13B;
+}
+
+.vddKpiGreen {
+    border-top: 3px solid #269A64;
+}
+
+.vddKpiRed {
+    border-top: 3px solid #D9534F;
+}
+
+.vddKpiSlate {
+    border-top: 3px solid #64748B;
+}
+
+/* =========================================
+   COD CARDS
+========================================= */
+
+.vddMoneyCard {
+    border-top: 3px solid #D69A20;
+
+    background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #FFFCF3
+    );
+}
+
+.vddMoneyValue {
+    position: relative;
+    z-index: 1;
+
+    margin-top: 10px;
+}
+
+.vddMoneyValue .sapMObjectNumberText {
+    color: #173B74 !important;
+    font-size: 19px !important;
+    font-weight: 900 !important;
+}
+
+.vddMoneyValue .sapMObjectNumberUnit {
+    color: #8C713C !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+}
+
+/* =========================================
+   ASSIGNED ORDERS TABLE
+========================================= */
+
+.vddOrdersSection {
+    padding: 17px;
+
+    background: #FFFFFF;
+    border: 1px solid #E5E9F0;
+    border-radius: 15px;
+
+    box-shadow:
+        0 6px 18px rgba(16,43,80,0.06);
+}
+
+.vddOrdersStatus {
+    padding: 5px 10px;
+    background: #F0F5FC;
+    border: 1px solid #D9E5F4;
+    border-radius: 20px;
+}
+
+.vddOrdersTable {
+    background: #FFFFFF;
+}
+
+.vddOrdersTable .sapMListTblHeaderCell {
+    background: linear-gradient(
+        180deg,
+        #F9FAFC,
+        #EEF2F7
+    ) !important;
+
+    border-bottom: 2px solid #EAB13B !important;
+    padding: 12px 7px !important;
+    vertical-align: middle !important;
+}
+
+.vddOrdersTable .sapMListTblHeaderCell .sapMText {
+    color: #173B74 !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    line-height: 1.35 !important;
+}
+
+.vddOrdersTable .sapMListTblCell {
+    padding: 12px 7px !important;
+    border-bottom: 1px solid #EDF0F5 !important;
+}
+
+.vddOrdersTable .sapMListTblCell .sapMText {
+    color: #475569;
+    font-size: 11px;
+}
+
+.vddOrderNumber {
+    color: #173B74 !important;
+    font-weight: 800 !important;
+}
+
+.vddOrdersTable .sapMObjectNumberText {
+    color: #173B74;
+    font-weight: 800 !important;
+    font-size: 11px !important;
+}
+
+.vddOrdersTable .sapMObjectNumberUnit {
+    font-size: 9px !important;
+}
+
+/* =========================================
+   BRAND SIGNATURE
+========================================= */
+
+.vddBrandFooter {
+    margin-top: 20px;
+    padding: 17px;
+
+    background: linear-gradient(
+        130deg,
+        #071A35,
+        #102B50,
+        #071A35
+    );
+
+    border: 1px solid rgba(234,177,59,0.4);
+    border-radius: 13px;
+
+    box-shadow:
+        0 7px 17px rgba(7,26,53,0.15),
+        inset 0 1px 0 rgba(255,255,255,0.10);
+}
+
+.vddBrandName {
+    font-size: 24px !important;
+    font-weight: 900 !important;
+    letter-spacing: 7px;
+
+    background: linear-gradient(
+        180deg,
+        #FFF5CC 0%,
+        #F3C45C 30%,
+        #D69A20 65%,
+        #FFF0B0 85%,
+        #C58A18 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow:
+        0 2px 2px rgba(234,177,59,0.15),
+        0 4px 8px rgba(0,0,0,0.3);
+}
+
+.vddBrandTagline {
+    color: #E6C77D !important;
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1.7px;
+    margin-top: 5px;
+}
+
+/* =========================================
+   CLOSE BUTTON
+========================================= */
+
+.vddCloseButton .sapMBtnInner {
+    background: linear-gradient(
+        135deg,
+        #173B74,
+        #071A35
+    ) !important;
+
+    border: 1px solid #D69A20 !important;
+    border-radius: 8px !important;
+
+    box-shadow:
+        0 3px 8px rgba(16,43,80,0.18);
+}
+
+.vddCloseButton .sapMBtnContent,
+.vddCloseButton .sapMBtnIcon {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .vddPage {
+        padding: 13px;
+    }
+
+    .vddProfileHeader {
+        padding: 17px;
+        gap: 16px;
+    }
+
+    .vddProfileLeft {
+        flex: 1 1 100%;
+    }
+
+    .vddProfileRight {
+        flex: 1 1 100%;
+        align-items: flex-start !important;
+
+        padding: 12px 0 0;
+        border-top: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .vddKpiCard {
+        flex: 1 1 135px;
+    }
+
+    .vddOrdersSection {
+        padding: 12px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .vddPage {
+        padding: 9px;
+    }
+
+    .vddProfileIcon {
+        width: 51px;
+        height: 51px;
+    }
+
+    .vddPersonName {
+        font-size: 19px !important;
+    }
+
+    .vddKpiCard {
+        flex: 1 1 calc(50% - 8px);
+        min-width: 110px;
+        padding: 12px 10px;
+    }
+
+    .vddKpiValue,
+    .vddKpiValue .sapMTitle {
+        font-size: 23px !important;
+    }
+
+    .vddMoneyValue .sapMObjectNumberText {
+        font-size: 16px !important;
+    }
+
+    .vddOrdersSection {
+        padding: 9px;
+    }
+
+    .vddBrandName {
+        font-size: 21px !important;
+    }
+
+}

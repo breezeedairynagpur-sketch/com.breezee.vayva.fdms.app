@@ -1,0 +1,381 @@
+
+/* =====================================================
+   VAYVA FDMS - DELIVERY HISTORY
+   Premium Navy + Metallic Gold
+   Mobile First Responsive Theme
+===================================================== */
+
+.dhistPage,
+.dhistPage .sapMPageBgStandard {
+    background: #F4F6FA !important;
+}
+
+.dhistContent {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+/* HEADER */
+.dhistHeader {
+    padding: 5px 2px 14px;
+}
+
+.dhistTitle {
+    color: #102B50 !important;
+    font-size: 1.35rem !important;
+    font-weight: 900 !important;
+}
+
+.dhistSubtitle {
+    color: #8491A3 !important;
+    font-size: 0.72rem !important;
+    margin-top: 3px;
+}
+
+.dhistRefresh {
+    background: linear-gradient(145deg, #FFFFFF, #F2F5FA) !important;
+    border: 1px solid #E1E7F0 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 4px 10px rgba(16,43,80,.08);
+}
+
+.dhistRefresh .sapMBtnIcon {
+    color: #B4872E !important;
+}
+
+/* FILTER */
+.dhistFilterBar {
+    padding: 11px 12px;
+    margin-bottom: 16px;
+    background: linear-gradient(120deg, #102B50, #173B74);
+    border: 1px solid #D6A13A;
+    border-radius: 12px;
+    box-shadow: 0 5px 13px rgba(16,43,80,.13);
+}
+
+.dhistFilterLabel {
+    color: #FFFFFF !important;
+    font-size: .79rem !important;
+    font-weight: 800 !important;
+}
+
+.dhistFilterHint {
+    color: #D9E2F0 !important;
+    font-size: .64rem !important;
+    margin-top: 2px;
+}
+
+.dhistPeriodSelect .sapMSlt {
+    background: #FFFFFF !important;
+    border: 1px solid #EAB13B !important;
+    border-radius: 8px !important;
+}
+
+.dhistPeriodSelect .sapMSltLabel {
+    color: #173B74 !important;
+    font-size: .7rem !important;
+    font-weight: 800 !important;
+}
+
+.dhistPeriodSelect .sapMSltArrow {
+    color: #B4872E !important;
+}
+
+/* SECTION HEADING */
+.dhistSectionHeader {
+    margin-bottom: 9px;
+    gap: 8px;
+}
+
+.dhistSectionTitle {
+    color: #102B50 !important;
+    font-size: 1rem !important;
+    font-weight: 900 !important;
+}
+
+.dhistMetricCount {
+    color: #A27A2B !important;
+    font-size: .65rem !important;
+    font-weight: 800 !important;
+}
+
+/* KPI GRID */
+.dhistKpiGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 17px;
+}
+
+.dhistKpiCard {
+    flex: 1 1 calc(50% - 8px);
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 11px 10px;
+    background: linear-gradient(145deg, #FFFFFF, #F9FAFD);
+    border: 1px solid #E5EAF2;
+    border-radius: 12px;
+    box-shadow:
+        0 4px 12px rgba(16,43,80,.055),
+        inset 0 1px 0 #FFFFFF;
+    position: relative;
+    overflow: hidden;
+}
+
+.dhistKpiCard::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #173B74, #D69A20, #F3C45C);
+}
+
+.dhistKpiLabel {
+    color: #66758A !important;
+    font-size: .65rem !important;
+    font-weight: 800 !important;
+    line-height: 1.25;
+}
+
+.dhistKpiIcon {
+    color: #B4872E !important;
+    font-size: .9rem !important;
+}
+
+.dhistKpiIcon.dhistGreen {
+    color: #23865B !important;
+}
+
+.dhistKpiIcon.dhistWarning {
+    color: #C28A22 !important;
+}
+
+.dhistKpiValue {
+    color: #173B74 !important;
+    font-size: 1.35rem !important;
+    font-weight: 900 !important;
+    margin: 5px 0 0 !important;
+    line-height: 1.2 !important;
+}
+
+.dhistKpiHint {
+    color: #9AA4B2 !important;
+    font-size: .59rem !important;
+    margin-top: 2px;
+}
+
+/* HISTORY SECTION */
+.dhistHistorySection {
+    padding: 12px;
+    background: #FFFFFF;
+    border: 1px solid #E5EAF2;
+    border-radius: 14px;
+    box-shadow: 0 5px 16px rgba(16,43,80,.055);
+}
+
+.dhistHistoryHeading {
+    margin-bottom: 10px;
+}
+
+/* SEARCH */
+.dhistSearch {
+    margin-bottom: 10px;
+}
+
+.dhistSearch .sapMSFF {
+    border: 1px solid #DDE5EF !important;
+    border-radius: 9px !important;
+    background: #F8FAFC !important;
+}
+
+.dhistSearch .sapMSFI {
+    color: #173B74 !important;
+    font-size: .77rem !important;
+}
+
+.dhistSearch .sapMSFB {
+    color: #B4872E !important;
+}
+
+/* TABLE */
+.dhistTable,
+.dhistTable .sapMListTbl {
+    background: #FFFFFF !important;
+}
+
+.dhistTable .sapMListTblHeader,
+.dhistTable .sapMListTblHeaderCell {
+    background: #102B50 !important;
+}
+
+.dhistTable .sapMListTblHeaderCell {
+    border-bottom: 2px solid #D6A13A !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+}
+
+.dhistTable .sapMListTblHeaderCell .sapMText,
+.dhistTable .sapMListTblHeaderCell .sapMLabel {
+    color: #FFFFFF !important;
+    font-size: .69rem !important;
+    font-weight: 800 !important;
+}
+
+.dhistTable .sapMListTblCell {
+    border-bottom: 1px solid #EDF0F5 !important;
+    vertical-align: middle;
+}
+
+.dhistTable .sapMListTblRow {
+    background: #FFFFFF !important;
+}
+
+.dhistTable .sapMListTblRow:nth-child(even) {
+    background: #F8FAFD !important;
+}
+
+.dhistTable .sapMListTblCell .sapMText {
+    color: #475569;
+    font-size: .72rem !important;
+}
+
+.dhistTable .sapMObjectIdentifierTitle {
+    color: #173B74 !important;
+    font-size: .74rem !important;
+    font-weight: 800 !important;
+}
+
+.dhistTable .sapMObjectIdentifierText {
+    color: #8B96A6 !important;
+    font-size: .63rem !important;
+}
+
+.dhistTable .sapMObjStatusText {
+    font-size: .68rem !important;
+    font-weight: 800 !important;
+}
+
+.dhistTable .sapMBtnIcon {
+    color: #B4872E !important;
+}
+
+/* TABLE TOOLBAR */
+.dhistTable .sapMTB {
+    background: linear-gradient(110deg, #102B50, #173B74) !important;
+    border-bottom: 2px solid #D6A13A !important;
+}
+
+.dhistTable .sapMTB .sapMTitle,
+.dhistTable .sapMTB .sapMText {
+    color: #FFFFFF !important;
+    font-weight: 800 !important;
+}
+
+/* BRAND FOOTER */
+.dhistBrandFooter {
+    gap: 4px;
+    padding: 14px 4px 5px;
+}
+
+.dhistBrandCaption {
+    color: #9AA5B5 !important;
+    font-size: .55rem !important;
+    letter-spacing: .8px;
+}
+
+.dhistBrandName {
+    color: #B4872E !important;
+    font-size: .72rem !important;
+    font-weight: 900 !important;
+    letter-spacing: 1px;
+}
+
+/* TABLET */
+@media (min-width: 600px) {
+    .dhistContent {
+        padding: 17px 20px;
+    }
+
+    .dhistKpiCard {
+        flex: 1 1 calc(33.333% - 8px);
+        padding: 13px;
+    }
+
+    .dhistKpiValue {
+        font-size: 1.5rem !important;
+    }
+
+    .dhistHistorySection {
+        padding: 16px;
+    }
+}
+
+/* DESKTOP */
+@media (min-width: 1024px) {
+    .dhistContent {
+        padding: 20px 24px;
+    }
+
+    .dhistTitle {
+        font-size: 1.55rem !important;
+    }
+
+    .dhistKpiCard {
+        flex: 1 1 calc(20% - 8px);
+        padding: 14px;
+    }
+
+    .dhistKpiCard:hover {
+        border-color: #D8B45D;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(16,43,80,.09);
+    }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+    .dhistContent {
+        padding: 9px;
+    }
+
+    .dhistTitle {
+        font-size: 1.17rem !important;
+    }
+
+    .dhistKpiGrid {
+        gap: 6px;
+    }
+
+    .dhistKpiCard {
+        padding: 9px 8px;
+    }
+
+    .dhistKpiLabel {
+        font-size: .6rem !important;
+    }
+
+    .dhistKpiValue {
+        font-size: 1.2rem !important;
+    }
+
+    .dhistKpiHint {
+        font-size: .55rem !important;
+    }
+
+    .dhistFilterBar {
+        padding: 9px;
+    }
+
+    .dhistPeriodSelect {
+        width: 8rem !important;
+    }
+
+    .dhistHistorySection {
+        padding: 9px;
+    }
+}

@@ -1,0 +1,180 @@
+
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        title="{addressForm>/dialogTitle}"
+        contentWidth="700px"
+        contentHeight="85%"
+        resizable="true"
+        draggable="true">
+
+        <content>
+            <ScrollContainer
+                vertical="true"
+                horizontal="false"
+                height="100%"
+                width="100%">
+
+                <VBox class="sapUiMediumMargin">
+
+                    <Label text="Address Type" required="true"/>
+                    <Select selectedKey="{addressForm>/address_type}">
+                        <items>
+                            <core:Item key="home" text="Home"/>
+                            <core:Item key="office" text="Office"/>
+                            <core:Item key="other" text="Other"/>
+                        </items>
+                    </Select>
+
+                    <HBox wrap="Wrap">
+                        <VBox width="50%" class="sapUiSmallMarginEnd">
+                            <Label text="First Name" required="true"/>
+                            <Input value="{addressForm>/first_name}"/>
+                        </VBox>
+
+                        <VBox width="50%">
+                            <Label text="Last Name"/>
+                            <Input value="{addressForm>/last_name}"/>
+                        </VBox>
+                    </HBox>
+
+                    <Label text="Contact Name" required="true"/>
+                    <Input value="{addressForm>/contact_name}"/>
+
+                    <HBox wrap="Wrap">
+                        <VBox width="50%" class="sapUiSmallMarginEnd">
+                            <Label text="Mobile" required="true"/>
+                            <Input
+                                value="{addressForm>/contact_mobile}"
+                                type="Tel"/>
+                        </VBox>
+
+                        <VBox width="50%">
+                            <Label text="Alternative Mobile"/>
+                            <Input
+                                value="{addressForm>/alternative_mobile}"
+                                type="Tel"/>
+                        </VBox>
+                    </HBox>
+
+                    <Label text="Address Line 1" required="true"/>
+                    <Input value="{addressForm>/address_line1}"/>
+
+                    <Label text="Address Line 2"/>
+                    <Input value="{addressForm>/address_line2}"/>
+
+                    <Label text="Landmark"/>
+                    <Input value="{addressForm>/landmark}"/>
+
+                    <HBox wrap="Wrap">
+                        <VBox width="50%" class="sapUiSmallMarginEnd">
+                            <Label text="City" required="true"/>
+                            <Input value="{addressForm>/city}"/>
+                        </VBox>
+
+                        <VBox width="50%">
+                            <Label text="State" required="true"/>
+                            <Input value="{addressForm>/state}"/>
+                        </VBox>
+                    </HBox>
+
+                    <HBox wrap="Wrap">
+                        <VBox width="50%" class="sapUiSmallMarginEnd">
+                            <Label text="Country" required="true"/>
+                            <Input value="{addressForm>/country}"/>
+                        </VBox>
+
+                        <VBox width="50%">
+                            <Label text="Pincode" required="true"/>
+                            <Input
+                                value="{addressForm>/pincode}"
+                                type="Tel"
+                                maxLength="10"/>
+                        </VBox>
+                    </HBox>
+
+                    <Label text="Delivery Instructions"/>
+                    <TextArea
+                        value="{addressForm>/delivery_instructions}"
+                        rows="3"
+                        growing="true"/>
+
+                    <Panel
+                        headerText="Location"
+                        class="sapUiSmallMarginTop">
+
+                        <VBox class="sapUiSmallMargin">
+
+                            <Button
+                                text="Capture Current Location"
+                                icon="sap-icon://map"
+                                type="Emphasized"
+                                press="onCaptureAddressLocation"/>
+
+                            <Label text="Latitude"/>
+                            <Input value="{addressForm>/latitude}"/>
+
+                            <Label text="Longitude"/>
+                            <Input value="{addressForm>/longitude}"/>
+
+                            <Label text="Location Accuracy (Meters)"/>
+                            <Input
+                                value="{addressForm>/location_accuracy_meters}"
+                                type="Number"/>
+
+                            <Label text="Location Source"/>
+                            <Select selectedKey="{addressForm>/location_source}">
+                                <items>
+                                    <core:Item key="manual" text="Manual"/>
+                                    <core:Item key="gps" text="GPS"/>
+                                    <core:Item key="map" text="Map"/>
+                                </items>
+                            </Select>
+
+                            <Label text="Map Location URL"/>
+                            <Input value="{addressForm>/map_location_url}"/>
+
+                            <Button
+                                text="Open Location in Map"
+                                icon="sap-icon://map"
+                                type="Transparent"
+                                press="onPreviewAddressMap"
+                                enabled="{= !!${addressForm>/latitude} &amp;&amp; !!${addressForm>/longitude} }"/>
+
+                        </VBox>
+                    </Panel>
+
+                    <CheckBox
+                        text="Set as Default Address"
+                        selected="{addressForm>/is_default}"
+                        class="sapUiSmallMarginTop"/>
+
+                    <CheckBox
+                        text="Verified Address"
+                        selected="{addressForm>/is_verified}"
+                        class="sapUiSmallMarginTop"/>
+
+                </VBox>
+
+            </ScrollContainer>
+        </content>
+
+        <beginButton>
+            <Button
+                text="Save"
+                type="Emphasized"
+                icon="sap-icon://save"
+                press="onSaveAddressForm"/>
+        </beginButton>
+
+        <endButton>
+            <Button
+                text="Cancel"
+                press="onCloseAddressForm"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

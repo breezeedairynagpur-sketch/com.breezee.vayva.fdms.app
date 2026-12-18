@@ -1,0 +1,397 @@
+
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.admin.Home"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        showHeader="false"
+        enableScrolling="true"
+        class="adminHomePage">
+
+        <content>
+
+            <VBox
+                width="100%"
+                class="ahPageContent">
+
+                <!-- COMPACT HEADER -->
+
+                <HBox
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                    class="ahHeader">
+
+                    <HBox
+                        alignItems="Center"
+                        class="ahHeaderLeft">
+
+                        <VBox class="ahHeaderIcon">
+                            <core:Icon
+                                src="sap-icon://business-objects-experience"
+                                size="1.25rem"/>
+                        </VBox>
+
+                        <VBox>
+                            <Title
+                                text="Admin Dashboard"
+                                level="H2"
+                                class="ahPageTitle"/>
+
+                            <Text
+                                text="Monitor users, orders, payments, revenue and products."
+                                class="ahPageSubtitle"/>
+                        </VBox>
+
+                    </HBox>
+
+                    <Button
+                        text="Refresh"
+                        icon="sap-icon://refresh"
+                        type="Emphasized"
+                        press=".onRefresh"
+                        class="ahRefreshButton"/>
+
+                </HBox>
+
+
+                <!-- BUSINESS OVERVIEW -->
+
+                <HBox
+                    alignItems="Center"
+                    class="ahSectionHeading">
+
+                    <VBox class="ahHeadingAccent"/>
+
+                    <Title
+                        text="Business Overview"
+                        level="H3"
+                        class="ahSectionTitle"/>
+
+                </HBox>
+
+
+                <!-- KPI GRID -->
+
+                <l:Grid
+                    defaultSpan="XL3 L3 M6 S6"
+                    hSpacing="0.5"
+                    vSpacing="0.5"
+                    width="100%"
+                    class="ahKpiGrid">
+
+                    <!-- USERS -->
+
+                    <VBox class="ahKpiCard">
+                        <HBox alignItems="Center" class="ahKpiTop">
+                            <core:Icon
+                                src="sap-icon://group"
+                                class="ahKpiIcon ahBlueIcon"/>
+                            <Label text="Total Users" class="ahKpiLabel"/>
+                        </HBox>
+
+                        <ObjectNumber
+                            number="{adminDashboard>/overview/totalUsers}"
+                            state="Information"
+                            class="ahKpiNumber"/>
+
+                        <Text
+                            text="Registered users"
+                            class="ahKpiCaption"/>
+                    </VBox>
+
+
+                    <!-- ORDERS -->
+
+                    <VBox class="ahKpiCard">
+                        <HBox alignItems="Center" class="ahKpiTop">
+                            <core:Icon
+                                src="sap-icon://sales-order"
+                                class="ahKpiIcon ahGoldIcon"/>
+                            <Label text="Total Orders" class="ahKpiLabel"/>
+                        </HBox>
+
+                        <ObjectNumber
+                            number="{adminDashboard>/overview/totalOrders}"
+                            class="ahKpiNumber"/>
+
+                        <Text
+                            text="All recorded orders"
+                            class="ahKpiCaption"/>
+                    </VBox>
+
+
+                    <!-- ACTIVE ORDERS -->
+
+                    <VBox class="ahKpiCard">
+                        <HBox alignItems="Center" class="ahKpiTop">
+                            <core:Icon
+                                src="sap-icon://activity-items"
+                                class="ahKpiIcon ahOrangeIcon"/>
+                            <Label text="Active Orders" class="ahKpiLabel"/>
+                        </HBox>
+
+                        <ObjectNumber
+                            number="{adminDashboard>/overview/activeOrders}"
+                            state="Warning"
+                            class="ahKpiNumber"/>
+
+                        <Text
+                            text="Currently in progress"
+                            class="ahKpiCaption"/>
+                    </VBox>
+
+
+                    <!-- DELIVERED -->
+
+                    <VBox class="ahKpiCard">
+                        <HBox alignItems="Center" class="ahKpiTop">
+                            <core:Icon
+                                src="sap-icon://shipping-status"
+                                class="ahKpiIcon ahGreenIcon"/>
+                            <Label text="Delivered Orders" class="ahKpiLabel"/>
+                        </HBox>
+
+                        <ObjectNumber
+                            number="{adminDashboard>/overview/deliveredOrders}"
+                            state="Success"
+                            class="ahKpiNumber"/>
+
+                        <Text
+                            text="Successfully delivered"
+                            class="ahKpiCaption"/>
+                    </VBox>
+
+
+                    <!-- ONLINE PAYMENTS -->
+
+                    <VBox class="ahKpiCard">
+                        <HBox alignItems="Center" class="ahKpiTop">
+                            <core:Icon
+                                src="sap-icon://credit-card"
+                                class="ahKpiIcon ahGreenIcon"/>
+                            <Label text="Online Payments" class="ahKpiLabel"/>
+                        </HBox>
+
+                        <ObjectNumber
+                            number="{adminDashboard>/overview/onlinePayments}"
+                            unit="₹"
+                            state="Success"
+                            class="ahKpiNumber"/>
+
+                        <Text
+                            text="Online paid orders"
+                            class="ahKpiCaption"/>
+                    </VBox>
+
+
+                    <!-- COD -->
+
+                    <VBox class="ahKpiCard">
+                        <HBox alignItems="Center" class="ahKpiTop">
+                            <core:Icon
+                                src="sap-icon://money-bills"
+                                class="ahKpiIcon ahGoldIcon"/>
+                            <Label text="COD Collected" class="ahKpiLabel"/>
+                        </HBox>
+
+                        <ObjectNumber
+                            number="{adminDashboard>/overview/codCollected}"
+                            unit="₹"
+                            class="ahKpiNumber"/>
+
+                        <Text
+                            text="COD collection records"
+                            class="ahKpiCaption"/>
+                    </VBox>
+
+
+                    <!-- REVENUE -->
+
+                    <VBox class="ahKpiCard ahRevenueCard">
+                        <HBox alignItems="Center" class="ahKpiTop">
+                            <core:Icon
+                                src="sap-icon://money-bills"
+                                class="ahKpiIcon ahGoldIcon"/>
+                            <Label text="Total Revenue" class="ahKpiLabel"/>
+                        </HBox>
+
+                        <ObjectNumber
+                            number="{adminDashboard>/overview/totalRevenue}"
+                            unit="₹"
+                            state="Success"
+                            class="ahKpiNumber"/>
+
+                        <Text
+                            text="Online + COD collections"
+                            class="ahKpiCaption"/>
+                    </VBox>
+
+
+                    <!-- PRODUCTS -->
+
+                    <VBox class="ahKpiCard">
+                        <HBox alignItems="Center" class="ahKpiTop">
+                            <core:Icon
+                                src="sap-icon://product"
+                                class="ahKpiIcon ahBlueIcon"/>
+                            <Label text="Total Products" class="ahKpiLabel"/>
+                        </HBox>
+
+                        <ObjectNumber
+                            number="{adminDashboard>/overview/totalProducts}"
+                            class="ahKpiNumber"/>
+
+                        <Text
+                            text="Product catalogue"
+                            class="ahKpiCaption"/>
+                    </VBox>
+
+                </l:Grid>
+
+
+                <!-- RECENT ORDERS -->
+
+                <HBox
+                    alignItems="Center"
+                    justifyContent="SpaceBetween"
+                    wrap="Wrap"
+                    class="ahRecentHeader">
+
+                    <HBox
+                        alignItems="Center"
+                        class="ahRecentTitleGroup">
+
+                        <VBox class="ahHeadingAccent"/>
+
+                        <VBox>
+                            <Title
+                                text="Recent Orders"
+                                level="H3"
+                                class="ahSectionTitle"/>
+
+                            <Text
+                                text="Latest five customer transactions"
+                                class="ahRecentSubtitle"/>
+                        </VBox>
+
+                    </HBox>
+                    <HBox
+                        alignItems="Center"
+                        class="dhRecentActions">
+                          <ObjectStatus
+                        text="Latest 5"
+                        state="Information"
+                        class="ahRecentBadge"/>
+                        <Button
+                            text="View All"
+                            icon="sap-icon://arrow-right"
+                            press=".onViewAllActiveOrderes"
+                            class="dhViewAllButton"/>
+
+                  
+
+                    </HBox>
+                     
+
+                </HBox>
+
+
+                <!-- ORDERS TABLE -->
+
+                <Table
+                    items="{adminDashboard>/recentOrders}"
+                    growing="false"
+                    noDataText="No recent orders available"
+                    width="100%"
+                    class="ahRecentTable">
+
+                    <columns>
+
+                        <Column width="11rem">
+                            <Text text="Order Number"/>
+                        </Column>
+
+                        <Column minScreenWidth="Tablet" demandPopin="true">
+                            <Text text="Customer"/>
+                        </Column>
+
+                        <Column
+                            width="9rem"
+                            minScreenWidth="Tablet"
+                            demandPopin="true">
+                            <Text text="Phone"/>
+                        </Column>
+
+                        <Column
+                            hAlign="End"
+                            width="8rem">
+                            <Text text="Amount"/>
+                        </Column>
+
+                        <Column
+                            width="7rem"
+                            minScreenWidth="Tablet"
+                            demandPopin="true">
+                            <Text text="Payment"/>
+                        </Column>
+
+                        <Column width="9rem">
+                            <Text text="Status"/>
+                        </Column>
+
+                    </columns>
+
+                    <items>
+
+                        <ColumnListItem
+                            type="Inactive"
+                            vAlign="Middle">
+
+                            <cells>
+
+                                <Text
+                                    text="{adminDashboard>order_number}"
+                                    class="ahOrderNumber"/>
+
+                                <Text
+                                    text="{adminDashboard>customerName}"/>
+
+                                <Text
+                                    text="{adminDashboard>contact_mobile}"/>
+
+                                <ObjectNumber
+                                    number="{adminDashboard>grand_total}"
+                                    unit="₹"/>
+
+                                <Text
+                                    text="{adminDashboard>payment_method}"/>
+
+                                <ObjectStatus
+                                    text="{path: 'adminDashboard>order_status', formatter: '._formatStatus'}"
+                                    state="{path: 'adminDashboard>order_status', formatter: '._getStatusState'}"
+                                    icon="{path: 'adminDashboard>order_status', formatter: '._getStatusIcon'}"
+                                    class="ahOrderStatus"/>
+
+                            </cells>
+
+                        </ColumnListItem>
+
+                    </items>
+
+                </Table>
+
+
+                <!-- BRAND FOOTER -->
+
+              
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

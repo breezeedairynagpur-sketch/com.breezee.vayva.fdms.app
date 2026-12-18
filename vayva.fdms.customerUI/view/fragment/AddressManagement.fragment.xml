@@ -1,0 +1,431 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:html="http://www.w3.org/1999/xhtml">
+
+    <Dialog
+        id="addressDialog"
+        title="Delivery Addresses"
+        contentWidth="850px"
+        contentHeight="80%"
+        class="sapUiSmallMargin vayvaAddressDialog"
+        stretchOnPhone="true"
+        verticalScrolling="true">
+
+        <content>
+            <VBox class="sapUiResponsiveContentPadding vayvaAddress-content">
+
+                <!-- ADDRESS LIST VIEW -->
+                <VBox id="addressListView" class="vayvaAddress-listView">
+
+                    <HBox
+                        justifyContent="SpaceBetween"
+                        alignItems="Center"
+                        class="vayvaAddress-listHeader">
+
+                        <VBox>
+                            <Title text="Your Addresses" level="H3" class="vayvaAddress-heading"/>
+                            <Text
+                                text="Manage your delivery locations"
+                                class="sapUiTinyMarginTop vayvaAddress-subtitle"/>
+                        </VBox>
+
+                        <Button
+                            text="Add New"
+                            icon="sap-icon://add"
+                            type="Emphasized"
+                            press=".onAddAddress"
+                            class="vayvaAddress-addButton"/>
+                    </HBox>
+
+                    <List
+                        id="addressList"
+                        items="{addressModel>/addresses}"
+                        showSeparators="Inner"
+                        noDataText="No saved addresses"
+                        class="vayvaAddress-list">
+
+                        <CustomListItem class="vayvaAddress-listItem">
+
+                            <VBox
+                                class="sapUiSmallMargin vayvaAddress-card"
+                                width="100%">
+
+                                <HBox
+                                    justifyContent="SpaceBetween"
+                                    alignItems="Center"
+                                    class="vayvaAddress-cardHeader">
+
+                                    <HBox alignItems="Center">
+
+                                        <RadioButton
+                                            selected="{addressModel>is_default}"
+                                            groupName="defaultAddress"
+                                            select=".onSelectDefaultAddress"/>
+
+                                        <VBox class="sapUiSmallMarginBegin">
+
+                                            <HBox alignItems="Center">
+
+                                                <Title
+                                                    text="{addressModel>address_type}"
+                                                    level="H5"
+                                                    class="vayvaAddress-typeTitle"/>
+
+                                                <ObjectStatus
+                                                    text="DEFAULT"
+                                                    state="Success"
+                                                    visible="{addressModel>is_default}"
+                                                    class="sapUiTinyMarginBegin vayvaAddress-defaultBadge"/>
+
+                                            </HBox>
+
+                                            <Text
+                                                text="{addressModel>contact_name}"
+                                                class="sapUiTinyMarginTop vayvaAddress-contactName"/>
+
+                                        </VBox>
+
+                                    </HBox>
+
+                                    <HBox class="vayvaAddress-actions">
+
+                                        <Button
+                                            icon="sap-icon://edit"
+                                            type="Transparent"
+                                            tooltip="Edit Address"
+                                            press=".onEditAddress"
+                                            class="vayvaAddress-editButton"/>
+
+                                        <Button
+                                            icon="sap-icon://delete"
+                                            type="Transparent"
+                                            tooltip="Delete Address"
+                                            press=".onDeleteAddress"
+                                            class="vayvaAddress-deleteButton"/>
+
+                                    </HBox>
+
+                                </HBox>
+
+                                <VBox
+                                    class="sapUiSmallMarginBegin sapUiTinyMarginTop vayvaAddress-details">
+
+                                    <Text
+                                        text="{addressModel>address_line1}"
+                                        wrapping="true"
+                                        class="vayvaAddress-line1"/>
+
+                                    <Text
+                                        text="{addressModel>address_line2}"
+                                        visible="{= !!${addressModel>address_line2} }"
+                                        wrapping="true"
+                                        class="vayvaAddress-line2"/>
+
+                                    <Text
+                                        text="{addressModel>city}, {addressModel>state} - {addressModel>pincode}"
+                                        class="vayvaAddress-city"/>
+
+                                    <Text
+                                        text="{addressModel>country}"
+                                        class="vayvaAddress-country"/>
+
+                                    <Text
+                                        text="{addressModel>contact_mobile}"
+                                        class="sapUiTinyMarginTop vayvaAddress-mobile"/>
+
+                                    <Link
+                                        text="Open in Google Maps"
+                                        href="{addressModel>map_location_url}"
+                                        target="_blank"
+                                        visible="{= !!${addressModel>map_location_url} }"
+                                        class="vayvaAddress-mapLink"/>
+
+                                </VBox>
+
+                            </VBox>
+
+                        </CustomListItem>
+
+                    </List>
+
+                </VBox>
+
+
+                <!-- ADD / EDIT ADDRESS VIEW -->
+
+                <VBox
+                    id="addressFormView"
+                    visible="false"
+                    class="vayvaAddress-formView">
+
+                    <HBox
+                        alignItems="Center"
+                        class="sapUiSmallMarginBottom vayvaAddress-formHeader">
+
+                        <Button
+                            icon="sap-icon://nav-back"
+                            type="Transparent"
+                            press=".onBackToAddressList"
+                            class="vayvaAddress-backButton"/>
+
+                        <VBox class="sapUiSmallMarginBegin">
+
+                            <Title
+                                id="addressFormTitle"
+                                text="Add New Address"
+                                level="H3"
+                                class="vayvaAddress-heading"/>
+
+                            <Text
+                                text="Enter your delivery details"
+                                class="vayvaAddress-subtitle"/>
+
+                        </VBox>
+
+                    </HBox>
+
+
+                    <!-- ADDRESS TYPE -->
+
+                    <VBox class="vayvaAddress-section">
+
+                        <Label text="Address Type" required="true"/>
+
+                        <SegmentedButton
+                            id="addressType"
+                            width="100%"
+                            selectedKey="home"
+                            class="vayvaAddress-typeSelector">
+
+                            <items>
+                                <SegmentedButtonItem
+                                    key="home"
+                                    text="Home"/>
+
+                                <SegmentedButtonItem
+                                    key="work"
+                                    text="Work"/>
+
+                                <SegmentedButtonItem
+                                    key="other"
+                                    text="Other"/>
+                            </items>
+
+                        </SegmentedButton>
+
+                    </VBox>
+
+
+                    <!-- CONTACT DETAILS -->
+
+                    <VBox class="vayvaAddress-section">
+
+                        <Title
+                            text="Contact Details"
+                            level="H4"
+                            class="sapUiMediumMarginTop sapUiSmallMarginBottom vayvaAddress-sectionTitle"/>
+
+                        <Label text="First Name" required="true"/>
+                        <Input
+                            id="firstName"
+                            placeholder="First name"/>
+
+                        <Label text="Last Name"/>
+                        <Input
+                            id="lastName"
+                            placeholder="Last name"/>
+
+                        <Label text="Contact Name"/>
+                        <Input
+                            id="contactName"
+                            placeholder="Receiver name"/>
+
+                        <Label text="Mobile Number" required="true"/>
+                        <Input
+                            id="contactMobile"
+                            type="Tel"
+                            maxLength="10"
+                            placeholder="10-digit mobile number"/>
+
+                        <Label text="Alternative Mobile"/>
+                        <Input
+                            id="alternativeMobile"
+                            type="Tel"
+                            maxLength="10"
+                            placeholder="Alternative mobile number"/>
+
+                    </VBox>
+
+
+                    <!-- ADDRESS DETAILS -->
+
+                    <VBox class="vayvaAddress-section">
+
+                        <Title
+                            text="Address Details"
+                            level="H4"
+                            class="sapUiMediumMarginTop sapUiSmallMarginBottom vayvaAddress-sectionTitle"/>
+
+                        <Label text="Address Line 1" required="true"/>
+                        <Input
+                            id="addressLine1"
+                            placeholder="House / Door number"/>
+
+                        <Label text="Address Line 2"/>
+                        <Input
+                            id="addressLine2"
+                            placeholder="Street / Area"/>
+
+                        <Label text="Landmark"/>
+                        <Input
+                            id="landmark"
+                            placeholder="Nearby landmark"/>
+
+                        <Label text="City" required="true"/>
+                        <Input
+                            id="city"
+                            placeholder="City"/>
+
+                        <Label text="State" required="true"/>
+                        <Input
+                            id="state"
+                            placeholder="State"/>
+
+                        <Label text="Country"/>
+                        <Input
+                            id="country"
+                            value="India"/>
+
+                        <Label text="Pincode" required="true"/>
+                        <Input
+                            id="pincode"
+                            type="Tel"
+                            maxLength="6"
+                            placeholder="6-digit pincode"/>
+
+                        <Label text="Delivery Instructions"/>
+                        <TextArea
+                            id="deliveryInstructions"
+                            rows="2"
+                            placeholder="Any special delivery instructions"/>
+
+                    </VBox>
+
+
+                    <!-- MAP LOCATION -->
+
+                    <VBox class="vayvaAddress-mapSection">
+
+                        <Title
+                            text="Pin Your Location"
+                            level="H4"
+                            class="sapUiMediumMarginTop vayvaAddress-sectionTitle"/>
+
+                        <Text
+                            text="Capture your current GPS location or open the map to verify your location."
+                            wrapping="true"
+                            class="sapUiTinyMarginBottom vayvaAddress-mapDescription"/>
+
+                        <Button
+                            text="Use Current Location"
+                            icon="sap-icon://map"
+                            type="Emphasized"
+                            press=".onGetCurrentLocation"
+                            class="sapUiSmallMarginBottom vayvaAddress-locationButton"/>
+
+                        <!-- Map preview container -->
+
+                        <html:div
+                            id="addressMap"
+                            class="vayvaAddress-mapPreview"
+                            style="width:100%;height:280px;border-radius:10px;overflow:hidden;background:#eeeeee;"/>
+
+                        <HBox
+                            justifyContent="SpaceBetween"
+                            alignItems="Center"
+                            class="sapUiSmallMarginTop vayvaAddress-mapActions">
+
+                            <Text
+                                id="locationAccuracy"
+                                text="Location accuracy not available"
+                                class="vayvaAddress-accuracy"/>
+
+                            <Button
+                                text="Open Google Maps"
+                                icon="sap-icon://map"
+                                type="Transparent"
+                                press=".onOpenGoogleMaps"
+                                class="vayvaAddress-openMapButton"/>
+
+                        </HBox>
+
+                        <HBox
+                            class="sapUiSmallMarginTop vayvaAddress-coordinates"
+                            alignItems="Start">
+
+                            <VBox width="50%" class="vayvaAddress-coordinateField">
+                                <Label text="Latitude"/>
+                                <Input
+                                    id="latitude"
+                                    editable="false"/>
+                            </VBox>
+
+                            <VBox width="50%" class="vayvaAddress-coordinateField">
+                                <Label text="Longitude"/>
+                                <Input
+                                    id="longitude"
+                                    editable="false"/>
+                            </VBox>
+
+                        </HBox>
+
+                    </VBox>
+
+
+                    <!-- DEFAULT ADDRESS -->
+
+                    <CheckBox
+                        id="makeDefault"
+                        text="Make this my default delivery address"
+                        selected="false"
+                        class="sapUiMediumMarginTop vayvaAddress-defaultCheckbox"/>
+
+
+                    <!-- FORM ACTIONS -->
+
+                    <HBox
+                        justifyContent="End"
+                        class="sapUiMediumMarginTop vayvaAddress-formActions">
+
+                        <Button
+                            text="Cancel"
+                            type="Transparent"
+                            press=".onCancelAddress"
+                            class="vayvaAddress-cancelButton"/>
+
+                        <Button
+                            id="submitAddressButton"
+                            text="Save Address"
+                            icon="sap-icon://save"
+                            type="Emphasized"
+                            press=".onSubmitAddress"
+                            class="sapUiSmallMarginBegin vayvaAddress-saveButton"/>
+
+                    </HBox>
+
+                </VBox>
+
+            </VBox>
+        </content>
+
+        <endButton>
+            <Button
+                text="Close"
+                press=".onCloseAddressDialog"
+                class="vayvaAddress-closeButton"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

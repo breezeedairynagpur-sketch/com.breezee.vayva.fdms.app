@@ -1,0 +1,328 @@
+
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.admin.Coupons"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page 
+        title="Coupon Management"
+        showHeader="false"
+        enableScrolling="true"
+        class="vayva-coupon-mgmt">
+
+        <content>
+            <VBox
+                class="vayva-coupon-mgmt__page"
+                width="100%">
+
+                <!-- PREMIUM PAGE INTRO -->
+                <VBox class="vayva-coupon-mgmt__intro">
+ 
+
+                    <Title
+                        text="Coupon Management"
+                        level="H1"
+                        class="vayva-coupon-mgmt__heading"/>
+
+                    <Text
+                        text="Create, monitor and manage your promotional campaigns with complete visibility."
+                        class="vayva-coupon-mgmt__subtitle"/>
+
+                    <HBox class="vayva-coupon-mgmt__intro-line">
+                        <VBox class="vayva-coupon-mgmt__intro-line-gold"/>
+                    </HBox>
+
+                </VBox>
+
+                <!-- KPI SECTION -->
+                <HBox
+                    wrap="Wrap"
+                    class="vayva-coupon-mgmt__kpis">
+
+                    <VBox class="vayva-coupon-mgmt__kpi-card">
+                        <HBox justifyContent="SpaceBetween" alignItems="Center">
+                            <Text text="Total Coupons" class="vayva-coupon-mgmt__kpi-label"/>
+                            <core:Icon src="sap-icon://tag" class="vayva-coupon-mgmt__kpi-icon"/>
+                        </HBox>
+                        <ObjectNumber
+                            number="{coupon>/kpis/totalCoupons}"
+                            emphasized="true"
+                            class="vayva-coupon-mgmt__kpi-value"/>
+                        <Text text="All campaigns" class="vayva-coupon-mgmt__kpi-caption"/>
+                    </VBox>
+
+                    <VBox class="vayva-coupon-mgmt__kpi-card">
+                        <HBox justifyContent="SpaceBetween" alignItems="Center">
+                            <Text text="Active Coupons" class="vayva-coupon-mgmt__kpi-label"/>
+                            <core:Icon src="sap-icon://accept" class="vayva-coupon-mgmt__kpi-icon"/>
+                        </HBox>
+                        <ObjectNumber
+                            number="{coupon>/kpis/activeCoupons}"
+                            state="Success"
+                            class="vayva-coupon-mgmt__kpi-value"/>
+                        <Text text="Currently available" class="vayva-coupon-mgmt__kpi-caption"/>
+                    </VBox>
+
+                    <VBox class="vayva-coupon-mgmt__kpi-card">
+                        <HBox justifyContent="SpaceBetween" alignItems="Center">
+                            <Text text="Inactive Coupons" class="vayva-coupon-mgmt__kpi-label"/>
+                            <core:Icon src="sap-icon://pause" class="vayva-coupon-mgmt__kpi-icon"/>
+                        </HBox>
+                        <ObjectNumber
+                            number="{coupon>/kpis/inactiveCoupons}"
+                            state="Error"
+                            class="vayva-coupon-mgmt__kpi-value"/>
+                        <Text text="Disabled campaigns" class="vayva-coupon-mgmt__kpi-caption"/>
+                    </VBox>
+
+                    <VBox class="vayva-coupon-mgmt__kpi-card">
+                        <HBox justifyContent="SpaceBetween" alignItems="Center">
+                            <Text text="Expired Coupons" class="vayva-coupon-mgmt__kpi-label"/>
+                            <core:Icon src="sap-icon://history" class="vayva-coupon-mgmt__kpi-icon"/>
+                        </HBox>
+                        <ObjectNumber
+                            number="{coupon>/kpis/expiredCoupons}"
+                            state="Warning"
+                            class="vayva-coupon-mgmt__kpi-value"/>
+                        <Text text="Past expiry date" class="vayva-coupon-mgmt__kpi-caption"/>
+                    </VBox>
+
+                    <VBox class="vayva-coupon-mgmt__kpi-card">
+                        <HBox justifyContent="SpaceBetween" alignItems="Center">
+                            <Text text="Total Usage" class="vayva-coupon-mgmt__kpi-label"/>
+                            <core:Icon src="sap-icon://activity-items" class="vayva-coupon-mgmt__kpi-icon"/>
+                        </HBox>
+                        <ObjectNumber
+                            number="{coupon>/kpis/totalUsage}"
+                            class="vayva-coupon-mgmt__kpi-value"/>
+                        <Text text="Coupon redemptions" class="vayva-coupon-mgmt__kpi-caption"/>
+                    </VBox>
+
+                    <VBox class="vayva-coupon-mgmt__kpi-card vayva-coupon-mgmt__kpi-card--gold">
+                        <HBox justifyContent="SpaceBetween" alignItems="Center">
+                            <Text text="Total Discount" class="vayva-coupon-mgmt__kpi-label"/>
+                            <core:Icon src="sap-icon://money-bills" class="vayva-coupon-mgmt__kpi-icon"/>
+                        </HBox>
+                        <ObjectNumber
+                            number="{coupon>/kpis/totalDiscount}"
+                            unit="₹"
+                            class="vayva-coupon-mgmt__kpi-value"/>
+                        <Text text="Discounts provided" class="vayva-coupon-mgmt__kpi-caption"/>
+                    </VBox>
+
+                </HBox>
+
+                <!-- COUPON DIRECTORY -->
+                <VBox class="vayva-coupon-mgmt__panel">
+
+                    <HBox
+                        alignItems="Center"
+                        justifyContent="SpaceBetween"
+                        wrap="Wrap"
+                        class="vayva-coupon-mgmt__toolbar">
+
+                        <VBox class="vayva-coupon-mgmt__toolbar-heading">
+                            <Text
+                                text="Coupon Directory"
+                                class="vayva-coupon-mgmt__section-subtitle"/>
+                            <Text
+                                text="Manage all discount codes and promotional offers"
+                                class="vayva-coupon-mgmt__section-eyebrow"/> 
+                        </VBox>
+
+                       
+                    </HBox>
+
+                    <!-- FILTERS -->
+                    <HBox
+                        wrap="Wrap"
+                        alignItems="Center"
+                        class="vayva-coupon-mgmt__filters">
+
+                        <SearchField
+                            width="12rem"
+                            placeholder="Search coupon code"
+                            value="{coupon>/search}"
+                            search=".onSearch"
+                            class="vayva-coupon-mgmt__search"/>
+
+                        <Select
+                            width="10rem"
+                            selectedKey="{coupon>/statusFilter}"
+                            change=".onFilterChange"
+                            class="vayva-coupon-mgmt__select">
+
+                            <items>
+                                <core:Item key="" text="All Status"/>
+                                <core:Item key="active" text="Active"/>
+                                <core:Item key="inactive" text="Inactive"/>
+                                <core:Item key="expired" text="Expired"/>
+                                <core:Item key="scheduled" text="Scheduled"/>
+                            </items>
+                        </Select>
+
+                        <Select
+                            width="10rem"
+                            selectedKey="{coupon>/typeFilter}"
+                            change=".onFilterChange"
+                            class="vayva-coupon-mgmt__select">
+
+                            <items>
+                                <core:Item key="" text="All Discount Types"/>
+                                <core:Item key="percentage" text="Percentage"/>
+                                <core:Item key="flat" text="Flat Amount"/>
+                            </items>
+                        </Select>
+
+                        <Button
+                            text="Clear Filters"
+                            icon="sap-icon://clear-filter"
+                            press=".onClearFilters"
+                            class="vayva-coupon-mgmt__clear-btn"/>
+                        <Button
+                            text="Create Coupon"
+                            icon="sap-icon://add"
+                            type="Emphasized"
+                            press=".onCreateCoupon"
+                            class="vayva-coupon-mgmt__create-btn"/>
+                    </HBox>
+
+                    <!-- TABLE -->
+                    <VBox class="vayva-coupon-mgmt__table-wrapper">
+
+                        <Table
+                            items="{coupon>/coupons}"
+                            growing="true"
+                            growingThreshold="20"
+                            sticky="ColumnHeaders,HeaderToolbar"
+                            mode="None"
+                            class="vayva-coupon-mgmt__table">
+
+                            <columns>
+                                <Column width="12rem" minScreenWidth="Tablet" demandPopin="true">
+                                    <Text text="Coupon Code"/>
+                                </Column>
+
+                                <Column>
+                                    <Text text="Discount"/>
+                                </Column>
+
+                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                    <Text text="Min Order"/>
+                                </Column>
+
+                                <Column minScreenWidth="Desktop" demandPopin="true">
+                                    <Text text="Start Date"/>
+                                </Column>
+
+                                <Column>
+                                    <Text text="Expiry"/>
+                                </Column>
+
+                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                    <Text text="Usage"/>
+                                </Column>
+
+                                <Column minScreenWidth="Desktop" demandPopin="true">
+                                    <Text text="Discount Given"/>
+                                </Column>
+
+                                <Column>
+                                    <Text text="Status"/>
+                                </Column>
+
+                                <Column width="14rem">
+                                    <Text text="Actions"/>
+                                </Column>
+                            </columns>
+
+                            <items>
+                                <ColumnListItem
+                                    vAlign="Middle"
+                                    class="vayva-coupon-mgmt__table-row">
+
+                                    <cells>
+
+                                        <VBox class="vayva-coupon-mgmt__code-cell">
+                                            <HBox alignItems="Center">
+                                                <core:Icon
+                                                    src="sap-icon://tag"
+                                                    class="vayva-coupon-mgmt__code-icon"/>
+
+                                                <Text
+                                                    text="{coupon>coupon_code}"
+                                                    class="vayva-coupon-mgmt__code"/>
+                                            </HBox>
+
+                                            <Text
+                                                text="{coupon>discount_type}"
+                                                class="vayva-coupon-mgmt__type"/>
+                                        </VBox>
+
+                                        <Text
+                                            text="{path: 'coupon>discount_value', formatter: '.formatDiscount', parts: [{path:'coupon>discount_type'}, {path:'coupon>discount_value'}, {path:'coupon>max_discount'}]}"
+                                            class="vayva-coupon-mgmt__discount"/>
+
+                                        <Text text="{coupon>min_order_amount}"/>
+
+                                        <Text text="{ path: 'coupon>start_date', formatter: '.formatter.formatDateTime'}"/>
+                                        <Text text="{ path: 'coupon>expiry_date', formatter: '.formatter.formatDateTime'}"/>
+
+
+                                        <ObjectNumber number="{coupon>total_usage}"/>
+
+                                        <ObjectNumber
+                                            number="{coupon>total_discount}"
+                                            unit="₹"
+                                            class="vayva-coupon-mgmt__discount-given"/>
+
+                                        <ObjectStatus
+                                            text="{path:'coupon>status_label', formatter:'.formatCouponStatus'}"
+                                            state="{path:'coupon>status_label', formatter:'.formatStatusState'}"
+                                            class="vayva-coupon-mgmt__status"/>
+
+                                        <HBox
+                                            alignItems="Center"
+                                            wrap="Wrap"
+                                            class="vayva-coupon-mgmt__actions">
+
+                                            <Button
+                                                icon="sap-icon://history"
+                                                type="Transparent"
+                                                tooltip="Coupon Usage History"
+                                                press=".onCouponHistory"/>
+
+                                            <Button
+                                                icon="sap-icon://edit"
+                                                type="Transparent"
+                                                tooltip="Edit Coupon"
+                                                press=".onEditCoupon"/>
+
+                                            <Button
+                                                icon="sap-icon://activate"
+                                                type="Transparent"
+                                                tooltip="Enable / Disable"
+                                                press=".onToggleCoupon"/>
+
+                                            <Button
+                                                icon="sap-icon://delete"
+                                                type="Transparent"
+                                                tooltip="Delete"
+                                                press=".onDeleteCoupon"/>
+                                        </HBox>
+
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </VBox>
+
+                </VBox>
+
+               
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

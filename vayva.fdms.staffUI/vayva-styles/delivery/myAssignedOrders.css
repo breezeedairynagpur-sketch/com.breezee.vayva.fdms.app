@@ -1,0 +1,518 @@
+
+/* =====================================================
+   VAYVA FDMS - MY ASSIGNED ORDERS
+   Premium Navy + Metallic Gold Theme
+   Mobile First | SAPUI5
+===================================================== */
+
+.maoPage,
+.maoPage .sapMPageBgStandard {
+    background: #F4F6FA !important;
+}
+
+/* PAGE CONTENT */
+.maoContent {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.maoHeader {
+    padding: 5px 3px 15px;
+}
+
+.maoHeaderText {
+    min-width: 0;
+}
+
+.maoTitle {
+    color: #102B50 !important;
+    font-size: 1.35rem !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.4px;
+}
+
+.maoSubtitle {
+    color: #7C899B !important;
+    font-size: 0.76rem !important;
+    margin-top: 2px;
+}
+
+.maoRefreshButton {
+    background: linear-gradient(145deg, #FFFFFF, #F2F5FA) !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 11px !important;
+    box-shadow: 0 4px 10px rgba(16, 43, 80, 0.09);
+}
+
+.maoRefreshButton .sapMBtnIcon {
+    color: #B4872E !important;
+}
+
+/* =====================================================
+   KPI SUMMARY
+===================================================== */
+
+.maoSummary {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.maoKpiCard {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 12px 5px 10px;
+    text-align: center;
+    border-radius: 13px;
+    border: 1px solid #E6EAF1;
+    background: linear-gradient(145deg, #FFFFFF, #F7F9FC);
+    box-shadow:
+        0 5px 13px rgba(16, 43, 80, 0.06),
+        inset 0 1px 0 #FFFFFF;
+    position: relative;
+    overflow: hidden;
+}
+
+.maoKpiCard::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        #173B74,
+        #D69A20,
+        #F3C45C
+    );
+}
+
+.maoKpiNumber {
+    color: #173B74 !important;
+    font-size: 1.35rem !important;
+    font-weight: 900 !important;
+    margin: 0 !important;
+    text-shadow: 0 1px 1px rgba(16, 43, 80, 0.08);
+}
+
+.maoKpiLabel {
+    color: #77869A !important;
+    font-size: 0.64rem !important;
+    font-weight: 700 !important;
+    line-height: 1.25;
+    margin-top: 3px;
+}
+
+/* =====================================================
+   ORDERS SECTION HEADER
+===================================================== */
+
+.maoOrdersHeader {
+    margin-bottom: 12px;
+    gap: 8px;
+}
+
+.maoOrdersHeader .sapMTitle {
+    color: #102B50 !important;
+    font-size: 1.05rem !important;
+    font-weight: 900 !important;
+}
+
+.maoSectionSubtitle {
+    color: #8793A4 !important;
+    font-size: 0.69rem !important;
+    margin-top: 2px;
+}
+
+/* FILTER */
+.maoFilter .sapMSlt {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE3ED !important;
+    border-radius: 9px !important;
+    box-shadow: 0 2px 6px rgba(16, 43, 80, 0.04);
+}
+
+.maoFilter .sapMSltLabel {
+    color: #173B74 !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+}
+
+.maoFilter .sapMSltArrow {
+    color: #B4872E !important;
+}
+
+/* =====================================================
+   ORDER LIST
+===================================================== */
+
+.maoOrderList,
+.maoOrderList .sapMListUl {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+.maoOrderItem {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 0 11px !important;
+}
+
+.maoOrderItem .sapMLIBContent {
+    padding: 0 !important;
+}
+
+.maoOrderCard {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    background: linear-gradient(145deg, #FFFFFF, #FBFCFE);
+    border: 1px solid #E5EAF2;
+    border-radius: 15px;
+    box-shadow:
+        0 5px 15px rgba(16, 43, 80, 0.065),
+        inset 0 1px 0 #FFFFFF;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* ORDER ID */
+.maoSmallLabel {
+    color: #8793A4 !important;
+    font-size: 0.62rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.65px;
+    text-transform: uppercase;
+}
+
+.maoOrderId {
+    color: #173B74 !important;
+    font-size: 0.92rem !important;
+    font-weight: 900 !important;
+    margin-top: 3px;
+}
+
+/* ORDER STATUS */
+.maoStatus {
+    padding: 4px 8px;
+    background: #F1F5FA;
+    border: 1px solid #E3EAF3;
+    border-radius: 20px;
+}
+
+.maoStatus .sapMObjStatusText {
+    color: #173B74 !important;
+    font-size: 0.67rem !important;
+    font-weight: 800 !important;
+}
+
+/* DIVIDER */
+.maoCardDivider {
+    height: 1px;
+    min-height: 1px;
+    background: linear-gradient(
+        90deg,
+        #E6EAF0,
+        #F3C45C,
+        #E6EAF0
+    );
+    margin: 11px 0;
+}
+
+/* =====================================================
+   CUSTOMER DETAILS
+===================================================== */
+
+.maoCustomerRow {
+    gap: 8px;
+}
+
+.maoCustomerInfo {
+    flex: 1;
+    min-width: 0;
+}
+
+.maoCustomerName {
+    color: #243B5B !important;
+    font-size: 0.85rem !important;
+    font-weight: 900 !important;
+}
+
+.maoCustomerPhone {
+    color: #64748B !important;
+    font-size: 0.73rem !important;
+    font-weight: 600 !important;
+    margin-top: 4px;
+}
+
+.maoAddress {
+    color: #8793A4 !important;
+    font-size: 0.69rem !important;
+    line-height: 1.4 !important;
+    margin-top: 5px;
+}
+
+/* AMOUNT */
+.maoAmount {
+    white-space: nowrap;
+    margin-left: 5px;
+}
+
+.maoAmount .sapMObjectNumberText {
+    color: #173B74 !important;
+    font-size: 0.93rem !important;
+    font-weight: 900 !important;
+}
+
+.maoAmount .sapMObjectNumberUnit {
+    color: #B4872E !important;
+    font-size: 0.63rem !important;
+    font-weight: 800 !important;
+}
+
+/* =====================================================
+   PAYMENT STATUS
+===================================================== */
+
+.maoPaymentRow {
+    margin-top: 12px;
+    padding: 8px 10px;
+    background: linear-gradient(110deg, #F3F6FA, #FAFBFD);
+    border: 1px solid #E9EDF3;
+    border-radius: 9px;
+}
+
+.maoPaymentRow .sapMObjStatusText {
+    font-size: 0.69rem !important;
+    font-weight: 800 !important;
+}
+
+/* =====================================================
+   ACTION BUTTONS
+===================================================== */
+
+.maoActions {
+    gap: 5px;
+    margin-top: 11px;
+}
+
+.maoActionButton {
+    min-width: 0 !important;
+    height: 2.25rem !important;
+}
+
+.maoActionButton .sapMBtnInner {
+    min-height: 2.25rem !important;
+    padding: 0 8px !important;
+    border: 1px solid #E0E6EF !important;
+    border-radius: 9px !important;
+    background: linear-gradient(145deg, #FFFFFF, #F4F6FA) !important;
+}
+
+.maoActionButton .sapMBtnContent {
+    color: #173B74 !important;
+    font-size: 0.69rem !important;
+    font-weight: 800 !important;
+}
+
+.maoActionButton .sapMBtnIcon {
+    color: #B4872E !important;
+}
+
+/* VIEW ORDER */
+.maoViewButton {
+    min-width: 0 !important;
+}
+
+.maoViewButton .sapMBtnInner {
+    min-height: 2.25rem !important;
+    padding: 0 11px !important;
+    border: 1px solid #D7A640 !important;
+    border-radius: 9px !important;
+    background: linear-gradient(
+        135deg,
+        #173B74,
+        #102B50
+    ) !important;
+    box-shadow: 0 4px 9px rgba(16, 43, 80, 0.17);
+}
+
+.maoViewButton .sapMBtnContent,
+.maoViewButton .sapMBtnIcon {
+    color: #FFFFFF !important;
+    font-size: 0.69rem !important;
+    font-weight: 800 !important;
+}
+
+/* =====================================================
+   TABLE HEADER / TOOLBAR
+   Navy background, white text
+   For any sap.m.Table added to this page
+===================================================== */
+
+.maoPage .sapMListTblHeader,
+.maoPage .sapMListTblHeaderCell,
+.maoPage .sapMTableTH,
+.maoPage .sapMListTblHeaderCell .sapMText,
+.maoPage .sapMListTblHeaderCell .sapMLabel {
+    background: #102B50 !important;
+    color: #FFFFFF !important;
+}
+
+.maoPage .sapMListTblHeaderCell {
+    border-bottom: 2px solid #D6A13A !important;
+}
+
+.maoPage .sapMListTblHeaderCell .sapMText,
+.maoPage .sapMListTblHeaderCell .sapMLabel {
+    color: #FFFFFF !important;
+    font-weight: 800 !important;
+}
+
+.maoPage .sapMListTblHeaderCell .sapMLabel {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+/* Toolbar header */
+.maoPage .sapMTB {
+    background: linear-gradient(110deg, #102B50, #173B74) !important;
+    border-bottom: 2px solid #D6A13A !important;
+}
+
+.maoPage .sapMTB .sapMTitle,
+.maoPage .sapMTB .sapMText,
+.maoPage .sapMTB .sapMLabel {
+    color: #FFFFFF !important;
+}
+
+/* =====================================================
+   BRAND FOOTER
+===================================================== */
+
+.maoBrandFooter {
+    gap: 4px;
+    padding: 14px 4px 5px;
+}
+
+.maoBrandCaption {
+    color: #9AA5B5 !important;
+    font-size: 0.56rem !important;
+    letter-spacing: 0.8px;
+}
+
+.maoBrandName {
+    color: #B4872E !important;
+    font-size: 0.72rem !important;
+    font-weight: 900 !important;
+    letter-spacing: 1px;
+}
+
+/* =====================================================
+   DESKTOP / TABLET
+===================================================== */
+
+@media (min-width: 768px) {
+
+    .maoContent {
+        padding: 20px 24px;
+    }
+
+    .maoHeader {
+        padding-bottom: 18px;
+    }
+
+    .maoTitle {
+        font-size: 1.55rem !important;
+    }
+
+    .maoSummary {
+        gap: 13px;
+        max-width: 900px;
+    }
+
+    .maoKpiCard {
+        padding: 15px;
+    }
+
+    .maoKpiNumber {
+        font-size: 1.6rem !important;
+    }
+
+    .maoKpiLabel {
+        font-size: 0.73rem !important;
+    }
+
+    .maoOrderCard {
+        padding: 17px 19px;
+    }
+
+    .maoOrderCard:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 23px rgba(16, 43, 80, 0.11);
+        border-color: #D8B45D;
+    }
+
+    .maoCustomerName {
+        font-size: 0.9rem !important;
+    }
+}
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 380px) {
+
+    .maoContent {
+        padding: 9px;
+    }
+
+    .maoTitle {
+        font-size: 1.16rem !important;
+    }
+
+    .maoKpiCard {
+        padding: 9px 2px;
+    }
+
+    .maoKpiNumber {
+        font-size: 1.12rem !important;
+    }
+
+    .maoKpiLabel {
+        font-size: 0.55rem !important;
+    }
+
+    .maoOrdersHeader .sapMTitle {
+        font-size: 0.94rem !important;
+    }
+
+    .maoFilter {
+        width: 8rem !important;
+    }
+
+    .maoOrderCard {
+        padding: 11px;
+    }
+
+    .maoActions {
+        gap: 2px;
+    }
+
+    .maoActionButton .sapMBtnInner {
+        padding: 0 5px !important;
+    }
+
+    .maoViewButton .sapMBtnInner {
+        padding: 0 7px !important;
+    }
+}

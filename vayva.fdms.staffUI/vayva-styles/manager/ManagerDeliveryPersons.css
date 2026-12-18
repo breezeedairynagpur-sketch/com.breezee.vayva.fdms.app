@@ -1,0 +1,406 @@
+
+/* =====================================================
+   VAYVA FDMS
+   MANAGER DELIVERY PERSONS
+   PREMIUM NAVY + METALLIC GOLD THEME
+===================================================== */
+
+.managerDeliveryPage {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 22px;
+
+    background: linear-gradient(
+        145deg,
+        #F5F7FB,
+        #EEF2F8
+    );
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.managerDeliveryHeader {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 22px 25px;
+    margin-bottom: 22px;
+
+    background: linear-gradient(
+        120deg,
+        #FFFFFF,
+        #F9FAFD
+    );
+
+    border: 1px solid #E4E9F1;
+    border-radius: 16px;
+
+    box-shadow:
+        0 7px 22px rgba(16, 43, 80, 0.07),
+        0 2px 5px rgba(16, 43, 80, 0.03);
+}
+
+.managerDeliveryHeaderLeft {
+    flex: 1 1 300px;
+    min-width: 240px;
+}
+
+.managerDeliveryTitleRow {
+    gap: 15px;
+}
+ 
+.managerDeliveryTitleIcon .sapUiIcon {
+    color: #F3C45C !important;
+}
+
+.managerDeliveryTitle {
+    color: #102B50 !important;
+    font-size: 25px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.5px;
+}
+
+.managerDeliveryTitle .sapMTitle {
+    color: #102B50 !important;
+    font-weight: 800 !important;
+}
+
+.managerSubtitle {
+    color: #718097 !important;
+    font-size: 13px !important;
+    margin-top: 5px;
+}
+
+/* =========================================
+   FILTERS
+========================================= */
+
+.managerDeliveryHeaderRight {
+    flex: 0 1 auto;
+    gap: 12px;
+}
+
+.managerDeliveryPeriod {
+    border-radius: 9px;
+} 
+  
+
+.managerDeliveryRefresh .sapMBtnInner {
+    background: linear-gradient(
+        135deg,
+        #173B74,
+        #102B50
+    ) !important;
+
+    border: 1px solid #D69A20 !important;
+    border-radius: 9px !important;
+
+    box-shadow:
+        0 4px 10px rgba(16, 43, 80, 0.18);
+}
+
+.managerDeliveryRefresh .sapMBtnIcon {
+    color: #F3C45C !important;
+}
+
+/* =========================================
+   TABLE CARD
+========================================= */
+
+.managerDeliveryTableCard {
+    width: 100%;
+    box-sizing: border-box;
+
+    background: #FFFFFF;
+    border: 1px solid #E5E9F0;
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 8px 25px rgba(16, 43, 80, 0.07),
+        0 2px 5px rgba(16, 43, 80, 0.03);
+}
+
+/* TABLE HEADER */
+
+.managerDeliveryTableHeader {
+    padding: 21px 23px;
+
+    background: linear-gradient(
+        110deg,
+        #FFFFFF,
+        #FFFDF7
+    );
+
+    border-bottom: 1px solid #E9EDF3;
+    gap: 12px;
+}
+
+.managerDeliveryTableTitle {
+    color: #173B74 !important;
+    font-size: 17px !important;
+    font-weight: 800 !important;
+}
+
+.managerDeliveryTableTitle .sapMTitle {
+    color: #173B74 !important;
+    font-weight: 800 !important;
+}
+
+.managerDeliveryTableSubtitle {
+    color: #8190A5 !important;
+    font-size: 12px !important;
+    margin-top: 5px;
+}
+
+.managerDeliveryLiveStatus {
+    padding: 6px 11px;
+
+    background: #EFF9F2;
+    border: 1px solid #CDEBD5;
+    border-radius: 20px;
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.managerDeliveryTable {
+    background: #FFFFFF;
+}
+
+.managerDeliveryTable .sapMListTblHeader {
+    background: #F4F6FA !important;
+}
+
+.managerDeliveryTable .sapMListTblHeaderCell {
+    background: linear-gradient(
+        180deg,
+        #F9FAFC,
+        #EFF2F7
+    ) !important;
+
+    border-bottom: 2px solid #EAB13B !important;
+    padding-top: 13px !important;
+    padding-bottom: 13px !important;
+}
+
+.managerDeliveryTable .sapMListTblHeaderCell .sapMText {
+    color: #173B74 !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+}
+
+.managerDeliveryTable .sapMListTblCell {
+    padding: 13px 10px !important;
+    border-bottom: 1px solid #EDF0F5 !important;
+    vertical-align: middle;
+}
+
+.managerDeliveryTable .sapMListTblCell .sapMText {
+    color: #475569;
+    font-size: 12px;
+}
+
+.managerDeliveryTable .sapMListTblRow {
+    background: #FFFFFF;
+    transition: background 0.2s ease;
+}
+
+.managerDeliveryTable .sapMListTblRow:nth-child(even) {
+    background: #FAFBFD;
+}
+
+.managerDeliveryId {
+    color: #173B74 !important;
+    font-weight: 800 !important;
+}
+
+.managerDeliveryPersonName .sapMObjectIdentifierTitle {
+    color: #173B74 !important;
+    font-weight: 800 !important;
+}
+
+.managerDeliveryPersonName .sapMObjectIdentifierText {
+    color: #8491A5 !important;
+    font-size: 11px !important;
+}
+
+.managerDeliveryMetric .sapMObjectNumberText {
+    font-weight: 800 !important;
+}
+
+/* VIEW BUTTON */
+
+.managerDeliveryViewButton .sapMBtnInner {
+    background: linear-gradient(
+        135deg,
+        #173B74,
+        #102B50
+    ) !important;
+
+    border: 1px solid #D69A20 !important;
+    border-radius: 8px !important;
+
+    box-shadow:
+        0 3px 8px rgba(16, 43, 80, 0.15);
+}
+
+.managerDeliveryViewButton .sapMBtnContent,
+.managerDeliveryViewButton .sapMBtnIcon {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+/* =========================================
+   BRAND FOOTER
+========================================= */
+
+.managerDeliveryBrandFooter {
+    margin-top: 22px;
+    padding: 22px 12px;
+
+    background: linear-gradient(
+        130deg,
+        #071A35,
+        #102B50,
+        #071A35
+    );
+
+    border: 1px solid rgba(234, 177, 59, 0.35);
+    border-radius: 14px;
+
+    box-shadow:
+        0 8px 20px rgba(7, 26, 53, 0.16),
+        inset 0 1px 0 rgba(255,255,255,0.10);
+}
+
+.managerDeliveryBrandName {
+    font-size: 25px !important;
+    font-weight: 900 !important;
+    letter-spacing: 7px;
+
+    background: linear-gradient(
+        180deg,
+        #FFF5CC 0%,
+        #F3C45C 30%,
+        #D69A20 60%,
+        #FFF0B0 80%,
+        #C58A18 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow:
+        0 2px 2px rgba(234, 177, 59, 0.15),
+        0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.managerDeliveryBrandTagline {
+    color: #E6C77D !important;
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+/* =========================================
+   HOVER EFFECTS
+========================================= */
+
+@media (hover: hover) {
+
+    .managerDeliveryTable .sapMListTblRow:hover {
+        background: #FFF9EA !important;
+    }
+
+    .managerDeliveryViewButton .sapMBtnInner:hover {
+        background: linear-gradient(
+            135deg,
+            #244F8F,
+            #173B74
+        ) !important;
+    }
+
+    .managerDeliveryRefresh .sapMBtnInner:hover {
+        background: linear-gradient(
+            135deg,
+            #244F8F,
+            #173B74
+        ) !important;
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .managerDeliveryPage {
+        padding: 12px;
+    }
+
+    .managerDeliveryHeader {
+        padding: 17px;
+        gap: 16px;
+    }
+
+    .managerDeliveryHeaderLeft {
+        flex: 1 1 100%;
+    }
+
+    .managerDeliveryHeaderRight {
+        flex: 1 1 100%;
+        justify-content: space-between;
+    }
+
+    .managerDeliveryPeriod {
+        flex: 1;
+    }
+
+    .managerDeliveryTableHeader {
+        padding: 16px;
+        flex-wrap: wrap;
+    }
+
+    .managerDeliveryTableCard {
+        border-radius: 11px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .managerDeliveryPage {
+        padding: 9px;
+    }
+
+    .managerDeliveryTitle {
+        font-size: 20px !important;
+    }
+
+    .managerDeliveryTitleIcon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .managerDeliveryHeaderRight {
+        gap: 7px;
+    }
+
+    .managerDeliveryPeriod .sapMSegBBtn {
+        min-width: 0;
+    }
+
+    .managerDeliveryBrandName {
+        font-size: 22px !important;
+    }
+
+}

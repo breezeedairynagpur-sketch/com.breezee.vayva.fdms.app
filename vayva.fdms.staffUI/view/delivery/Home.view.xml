@@ -1,0 +1,385 @@
+
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.delivery.Home"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        showHeader="false"
+        showNavButton="false"
+        class="deliveryHomePage">
+
+        <content>
+
+            <VBox
+                width="100%"
+                class="dhPageContent">
+
+                <!-- COMPACT HEADER -->
+
+                <HBox
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                    class="dhHeader">
+
+                    <HBox
+                        alignItems="Center"
+                        class="dhHeaderLeft">
+
+                        <VBox class="dhHeaderIcon">
+                            <core:Icon
+                                src="sap-icon://shipping-status"
+                                size="1.25rem"/>
+                        </VBox>
+
+                        <VBox>
+                            <Title
+                                text="Delivery Dashboard"
+                                level="H2"
+                                class="dhPageTitle"/>
+
+                            <Text
+                                text="Monitor your deliveries and COD collections."
+                                class="dhPageSubtitle"/>
+                        </VBox>
+
+                    </HBox>
+
+                    <Button
+                        text="Refresh"
+                        icon="sap-icon://refresh"
+                        type="Emphasized"
+                        press=".onRefresh"
+                        class="dhRefreshButton"/>
+
+                </HBox>
+
+
+                <!-- TODAY'S OVERVIEW -->
+
+                <HBox
+                    alignItems="Center"
+                    class="dhSectionHeading">
+
+                    <VBox class="dhHeadingAccent"/>
+
+                    <Title
+                        text="Today's Overview"
+                        level="H3"
+                        class="dhSectionTitle"/>
+
+                </HBox>
+
+
+                <!-- OVERVIEW KPI GRID -->
+
+                <l:Grid
+                    defaultSpan="XL2 L2 M4 S6"
+                    hSpacing="0.5"
+                    vSpacing="0.5"
+                    class="dhKpiGrid">
+
+                    <VBox class="dhKpiCard">
+                        <HBox alignItems="Center" class="dhKpiTop">
+                            <core:Icon
+                                src="sap-icon://shipping-status"
+                                class="dhKpiIcon dhBlueIcon"/>
+                            <Label text="Assigned Orders" class="dhKpiLabel"/>
+                        </HBox>
+                        <ObjectNumber
+                            number="{dashboard>/overview/assignedOrders}"
+                            class="dhKpiNumber"/>
+                    </VBox>
+
+                    <VBox class="dhKpiCard">
+                        <HBox alignItems="Center" class="dhKpiTop">
+                            <core:Icon
+                                src="sap-icon://inbox"
+                                class="dhKpiIcon dhGoldIcon"/>
+                            <Label text="Ready to Accept" class="dhKpiLabel"/>
+                        </HBox>
+                        <ObjectNumber
+                            number="{dashboard>/overview/readyToAccept}"
+                            class="dhKpiNumber"/>
+                    </VBox>
+
+                    <VBox class="dhKpiCard">
+                        <HBox alignItems="Center" class="dhKpiTop">
+                            <core:Icon
+                                src="sap-icon://shipping-status"
+                                class="dhKpiIcon dhBlueIcon"/>
+                            <Label text="Out for Delivery" class="dhKpiLabel"/>
+                        </HBox>
+                        <ObjectNumber
+                            number="{dashboard>/overview/outForDelivery}"
+                            state="Information"
+                            class="dhKpiNumber"/>
+                    </VBox>
+
+                    <VBox class="dhKpiCard">
+                        <HBox alignItems="Center" class="dhKpiTop">
+                            <core:Icon
+                                src="sap-icon://accept"
+                                class="dhKpiIcon dhGreenIcon"/>
+                            <Label text="Delivered Today" class="dhKpiLabel"/>
+                        </HBox>
+                        <ObjectNumber
+                            number="{dashboard>/overview/delivered}"
+                            state="Success"
+                            class="dhKpiNumber"/>
+                    </VBox>
+
+                    <VBox class="dhKpiCard">
+                        <HBox alignItems="Center" class="dhKpiTop">
+                            <core:Icon
+                                src="sap-icon://alert"
+                                class="dhKpiIcon dhRedIcon"/>
+                            <Label text="Failed / Returned" class="dhKpiLabel"/>
+                        </HBox>
+                        <ObjectNumber
+                            number="{dashboard>/overview/failedReturned}"
+                            state="Warning"
+                            class="dhKpiNumber"/>
+                    </VBox>
+
+                    <VBox class="dhKpiCard">
+                        <HBox alignItems="Center" class="dhKpiTop">
+                            <core:Icon
+                                src="sap-icon://wallet"
+                                class="dhKpiIcon dhGoldIcon"/>
+                            <Label text="COD to Collect" class="dhKpiLabel"/>
+                        </HBox>
+                        <ObjectNumber
+                            number="{dashboard>/overview/codToCollect}"
+                            unit="₹"
+                            class="dhKpiNumber"/>
+                    </VBox>
+
+                </l:Grid>
+
+
+                <!-- COD SUMMARY -->
+
+                <HBox
+                    alignItems="Center"
+                    class="dhSectionHeading dhCodHeading">
+
+                    <VBox class="dhHeadingAccent"/>
+
+                    <Title
+                        text="COD Summary"
+                        level="H3"
+                        class="dhSectionTitle"/>
+
+                </HBox>
+
+                <l:Grid
+                    defaultSpan="XL6 L6 M6 S12"
+                    hSpacing="0.5"
+                    vSpacing="0.5"
+                    class="dhCodGrid">
+
+                    <VBox class="dhCodCard" press="onNavToCODPending"    type="Active">
+                        <HBox alignItems="Center" justifyContent="SpaceBetween">
+                            <VBox>
+                                <Label
+                                    text="COD Pending Submission"
+                                    class="dhKpiLabel"/>
+                                <ObjectNumber
+                                    number="{dashboard>/codSummary/pendingSubmission}"
+                                    unit="₹"
+                                    state="Warning"
+                                    class="dhCodNumber"/>
+                            </VBox>
+                            <VBox class="dhCodIcon dhGoldIcon">
+                                <core:Icon src="sap-icon://pending"/>
+                            </VBox>
+                        </HBox>
+                        <Text
+                            text="Cash collected but not yet submitted"
+                            class="dhCodCaption"/>
+                    </VBox>
+
+                    <VBox class="dhCodCard">
+                        <HBox alignItems="Center" justifyContent="SpaceBetween">
+                            <VBox>
+                                <Label
+                                    text="Submitted to Manager"
+                                    class="dhKpiLabel"/>
+                                <ObjectNumber
+                                    number="{dashboard>/codSummary/submittedToManager}"
+                                    unit="₹"
+                                    state="Success"
+                                    class="dhCodNumber"/>
+                            </VBox>
+                            <VBox class="dhCodIcon dhGreenIcon">
+                                <core:Icon src="sap-icon://accept"/>
+                            </VBox>
+                        </HBox>
+                        <Text
+                            text="Cash submitted to manager"
+                            class="dhCodCaption"/>
+                    </VBox>
+
+                </l:Grid>
+
+
+                <!-- RECENT ORDERS HEADER -->
+
+                <HBox
+                    alignItems="Center"
+                    justifyContent="SpaceBetween"
+                    wrap="Wrap"
+                    class="dhRecentHeader">
+
+                    <HBox
+                        alignItems="Center"
+                        class="dhRecentTitleGroup">
+
+                        <VBox class="dhHeadingAccent"/>
+
+                        <Title
+                            text="Out for Delivery"
+                            level="H3"
+                            class="dhSectionTitle"/>
+
+                    </HBox>
+
+                    <HBox
+                        alignItems="Center"
+                        class="dhRecentActions">
+
+                        <Button
+                            text="View All"
+                            icon="sap-icon://arrow-right"
+                            press=".onViewAllActiveDeliveries"
+                            class="dhViewAllButton"/>
+
+                        <Button
+                            icon="sap-icon://history"
+                            tooltip="Delivery History"
+                            press=".onOpenDeliveryHistory"
+                            class="dhHistoryButton"/>
+
+                    </HBox>
+
+                </HBox>
+
+
+                <!-- RECENT ORDERS TABLE -->
+
+                <Table
+                    id="recentDeliveryTable"
+                    items="{dashboard>/recentOrders}"
+                    growing="true"
+                    growingScrollToLoad="true"
+                    growingThreshold="5"
+                    noDataText="No active deliveries"
+                    width="100%"
+                    class="dhRecentTable">
+
+                    <columns>
+
+                        <Column width="9rem">
+                            <Text text="Order ID"/>
+                        </Column>
+
+                        <Column
+                            minScreenWidth="Tablet"
+                            demandPopin="true">
+                            <Text text="Customer"/>
+                        </Column>
+
+                        <Column
+                            width="8rem"
+                            minScreenWidth="Tablet"
+                            demandPopin="true">
+                            <Text text="Phone"/>
+                        </Column>
+
+                        <Column
+                            width="8rem"
+                            hAlign="End">
+                            <Text text="Amount"/>
+                        </Column>
+
+                        <Column width="9rem">
+                            <Text text="Status"/>
+                        </Column>
+
+                        <Column
+                            width="5rem"
+                            hAlign="Center">
+                            <Text text="Action"/>
+                        </Column>
+
+                    </columns>
+
+                    <items>
+
+                        <ColumnListItem vAlign="Middle">
+
+                            <cells>
+
+                                <Text
+                                    text="{dashboard>order_number}"
+                                    class="dhOrderNumber"/>
+
+                                <Text
+                                    text="{dashboard>customerName}"/>
+
+                                <Text
+                                    text="{dashboard>customerPhone}"/>
+
+                                <ObjectNumber
+                                    number="{dashboard>grand_total}"
+                                    unit="₹"/>
+
+                                <ObjectStatus
+                                    text="{
+        path: 'dashboard>order_status',
+        formatter: '.formatter.formatOrderStatus'
+    }"
+                                    state="Information"/>
+
+                                <Button
+                                    text="View"
+                                    icon="sap-icon://detail-view"
+                                    press=".onViewActiveDeliveries"
+                                    class="dhViewButton"/>
+
+                            </cells>
+
+                        </ColumnListItem>
+
+                    </items>
+
+                </Table>
+
+
+                <!-- COMPACT BRAND FOOTER -->
+
+                <HBox visible="false"
+                    justifyContent="Center"
+                    alignItems="Center"
+                    class="dhBrandFooter">
+
+                    <Text
+                        text="DEVELOPED &amp; MAINTAINED BY"
+                        class="dhBrandLabel"/>
+
+                    <Text
+                        text="VAYVA"
+                        class="dhBrandName"/>
+
+                </HBox>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

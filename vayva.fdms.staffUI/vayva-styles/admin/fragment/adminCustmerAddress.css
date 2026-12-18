@@ -1,0 +1,370 @@
+
+/* ==========================================
+   VAYVA ADMIN - CUSTOMER ADDRESS VIEW
+   PREMIUM NAVY + METALLIC GOLD
+========================================== */
+
+.vayvaadminCustomerAddressDialog {
+    --admin-navy: #071A35;
+    --admin-blue: #173B74;
+    --admin-gold: #EAB13B;
+    --admin-soft-gold: #F3C45C;
+    --admin-muted: #64748B;
+}
+
+/* DIALOG HEADER */
+
+.vayvaadminCustomerAddressDialog .sapMDialogTitleGroup {
+    background: linear-gradient(120deg, #071A35, #173B74) !important;
+    border-bottom: 2px solid #EAB13B !important;
+}
+
+.vayvaadminCustomerAddressDialog .sapMDialogTitle {
+    color: #FFFFFF !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.3px;
+}
+
+.vayvaadminCustomerAddressDialog .sapMDialogSection {
+    background: #F3F6FB !important;
+}
+
+.vayvaadminCustomerAddressDialog .sapMDialogScrollCont {
+    padding: 0 !important;
+}
+
+/* MAIN CONTENT */
+
+.vayvaadminAddressContent {
+    padding: 18px;
+    gap: 18px;
+    box-sizing: border-box;
+}
+
+/* HERO */
+
+.vayvaadminAddressHero {
+    padding: 22px;
+    gap: 17px;
+    border-radius: 17px;
+    background: linear-gradient(135deg, #071A35, #173B74);
+    box-shadow: 0 9px 22px rgba(7, 26, 53, 0.22);
+}
+
+.vayvaadminAddressHeroIcon {
+    color: #F3C45C !important;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(243, 196, 92, 0.5);
+    border-radius: 15px;
+    padding: 16px;
+}
+
+.vayvaadminAddressHeroTitle {
+    color: #FFFFFF !important;
+    font-weight: 900 !important;
+}
+
+.vayvaadminAddressHeroSubtitle {
+    color: #DCE6F5 !important;
+    font-size: 0.8rem !important;
+}
+
+/* SECTION HEADER */
+
+.vayvaadminAddressSectionHeader {
+    gap: 12px;
+    padding: 16px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    border: 1px solid #E5E9F0;
+    box-shadow: 0 5px 15px rgba(16, 43, 80, 0.06);
+}
+
+.vayvaadminAddressSectionIcon {
+    color: #B98216 !important;
+    background: #FFF5D9;
+    border: 1px solid #EAD9AD;
+    border-radius: 11px;
+    padding: 12px;
+}
+
+.vayvaadminAddressSectionTitle {
+    color: #102B50 !important;
+    font-weight: 900 !important;
+}
+
+.vayvaadminAddressSectionSubtitle {
+    color: #64748B !important;
+    font-size: 0.76rem !important;
+}
+
+/* LIST */
+
+.vayvaadminAddressList {
+    background: transparent !important;
+}
+
+.vayvaadminAddressList .sapMLIB {
+    background: transparent !important;
+    border: none !important;
+}
+
+/* ADDRESS CARD */
+
+.vayvaadminAddressCard {
+    padding: 19px;
+    margin-bottom: 13px;
+    gap: 15px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #FFFFFF, #F8FAFD);
+    border: 1px solid #E1E7F0;
+    box-shadow: 0 6px 18px rgba(16, 43, 80, 0.07);
+    transition: all 0.25s ease;
+}
+
+.vayvaadminAddressCard:hover {
+    border-color: #D6B15B;
+    box-shadow: 0 10px 24px rgba(16, 43, 80, 0.12);
+    transform: translateY(-2px);
+}
+
+/* ADDRESS HEADER */
+
+.vayvaadminAddressCardHeader {
+    gap: 10px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid #EAEFF5;
+}
+
+.vayvaadminAddressTypeWrap {
+    gap: 11px;
+}
+
+.vayvaadminAddressTypeIcon {
+    color: #B98216 !important;
+    background: #FFF5D9;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.vayvaadminAddressType {
+    color: #173B74 !important;
+    font-weight: 900 !important;
+    text-transform: capitalize;
+}
+
+/* DEFAULT BADGE */
+
+.vayvaadminAddressDefaultBadge {
+    padding: 5px 11px;
+    border-radius: 20px;
+    background: #EAF7EF;
+}
+
+.vayvaadminAddressDefaultBadge .sapMObjStatusText {
+    color: #166534 !important;
+    font-weight: 800 !important;
+    font-size: 0.72rem !important;
+}
+
+/* ADDRESS DETAILS */
+
+.vayvaadminAddressDetails {
+    gap: 10px;
+}
+
+.vayvaadminAddressInfoRow {
+    gap: 11px;
+}
+
+.vayvaadminAddressInfoRow .sapUiIcon {
+    color: #B98216 !important;
+    font-size: 0.95rem !important;
+    width: 19px;
+    flex-shrink: 0;
+}
+
+.vayvaadminAddressContactName {
+    color: #102B50 !important;
+    font-size: 0.95rem !important;
+    font-weight: 900 !important;
+}
+
+.vayvaadminAddressInfoText {
+    color: #475569 !important;
+    font-size: 0.84rem !important;
+    font-weight: 600 !important;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.vayvaadminAddressTextGroup {
+    gap: 5px;
+    min-width: 0;
+}
+
+.vayvaadminAddressSecondaryText {
+    color: #64748B !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    margin-left: 30px;
+}
+
+/* GPS SECTION */
+
+.vayvaadminAddressGPS {
+    padding: 12px 14px;
+    gap: 10px;
+    border-radius: 11px;
+    background: #FFF9E9;
+    border: 1px solid #EAD9AD;
+}
+
+.vayvaadminAddressGPSIcon {
+    color: #B98216 !important;
+    margin-right: 9px;
+}
+
+.vayvaadminAddressGPSText {
+    color: #805A12 !important;
+    font-size: 0.79rem !important;
+    font-weight: 800 !important;
+}
+
+.vayvaadminAddressMapButton .sapMBtnInner {
+    border-radius: 8px !important;
+    background: #FFFFFF !important;
+    border: 1px solid #EAD9AD !important;
+}
+
+.vayvaadminAddressMapButton .sapMBtnContent,
+.vayvaadminAddressMapButton .sapMBtnIcon {
+    color: #9A6B10 !important;
+    font-weight: 800 !important;
+}
+
+/* ACTION BUTTONS */
+
+.vayvaadminAddressActions {
+    gap: 8px;
+    padding-top: 13px;
+    border-top: 1px solid #EAEFF5;
+}
+
+.vayvaadminAddressActions .sapMBtnInner {
+    border-radius: 9px !important;
+    font-weight: 800 !important;
+}
+
+.vayvaadminAddressEditButton .sapMBtnInner {
+    background: #EEF4FF !important;
+    border: 1px solid #C8D9F3 !important;
+    color: #173B74 !important;
+}
+
+.vayvaadminAddressEditButton .sapMBtnIcon {
+    color: #173B74 !important;
+}
+
+.vayvaadminAddressDefaultButton .sapMBtnInner {
+    background: #FFF7E3 !important;
+    border: 1px solid #EAD9AD !important;
+    color: #9A6B10 !important;
+}
+
+.vayvaadminAddressDefaultButton .sapMBtnIcon {
+    color: #B98216 !important;
+}
+
+.vayvaadminAddressDisableButton .sapMBtnInner {
+    background: #FFF1F0 !important;
+    border: 1px solid #F2CECA !important;
+    color: #B42318 !important;
+}
+
+.vayvaadminAddressDisableButton .sapMBtnIcon {
+    color: #B42318 !important;
+}
+
+/* BRAND FOOTER */
+
+.vayvaadminAddressBrandFooter {
+    padding: 17px;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.vayvaadminAddressBrandLabel {
+    color: #64748B !important;
+    font-size: 0.67rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 1px;
+}
+
+.vayvaadminAddressBrandName {
+    color: #B98216 !important;
+    font-size: 1rem !important;
+    font-weight: 900 !important;
+    letter-spacing: 3px;
+    text-shadow: 0 2px 3px rgba(169, 119, 20, 0.22);
+}
+
+/* DIALOG FOOTER */
+
+.vayvaadminCustomerAddressDialog .sapMDialogFooter {
+    background: #FFFFFF !important;
+    border-top: 1px solid #E5E9F0 !important;
+}
+
+.vayvaadminAddressCloseButton .sapMBtnInner {
+    border-radius: 9px !important;
+    background: linear-gradient(135deg, #173B74, #071A35) !important;
+    border: 1px solid #D69A20 !important;
+}
+
+.vayvaadminAddressCloseButton .sapMBtnContent,
+.vayvaadminAddressCloseButton .sapMBtnIcon {
+    color: #F3C45C !important;
+    font-weight: 800 !important;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .vayvaadminAddressContent {
+        padding: 11px;
+        gap: 13px;
+    }
+
+    .vayvaadminAddressHero {
+        padding: 15px;
+    }
+
+    .vayvaadminAddressHeroTitle {
+        font-size: 1.2rem !important;
+    }
+
+    .vayvaadminAddressCard {
+        padding: 13px;
+    }
+
+    .vayvaadminAddressActions {
+        gap: 5px;
+    }
+
+    .vayvaadminAddressActions .sapMBtn {
+        margin: 2px;
+    }
+
+    .vayvaadminAddressGPS {
+        align-items: flex-start;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .vayvaadminAddressCard {
+        transition: none !important;
+    }
+}

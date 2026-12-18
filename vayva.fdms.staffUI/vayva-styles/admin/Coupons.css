@@ -1,0 +1,565 @@
+
+/* ==========================================================
+   VAYVA COUPON MANAGEMENT
+   Premium Navy / Metallic Gold Theme
+   Namespace: vayva-coupon-mgmt
+========================================================== */
+
+.vayva-coupon-mgmt {
+    background: #F3F5F9 !important;
+}
+
+.vayva-coupon-mgmt .sapMPageBgStandard {
+    background:
+        radial-gradient(circle at 90% 0%, rgba(234, 177, 59, 0.09), transparent 27%),
+        linear-gradient(145deg, #F7F8FC 0%, #EEF2F8 100%) !important;
+}
+
+.vayva-coupon-mgmt__page {
+    box-sizing: border-box;
+    padding: 30px 34px 20px;
+    max-width: 1800px;
+    margin: 0 auto;
+}
+
+/* INTRO */
+
+.vayva-coupon-mgmt__intro {
+    position: relative;
+    overflow: hidden;
+    padding: 34px 38px;
+    margin-bottom: 26px;
+    border-radius: 22px;
+    background:
+        radial-gradient(circle at 88% 20%, rgba(234,177,59,0.18), transparent 25%),
+        linear-gradient(115deg, #071A35 0%, #102B50 52%, #173B74 100%);
+    box-shadow:
+        0 18px 38px rgba(7, 26, 53, 0.19),
+        inset 0 1px 0 rgba(255,255,255,0.13),
+        inset 0 -2px 0 rgba(0,0,0,0.13);
+}
+
+.vayva-coupon-mgmt__intro::after {
+    content: "";
+    position: absolute;
+    width: 270px;
+    height: 270px;
+    right: -85px;
+    top: -125px;
+    border: 1px solid rgba(243,196,92,0.25);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 25px rgba(243,196,92,0.035),
+        0 0 0 55px rgba(243,196,92,0.025);
+    pointer-events: none;
+}
+
+.vayva-coupon-mgmt__eyebrow-wrap {
+    gap: 9px;
+    margin-bottom: 12px;
+}
+
+.vayva-coupon-mgmt__eyebrow-icon {
+    color: #F3C45C !important;
+    font-size: 15px !important;
+}
+
+.vayva-coupon-mgmt__eyebrow {
+    color: #F3C45C !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 2.6px;
+}
+
+.vayva-coupon-mgmt__heading {
+    color: #FFFFFF !important;
+    font-size: 34px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.7px;
+    text-shadow: 0 3px 8px rgba(0,0,0,0.28);
+}
+
+.vayva-coupon-mgmt__subtitle {
+    color: #D5DFEE !important;
+    font-size: 14px !important;
+    margin-top: 7px;
+    max-width: 650px;
+    line-height: 1.7;
+}
+
+.vayva-coupon-mgmt__intro-line {
+    width: 88px;
+    height: 4px;
+    margin-top: 22px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+}
+
+.vayva-coupon-mgmt__intro-line-gold {
+    width: 55px;
+    height: 4px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #D69A20, #FFF0B5, #EAB13B);
+    box-shadow: 0 0 12px rgba(234,177,59,0.55);
+}
+
+/* KPI CARDS */
+
+.vayva-coupon-mgmt__kpis {
+    gap: 17px;
+    margin-bottom: 27px;
+}
+
+.vayva-coupon-mgmt__kpi-card {
+    flex: 1 1 175px;
+    min-width: 165px;
+    box-sizing: border-box;
+    padding: 21px 21px 19px;
+    border-radius: 17px;
+    background: linear-gradient(145deg, #FFFFFF 0%, #F8FAFD 100%);
+    border: 1px solid rgba(226,232,240,0.9);
+    box-shadow:
+        0 7px 18px rgba(16,43,80,0.055),
+        0 2px 4px rgba(16,43,80,0.035),
+        inset 0 1px 0 #FFFFFF;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.vayva-coupon-mgmt__kpi-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 15px 28px rgba(16,43,80,0.11),
+        0 4px 8px rgba(16,43,80,0.05);
+}
+
+.vayva-coupon-mgmt__kpi-label {
+    color: #66758A !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+}
+
+.vayva-coupon-mgmt__kpi-icon {
+    color: #B58A36 !important;
+    font-size: 19px !important;
+    background: #FFF7E5;
+    border-radius: 10px;
+    padding: 9px;
+}
+
+.vayva-coupon-mgmt__kpi-value {
+    display: block; 
+}
+
+.vayva-coupon-mgmt__kpi-value .sapMObjectNumberText {
+    color: #102B50 !important;
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.8px;
+}
+
+.vayva-coupon-mgmt__kpi-value .sapMObjectNumberUnit {
+    color: #B58A36 !important;
+    font-weight: 800 !important;
+}
+
+.vayva-coupon-mgmt__kpi-caption {
+    color: #8995A6 !important;
+    font-size: 11px !important;
+    margin-top: 5px;
+}
+
+/* GOLD KPI */
+
+.vayva-coupon-mgmt__kpi-card--gold {
+    background:
+        radial-gradient(circle at 100% 0%, rgba(255,255,255,0.35), transparent 42%),
+        linear-gradient(145deg, #FFF8E8 0%, #F8E6BD 100%);
+    border: 1px solid #E8CB8E;
+    box-shadow:
+        0 8px 20px rgba(182,132,35,0.12),
+        inset 0 1px 0 rgba(255,255,255,0.85),
+        inset 0 -2px 0 rgba(190,143,53,0.12);
+}
+
+.vayva-coupon-mgmt__kpi-card--gold .vayva-coupon-mgmt__kpi-label {
+    color: #76551B !important;
+}
+
+.vayva-coupon-mgmt__kpi-card--gold .vayva-coupon-mgmt__kpi-icon {
+    color: #9B6C13 !important;
+    background: rgba(255,255,255,0.65);
+}
+
+.vayva-coupon-mgmt__kpi-card--gold .vayva-coupon-mgmt__kpi-value .sapMObjectNumberText {
+    color: #855C13 !important;
+    text-shadow: 0 1px 0 #FFFFFF;
+}
+
+.vayva-coupon-mgmt__kpi-card--gold .vayva-coupon-mgmt__kpi-caption {
+    color: #9A7A42 !important;
+}
+
+/* MAIN PANEL */
+
+.vayva-coupon-mgmt__panel {
+    padding: 27px;
+    border-radius: 20px;
+    background: #FFFFFF;
+    border: 1px solid #E6EAF1;
+    box-shadow:
+        0 12px 30px rgba(16,43,80,0.065),
+        0 2px 5px rgba(16,43,80,0.025);
+}
+
+.vayva-coupon-mgmt__toolbar {
+    gap: 18px;
+    padding-bottom: 23px;
+    border-bottom: 1px solid #EDF0F5;
+}
+
+.vayva-coupon-mgmt__section-eyebrow {
+    color: #B58A36 !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.vayva-coupon-mgmt__section-title {
+    color: #102B50 !important;
+    font-size: 23px !important;
+    font-weight: 800 !important;
+}
+
+.vayva-coupon-mgmt__section-subtitle {
+    color: #8491A3 !important;
+    font-size: 12px !important;
+    margin-top: 4px;
+}
+
+/* CREATE BUTTON */
+
+.vayva-coupon-mgmt__create-btn .sapMBtnInner {
+    height: 42px !important;
+    padding: 0 20px !important;
+    border-radius: 10px !important;
+    border: 1px solid #E3B44D !important;
+    background: linear-gradient(135deg, #F5D47F 0%, #EAB13B 48%, #C98C1D 100%) !important;
+    box-shadow:
+        0 5px 12px rgba(179,126,24,0.25),
+        inset 0 1px 0 rgba(255,255,255,0.7),
+        inset 0 -2px 0 rgba(128,83,12,0.16);
+}
+
+.vayva-coupon-mgmt__create-btn .sapMBtnContent,
+.vayva-coupon-mgmt__create-btn .sapMBtnIcon {
+    color: #39280C !important;
+    font-weight: 800 !important;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.35);
+}
+
+.vayva-coupon-mgmt__create-btn:hover .sapMBtnInner {
+    background: linear-gradient(135deg, #FFE5A0 0%, #F2C45F 48%, #D69A20 100%) !important;
+}
+
+/* FILTERS */
+
+.vayva-coupon-mgmt__filters {
+    gap: 12px;
+    padding: 21px 0;
+}
+
+.vayva-coupon-mgmt__search .sapMSFF,
+.vayva-coupon-mgmt__select .sapMSlt {
+    border-radius: 9px !important;
+    border: 1px solid #DFE5EE !important;
+    background: #F9FAFC !important;
+    box-shadow: inset 0 1px 2px rgba(16,43,80,0.025);
+}
+
+.vayva-coupon-mgmt__search .sapMSFF:hover,
+.vayva-coupon-mgmt__select .sapMSlt:hover {
+    border-color: #D6B66E !important;
+}
+
+.vayva-coupon-mgmt__search .sapMSFI,
+.vayva-coupon-mgmt__select .sapMSltLabel {
+    color: #33445B !important;
+    font-size: 12px !important;
+}
+
+.vayva-coupon-mgmt__clear-btn .sapMBtnInner {
+    border-radius: 9px !important;
+    border: 1px solid #E0E6EF !important;
+    background: #FFFFFF !important;
+    color: #58677D !important;
+}
+
+.vayva-coupon-mgmt__clear-btn .sapMBtnContent,
+.vayva-coupon-mgmt__clear-btn .sapMBtnIcon {
+    color: #58677D !important;
+    font-weight: 700 !important;
+    font-size: 12px !important;
+}
+
+/* TABLE */
+
+.vayva-coupon-mgmt__table-wrapper {
+    overflow-x: auto;
+    border: 1px solid #E8ECF2;
+    border-radius: 13px;
+    background: #FFFFFF;
+}
+
+.vayva-coupon-mgmt__table {
+    background: #FFFFFF !important;
+}
+
+.vayva-coupon-mgmt__table .sapMListTblHeaderCell {
+    background: linear-gradient(180deg, #F5F7FB 0%, #EDF1F7 100%) !important;
+    border-bottom: 1px solid #DDE4EE !important;
+    padding-top: 15px !important;
+    padding-bottom: 15px !important;
+}
+
+.vayva-coupon-mgmt__table .sapMListTblHeaderCell .sapMText {
+    color: #53647B !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.vayva-coupon-mgmt__table .sapMListTblCell {
+    padding-top: 15px !important;
+    padding-bottom: 15px !important;
+    border-bottom: 1px solid #EDF0F5 !important;
+    vertical-align: middle !important;
+}
+
+.vayva-coupon-mgmt__table .sapMListTblCell .sapMText {
+    color: #4C5B70;
+    font-size: 12px;
+}
+
+.vayva-coupon-mgmt__table-row {
+    background: #FFFFFF !important;
+    transition: background 0.2s ease;
+}
+
+.vayva-coupon-mgmt__table-row:hover {
+    background: #FFFCF4 !important;
+}
+
+/* COUPON CODE */
+
+.vayva-coupon-mgmt__code-cell {
+    gap: 5px;
+}
+
+.vayva-coupon-mgmt__code-cell > .sapMHBox {
+    gap: 8px;
+}
+
+.vayva-coupon-mgmt__code-icon {
+    color: #B4872F !important;
+    font-size: 14px !important;
+}
+
+.vayva-coupon-mgmt__code {
+    color: #173B74 !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.6px;
+}
+
+.vayva-coupon-mgmt__type {
+    color: #9AA4B2 !important;
+    font-size: 10px !important;
+    text-transform: capitalize;
+    padding-left: 22px;
+}
+
+.vayva-coupon-mgmt__discount {
+    color: #A16F14 !important;
+    font-weight: 800 !important;
+}
+
+.vayva-coupon-mgmt__discount-given .sapMObjectNumberText {
+    color: #173B74 !important;
+    font-weight: 800 !important;
+}
+
+/* STATUS */
+
+.vayva-coupon-mgmt__status {
+    display: inline-flex;
+}
+
+.vayva-coupon-mgmt__status .sapMObjStatusText {
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #F2F5F9;
+}
+
+/* ACTIONS */
+
+.vayva-coupon-mgmt__actions {
+    gap: 3px;
+}
+
+.vayva-coupon-mgmt__actions .sapMBtn {
+    margin: 0 1px;
+}
+
+.vayva-coupon-mgmt__actions .sapMBtnInner {
+    min-width: 32px !important;
+    height: 32px !important;
+    border-radius: 8px !important;
+    background: #F5F7FA !important;
+    border: 1px solid #E9EDF3 !important;
+}
+
+.vayva-coupon-mgmt__actions .sapMBtnIcon {
+    color: #536780 !important;
+    font-size: 13px !important;
+}
+
+.vayva-coupon-mgmt__actions .sapMBtn:hover .sapMBtnInner {
+    background: #FFF4D9 !important;
+    border-color: #E9CE91 !important;
+}
+
+.vayva-coupon-mgmt__actions .sapMBtn:hover .sapMBtnIcon {
+    color: #946713 !important;
+}
+
+/* BRAND SIGNATURE */
+
+.vayva-coupon-mgmt__signature {
+    margin-top: 35px;
+    margin-bottom: 10px;
+    padding: 27px 15px;
+    border-radius: 16px;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(234,177,59,0.13), transparent 45%),
+        linear-gradient(120deg, #071A35, #102B50 55%, #071A35);
+    box-shadow:
+        0 10px 25px rgba(7,26,53,0.15),
+        inset 0 1px 0 rgba(255,255,255,0.12);
+}
+
+.vayva-coupon-mgmt__signature-label {
+    color: #C8D2E1 !important;
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    letter-spacing: 3px;
+}
+
+.vayva-coupon-mgmt__signature-brand {
+    margin: 7px 0 3px !important;
+    font-size: 34px !important;
+    font-weight: 900 !important;
+    letter-spacing: 9px;
+    background: linear-gradient(
+        180deg,
+        #FFF8D8 0%,
+        #F3D17B 22%,
+        #D69A20 53%,
+        #FFF0B5 75%,
+        #B77B17 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 3px 2px rgba(0,0,0,0.55));
+}
+
+.vayva-coupon-mgmt__signature-tagline {
+    color: #E4C77F !important;
+    font-size: 8px !important;
+    font-weight: 700 !important;
+    letter-spacing: 3px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1024px) {
+    .vayva-coupon-mgmt__page {
+        padding: 22px 20px;
+    }
+
+    .vayva-coupon-mgmt__kpi-card {
+        flex-basis: 190px;
+    }
+
+    .vayva-coupon-mgmt__panel {
+        padding: 21px;
+    }
+}
+
+@media (max-width: 600px) {
+    .vayva-coupon-mgmt__page {
+        padding: 13px 11px;
+    }
+
+    .vayva-coupon-mgmt__intro {
+        padding: 25px 21px;
+        border-radius: 16px;
+    }
+
+    .vayva-coupon-mgmt__heading {
+        font-size: 25px !important;
+    }
+
+    .vayva-coupon-mgmt__subtitle {
+        font-size: 12px !important;
+    }
+
+    .vayva-coupon-mgmt__kpis {
+        gap: 10px;
+    }
+
+    .vayva-coupon-mgmt__kpi-card {
+        flex: 1 1 calc(50% - 10px);
+        min-width: 135px;
+        padding: 15px;
+    }
+
+    .vayva-coupon-mgmt__kpi-value .sapMObjectNumberText {
+        font-size: 24px !important;
+    }
+
+    .vayva-coupon-mgmt__panel {
+        padding: 15px 11px;
+        border-radius: 14px;
+    }
+
+    .vayva-coupon-mgmt__toolbar {
+        align-items: flex-start;
+    }
+
+    .vayva-coupon-mgmt__filters {
+        align-items: stretch;
+    }
+
+    .vayva-coupon-mgmt__search,
+    .vayva-coupon-mgmt__select {
+        width: 100% !important;
+    }
+
+    .vayva-coupon-mgmt__create-btn {
+        width: 100%;
+    }
+
+    .vayva-coupon-mgmt__create-btn .sapMBtnInner {
+        width: 100%;
+    }
+
+    .vayva-coupon-mgmt__signature {
+        padding: 23px 10px;
+    }
+}

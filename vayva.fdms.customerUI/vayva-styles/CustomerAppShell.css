@@ -1,0 +1,372 @@
+
+/* =========================================================
+   BREEZEE DAIRY FARM - CUSTOMER APP SHELL
+   Premium Storefront Theme
+   White + Navy + Gold + Cream
+   Scoped exclusively to Customer App Shell
+========================================================= */
+
+/* =========================
+   TOOL PAGE
+========================= */
+
+.vayvaCustomerAppShell.sapTntToolPage {
+    background: #f5f7fb !important;
+    min-height: 100vh !important;
+}
+
+ 
+
+/* =========================
+   CUSTOMER HEADER
+========================= */
+
+.vayvaCustomerAppShell .sapTntToolHeader {
+    height: 76px !important;
+    min-height: 76px !important;
+
+    padding: 0 28px !important;
+
+    background: #ffffff !important;
+
+    border-bottom: 1px solid #e9edf3 !important;
+
+    box-shadow:
+        0 3px 14px rgba(16, 43, 80, 0.045) !important;
+
+    position: relative;
+    z-index: 10;
+}
+
+/* =========================
+   BRAND
+========================= */
+
+.vayvaCustomerAppShell .vayvaCustomerBrand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+.vayvaCustomerAppShell .vayvaCustomerLogo {
+    width: 150px !important;
+    height: 130px !important;
+
+    object-fit: contain !important;
+ 
+
+    padding: 4px !important;
+
+    border-radius: 14px !important;
+ 
+
+    transition: transform 0.25s ease !important;
+}
+
+.vayvaCustomerAppShell .vayvaCustomerLogo:hover {
+    transform: scale(1.04);
+}
+
+/* =========================
+   HEADER TITLE
+========================= */
+
+.vayvaCustomerAppShell .vayvaCustomerHeaderTitle {
+    color: #173b74 !important;
+
+    font-size: 1.08rem !important;
+    font-weight: 800 !important;
+
+    letter-spacing: -0.3px !important;
+}
+
+/* =========================
+   HEADER BUTTONS
+========================= */
+
+.vayvaCustomerAppShell .vayvaCustomerHeaderButton {
+    margin: 0 4px !important;
+
+    border-radius: 13px !important;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.25s ease !important;
+}
+
+/* Button inner */
+
+.vayvaCustomerAppShell .vayvaCustomerHeaderButton .sapMBtnInner {
+    height: 42px !important;
+    min-height: 42px !important;
+
+    border-radius: 12px !important;
+
+    border: 1px solid #e4e9f1 !important;
+
+    background: #ffffff !important;
+
+    color: #173b74 !important;
+
+    padding: 0 14px !important;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease !important;
+}
+
+/* Button text */
+
+.vayvaCustomerAppShell .vayvaCustomerHeaderButton .sapMBtnContent {
+    color: #173b74 !important;
+
+    font-weight: 600 !important;
+    font-size: 0.88rem !important;
+}
+
+/* Button icon */
+
+.vayvaCustomerAppShell .vayvaCustomerHeaderButton .sapMBtnIcon {
+    color: #173b74 !important;
+}
+
+/* Hover */
+
+.vayvaCustomerAppShell .vayvaCustomerHeaderButton:hover {
+    transform: translateY(-1px) !important;
+}
+
+.vayvaCustomerAppShell .vayvaCustomerHeaderButton:hover .sapMBtnInner {
+    background: #f4f7fc !important;
+
+    border-color: #cbd8ea !important;
+
+    box-shadow:
+        0 4px 10px rgba(23, 59, 116, 0.07) !important;
+}
+
+/* Pressed */
+
+.vayvaCustomerAppShell .vayvaCustomerHeaderButton:active .sapMBtnInner {
+    background: #eaf0f8 !important;
+}
+
+/* =========================
+   ORDERS BUTTON
+========================= */
+
+.vayvaCustomerAppShell .vayvaCustomerOrdersButton .sapMBtnInner {
+    background: #ffffff !important;
+}
+
+/* =========================
+   CART BUTTON - SPECIAL
+========================= */
+
+.vayvaCustomerAppShell .vayvaCustomerCartButton .sapMBtnInner {
+    background: #fffdf7 !important;
+
+    border: 1px solid #e9d9ae !important;
+}
+
+.vayvaCustomerAppShell .vayvaCustomerCartButton .sapMBtnContent,
+.vayvaCustomerAppShell .vayvaCustomerCartButton .sapMBtnIcon {
+    color: #173b74 !important;
+}
+
+.vayvaCustomerAppShell .vayvaCustomerCartButton:hover .sapMBtnInner {
+    background: #fff7e5 !important;
+
+    border-color: #eab13b !important;
+}
+
+/* =========================
+   LOGIN BUTTON
+========================= */
+
+.vayvaCustomerAppShell .vayvaCustomerLoginButton .sapMBtnInner {
+    background: #173b74 !important;
+
+    border: 1px solid #173b74 !important;
+}
+
+.vayvaCustomerAppShell .vayvaCustomerLoginButton .sapMBtnContent,
+.vayvaCustomerAppShell .vayvaCustomerLoginButton .sapMBtnIcon {
+    color: #ffffff !important;
+}
+
+.vayvaCustomerAppShell .vayvaCustomerLoginButton:hover .sapMBtnInner {
+    background: #102b50 !important;
+    border-color: #102b50 !important;
+}
+
+/* =========================
+   PROFILE BUTTON
+========================= */
+
+.vayvaCustomerAppShell .vayvaCustomerProfileButton .sapMBtnInner {
+    width: 44px !important;
+    min-width: 44px !important;
+
+    padding: 0 !important;
+
+    background: #edf3fb !important;
+
+    border: 1px solid #d5e0ef !important;
+
+    border-radius: 12px !important;
+}
+
+.vayvaCustomerAppShell .vayvaCustomerProfileButton .sapMBtnIcon {
+    color: #173b74 !important;
+}
+
+.vayvaCustomerAppShell .vayvaCustomerProfileButton:hover .sapMBtnInner {
+    background: #e1ebf8 !important;
+}
+
+/* =========================
+   WORKSPACE
+========================= */
+
+.vayvaCustomerAppShell .sapTntToolPageMain {
+    background: #f5f7fb !important;
+}
+
+.vayvaCustomerAppShell .sapTntToolPageMainContent {
+    background: #f5f7fb !important;
+}
+
+.vayvaCustomerAppShell .vayvaCustomerWorkspace {
+    background: #f5f7fb !important;
+
+    min-height: calc(100vh - 76px) !important;
+}
+
+/* =========================
+   TOOL HEADER SEPARATOR
+========================= */
+
+.vayvaCustomerAppShell .sapTntToolHeader .sapMTBSeparator {
+    border-color: #e8edf3 !important;
+}
+
+/* =========================
+   FOCUS
+========================= */
+
+.vayvaCustomerAppShell .vayvaCustomerHeaderButton:focus {
+    outline: none !important;
+}
+
+.vayvaCustomerAppShell .vayvaCustomerHeaderButton:focus-visible .sapMBtnInner {
+    outline: 2px solid #eab13b !important;
+    outline-offset: 2px !important;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1024px) {
+
+    .vayvaCustomerAppShell .sapTntToolHeader {
+        padding: 0 18px !important;
+
+        height: 68px !important;
+        min-height: 68px !important;
+    }
+
+    .vayvaCustomerAppShell .vayvaCustomerLogo {
+        width: 120px !important;
+        height: 120px !important;
+    }
+
+    .vayvaCustomerAppShell .vayvaCustomerHeaderButton .sapMBtnInner {
+        padding: 0 10px !important;
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 767px) {
+
+    .vayvaCustomerAppShell .sapTntToolHeader {
+        padding: 0 8px !important;
+
+        height: 60px !important;
+        min-height: 60px !important;
+    }
+
+    .vayvaCustomerAppShell .vayvaCustomerLogo {
+        width: 120px !important;
+        height: 120px !important;
+
+        border-radius: 10px !important;
+    }
+
+    .vayvaCustomerAppShell .vayvaCustomerHeaderTitle {
+        font-size: 0.82rem !important;
+    }
+
+    .vayvaCustomerAppShell .vayvaCustomerHeaderButton {
+        margin: 0 2px !important;
+    }
+
+    .vayvaCustomerAppShell .vayvaCustomerHeaderButton .sapMBtnInner {
+        height: 38px !important;
+        min-height: 38px !important;
+
+        border-radius: 10px !important;
+
+        padding: 0 8px !important;
+    }
+
+    .vayvaCustomerAppShell .vayvaCustomerHeaderButton .sapMBtnContent {
+        font-size: 0.78rem !important;
+    }
+
+    .vayvaCustomerAppShell .vayvaCustomerProfileButton .sapMBtnInner {
+        width: 38px !important;
+        min-width: 38px !important;
+    }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+    .vayvaCustomerAppShell .sapTntToolHeader {
+        padding: 0 5px !important;
+    }
+
+    .vayvaCustomerAppShell .vayvaCustomerHeaderTitle {
+        font-size: 0.76rem !important;
+    }
+
+    .vayvaCustomerAppShell .vayvaCustomerHeaderButton .sapMBtnInner {
+        padding: 0 6px !important;
+    }
+
+    .vayvaCustomerAppShell .vayvaCustomerHeaderButton .sapMBtnIcon {
+        margin-right: 3px !important;
+    }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vayvaCustomerAppShell * {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+    }
+}

@@ -1,0 +1,254 @@
+
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.manager.ManagerDeliveryPersons"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <VBox
+        class="managerDeliveryPage"
+        width="100%">
+
+        <!-- ==================================
+             PAGE HEADER
+        =================================== -->
+ 
+        <!-- ==================================
+             DELIVERY PERSONS TABLE
+        =================================== -->
+
+        <VBox class="managerDeliveryTableCard">
+
+            <HBox
+                alignItems="Center"
+                justifyContent="SpaceBetween"
+                class="managerDeliveryTableHeader">
+
+                <VBox  >
+                      <HBox >
+                        
+                            <HBox class="managerDeliveryTitleIcon">
+                                <core:Icon
+                            src="sap-icon://shipping-status"
+                            size="1.3rem"/>
+                            </HBox>
+                     
+
+                    <Title
+                            text="Delivery Persons"
+                            level="H1"
+                            class="managerDeliveryTitle"/>
+                        </HBox>  
+
+                    <Text
+                        text="Monitor assignments, delivery performance and cash collection."
+                        class="managerDeliveryTableSubtitle"/>
+                </VBox>
+
+                <!-- RIGHT SIDE -->
+            <HBox
+                alignItems="Center"
+                justifyContent="End"
+                wrap="Wrap"
+                class="managerDeliveryHeaderRight">
+
+                <SegmentedButton
+                    selectedKey="{delivery>/period}"
+                    selectionChange="onDeliveryPeriodChange"
+                    class="managerDeliveryPeriod">
+
+                    <items>
+
+                        <SegmentedButtonItem
+                            key="today"
+                            text="Today"/>
+
+                        <SegmentedButtonItem
+                            key="7days"
+                            text="7 Days"/>
+
+                        <SegmentedButtonItem
+                            key="month"
+                            text="1 Month"/>
+
+                    </items>
+
+                </SegmentedButton>
+
+                <Button
+                    icon="sap-icon://refresh"
+                    tooltip="Refresh Delivery Persons"
+                    type="Emphasized"
+                    press="onRefreshDeliveryPersons"
+                    class="managerDeliveryRefresh"/>
+
+            </HBox>
+
+            </HBox>
+
+
+            <Table
+                id="deliveryPersonsTable"
+                items="{delivery>/deliveryPersons}"
+                growing="true"
+                growingThreshold="20"
+                busy="{delivery>/loading}"
+                class="managerTable managerDeliveryTable"
+                width="100%">
+
+                <columns>
+
+                    <Column>
+                        <Text text="ID"/>
+                    </Column>
+
+                    <Column width="10rem">
+                        <Text text="Delivery Person"/>
+                    </Column>
+
+                    <Column width="7rem">
+                        <Text text="Phone"/>
+                    </Column>
+
+                    <Column hAlign="Center" wrapping="true">
+                        <Text text="Assigned"/>
+                    </Column>
+
+                    <Column hAlign="Center">
+                        <Text text="Accepted"/>
+                    </Column>
+
+                    <Column hAlign="Center">
+                        <Text text="Out for Delivery"/>
+                    </Column>
+
+                    <Column hAlign="Center">
+                        <Text text="Delivered"/>
+                    </Column>
+
+                    <Column hAlign="End">
+                        <Text text="Total COD"/>
+                    </Column>
+
+                    <Column hAlign="End">
+                        <Text text="With Person"/>
+                    </Column>
+
+                    <Column hAlign="End">
+                        <Text text="Handed Over"/>
+                    </Column>
+
+                    <Column hAlign="End">
+                        <Text text="Not Collected"/>
+                    </Column>
+
+                    <Column
+                        hAlign="Center"
+                        width="6rem">
+                        <Text text="Action"/>
+                    </Column>
+
+                </columns>
+
+
+                <items>
+
+                    <ColumnListItem
+                        vAlign="Middle"
+                        class="managerDeliveryRow">
+
+                        <cells>
+
+                            <Text
+                                text="{delivery>delivery_person_id}"
+                                class="managerDeliveryId"/>
+
+                            <ObjectIdentifier
+                                title="{delivery>delivery_person_name}"
+                                text="{delivery>person_status}"
+                                class="managerDeliveryPersonName"/>
+
+                            <Text
+                                text="{delivery>phone}"/>
+
+                            <ObjectNumber
+                                number="{delivery>assigned}"
+                                class="managerDeliveryMetric"/>
+
+                            <ObjectNumber
+                                number="{delivery>accepted}"
+                                state="Information"
+                                class="managerDeliveryMetric"/>
+
+                            <ObjectNumber
+                                number="{delivery>out_for_delivery}"
+                                state="Warning"
+                                class="managerDeliveryMetric"/>
+
+                            <ObjectNumber
+                                number="{delivery>delivered}"
+                                state="Success"
+                                class="managerDeliveryMetric"/>
+
+                            <ObjectNumber
+                                number="{delivery>total_cod}"
+                                unit="INR"/>
+
+                            <ObjectNumber
+                                number="{delivery>with_person}"
+                                unit="INR"
+                                state="Warning"/>
+
+                            <ObjectNumber
+                                number="{delivery>handed_over}"
+                                unit="INR"
+                                state="Success"/>
+
+                            <ObjectNumber
+                                number="{delivery>not_collected}"
+                                unit="INR"
+                                state="Error"/>
+
+                            <Button
+                                text="View"
+                                icon="sap-icon://display"
+                                type="Emphasized"
+                                press="onOpenDeliveryPersonDetail"
+                                class="managerDeliveryViewButton"/>
+
+                        </cells>
+
+                    </ColumnListItem>
+
+                </items>
+
+            </Table>
+
+        </VBox>
+
+        <!-- ==================================
+             BRAND SIGNATURE
+        =================================== -->
+
+        <HBox visible="false"
+            justifyContent="Center"
+            alignItems="Center"
+            class="managerDeliveryBrandFooter">
+
+            <VBox alignItems="Center">
+
+                <Text
+                    text="VAYVA"
+                    class="managerDeliveryBrandName"/>
+
+                <Text
+                    text="DEVELOPED &amp; MAINTAINED BY VAYVA"
+                    class="managerDeliveryBrandTagline"/>
+
+            </VBox>
+
+        </HBox>
+
+    </VBox>
+
+</mvc:View>

@@ -1,0 +1,193 @@
+
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.manager.ManagerProducts"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+
+    <Page
+        showHeader="false"
+        class="managerProductsPage">
+
+        <content>
+            <VBox class="managerProductsContainer">
+
+                <!-- Header -->
+               
+
+<HBox
+    justifyContent="SpaceBetween"
+    alignItems="Center"
+    wrap="Wrap"
+    class="managerProductsToolbar">
+
+    <!-- Left: Title and Count -->
+    <VBox class="managerProductsHeading">
+
+        <HBox alignItems="Center">
+            <Title
+                text="Product Management"
+                level="H2"
+                class="managerProductsTitle"/>
+
+            <ObjectStatus
+                text="{products>/total} Products"
+                state="Information"
+                icon="sap-icon://product"
+                class="managerProductsCount sapUiSmallMarginBegin"/>
+        </HBox>
+
+        <Text
+            text="View products and manage their availability"
+            class="managerProductsSubtitle"/>
+
+    </VBox>
+
+    <!-- Right: Search -->
+    <HBox
+        alignItems="Center"
+        class="managerProductsSearchBar">
+
+        <SearchField 
+            placeholder="Search product name, SKU, code or category..."
+            liveChange=".onSearchProducts"
+            class="managerProductsSearch"/>
+
+    </HBox>
+
+</HBox>
+
+
+             
+
+               
+
+                <!-- Products Table -->
+                <VBox class="managerProductsTableCard">
+
+                    <Table
+                        id="productsTable"
+                        items="{products>/items}"
+                        growing="true"
+                        growingThreshold="20"
+                        growingScrollToLoad="true"
+                        sticky="ColumnHeaders"
+                        inset="false"
+                        noDataText="No products found"
+                        class="managerProductsTable">
+
+                        <columns>
+
+                            <Column width="5rem">
+                                <Text text="Image"/>
+                            </Column>
+
+                            <Column minScreenWidth="Tablet" demandPopin="true">
+                                <Text text="Product"/>
+                            </Column>
+
+                            <Column minScreenWidth="Tablet" demandPopin="true">
+                                <Text text="Product Code"/>
+                            </Column>
+
+                            <Column minScreenWidth="Desktop" demandPopin="true">
+                                <Text text="Category"/>
+                            </Column>
+
+                            <Column
+                                hAlign="End"
+                                minScreenWidth="Tablet"
+                                demandPopin="true">
+                                <Text text="Price"/>
+                            </Column>
+
+                            <Column>
+                                <Text text="Status"/>
+                            </Column>
+
+                            <Column hAlign="Center">
+                                <Text text="Action"/>
+                            </Column>
+
+                        </columns>
+
+                        <items>
+                            <ColumnListItem
+                                vAlign="Middle"
+                                class="managerProductsRow">
+
+                                <cells>
+
+                                    <Image
+                                        src="{products>primary_image}"
+                                        width="3.5rem"
+                                        height="3.5rem"
+                                        densityAware="false"
+                                        decorative="false"
+                                        alt="{products>product_name}"
+                                        class="managerProductsImage"/>
+
+                                    <VBox class="managerProductsNameCell">
+                                        <Text
+                                            text="{products>product_name}"
+                                            wrapping="true"
+                                            class="managerProductsName"/>
+
+                                        <Text
+                                            text="{products>sku}"
+                                            wrapping="false"
+                                            class="managerProductsSKU"/>
+                                    </VBox>
+
+                                    <Text
+                                        text="{products>product_code}"
+                                        class="managerProductsCode"/>
+
+                                    <Text
+                                        text="{products>category_name}"
+                                        class="managerProductsCategory"/>
+
+                                    <ObjectNumber
+                                        number="{products>selling_price}"
+                                        unit="₹"
+                                        class="managerProductsPrice"/>
+
+                                    <Switch
+                                        state="{= ${products>status} === 'active' }"
+                                        type="AcceptReject"
+                                        change=".onProductStatusChange"/>
+
+                                    <Button
+                                        text="View"
+                                        icon="sap-icon://show"
+                                        type="Transparent"
+                                        press=".onViewProduct"
+                                        class="managerProductsViewButton"/>
+
+                                </cells>
+
+                            </ColumnListItem>
+                        </items>
+
+                    </Table>
+
+                </VBox>
+
+                <!-- Footer -->
+                <HBox visible="false"
+                    justifyContent="Center"
+                    alignItems="Center"
+                    class="managerProductsFooter">
+
+                    <Text text="Developed &amp; Maintained by"/>
+                    <Text text="VAYVA" class="managerProductsBrand"/>
+
+                </HBox>
+
+            </VBox>
+        </content>
+
+    </Page>
+
+</mvc:View>

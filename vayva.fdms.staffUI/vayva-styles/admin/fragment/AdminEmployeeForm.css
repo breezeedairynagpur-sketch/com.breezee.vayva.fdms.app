@@ -1,0 +1,590 @@
+
+/* ==========================================
+   VAYVA ADMIN - EMPLOYEE FORM
+   Premium Navy + Metallic Gold 3D Theme
+========================================== */
+
+.vayvaadminEmployeeFormDialog .sapMDialog {
+    border-radius: 22px !important;
+    overflow: hidden;
+    border: 1px solid rgba(234, 177, 59, 0.4);
+    box-shadow: 0 25px 70px rgba(3, 19, 43, 0.35);
+}
+
+.vayvaadminEmployeeFormDialog .sapMDialogTitle {
+    color: #102e59;
+    font-weight: 800;
+}
+
+.vayvaadminEmployeeFormContent {
+    padding: 18px;
+    gap: 18px;
+    background:
+        radial-gradient(circle at top right, rgba(234,177,59,0.11), transparent 35%),
+        linear-gradient(145deg, #f8faff, #edf2f9);
+}
+
+/* Hero */
+
+.vayvaadminEmployeeFormHero {
+    padding: 25px;
+    border-radius: 19px;
+    background: linear-gradient(125deg, #071a35, #123c73 60%, #1b4c83);
+    border: 1px solid rgba(243,196,92,0.55);
+    box-shadow:
+        0 12px 28px rgba(7,26,53,0.23),
+        inset 0 1px 0 rgba(255,255,255,0.17);
+}
+
+.vayvaadminEmployeeFormHeroIconBox {
+    width: 65px;
+    height: 65px;
+    min-width: 65px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 19px;
+    background: linear-gradient(145deg, #ffe6a1, #d99b25);
+    border: 2px solid rgba(255,255,255,0.7);
+    box-shadow:
+        0 7px 17px rgba(0,0,0,0.25),
+        inset 0 2px 4px rgba(255,255,255,0.65);
+}
+
+.vayvaadminEmployeeFormHeroIcon {
+    color: #102e59 !important;
+    font-size: 2rem;
+}
+
+.vayvaadminEmployeeFormHeroText {
+    margin-left: 16px;
+    gap: 5px;
+}
+
+.vayvaadminEmployeeFormHeroTitle {
+    color: #ffffff !important;
+    font-weight: 800 !important;
+}
+
+.vayvaadminEmployeeFormHeroSubtitle {
+    color: #e0eafa !important;
+    font-size: 0.85rem;
+}
+
+.vayvaadminEmployeeFormHeroBadge {
+    align-items: center;
+    gap: 9px;
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.vayvaadminEmployeeFormHeroBadge .sapUiIcon {
+    color: #f3c45c;
+}
+
+.vayvaadminEmployeeFormHeroBadge .sapMText {
+    color: #f3d99e;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* Sections */
+
+.vayvaadminEmployeeFormSection {
+    padding: 21px;
+    border-radius: 17px;
+    background: linear-gradient(145deg, #ffffff, #f4f7fc);
+    border: 1px solid #e1e8f2;
+    box-shadow:
+        0 5px 16px rgba(15,43,79,0.07),
+        inset 0 1px 0 #ffffff;
+    gap: 15px;
+}
+
+.vayvaadminEmployeeFormSectionHeader {
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e7edf5;
+}
+
+.vayvaadminEmployeeFormSectionIcon {
+    color: #c18a1c;
+    font-size: 1.35rem;
+}
+
+.vayvaadminEmployeeFormSectionTitle {
+    color: #102e59 !important;
+    font-weight: 800 !important;
+}
+
+.vayvaadminEmployeeFormSectionSubtitle {
+    color: #78869a !important;
+    font-size: 0.78rem;
+}
+
+/* Form fields */
+
+.vayvaadminEmployeeFormField {
+    flex: 1 1 100%;
+    gap: 6px;
+}
+
+.vayvaadminEmployeeFormFieldGrid {
+    gap: 14px;
+}
+
+.vayvaadminEmployeeFormFieldGrid .vayvaadminEmployeeFormField {
+    flex-basis: 45%;
+    min-width: 200px;
+}
+
+.vayvaadminEmployeeFormField .sapMLabel {
+    color: #344e70;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.vayvaadminEmployeeFormField .sapMInputBaseContentWrapper,
+.vayvaadminEmployeeFormField .sapMSlt,
+.vayvaadminEmployeeFormField .sapMTextAreaInner {
+    border: 1px solid #d8e1ed !important;
+    border-radius: 10px !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 5px rgba(15,43,79,0.04);
+}
+
+.vayvaadminEmployeeFormField .sapMInputBaseContentWrapper:hover,
+.vayvaadminEmployeeFormField .sapMSlt:hover {
+    border-color: #d5a33d !important;
+}
+
+.vayvaadminEmployeeFormField .sapMInputBaseContentWrapper:focus-within,
+.vayvaadminEmployeeFormField .sapMTextAreaInner:focus {
+    border-color: #c18a1c !important;
+    box-shadow: 0 0 0 2px rgba(234,177,59,0.15) !important;
+}
+
+.vayvaadminEmployeeFormField .sapMInputBaseInner,
+.vayvaadminEmployeeFormField .sapMSltLabel,
+.vayvaadminEmployeeFormField .sapMTextAreaInner {
+    color: #16365f !important;
+    font-weight: 600;
+}
+
+.vayvaadminEmployeeFormField .sapMInputBaseInner::placeholder,
+.vayvaadminEmployeeFormField .sapMTextAreaInner::placeholder {
+    color: #9aa8ba;
+    font-weight: 400;
+}
+
+/* Password Notice */
+
+.vayvaadminEmployeePasswordNotice {
+    gap: 11px;
+    padding: 14px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #fff8e7, #fff1ce);
+    border: 1px solid #efd28b;
+}
+
+.vayvaadminEmployeePasswordNoticeIcon {
+    color: #a87512;
+    font-size: 1.2rem;
+    margin-top: 2px;
+}
+
+.vayvaadminEmployeePasswordNotice .sapMText {
+    color: #76551c;
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+
+/* Brand */
+
+.vayvaadminEmployeeFormBrand {
+    align-items: center;
+    padding: 22px 15px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #071a35, #123c73);
+    border: 1px solid rgba(234,177,59,0.5);
+    box-shadow: 0 8px 20px rgba(7,26,53,0.17);
+    gap: 4px;
+}
+
+.vayvaadminEmployeeFormBrandLabel {
+    color: #d9e4f4 !important;
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.vayvaadminEmployeeFormBrandName {
+    color: #f3c45c !important;
+    font-size: 2rem !important;
+    font-weight: 900 !important;
+    letter-spacing: 5px;
+    text-shadow: 0 3px 8px rgba(0,0,0,0.4);
+}
+
+.vayvaadminEmployeeFormBrandSubtitle {
+    color: #dce7f7 !important;
+    font-size: 0.76rem;
+}
+
+/* Footer buttons */
+
+.vayvaadminEmployeeFormSaveButton .sapMBtnInner {
+    border-radius: 10px !important;
+    background: linear-gradient(145deg, #173f76, #09264b) !important;
+    border: 1px solid #d6a43c !important;
+    color: #ffffff !important;
+    font-weight: 800 !important;
+    text-shadow: none !important;
+    box-shadow: 0 4px 12px rgba(7,26,53,0.2);
+}
+
+.vayvaadminEmployeeFormSaveButton .sapMBtnIcon {
+    color: #f3c45c !important;
+}
+
+.vayvaadminEmployeeFormCancelButton .sapMBtnInner {
+    border-radius: 10px !important;
+    border: 1px solid #d5a33d !important;
+    background: linear-gradient(145deg, #fff4d5, #f0c96e) !important;
+    color: #102e59 !important;
+    font-weight: 800 !important;
+    text-shadow: none !important;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .vayvaadminEmployeeFormContent {
+        padding: 10px;
+        gap: 12px;
+    }
+
+    .vayvaadminEmployeeFormHero {
+        padding: 17px;
+    }
+
+    .vayvaadminEmployeeFormHeroIconBox {
+        width: 52px;
+        height: 52px;
+        min-width: 52px;
+    }
+
+    .vayvaadminEmployeeFormHeroIcon {
+        font-size: 1.6rem;
+    }
+
+    .vayvaadminEmployeeFormSection {
+        padding: 14px;
+    }
+
+    .vayvaadminEmployeeFormFieldGrid .vayvaadminEmployeeFormField {
+        flex-basis: 100%;
+        min-width: 100%;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================================
+   VAYVA ADMIN - RESET EMPLOYEE PASSWORD
+   Premium Navy + Metallic Gold 3D Theme
+========================================== */
+
+.vayvaadminResetPasswordDialog .sapMDialog {
+    border-radius: 22px !important;
+    overflow: hidden;
+    border: 1px solid rgba(234,177,59,0.4);
+    box-shadow: 0 25px 65px rgba(3,19,43,0.35);
+}
+
+.vayvaadminResetPasswordDialog .sapMDialogTitle {
+    color: #102e59;
+    font-weight: 800;
+}
+
+.vayvaadminResetPasswordContent {
+    padding: 18px;
+    gap: 17px;
+    background:
+        radial-gradient(circle at top right, rgba(234,177,59,0.12), transparent 38%),
+        linear-gradient(145deg, #f8faff, #edf2f9);
+}
+
+/* Hero */
+
+.vayvaadminResetPasswordHero {
+    align-items: center;
+    text-align: center;
+    padding: 25px 20px;
+    border-radius: 19px;
+    background: linear-gradient(125deg, #071a35, #123c73 60%, #1b4c83);
+    border: 1px solid rgba(243,196,92,0.55);
+    box-shadow:
+        0 12px 27px rgba(7,26,53,0.23),
+        inset 0 1px 0 rgba(255,255,255,0.18);
+}
+
+.vayvaadminResetPasswordIconBox {
+    width: 76px;
+    height: 76px;
+    border-radius: 23px;
+    margin-bottom: 15px;
+    background: linear-gradient(145deg, #ffe6a1, #d99b25);
+    border: 2px solid rgba(255,255,255,0.75);
+    box-shadow:
+        0 8px 18px rgba(0,0,0,0.25),
+        inset 0 2px 5px rgba(255,255,255,0.65);
+}
+
+.vayvaadminResetPasswordHeroIcon {
+    color: #102e59 !important;
+    font-size: 2.4rem;
+}
+
+.vayvaadminResetPasswordHeroTitle {
+    color: #ffffff !important;
+    font-weight: 800 !important;
+}
+
+.vayvaadminResetPasswordHeroSubtitle {
+    color: #dce8f8 !important;
+    font-size: 0.85rem;
+    max-width: 330px;
+    line-height: 1.5;
+}
+
+/* Section */
+
+.vayvaadminResetPasswordSection {
+    padding: 20px;
+    border-radius: 17px;
+    background: linear-gradient(145deg, #ffffff, #f4f7fc);
+    border: 1px solid #e1e8f2;
+    box-shadow:
+        0 5px 16px rgba(15,43,79,0.07),
+        inset 0 1px 0 #ffffff;
+    gap: 17px;
+}
+
+.vayvaadminResetPasswordSectionHeader {
+    gap: 11px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid #e7edf5;
+}
+
+.vayvaadminResetPasswordSectionIcon {
+    color: #c18a1c;
+    font-size: 1.25rem;
+}
+
+.vayvaadminResetPasswordSectionTitle {
+    color: #102e59 !important;
+    font-weight: 800 !important;
+}
+
+/* Checkbox option */
+
+.vayvaadminResetPasswordOption {
+    padding: 14px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #fff9eb, #fff2d3);
+    border: 1px solid #efd28b;
+    gap: 7px;
+}
+
+.vayvaadminResetPasswordCheckbox .sapMCbLabel {
+    color: #17385f !important;
+    font-weight: 700;
+    white-space: normal;
+}
+
+.vayvaadminResetPasswordCheckbox .sapMCbBg.sapMCbMarkChecked {
+    background-color: #173f76;
+    border-color: #d6a43c;
+}
+
+.vayvaadminResetPasswordOptionHint {
+    margin-left: 30px;
+    color: #80632d !important;
+    font-size: 0.77rem;
+    line-height: 1.45;
+}
+
+/* Password input */
+
+.vayvaadminResetPasswordField {
+    gap: 7px;
+}
+
+.vayvaadminResetPasswordField .sapMLabel {
+    color: #344e70;
+    font-weight: 700;
+}
+
+.vayvaadminResetPasswordInput .sapMInputBaseContentWrapper {
+    border: 1px solid #d8e1ed !important;
+    border-radius: 10px !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 6px rgba(15,43,79,0.05);
+}
+
+.vayvaadminResetPasswordInput .sapMInputBaseInner {
+    color: #16365f !important;
+    font-weight: 600;
+}
+
+.vayvaadminResetPasswordFieldHint {
+    color: #8390a2 !important;
+    font-size: 0.75rem;
+}
+
+/* Security Notice */
+
+.vayvaadminResetPasswordNotice {
+    gap: 12px;
+    padding: 15px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #fff8e7, #fff0ca);
+    border: 1px solid #e9cb7f;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+}
+
+.vayvaadminResetPasswordNoticeIcon {
+    color: #a87512;
+    font-size: 1.35rem;
+    margin-top: 2px;
+}
+
+.vayvaadminResetPasswordNoticeTitle {
+    color: #765017 !important;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.vayvaadminResetPasswordNoticeText {
+    color: #765b2a !important;
+    font-size: 0.81rem;
+    line-height: 1.5;
+}
+
+/* Brand Footer */
+
+.vayvaadminResetPasswordBrand {
+    align-items: center;
+    padding: 20px 15px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #071a35, #123c73);
+    border: 1px solid rgba(234,177,59,0.5);
+    box-shadow: 0 8px 20px rgba(7,26,53,0.17);
+    gap: 4px;
+}
+
+.vayvaadminResetPasswordBrandLabel {
+    color: #d9e4f4 !important;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.vayvaadminResetPasswordBrandName {
+    color: #f3c45c !important;
+    font-size: 2rem !important;
+    font-weight: 900 !important;
+    letter-spacing: 5px;
+    text-shadow: 0 3px 8px rgba(0,0,0,0.4);
+}
+
+.vayvaadminResetPasswordBrandSubtitle {
+    color: #dce7f7 !important;
+    font-size: 0.75rem;
+}
+
+/* Buttons */
+
+.vayvaadminResetPasswordConfirmButton .sapMBtnInner {
+    border-radius: 10px !important;
+    background: linear-gradient(145deg, #173f76, #09264b) !important;
+    border: 1px solid #d6a43c !important;
+    color: #ffffff !important;
+    font-weight: 800 !important;
+    text-shadow: none !important;
+    box-shadow: 0 4px 12px rgba(7,26,53,0.2);
+}
+
+.vayvaadminResetPasswordConfirmButton .sapMBtnIcon {
+    color: #f3c45c !important;
+}
+
+.vayvaadminResetPasswordCancelButton .sapMBtnInner {
+    border-radius: 10px !important;
+    border: 1px solid #d5a33d !important;
+    background: linear-gradient(145deg, #fff4d5, #f0c96e) !important;
+    color: #102e59 !important;
+    font-weight: 800 !important;
+    text-shadow: none !important;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .vayvaadminResetPasswordContent {
+        padding: 10px;
+        gap: 12px;
+    }
+
+    .vayvaadminResetPasswordHero {
+        padding: 19px 14px;
+    }
+
+    .vayvaadminResetPasswordSection {
+        padding: 14px;
+    }
+
+    .vayvaadminResetPasswordIconBox {
+        width: 62px;
+        height: 62px;
+    }
+
+    .vayvaadminResetPasswordHeroIcon {
+        font-size: 2rem;
+    }
+}

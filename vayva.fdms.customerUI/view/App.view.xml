@@ -1,0 +1,191 @@
+
+<mvc:View
+    height="100%"
+    controllerName="vayvaFDMSCustomerUI.controller.App"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:tnt="sap.tnt">
+
+    <tnt:ToolPage
+        id="app"
+        class="vayvaCustomerAppShell">
+
+        <tnt:header>
+            <tnt:ToolHeader class="vayvaCustomerHeader">
+
+                <!-- BRAND -->
+                <HBox
+                    alignItems="Center"
+                    class="vayvaCustomerBrand">
+
+                    <Image
+                        src="../images/logo.png"
+                        densityAware="false"
+                        decorative="false"
+                        alt="Breezee Dairy Farm Logo"
+                        class="vayvaCustomerLogo"/>
+
+                </HBox>
+
+                <ToolbarSpacer/>
+
+                <!-- APP TITLE -->
+                <Title
+                    text="{i18n>appTitle}"
+                    level="H2"
+                    class="vayvaCustomerHeaderTitle"/>
+
+                <ToolbarSpacer/>
+
+                <!-- Home -->
+                <Button
+                    visible="{appState>/isLoggedIn}"
+                    text=""
+                    type="Transparent"
+                    icon="sap-icon://home"
+                    press=".onCustomerHome"
+                    tooltip="Go Home"
+                    class="vayvaCustomerHeaderButton vayvaCustomerOrdersButton">
+
+                    <layoutData>
+                        <OverflowToolbarLayoutData
+                            closeOverflowOnInteraction="false"/>
+                    </layoutData>
+
+                </Button>
+
+                
+                <!-- ORDERS -->
+                <Button
+                    visible="{appState>/isLoggedIn}"
+                    text=""
+                    type="Transparent"
+                    icon="sap-icon://activities"
+                    press=".onCustomerOrders"
+                    tooltip="View Orders"
+                    class="vayvaCustomerHeaderButton vayvaCustomerOrdersButton">
+
+                    <layoutData>
+                        <OverflowToolbarLayoutData
+                            closeOverflowOnInteraction="false"/>
+                    </layoutData>
+
+                </Button>
+
+                <!-- CART -->
+                <Button
+                    text=""
+                    type="Transparent"
+                    icon="sap-icon://cart-4"
+                    press=".onOpenCart"
+                    tooltip="View Cart"
+                    class="vayvaCustomerHeaderButton vayvaCustomerCartButton">
+
+                    <layoutData>
+                        <OverflowToolbarLayoutData
+                            closeOverflowOnInteraction="false"/>
+                    </layoutData>
+
+                </Button>
+
+                <!-- LOGIN -->
+                <Button
+                    visible="{= !${appState>/isLoggedIn}}"
+                    text="Login"
+                    type="Transparent"
+                    icon="sap-icon://person-placeholder"
+                    press=".onLogin"
+                    tooltip="Login"
+                    class="vayvaCustomerHeaderButton vayvaCustomerLoginButton">
+
+                    <layoutData>
+                        <OverflowToolbarLayoutData
+                            closeOverflowOnInteraction="false"/>
+                    </layoutData>
+
+                </Button>
+
+                <!-- CUSTOMER PROFILE -->
+                <Button
+                    visible="{appState>/isLoggedIn}"
+                    id="userButton"
+                    text=" "
+                    icon="sap-icon://customer"
+                    type="Transparent"
+                    press=".onOpenCustomerProfile"
+                    tooltip="My Profile"
+                    class="vayvaCustomerHeaderButton vayvaCustomerProfileButton">
+
+                    <layoutData>
+                        <OverflowToolbarLayoutData
+                            closeOverflowOnInteraction="false"/>
+                    </layoutData>
+
+                </Button>
+
+            </tnt:ToolHeader>
+        </tnt:header>
+
+        <!-- MAIN WORKSPACE -->
+        <tnt:mainContents>
+
+            <App
+                id="mainContents"
+                class="vayvaCustomerWorkspace"/>
+
+        </tnt:mainContents>
+
+    </tnt:ToolPage>
+     <!-- GLOBAL LOADING OVERLAY -->
+        <VBox
+            visible="{loading>/visible}"
+            class="vayvaGlobalLoading"
+            alignItems="Center"
+            justifyContent="Center">
+
+            <Image
+                src="../images/logo.png"
+                width="150px"
+                densityAware="false"
+                decorative="false"
+                alt="Breezee Dairy"
+                class="vayvaLoadingLogo"/>
+
+            <Title
+                text="Breezee Dairy"
+                level="H3"
+                class="vayvaLoadingTitle"/>
+
+            <Text
+                text="{loading>/text}"
+                class="vayvaLoadingText"/>
+
+            <BusyIndicator
+                size="2rem"
+                visible="true"
+                class="vayvaLoadingIndicator"/>
+
+                 <VBox
+        class="vayvaLoadingSignature"
+        alignItems="Center"
+        justifyContent="Center">
+
+        <HBox
+            alignItems="Center"
+            class="vayvaLoadingOverline">
+            <Text text="Powered By"/>
+        </HBox>
+
+        <Link
+            text="VAYVA TECHNOLOGIES"
+            href="https://vayvatechnologies.github.io/"
+            target="_blank"
+            class="vayvaLoadingTitleLink"/>
+
+
+    </VBox>
+
+        </VBox>
+
+</mvc:View>

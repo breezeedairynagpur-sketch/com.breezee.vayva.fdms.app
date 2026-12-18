@@ -1,0 +1,249 @@
+
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.delivery.deliveryCashManagement"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        title="COD Cash Management"
+        class="dcmPage"
+        showNavButton="true"
+        navButtonPress=".onNavBack">
+
+        <content>
+            <VBox class="dcmContent" width="100%">
+
+                <!-- Header -->
+                <HBox
+                    class="dcmHeader"
+                    justifyContent="SpaceBetween"
+                    alignItems="Center">
+
+                    <VBox>
+                        <Title
+                            text="COD Cash Management"
+                            level="H2"
+                            class="dcmTitle"/>
+
+                        <Text
+                            text="Manage your cash collections and settlements"
+                            class="dcmSubtitle"/>
+                    </VBox>
+
+                    <Button
+                        icon="sap-icon://refresh"
+                        tooltip="Refresh"
+                        type="Transparent"
+                        press=".onRefresh"
+                        class="dcmRefresh"/>
+                </HBox>
+
+                <!-- KPI Summary -->
+                <HBox
+                    class="dcmKpiGrid"
+                    wrap="Wrap">
+
+                    <VBox class="dcmKpiCard">
+                        <HBox justifyContent="SpaceBetween" alignItems="Center">
+                            <Text text="Available Cash" class="dcmKpiLabel"/>
+                            <core:Icon src="sap-icon://wallet" class="dcmKpiIcon"/>
+                        </HBox>
+                        <ObjectNumber
+                            number="{cash>/availableTotal}"
+                            unit="₹"
+                            emphasized="true"
+                            class="dcmKpiValue"/>
+                        <Text text="Ready for handover" class="dcmKpiHint"/>
+                    </VBox>
+
+                    <VBox class="dcmKpiCard">
+                        <HBox justifyContent="SpaceBetween" alignItems="Center">
+                            <Text text="Pending Handover" class="dcmKpiLabel"/>
+                            <core:Icon src="sap-icon://pending" class="dcmKpiIcon dcmWarning"/>
+                        </HBox>
+                        <ObjectNumber
+                            number="{cash>/pendingTotal}"
+                            unit="₹"
+                            class="dcmKpiValue"/>
+                        <Text text="Awaiting confirmation" class="dcmKpiHint"/>
+                    </VBox>
+
+                    <VBox class="dcmKpiCard">
+                        <HBox justifyContent="SpaceBetween" alignItems="Center">
+                            <Text text="Settled" class="dcmKpiLabel"/>
+                            <core:Icon src="sap-icon://accept" class="dcmKpiIcon dcmGreen"/>
+                        </HBox>
+                        <ObjectNumber
+                            number="{cash>/settledTotal}"
+                            unit="₹"
+                            class="dcmKpiValue"/>
+                        <Text text="Successfully handed over" class="dcmKpiHint"/>
+                    </VBox>
+
+                    <VBox class="dcmKpiCard">
+                        <HBox justifyContent="SpaceBetween" alignItems="Center">
+                            <Text text="Selected" class="dcmKpiLabel"/>
+                            <core:Icon src="sap-icon://multi-select" class="dcmKpiIcon"/>
+                        </HBox>
+                        <ObjectNumber
+                            number="{cash>/selectedTotal}"
+                            unit="₹"
+                            emphasized="true"
+                            class="dcmKpiValue"/>
+                        <Text text="Selected collections" class="dcmKpiHint"/>
+                    </VBox>
+
+                </HBox>
+
+                <!-- Collections Section -->
+                <VBox class="dcmMainCard">
+
+                    <HBox
+                        class="dcmSectionHeader"
+                        justifyContent="SpaceBetween"
+                        alignItems="Center">
+
+                        <VBox>
+                            <Title
+                                text="Cash Collections"
+                                level="H3"
+                                class="dcmSectionTitle"/>
+
+                            <Text
+                                text="Review and select COD collections"
+                                class="dcmSectionSubtitle"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Filters -->
+                    <HBox
+                        class="dcmFilterContainer"
+                        alignItems="Center">
+
+                        <SegmentedButton width="100%"
+                            selectedKey="{cash>/view}"
+                            selectionChange=".onViewChange"
+                            class="dcmSegmented">
+
+                            <items>
+                                <SegmentedButtonItem
+                                    key="all"
+                                    text="All"/>
+                                <SegmentedButtonItem
+                                    key="available"
+                                    text="Available"/>
+
+                                <SegmentedButtonItem
+                                    key="pending"
+                                    text="Pending"/>
+
+                                <SegmentedButtonItem
+                                    key="settled"
+                                    text="Settled"/>
+
+                            </items>
+
+                        </SegmentedButton>
+                    </HBox>
+
+                    <!-- Collections Table -->
+                    <Table
+                        id="codTable"
+                        class="dcmTable"
+                        items="{cash>/items}"
+                        mode="{= ${cash>/view} === 'available' ? 'MultiSelect' : 'None' }"
+                        selectionChange=".onSelectionChange"
+                        noDataText="No COD collections found"
+                        growing="true"
+                        growingThreshold="15"
+                        growingScrollToLoad="true"
+                        width="100%">
+
+                        <columns>
+                            <Column>
+                                <Text text="Collection"/>
+                            </Column>
+
+                            <Column minScreenWidth="Tablet" demandPopin="true">
+                                <Text text="Order"/>
+                            </Column>
+
+                            <Column hAlign="End">
+                                <Text text="Amount"/>
+                            </Column>
+
+                            <Column minScreenWidth="Desktop" demandPopin="true">
+                                <Text text="Collected On"/>
+                            </Column>
+
+                            <Column>
+                                <Text text="Status"/>
+                            </Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{cash>collection_number}"/>
+
+                                    <Text text="{cash>order_number}"/>
+
+                                    <ObjectNumber
+                                        number="{cash>collected_amount}"
+                                        unit="₹"/>
+
+                                    <Text text="{
+        path: 'cash>collected_at',
+        formatter: '.formatter.formatDateTime'
+    }"/>
+
+                                    <ObjectStatus
+                                        text="{cash>settlement_status}"
+                                        state="Information"/>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+
+                    </Table>
+
+                    <!-- Selection Summary -->
+                    <VBox class="dcmSelectionBox"   visible="{= ${cash>/view} === 'available' }">
+
+                        <Text
+                            text="{cash>/selectionMessage}"
+                            wrapping="true"
+                            class="dcmSelectionMessage"/>
+
+                        <Button
+                            text="Submit Cash to Manager"
+                            icon="sap-icon://money-bills"
+                            type="Emphasized"
+                            enabled="{cash>/canSubmit}"
+                            press=".onSubmitSettlement"
+                            class="dcmSubmitButton"/>
+
+                    </VBox>
+
+                </VBox>
+
+                <!-- Brand Footer -->
+                <HBox visible="false"
+                    class="dcmBrandFooter"
+                    justifyContent="Center"
+                    alignItems="Center">
+
+                    <Text
+                        text="DEVELOPED &amp; MAINTAINED BY"
+                        class="dcmBrandCaption"/>
+
+                    <Text
+                        text=" VAYVA"
+                        class="dcmBrandName"/>
+
+                </HBox>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

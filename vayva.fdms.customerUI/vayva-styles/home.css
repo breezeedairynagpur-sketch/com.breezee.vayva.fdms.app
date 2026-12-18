@@ -1,0 +1,199 @@
+.homeBrand {
+    display: flex;
+    align-items: center;
+}
+
+.homeBrandLogo {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .homeBrandLogo {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+/* Laptop and desktop */
+@media (min-width: 1024px) {
+    .homeBrandLogo {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+/* User POpover
+ */
+
+
+ /* VAYVA COMPACT PROFILE POPOVER */
+
+.vayvaCustomerProfilePopover.sapMPopover,
+.vayvaCustomerProfilePopover.sapMRespPopover {
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    border: 1px solid #EAB13B !important;
+    box-shadow: 0 8px 25px rgba(7, 26, 53, 0.20) !important;
+}
+
+/* Header */
+.vayvaCustomerProfilePopover .sapMBar {
+    background: linear-gradient(120deg, #071A35, #173B74) !important;
+    border-bottom: 2px solid #EAB13B !important;
+}
+
+.vayvaCustomerProfilePopover .sapMBar .sapMTitle {
+    color: #F3C45C !important;
+    font-weight: 700 !important;
+}
+
+/* Profile header */
+.vayvaCustomerProfilePopover .vayvaProfileHeader {
+    padding: 10px 8px !important;
+    background: #FFFDF7 !important;
+}
+
+.vayvaCustomerProfilePopover .vayvaProfileAvatar {
+    border: 2px solid #EAB13B !important;
+}
+
+.vayvaCustomerProfilePopover .vayvaProfileName {
+    color: #102B50 !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+}
+
+.vayvaCustomerProfilePopover .vayvaProfileRole {
+    color: #A87919 !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+}
+
+/* Details */
+.vayvaCustomerProfilePopover .vayvaProfileDetails {
+    margin: 4px 12px !important;
+    padding: 8px 12px !important;
+    background: #F8F7F2 !important;
+    border-radius: 9px !important;
+}
+
+.vayvaCustomerProfilePopover .vayvaProfileLabel {
+    color: #64748B !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    margin-top: 4px !important;
+}
+
+.vayvaCustomerProfilePopover .vayvaProfileValue {
+    color: #102B50 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+}
+
+/* Buttons */
+.vayvaCustomerProfilePopover .vayvaProfileActions {
+    padding: 6px 12px 10px !important;
+    gap: 5px !important;
+}
+
+.vayvaCustomerProfilePopover .vayvaProfileAction .sapMBtnInner,
+.vayvaCustomerProfilePopover .vayvaProfileLogout .sapMBtnInner {
+    height: 34px !important;
+    border-radius: 8px !important;
+    font-size: 12px !important;
+}
+
+.vayvaCustomerProfilePopover .vayvaProfileAction .sapMBtnInner {
+    background: linear-gradient(120deg, #173B74, #102B50) !important;
+    color: #F3C45C !important;
+    border: 1px solid #D69A20 !important;
+}
+
+.vayvaCustomerProfilePopover .vayvaProfileAction .sapMBtnIcon {
+    color: #F3C45C !important;
+}
+
+.vayvaCustomerProfilePopover .vayvaProfileLogout .sapMBtnInner {
+    background: #8F2635 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #8F2635 !important;
+}
+
+.vayvaCustomerProfilePopover .vayvaProfileLogout .sapMBtnIcon {
+    color: #FFFFFF !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   GLOBAL BREEZEE LOADING SCREEN
+========================================= */
+
+.vayvaAppRoot {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.vayvaCustomerAppShell {
+    width: 100%;
+    height: 100%;
+}
+
+.vayvaGlobalLoading {
+    position: fixed !important;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 99999;
+    background: linear-gradient(
+        135deg,
+        #FFF8E6 0%,
+        #FCE7B2 50%,
+        #FFF3D6 100%
+    );
+}
+
+.vayvaLoadingLogo {
+    object-fit: contain;
+    margin-bottom: 18px;
+}
+
+.vayvaLoadingTitle {
+    color: #103b70 !important;
+    font-weight: 700 !important;
+    margin-bottom: 6px;
+}
+
+.vayvaLoadingText {
+    color: #64748b;
+    font-size: 0.9rem;
+    margin-bottom: 18px;
+}
+
+.vayvaLoadingIndicator {
+    margin-top: 8px;
+}
+
+
+
+
+
+
+
+
+
+ 
+ 

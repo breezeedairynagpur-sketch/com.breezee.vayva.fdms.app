@@ -1,0 +1,140 @@
+
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        title="{= ${editCoupon>/id} ? 'Edit Coupon' : 'Create Coupon' }"
+        contentWidth="35rem"
+        contentHeight="auto"
+        resizable="true"
+        draggable="true"
+        stretchOnPhone="true"
+        class="vayvaadminCouponDialog">
+
+        <content>
+            <VBox class="vayvaadminCouponForm">
+
+                <VBox class="vayvaadminCouponField">
+                    <Label text="Coupon Code" required="true"/>
+                    <Input
+                        value="{editCoupon>/coupon_code}"
+                        placeholder="Example: WELCOME10"
+                        maxLength="50"
+                        width="100%"/>
+                </VBox>
+
+                <VBox class="vayvaadminCouponField">
+                    <Label text="Discount Type" required="true"/>
+                    <Select
+                        selectedKey="{editCoupon>/discount_type}"
+                        change=".onDiscountTypeChange"
+                        width="100%">
+
+                        <items>
+                            <core:Item key="percentage" text="Percentage (%)"/>
+                            <core:Item key="flat" text="Flat Amount (₹)"/>
+                        </items>
+                    </Select>
+                </VBox>
+
+                <VBox class="vayvaadminCouponField">
+                    <Label
+                        text="{editCoupon>/discountValueLabel}"
+                        required="true"/>
+                    <Input
+                        value="{editCoupon>/discount_value}"
+                        type="Number"
+                        placeholder="{editCoupon>/discountValuePlaceholder}"
+                        width="100%"/>
+                    <Text
+                        text="{editCoupon>/discountValueHelp}"
+                        wrapping="true"
+                        class="vayvaadminCouponHelp"/>
+                </VBox>
+
+                <VBox class="vayvaadminCouponField">
+                    <Label text="Minimum Order Amount (₹)"/>
+                    <Input
+                        value="{editCoupon>/min_order_amount}"
+                        type="Number"
+                        placeholder="0 means no minimum"
+                        width="100%"/>
+                </VBox>
+
+                <VBox
+                    class="vayvaadminCouponField"
+                    visible="{editCoupon>/showMaxDiscount}">
+
+                    <Label text="Maximum Discount (₹)"/>
+                    <Input
+                        value="{editCoupon>/max_discount}"
+                        type="Number"
+                        placeholder="Enter maximum discount"
+                        width="100%"/>
+
+                    <Text
+                        text="Limits the maximum amount deducted when the percentage coupon is applied."
+                        wrapping="true"
+                        class="vayvaadminCouponHelp"/>
+                </VBox>
+
+                <VBox class="vayvaadminCouponField">
+                    <Label text="Start Date &amp; Time"/>
+                    <DateTimePicker
+                        value="{editCoupon>/start_date}"
+                        valueFormat="yyyy-MM-dd HH:mm:ss"
+                        displayFormat="dd MMM yyyy, hh:mm a"
+                        placeholder="Select start date and time"
+                        width="100%"/>
+                </VBox>
+
+                <VBox class="vayvaadminCouponField">
+                    <Label text="Expiry Date &amp; Time"/>
+                    <DateTimePicker
+                        value="{editCoupon>/expiry_date}"
+                        valueFormat="yyyy-MM-dd HH:mm:ss"
+                        displayFormat="dd MMM yyyy, hh:mm a"
+                        placeholder="Select expiry date and time"
+                        width="100%"/>
+                </VBox>
+
+                <HBox
+                    alignItems="Center"
+                    justifyContent="SpaceBetween"
+                    class="vayvaadminCouponStatusRow">
+
+                    <VBox>
+                        <Label text="Coupon Status"/>
+                        <Text
+                            text="Enable or disable this coupon"
+                            class="vayvaadminCouponHelp"/>
+                    </VBox>
+
+                    <Switch
+                        state="{editCoupon>/statusBool}"
+                        change=".onEditCouponStatusChange"/>
+                </HBox>
+
+            </VBox>
+        </content>
+
+        <beginButton>
+            <Button
+                text="Save Coupon"
+                icon="sap-icon://save"
+                type="Emphasized"
+                press=".onSaveCoupon"
+                class="vayvaadminCouponSaveButton"/>
+        </beginButton>
+
+        <endButton>
+            <Button
+                text="Cancel"
+                press=".onCloseCouponDialog"
+                class="vayvaadminCouponCancelButton"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

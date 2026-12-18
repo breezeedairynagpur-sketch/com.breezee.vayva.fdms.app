@@ -1,0 +1,697 @@
+
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.admin.SiteSettings"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page showHeader="false"
+        title="Site Settings"
+        showNavButton="true"
+        navButtonPress=".onNavBack"
+        enableScrolling="true"
+        class="vayva-site-control">
+
+        <content>
+            <VBox class="vayva-site-page sapUiResponsiveContentPadding">
+
+                <!-- HERO -->
+                <VBox class="vayva-site-hero">
+
+                    <HBox
+                        justifyContent="SpaceBetween"
+                        alignItems="Center"
+                        wrap="Wrap">
+
+                        <VBox class="vayva-site-hero-content">
+ 
+
+                            <Title
+                                text="Site Control Center"
+                                level="H1"
+                                class="vayva-site-hero-title"/>
+
+                            <!-- <Text
+                                text="Configure delivery policies, payment options, serviceable locations and store operations."
+                                wrapping="true"
+                                class="vayva-site-hero-description"/> -->
+
+                        </VBox>
+
+                        <!-- <core:Icon
+                            src="sap-icon://action-settings"
+                            class="vayva-site-hero-icon"/> -->
+                             <Button
+    text="Backup Database"  class="vayva-site-hero-icon"
+    icon="sap-icon://database"
+    type="Emphasized"
+    press=".onDatabaseBackup"
+/>
+
+                    </HBox>
+
+                    <HBox
+                        alignItems="Center"
+                        wrap="Wrap"
+                        class="vayva-site-hero-meta">
+
+                        <HBox alignItems="Center">
+                            <core:Icon
+                                src="sap-icon://shipping-status"
+                                class="vayva-site-meta-icon"/>
+                            <Text text="Delivery Configuration"/>
+                        </HBox>
+
+                        <HBox alignItems="Center">
+                            <core:Icon
+                                src="sap-icon://map"
+                                class="vayva-site-meta-icon"/>
+                            <Text text="Service Area Management"/>
+                        </HBox>
+
+                        <HBox alignItems="Center">
+                            <core:Icon
+                                src="sap-icon://retail-store"
+                                class="vayva-site-meta-icon"/>
+                            <Text text="Store Administration"/>
+                        </HBox>
+
+                    </HBox>
+                </VBox>
+
+                <!-- CONFIGURATION TABS -->
+                <IconTabBar
+                    selectedKey="settings"
+                    expandable="false"
+                    class="vayva-site-tabs">
+
+                    <items>
+
+                        <!-- ==================================
+                             DELIVERY AND ORDERS
+                        =================================== -->
+
+                        <IconTabFilter
+                            key="settings"
+                            text="Delivery &amp; Orders"
+                            icon="sap-icon://shipping-status">
+
+                            <VBox class="vayva-site-tab-content">
+                               
+
+
+                                <VBox class="vayva-site-tab-intro">
+                                    <Title
+                                        text="Delivery &amp; Order Configuration"
+                                        level="H2"
+                                        class="vayva-site-section-title"/>
+
+                                    <Text
+                                        text="Control checkout availability, delivery pricing, COD policies and payment options."
+                                        class="vayva-site-section-description"/>
+                                </VBox>
+
+                                <!-- ORDER AVAILABILITY -->
+                                <Panel
+                                    headerText="01  |  Order Availability"
+                                    expandable="false"
+                                    class="vayva-site-panel">
+
+                                    <VBox class="vayva-site-panel-content" gap="1rem">
+
+                                        <HBox
+                                            alignItems="Center"
+                                            justifyContent="SpaceBetween"
+                                            wrap="Wrap"
+                                            class="vayva-site-setting-row">
+
+                                            <VBox>
+                                                <Title
+                                                    text="Orders Enabled"
+                                                    level="H4"
+                                                    class="vayva-site-setting-title"/>
+
+                                                <Text
+                                                    text="Allow customers to place orders through the website."
+                                                    class="vayva-site-setting-description"/>
+                                            </VBox>
+
+                                            <Switch
+                                                state="{settings>/orders_enabled}"
+                                                change=".onSettingsChanged"/>
+                                        </HBox>
+
+                                    </VBox>
+                                </Panel>
+
+                                <!-- DELIVERY CHARGES -->
+                                <Panel
+                                    headerText="02  |  Delivery Charges"
+                                    expandable="false"
+                                    class="vayva-site-panel">
+
+                                    <VBox class="vayva-site-panel-content" gap="1rem">
+
+                                        <VBox class="vayva-site-field">
+                                            <Label text="Standard Delivery Charge"/>
+
+                                            <Input
+                                                type="Number"
+                                                value="{settings>/standard_delivery_charge}"
+                                                placeholder="Enter delivery charge"
+                                                change=".onSettingsChanged"/>
+                                        </VBox>
+
+                                        <HBox
+                                            alignItems="Center"
+                                            justifyContent="SpaceBetween"
+                                            wrap="Wrap"
+                                            class="vayva-site-setting-row">
+
+                                            <VBox>
+                                                <Title
+                                                    text="Free Delivery"
+                                                    level="H4"
+                                                    class="vayva-site-setting-title"/>
+
+                                                <Text
+                                                    text="Enable free delivery above a specified order value."
+                                                    class="vayva-site-setting-description"/>
+                                            </VBox>
+
+                                            <Switch
+                                                state="{settings>/free_delivery_enabled}"
+                                                change=".onSettingsChanged"/>
+                                        </HBox>
+
+                                        <VBox class="vayva-site-field">
+                                            <Label text="Free Delivery Above Amount"/>
+
+                                            <Input
+                                                type="Number"
+                                                value="{settings>/free_delivery_minimum}"
+                                                enabled="{settings>/free_delivery_enabled}"
+                                                placeholder="Enter minimum order value"
+                                                change=".onSettingsChanged"/>
+                                        </VBox>
+
+                                    </VBox>
+                                </Panel>
+
+                                <!-- CASH ON DELIVERY -->
+                                <Panel
+                                    headerText="03  |  Cash on Delivery"
+                                    expandable="false"
+                                    class="vayva-site-panel">
+
+                                    <VBox class="vayva-site-panel-content" gap="1rem">
+
+                                        <HBox
+                                            alignItems="Center"
+                                            justifyContent="SpaceBetween"
+                                            wrap="Wrap"
+                                            class="vayva-site-setting-row">
+
+                                            <VBox>
+                                                <Title
+                                                    text="COD Charge Enabled"
+                                                    level="H4"
+                                                    class="vayva-site-setting-title"/>
+
+                                                <Text
+                                                    text="Apply an additional charge to cash-on-delivery orders."
+                                                    class="vayva-site-setting-description"/>
+                                            </VBox>
+
+                                            <Switch
+                                                state="{settings>/cod_charge_enabled}"
+                                                change=".onSettingsChanged"/>
+                                        </HBox>
+
+                                        <VBox class="vayva-site-field">
+                                            <Label text="COD Charge"/>
+
+                                            <Input
+                                                type="Number"
+                                                value="{settings>/cod_charge}"
+                                                enabled="{settings>/cod_charge_enabled}"
+                                                placeholder="Enter COD charge"
+                                                change=".onSettingsChanged"/>
+                                        </VBox>
+
+                                        <HBox
+                                            alignItems="Center"
+                                            justifyContent="SpaceBetween"
+                                            wrap="Wrap"
+                                            class="vayva-site-setting-row">
+
+                                            <VBox>
+                                                <Title
+                                                    text="Allow COD"
+                                                    level="H4"
+                                                    class="vayva-site-setting-title"/>
+
+                                                <Text
+                                                    text="Allow customers to pay by cash on delivery."
+                                                    class="vayva-site-setting-description"/>
+                                            </VBox>
+
+                                            <Switch
+                                                state="{settings>/allow_cod}"
+                                                change=".onSettingsChanged"/>
+                                        </HBox>
+
+                                    </VBox>
+                                </Panel>
+
+                                <!-- ORDER LIMITS AND PAYMENTS -->
+                                <Panel
+                                    headerText="04  |  Order Limits &amp; Payments"
+                                    expandable="false"
+                                    class="vayva-site-panel">
+
+                                    <VBox class="vayva-site-panel-content" gap="1rem">
+
+                                        <VBox class="vayva-site-field">
+                                            <Label text="Minimum Order Amount"/>
+
+                                            <Input
+                                                type="Number"
+                                                value="{settings>/minimum_order_amount}"
+                                                placeholder="Enter minimum order amount"
+                                                change=".onSettingsChanged"/>
+                                        </VBox>
+
+                                        <VBox class="vayva-site-field">
+                                            <Label text="Maximum Order Amount"/>
+
+                                            <Input
+                                                type="Number"
+                                                value="{settings>/maximum_order_amount}"
+                                                placeholder="Leave blank for no limit"
+                                                change=".onSettingsChanged"/>
+                                        </VBox>
+
+                                        <HBox
+                                            alignItems="Center"
+                                            justifyContent="SpaceBetween"
+                                            wrap="Wrap"
+                                            class="vayva-site-setting-row">
+
+                                            <VBox>
+                                                <Title
+                                                    text="Allow Online Payment"
+                                                    level="H4"
+                                                    class="vayva-site-setting-title"/>
+
+                                                <Text
+                                                    text="Allow online payment during customer checkout."
+                                                    class="vayva-site-setting-description"/>
+                                            </VBox>
+
+                                            <Switch
+                                                state="{settings>/allow_online_payment}"
+                                                change=".onSettingsChanged"/>
+                                        </HBox>
+
+                                    </VBox>
+                                </Panel>
+
+                                <!-- SAVE -->
+                                <HBox
+                                    justifyContent="End"
+                                    class="vayva-site-save-container">
+
+                                    <Button
+                                        text="Save All Settings"
+                                        type="Emphasized"
+                                        icon="sap-icon://save"
+                                        press=".onSaveSettings"
+                                        class="vayva-site-save-button"/>
+
+                                </HBox>
+
+                            </VBox>
+                        </IconTabFilter>
+
+                        <!-- ==================================
+                             PIN CODES
+                        =================================== -->
+
+                        <IconTabFilter
+                            key="pincodes"
+                            text="Serviceable PIN Codes"
+                            icon="sap-icon://map">
+
+                            <VBox class="vayva-site-tab-content">
+
+                                <VBox class="vayva-site-tab-intro">
+                                    <Title
+                                        text="Service Area Management"
+                                        level="H2"
+                                        class="vayva-site-section-title"/>
+
+                                    <Text
+                                        text="Manage delivery coverage, serviceable PIN codes and estimated delivery timelines."
+                                        class="vayva-site-section-description"/>
+                                </VBox>
+
+                                <!-- PIN CODE TOOLBAR -->
+                                <VBox class="vayva-site-table-panel">
+
+                                    <HBox
+                                        alignItems="Center"
+                                        justifyContent="SpaceBetween"
+                                        wrap="Wrap"
+                                        class="vayva-site-table-heading">
+
+                                        <VBox>
+                                            <Title
+                                                text="Serviceable PIN Codes"
+                                                level="H3"
+                                                class="vayva-site-table-title"/>
+
+                                            <Text
+                                                text="Delivery coverage directory"
+                                                class="vayva-site-table-subtitle"/>
+                                        </VBox>
+
+                                        <Button
+                                            text="Add PIN Code"
+                                            icon="sap-icon://add"
+                                            type="Emphasized"
+                                            press=".onAddPincode"
+                                            class="vayva-site-add-button"/>
+
+                                    </HBox>
+
+                                    <SearchField
+                                        placeholder="Search PIN code, area or city"
+                                        liveChange=".onPincodeSearch"
+                                        width="100%"
+                                        class="vayva-site-search"/>
+
+                                    <ScrollContainer
+                                        horizontal="true"
+                                        vertical="false"
+                                        width="100%"
+                                        focusable="true">
+
+                                        <Table
+                                            id="pincodeTable"
+                                            items="{pincodes>/items}"
+                                            noDataText="No PIN codes found"
+                                            width="100%"
+                                            class="vayva-site-table">
+
+                                            <columns>
+
+                                                <Column width="8rem">
+                                                    <Text text="PIN Code"/>
+                                                </Column>
+
+                                                <Column width="10rem">
+                                                    <Text text="Area"/>
+                                                </Column>
+
+                                                <Column width="10rem">
+                                                    <Text text="City"/>
+                                                </Column>
+
+                                                <Column width="7rem">
+                                                    <Text text="Delivery Days"/>
+                                                </Column>
+
+                                                <Column width="6rem">
+                                                    <Text text="Status"/>
+                                                </Column>
+
+                                                <Column width="10rem">
+                                                    <Text text="Actions"/>
+                                                </Column>
+
+                                            </columns>
+
+                                            <items>
+                                                <ColumnListItem vAlign="Middle">
+
+                                                    <cells>
+
+                                                        <Text
+                                                            text="{pincodes>pincode}"
+                                                            class="vayva-site-code"/>
+
+                                                        <Text
+                                                            text="{pincodes>area_name}"
+                                                            class="vayva-site-cell-text"/>
+
+                                                        <Text
+                                                            text="{pincodes>city}"
+                                                            class="vayva-site-cell-text"/>
+
+                                                        <Text
+                                                            text="{pincodes>estimated_delivery_days}"
+                                                            class="vayva-site-cell-text"/>
+
+                                                        <ObjectStatus
+                                                            text="{path: 'pincodes>delivery_available', formatter: '.formatter.statusText'}"
+                                                            state="{path: 'pincodes>delivery_available', formatter: '.formatter.statusState'}"/>
+
+                                                        <HBox
+                                                            alignItems="Center"
+                                                            class="vayva-site-row-actions">
+
+                                                            <Button
+                                                                icon="sap-icon://edit"
+                                                                tooltip="Edit PIN Code"
+                                                                type="Transparent"
+                                                                press=".onEditPincode"
+                                                                class="vayva-site-action-button"/>
+
+                                                            <Button
+                                                                icon="sap-icon://log"
+                                                                tooltip="Toggle Status"
+                                                                type="Transparent"
+                                                                press=".onTogglePincodeStatus"
+                                                                class="vayva-site-action-button"/>
+
+                                                            <Button
+                                                                icon="sap-icon://delete"
+                                                                tooltip="Delete PIN Code"
+                                                                type="Transparent"
+                                                                press=".onDeletePincode"
+                                                                class="vayva-site-action-button vayva-site-delete-button"/>
+
+                                                        </HBox>
+
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+
+                                        </Table>
+                                    </ScrollContainer>
+
+                                </VBox>
+                            </VBox>
+                        </IconTabFilter>
+
+                        <!-- ==================================
+                             STORES
+                        =================================== -->
+
+                        <IconTabFilter
+                            key="stores"
+                            text="Stores"
+                            icon="sap-icon://retail-store">
+
+                            <VBox class="vayva-site-tab-content">
+
+                                <VBox class="vayva-site-tab-intro">
+                                    <Title
+                                        text="Store Management"
+                                        level="H2"
+                                        class="vayva-site-section-title"/>
+
+                                    <Text
+                                        text="Manage store locations, default store selection and operational availability."
+                                        class="vayva-site-section-description"/>
+                                </VBox>
+
+                                <VBox class="vayva-site-table-panel">
+
+                                    <HBox
+                                        alignItems="Center"
+                                        justifyContent="SpaceBetween"
+                                        wrap="Wrap"
+                                        class="vayva-site-table-heading">
+
+                                        <VBox>
+                                            <Title
+                                                text="Store Directory"
+                                                level="H3"
+                                                class="vayva-site-table-title"/>
+
+                                            <Text
+                                                text="Registered store locations and configurations"
+                                                class="vayva-site-table-subtitle"/>
+                                        </VBox>
+
+                                        <Button
+                                            text="Add Store"
+                                            icon="sap-icon://add"
+                                            type="Emphasized"
+                                            press=".onAddStore"
+                                            class="vayva-site-add-button"/>
+
+                                    </HBox>
+
+                                    <SearchField
+                                        placeholder="Search store"
+                                        liveChange=".onStoreSearch"
+                                        width="100%"
+                                        class="vayva-site-search"/>
+
+                                    <ScrollContainer
+                                        horizontal="true"
+                                        vertical="false"
+                                        width="100%"
+                                        focusable="true">
+
+                                        <Table
+                                            id="storeTable"
+                                            items="{stores>/items}"
+                                            noDataText="No stores found"
+                                            width="100%"
+                                            class="vayva-site-table">
+
+                                            <columns>
+
+                                                <Column width="8rem">
+                                                    <Text text="Store"/>
+                                                </Column>
+
+                                                <Column width="6rem">
+                                                    <Text text="Code"/>
+                                                </Column>
+
+                                                <Column width="10rem">
+                                                    <Text text="City"/>
+                                                </Column>
+
+                                                <Column width="6rem">
+                                                    <Text text="PIN"/>
+                                                </Column>
+
+                                                <Column width="8rem">
+                                                    <Text text="Default"/>
+                                                </Column>
+
+                                                <Column width="6rem">
+                                                    <Text text="Status"/>
+                                                </Column>
+
+                                                <Column width="12rem">
+                                                    <Text text="Actions"/>
+                                                </Column>
+
+                                            </columns>
+
+                                            <items>
+                                                <ColumnListItem vAlign="Middle">
+
+                                                    <cells>
+
+                                                        <Text
+                                                            text="{stores>store_name}"
+                                                            class="vayva-site-store-name"/>
+
+                                                        <Text
+                                                            text="{stores>store_code}"
+                                                            class="vayva-site-code"/>
+
+                                                        <Text
+                                                            text="{stores>city}"
+                                                            class="vayva-site-cell-text"/>
+
+                                                        <Text
+                                                            text="{stores>pincode}"
+                                                            class="vayva-site-cell-text"/>
+
+                                                        <ObjectStatus
+                                                            text="{path: 'stores>is_default', formatter: '.formatter.defaultText'}"
+                                                            state="Information"/>
+
+                                                        <ObjectStatus
+                                                            text="{path: 'stores>is_active', formatter: '.formatter.statusText'}"
+                                                            state="{path: 'stores>is_active', formatter: '.formatter.statusState'}"/>
+
+                                                        <HBox
+                                                            alignItems="Center"
+                                                            class="vayva-site-row-actions">
+
+                                                            <Button
+                                                                icon="sap-icon://edit"
+                                                                tooltip="Edit Store"
+                                                                type="Transparent"
+                                                                press=".onEditStore"
+                                                                class="vayva-site-action-button"/>
+
+                                                            <Button
+                                                                icon="sap-icon://flag"
+                                                                tooltip="Set Default Store"
+                                                                type="Transparent"
+                                                                press=".onSetDefaultStore"
+                                                                class="vayva-site-action-button"/>
+
+                                                            <Button
+                                                                icon="sap-icon://log"
+                                                                tooltip="Toggle Store Status"
+                                                                type="Transparent"
+                                                                press=".onToggleStoreStatus"
+                                                                class="vayva-site-action-button"/>
+
+                                                            <Button
+                                                                icon="sap-icon://delete"
+                                                                tooltip="Delete Store"
+                                                                type="Transparent"
+                                                                press=".onDeleteStore"
+                                                                class="vayva-site-action-button vayva-site-delete-button"/>
+
+                                                        </HBox>
+
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+
+                                        </Table>
+                                    </ScrollContainer>
+
+                                </VBox>
+                            </VBox>
+                        </IconTabFilter>
+
+                    </items>
+                </IconTabBar>
+
+                <!-- BRAND SIGNATURE -->
+                <VBox class="vayva-site-brand-footer" visible="false">
+
+                    <Text
+                        text="DEVELOPED &amp; MAINTAINED BY"
+                        class="vayva-site-footer-caption"/>
+
+                    <Title
+                        text="VAYVA"
+                        level="H2"
+                        class="vayva-site-footer-brand"/>
+
+                    <Text
+                        text="CRAFTING DIGITAL EXPERIENCES"
+                        class="vayva-site-footer-tagline"/>
+
+                </VBox>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

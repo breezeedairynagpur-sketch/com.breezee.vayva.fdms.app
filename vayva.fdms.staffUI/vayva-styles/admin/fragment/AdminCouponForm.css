@@ -1,0 +1,115 @@
+
+/* ==========================================
+   VAYVA ADMIN - COUPON FORM
+   Compact Premium Navy + Gold
+========================================== */
+
+.vayvaadminCouponDialog .sapMDialog {
+    border-radius: 17px !important;
+    overflow: hidden;
+    border: 1px solid rgba(211, 163, 61, 0.5);
+    box-shadow: 0 18px 45px rgba(7, 26, 53, 0.25);
+}
+
+.vayvaadminCouponDialog .sapMDialogTitle {
+    color: #102e59;
+    font-weight: 800;
+}
+
+.vayvaadminCouponForm {
+    padding: 18px;
+    gap: 13px;
+    background: linear-gradient(145deg, #f8faff, #edf2f9);
+}
+
+.vayvaadminCouponField {
+    gap: 5px;
+}
+
+.vayvaadminCouponField .sapMLabel,
+.vayvaadminCouponStatusRow .sapMLabel {
+    color: #294768;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.vayvaadminCouponField .sapMInputBaseContentWrapper,
+.vayvaadminCouponField .sapMSlt {
+    min-height: 2.65rem;
+    border: 1px solid #d6e0ed !important;
+    border-radius: 9px !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 5px rgba(15, 43, 79, 0.04);
+}
+
+.vayvaadminCouponField .sapMInputBaseInner,
+.vayvaadminCouponField .sapMSltLabel {
+    color: #16365f !important;
+    font-weight: 600;
+}
+
+.vayvaadminCouponField .sapMInputBaseContentWrapper:focus-within,
+.vayvaadminCouponField .sapMSlt:focus {
+    border-color: #c18a1c !important;
+    box-shadow: 0 0 0 2px rgba(234, 177, 59, 0.14) !important;
+}
+
+.vayvaadminCouponHelp {
+    color: #77869a !important;
+    font-size: 0.74rem;
+    line-height: 1.4;
+}
+
+.vayvaadminCouponStatusRow {
+    padding: 12px 14px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #ffffff, #f0f4fa);
+    border: 1px solid #dce5ef;
+    box-shadow: 0 3px 9px rgba(15, 43, 79, 0.05);
+}
+
+.vayvaadminCouponStatusRow .sapMText {
+    color: #77869a;
+    font-size: 0.74rem;
+}
+
+/* Switch */
+
+.vayvaadminCouponStatusRow .sapMSwtOn:not(.sapMSwtAcceptReject) {
+    background: #173f76;
+    border-color: #d3a33d;
+}
+
+/* Buttons */
+
+.vayvaadminCouponSaveButton .sapMBtnInner {
+    border-radius: 9px !important;
+    background: linear-gradient(145deg, #173f76, #09264b) !important;
+    border: 1px solid #d6a43c !important;
+    color: #ffffff !important;
+    font-weight: 800 !important;
+    text-shadow: none !important;
+    box-shadow: 0 4px 10px rgba(7, 26, 53, 0.17);
+}
+
+.vayvaadminCouponSaveButton .sapMBtnIcon {
+    color: #f3c45c !important;
+}
+
+.vayvaadminCouponCancelButton .sapMBtnInner {
+    border-radius: 9px !important;
+    background: linear-gradient(145deg, #fff4d5, #f0c96e) !important;
+    border: 1px solid #d5a33d !important;
+    color: #102e59 !important;
+    font-weight: 800 !important;
+    text-shadow: none !important;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .vayvaadminCouponForm {
+        padding: 12px;
+        gap: 11px;
+    }
+}

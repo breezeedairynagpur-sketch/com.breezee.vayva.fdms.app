@@ -1,0 +1,216 @@
+
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:html="http://www.w3.org/1999/xhtml">
+
+    <Dialog
+        id="batchReportDialog"
+        title="Batch Report Details"
+        contentWidth="760px"
+        contentHeight="85%"
+        stretchOnPhone="true"
+        draggable="true"
+        resizable="true"
+        verticalScrolling="true"
+        horizontalScrolling="false"
+        class="vayvaBatchReportDialog">
+
+        <content>
+            <VBox
+                class="vayvaBatchReportContent"
+                width="100%"
+                alignItems="Stretch">
+
+                <!-- HEADER INTRO -->
+
+                <VBox class="vayvaReportIntro">
+                    <HBox alignItems="Center">
+                        <core:Icon
+                            src="sap-icon://document-text"
+                            class="vayvaReportMainIcon"/>
+
+                        <VBox class="sapUiSmallMarginBegin">
+                            <Title
+                                text="Batch Report"
+                                level="H3"
+                                class="vayvaReportHeading"/>
+
+                            <Text
+                                text="View your product and manufacturing reports"
+                                class="vayvaReportSubheading"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- REPORT INFORMATION -->
+
+                <VBox class="vayvaReportInfoCard">
+
+                    <Title
+                        text="Report Information"
+                        level="H4"
+                        class="vayvaReportSectionTitle"/>
+
+                    <VBox class="vayvaReportInfoItem">
+                        <Label text="Batch Number"/>
+                        <Text
+                            text="{batchReport>/batch_number}"
+                            class="vayvaReportInfoValue"/>
+                    </VBox>
+
+                    <VBox class="vayvaReportInfoItem">
+                        <Label text="Manufacturing Number"/>
+                        <Text
+                            text="{batchReport>/manufacturing_number}"
+                            class="vayvaReportInfoValue"/>
+                    </VBox>
+
+                    <VBox class="vayvaReportInfoItem">
+                        <Label text="Report Title"/>
+                        <Text
+                            text="{batchReport>/report_title}"
+                            class="vayvaReportInfoValue"/>
+                    </VBox>
+
+                </VBox>
+
+                <!-- PDF SECTION -->
+
+                <VBox class="vayvaPdfSection">
+
+                    <HBox
+                        alignItems="Center"
+                        class="vayvaPdfSectionHeader">
+
+                        <core:Icon
+                            src="sap-icon://pdf-attachment"
+                            class="vayvaPdfSectionIcon"/>
+
+                        <Title
+                            text="Available Documents"
+                            level="H4"
+                            class="vayvaReportSectionTitle sapUiTinyMarginBegin"/>
+
+                    </HBox>
+
+                    <!-- BATCH PDF -->
+
+                    <VBox class="vayvaPdfCard">
+
+                        <HBox
+                            alignItems="Center"
+                            justifyContent="SpaceBetween"
+                            wrap="Wrap">
+
+                            <VBox class="vayvaPdfTitleArea">
+                                <Title
+                                    text="Batch Report"
+                                    level="H5"
+                                    class="vayvaPdfTitle"/>
+
+                                <Text
+                                    text="{batchReport>/batch_report_pdf_original_name}"
+                                    class="vayvaPdfFileName"
+                                    wrapping="true"/>
+                            </VBox>
+
+                            <ObjectStatus
+                                text="Available"
+                                state="Success"
+                                icon="sap-icon://accept"/>
+
+                        </HBox>
+
+                        <core:HTML
+    content="{batchReport>/batchReportPreviewHtml}"
+    preferDOM="false"
+    sanitizeContent="false"/>
+
+                        <Button
+                            text="Open Full PDF"
+                            icon="sap-icon://inspect"
+                            type="Emphasized"
+                            width="100%"
+                            press=".onOpenBatchReportPDF"
+                            class="vayvaPdfOpenButton"/>
+
+                    </VBox>
+
+                    <!-- MANUFACTURING PDF -->
+
+                    <VBox
+                        visible="{batchReport>/includes_manufacturing_details}"
+                        class="vayvaPdfCard vayvaManufacturingPdfCard">
+
+                        <HBox
+                            alignItems="Center"
+                            justifyContent="SpaceBetween"
+                            wrap="Wrap">
+
+                            <VBox class="vayvaPdfTitleArea">
+                                <Title
+                                    text="Manufacturing Details"
+                                    level="H5"
+                                    class="vayvaPdfTitle"/>
+
+                                <Text
+                                    text="{batchReport>/manufacturing_details_pdf_original_name}"
+                                    class="vayvaPdfFileName"
+                                    wrapping="true"/>
+                            </VBox>
+
+                            <ObjectStatus
+                                text="Available"
+                                state="Success"
+                                icon="sap-icon://accept"/>
+
+                        </HBox>
+
+                    <core:HTML
+    content="{batchReport>/manufacturingPreviewHtml}"
+    preferDOM="false"
+    sanitizeContent="false"/>
+
+                        <Button
+                            text="Open Full PDF"
+                            icon="sap-icon://inspect"
+                            width="100%"
+                            press=".onOpenManufacturingPDF"
+                            class="vayvaPdfOpenButton"/>
+
+                    </VBox>
+
+                </VBox>
+
+                <!-- FOOTER -->
+
+                <HBox
+                    alignItems="Center"
+                    justifyContent="Center"
+                    class="vayvaReportFooter">
+
+                    <core:Icon
+                        src="sap-icon://shield"
+                        class="vayvaFooterIcon"/>
+
+                    <Text
+                        text="BREEZEE Dairy Farms"
+                        class="vayvaFooterText"/>
+
+                </HBox>
+
+            </VBox>
+        </content>
+
+        <endButton>
+            <Button
+                text="Close"
+                icon="sap-icon://decline"
+                press=".onCloseBatchReportDialog"
+                class="vayvaReportCloseButton"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

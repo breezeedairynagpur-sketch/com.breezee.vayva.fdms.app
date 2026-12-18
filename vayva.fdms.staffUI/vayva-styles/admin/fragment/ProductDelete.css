@@ -1,0 +1,149 @@
+
+/* ================================================
+   VAYVA FDMS - PRODUCT DELETE CONFIRMATION
+   Unique scope: vayvaProductDelete
+================================================ */
+
+/* DIALOG TITLE */
+
+.vayvaProductDeleteDialog .sapMDialogTitle {
+    color: #173B74 !important;
+    font-weight: 800 !important;
+}
+
+/* CONTENT */
+
+.vayvaProductDeleteContent {
+    padding: 20px 22px 16px;
+    align-items: center;
+    text-align: center;
+    background: #FFFFFF;
+    box-sizing: border-box;
+}
+
+/* DELETE ICON */
+
+.vayvaProductDeleteIcon {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: linear-gradient(
+        145deg,
+        #FFF0ED,
+        #FFE1DC
+    );
+    border: 1px solid #F5C5BD;
+    box-shadow:
+        0 4px 12px rgba(180, 55, 45, 0.10),
+        inset 0 1px 2px #FFFFFF;
+    margin-bottom: 12px;
+}
+
+.vayvaProductDeleteIcon .sapUiIcon {
+    color: #C43D32 !important;
+}
+
+/* HEADING */
+
+.vayvaProductDeleteHeading {
+    color: #173B74 !important;
+    font-weight: 800 !important;
+    font-size: 1.05rem !important;
+    margin-bottom: 5px !important;
+}
+
+/* MESSAGE */
+
+.vayvaProductDeleteMessage {
+    color: #64748B !important;
+    font-size: 0.84rem !important;
+    line-height: 1.5;
+    max-width: 320px;
+    margin-bottom: 15px;
+}
+
+/* PRODUCT NAME */
+
+.vayvaProductDeleteNameBox {
+    width: 100%;
+    padding: 11px 13px;
+    box-sizing: border-box;
+    background: linear-gradient(
+        110deg,
+        #F5F7FB,
+        #FFFDF7
+    );
+    border: 1px solid #E5E9F0;
+    border-left: 3px solid #EAB13B;
+    border-radius: 8px;
+    text-align: left;
+    margin-bottom: 12px;
+}
+
+.vayvaProductDeleteLabel {
+    color: #A47A25 !important;
+    font-size: 0.67rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 1px;
+}
+
+.vayvaProductDeleteName {
+    color: #173B74 !important;
+    font-size: 0.95rem !important;
+    font-weight: 800 !important;
+    margin-top: 3px !important;
+}
+
+/* WARNING */
+
+.vayvaProductDeleteWarning {
+    width: 100%;
+    padding: 9px 11px;
+    box-sizing: border-box;
+    gap: 8px;
+    background: #FFF6F4;
+    border: 1px solid #F5D8D3;
+    border-radius: 7px;
+    text-align: left;
+}
+
+.vayvaProductDeleteWarning .sapUiIcon {
+    color: #C43D32 !important;
+}
+
+.vayvaProductDeleteWarning .sapMText {
+    color: #A33D34 !important;
+    font-size: 0.76rem !important;
+    font-weight: 600;
+}
+
+/* DELETE BUTTON */
+
+.vayvaProductDeleteDialog .sapMDialogBeginButton .sapMBtnInner {
+    border-radius: 7px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 3px 8px rgba(180, 55, 45, 0.12);
+}
+
+/* CANCEL BUTTON */
+
+.vayvaProductDeleteDialog .sapMDialogEndButton .sapMBtnInner {
+    border-radius: 7px !important;
+    color: #173B74 !important;
+    font-weight: 700 !important;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .vayvaProductDeleteContent {
+        padding: 16px 13px 12px;
+    }
+
+    .vayvaProductDeleteIcon {
+        width: 50px;
+        height: 50px;
+    }
+
+}

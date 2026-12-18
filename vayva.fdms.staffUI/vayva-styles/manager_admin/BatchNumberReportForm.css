@@ -1,0 +1,334 @@
+
+/* =====================================================
+   VAYVA BATCH REPORT ADD / EDIT DIALOG
+===================================================== */
+
+.vayvaBatchDialog.sapMDialog {
+    border-radius: 15px !important;
+    overflow: hidden;
+    box-shadow: 0 18px 55px rgba(7,26,53,0.22) !important;
+}
+
+/* Dialog header */
+
+.vayvaBatchDialog .sapMDialogTitleGroup {
+    background: linear-gradient(115deg, #071A35, #173B74) !important;
+    border-bottom: 2px solid #D69A20 !important;
+} 
+.vayvaBatchDialog .sapMDialogTitleGroup .sapMBtnIcon {
+    color: #F3C45C !important;
+}
+
+/* Content */
+
+.vayvaBatchDialog .sapMDialogScrollCont {
+    padding: 0 !important;
+}
+
+.vayvaBatchDialogContent {
+    padding: 17px 20px;
+    gap: 15px;
+    background: #F7F8FB;
+    box-sizing: border-box;
+}
+
+/* =====================================================
+   INTRO
+===================================================== */
+
+.vayvaBatchDialogIntro {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    border: 1px solid #E7D8B2;
+    border-radius: 11px;
+    background: linear-gradient(115deg, #FFFCF3, #FFF6DF);
+}
+
+.vayvaBatchDialogIntroIcon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    justify-content: center;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #173B74, #071A35);
+    box-shadow: 0 4px 9px rgba(7,26,53,0.18);
+}
+
+.vayvaBatchDialogIntroIcon .sapUiIcon {
+    color: #F3C45C !important;
+    font-size: 18px;
+}
+
+.vayvaBatchDialogIntroText {
+    gap: 3px;
+}
+
+.vayvaBatchDialogIntroTitle {
+    color: #173B74 !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+}
+
+.vayvaBatchDialogIntroDescription {
+    color: #78869A !important;
+    font-size: 10px !important;
+}
+
+/* =====================================================
+   FORM SECTIONS
+===================================================== */
+
+.vayvaBatchDialogSection {
+    padding: 14px;
+    gap: 8px;
+    border: 1px solid #E5EAF1;
+    border-radius: 11px;
+    background: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(16,43,80,0.035);
+}
+
+.vayvaBatchDialogSectionHeading {
+    gap: 8px;
+    padding-bottom: 9px;
+    margin-bottom: 2px;
+    border-bottom: 1px solid #EDF0F5;
+}
+
+.vayvaBatchDialogSectionHeading .sapUiIcon {
+    color: #C18D26 !important;
+    font-size: 14px;
+}
+
+.vayvaBatchDialogSectionHeading .sapMTitle {
+    color: #173B74 !important;
+    font-size: 12px !important;
+    font-weight: 900 !important;
+}
+
+/* Labels */
+
+.vayvaBatchDialogLabel {
+    color: #475569 !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    margin-top: 3px;
+}
+
+.vayvaBatchDialogLabel.sapMLabelRequired:before {
+    color: #C24141 !important;
+}
+
+/* Inputs */
+
+.vayvaBatchDialogInput .sapMInputBaseContentWrapper,
+.vayvaBatchDialogSelect .sapMSlt {
+    min-height: 36px;
+    border: 1px solid #DCE3ED !important;
+    border-radius: 7px !important;
+    background: #FAFBFD !important;
+    box-shadow: none !important;
+}
+
+.vayvaBatchDialogInput .sapMInputBaseInner,
+.vayvaBatchDialogSelect .sapMSltLabel {
+    color: #173B74 !important;
+    font-size: 11px !important;
+}
+
+.vayvaBatchDialogInput.sapMInputBase:hover .sapMInputBaseContentWrapper,
+.vayvaBatchDialogSelect.sapMSlt:hover {
+    border-color: #D69A20 !important;
+}
+
+.vayvaBatchDialogInput .sapMInputBaseContentWrapper.sapMFocus,
+.vayvaBatchDialogSelect.sapMSlt.sapMSltFocused {
+    border-color: #D69A20 !important;
+    box-shadow: 0 0 0 2px rgba(214,154,32,0.12) !important;
+}
+
+/* =====================================================
+   PDF UPLOAD
+===================================================== */
+
+.vayvaBatchUploadBox {
+    padding: 12px;
+    gap: 7px;
+    border: 1px dashed #D5B66F;
+    border-radius: 9px;
+    background: #FFFCF4;
+}
+
+.vayvaBatchUploadBox .sapUiFup {
+    width: 100%;
+}
+
+.vayvaBatchUploadBox .sapUiFupInputMask {
+    border-radius: 7px !important;
+    background: #FFFFFF !important;
+}
+
+.vayvaBatchUploadBox .sapMBtnInner {
+    min-height: 32px;
+    border: 1px solid #D69A20 !important;
+    border-radius: 7px !important;
+    background: linear-gradient(135deg, #F3C45C, #D69A20) !important;
+}
+
+.vayvaBatchUploadBox .sapMBtnContent,
+.vayvaBatchUploadBox .sapMBtnIcon {
+    color: #102B50 !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+}
+
+.vayvaBatchUploadInfo {
+    gap: 7px;
+}
+
+.vayvaBatchUploadInfo .sapUiIcon {
+    color: #C18D26;
+    font-size: 11px;
+}
+
+.vayvaBatchUploadInfo .sapMText {
+    color: #64748B !important;
+    font-size: 10px !important;
+}
+
+.vayvaBatchUploadHint {
+    color: #94A3B8 !important;
+    font-size: 9px !important;
+}
+
+/* =====================================================
+   MANUFACTURING SWITCH
+===================================================== */
+
+.vayvaBatchSwitchCard {
+    gap: 12px;
+    padding: 11px;
+    border: 1px solid #E9EDF3;
+    border-radius: 9px;
+    background: #F8FAFD;
+}
+
+.vayvaBatchSwitchText {
+    flex: 1;
+    gap: 4px;
+}
+
+.vayvaBatchSwitchDescription {
+    color: #8995A7 !important;
+    font-size: 9px !important;
+}
+
+.vayvaBatchSwitchCard .sapMSwt {
+    flex-shrink: 0;
+}
+
+.vayvaBatchManufacturingUpload {
+    gap: 8px;
+    padding-top: 9px;
+}
+
+/* =====================================================
+   NOTE
+===================================================== */
+
+.vayvaBatchDialogNote {
+    gap: 9px;
+    padding: 11px 12px;
+    border: 1px solid #DCE5F2;
+    border-left: 3px solid #D69A20;
+    border-radius: 8px;
+    background: #F0F5FC;
+}
+
+.vayvaBatchDialogNote .sapUiIcon {
+    color: #173B74;
+    font-size: 14px;
+}
+
+.vayvaBatchDialogNote .sapMText {
+    color: #536783 !important;
+    font-size: 9px !important;
+}
+
+/* =====================================================
+   FOOTER BUTTONS
+===================================================== */
+
+.vayvaBatchDialog .sapMDialogFooter {
+    border-top: 1px solid #E6EBF2;
+    background: #FFFFFF;
+}
+
+.vayvaBatchDialogSave .sapMBtnInner {
+    min-height: 35px;
+    padding: 0 14px;
+    border: 1px solid #D69A20 !important;
+    border-radius: 8px !important;
+    background: linear-gradient(135deg, #F3C45C, #D69A20) !important;
+    box-shadow: 0 3px 8px rgba(180,130,30,0.15);
+}
+
+.vayvaBatchDialogSave .sapMBtnContent,
+.vayvaBatchDialogSave .sapMBtnIcon {
+    color: #102B50 !important;
+    font-size: 10px !important;
+    font-weight: 900 !important;
+}
+
+.vayvaBatchDialogCancel .sapMBtnInner {
+    min-height: 35px;
+    border: 1px solid #DCE3ED !important;
+    border-radius: 8px !important;
+    background: #FFFFFF !important;
+}
+
+.vayvaBatchDialogCancel .sapMBtnContent,
+.vayvaBatchDialogCancel .sapMBtnIcon {
+    color: #536783 !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .vayvaBatchDialog.sapMDialog {
+        border-radius: 13px 13px 0 0 !important;
+    }
+
+    .vayvaBatchDialogContent {
+        padding: 12px;
+        gap: 11px;
+    }
+
+    .vayvaBatchDialogSection {
+        padding: 11px;
+    }
+
+    .vayvaBatchDialogIntro {
+        padding: 10px;
+    }
+
+    .vayvaBatchDialogIntroIcon {
+        width: 35px;
+        height: 35px;
+        min-width: 35px;
+    }
+
+    .vayvaBatchSwitchCard {
+        align-items: flex-start;
+    }
+
+    .vayvaBatchDialog .sapMDialogFooter {
+        padding: 7px;
+    }
+}

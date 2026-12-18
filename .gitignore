@@ -1,0 +1,19 @@
+
+# Dependencies
+node_modules/
+app/node_modules/
+
+# Environment files
+.env.local
+.env.production
+
+# React build
+app/dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db

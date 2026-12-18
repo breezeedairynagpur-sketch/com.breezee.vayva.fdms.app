@@ -1,0 +1,434 @@
+
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.manager.ManagerCashHistory"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        showHeader="false"
+        enableScrolling="true"
+        class="managerCashHistoryPage">
+
+        <content>
+
+            <VBox
+                width="100%"
+                class="mchPageContent">
+
+                <!-- =====================================
+                     PREMIUM PAGE HEADER
+                ====================================== -->
+
+                <HBox
+                    alignItems="Center"
+                    justifyContent="SpaceBetween"
+                    wrap="Wrap"
+                    class="mchPageHeader">
+
+                    <HBox
+                        alignItems="Center"
+                        class="mchHeaderLeft">
+
+                        <VBox class="mchMainIcon">
+                            <core:Icon
+                                src="sap-icon://history"
+                                size="1.5rem"/>
+                        </VBox>
+
+                        <VBox>
+                            <Title
+                                text="Cash Settlement History"
+                                level="H1"
+                                class="mchPageTitle"/>
+
+                            <Text
+                                text="Track all COD cash transfers between Delivery, Manager and Admin."
+                                class="mchPageSubtitle"/>
+                        </VBox>
+
+                    </HBox>
+
+                    <Button
+                        text="Refresh"
+                        icon="sap-icon://refresh"
+                        type="Emphasized"
+                        press=".onRefresh"
+                        class="mchRefreshButton"/>
+
+                </HBox>
+
+
+                <!-- =====================================
+                     FINANCIAL KPI CARDS
+                ====================================== -->
+
+                <HBox
+                    wrap="Wrap"
+                    class="mchKpiContainer">
+
+                    <!-- CASH RECEIVED -->
+
+                    <VBox class="mchKpiCard mchReceivedCard">
+
+                        <HBox
+                            alignItems="Center"
+                            justifyContent="SpaceBetween">
+
+                            <VBox>
+                                <Label
+                                    text="Cash Received from Delivery"
+                                    class="mchKpiLabel"/>
+
+                                <Title
+                                    text="₹ {history>/totalReceived}"
+                                    level="H2"
+                                    class="mchKpiValue"/>
+                            </VBox>
+
+                            <VBox class="mchKpiIcon mchReceivedIcon">
+                                <core:Icon
+                                    src="sap-icon://inbox"/>
+                            </VBox>
+
+                        </HBox>
+
+                        <HBox
+                            alignItems="Center"
+                            class="mchKpiFooter">
+
+                            <core:Icon
+                                src="sap-icon://arrow-down"
+                                class="mchKpiFooterIcon"/>
+
+                            <Text
+                                text="Incoming COD collections"
+                                class="mchKpiFooterText"/>
+
+                        </HBox>
+
+                    </VBox>
+
+
+                    <!-- CASH SUBMITTED -->
+
+                    <VBox class="mchKpiCard mchSubmittedCard">
+
+                        <HBox
+                            alignItems="Center"
+                            justifyContent="SpaceBetween">
+
+                            <VBox>
+                                <Label
+                                    text="Cash Submitted to Admin"
+                                    class="mchKpiLabel"/>
+
+                                <Title
+                                    text="₹ {history>/totalSubmitted}"
+                                    level="H2"
+                                    class="mchKpiValue"/>
+                            </VBox>
+
+                            <VBox class="mchKpiIcon mchSubmittedIcon">
+                                <core:Icon
+                                    src="sap-icon://outbox"/>
+                            </VBox>
+
+                        </HBox>
+
+                        <HBox
+                            alignItems="Center"
+                            class="mchKpiFooter">
+
+                            <core:Icon
+                                src="sap-icon://arrow-up"
+                                class="mchKpiFooterIcon"/>
+
+                            <Text
+                                text="Outgoing cash settlements"
+                                class="mchKpiFooterText"/>
+
+                        </HBox>
+
+                    </VBox>
+
+                </HBox>
+
+
+                <!-- =====================================
+                     HISTORY SECTION
+                ====================================== -->
+
+                <VBox class="mchHistoryCard">
+
+                    <!-- SECTION HEADER -->
+
+                    <HBox
+                        alignItems="Center"
+                        justifyContent="SpaceBetween"
+                        wrap="Wrap"
+                        class="mchHistoryHeader">
+
+                        <HBox
+                            alignItems="Center"
+                            class="mchHistoryHeaderLeft">
+
+                            <VBox class="mchHistoryIcon">
+                                <core:Icon
+                                    src="sap-icon://list"/>
+                            </VBox>
+
+                            <VBox>
+                                <Title
+                                    text="Settlement Records"
+                                    level="H2"
+                                    class="mchSectionTitle"/>
+
+                                <Text
+                                    text="Complete history of incoming and outgoing cash transfers."
+                                    class="mchSectionSubtitle"/>
+                            </VBox>
+
+                        </HBox>
+
+                        <ObjectStatus
+                            text="Transaction History"
+                            state="Information"
+                            icon="sap-icon://history"
+                            class="mchHistoryStatus"/>
+
+                    </HBox>
+
+
+                    <!-- =================================
+                         FILTER TABS
+                    ================================== -->
+
+                    <IconTabBar
+                        id="cashHistoryTabBar"
+                        select=".onFilterChange"
+                        expandable="false"
+                        class="mchFilterTabs">
+
+                        <items>
+
+                            <IconTabFilter
+                                key="all"
+                                text="All"
+                                icon="sap-icon://list"/>
+
+                            <IconTabFilter
+                                key="incoming"
+                                text="Received"
+                                icon="sap-icon://inbox"/>
+
+                            <IconTabFilter
+                                key="outgoing"
+                                text="Submitted"
+                                icon="sap-icon://outbox"/>
+
+                        </items>
+
+                    </IconTabBar>
+
+
+                    <!-- =================================
+                         SETTLEMENT TABLE
+                    ================================== -->
+
+                    <Table
+                        id="cashHistoryTable"
+                        items="{history>/filteredHistory}"
+                        growing="true"
+                        growingScrollToLoad="true"
+                        noDataText="No cash settlement history found"
+                        width="100%"
+                        class="mchHistoryTable">
+
+                        <columns>
+
+                            <Column
+                                width="10rem"
+                                minScreenWidth="Tablet"
+                                demandPopin="true">
+
+                                <Text text="Settlement No"/>
+
+                            </Column>
+
+                            <Column
+                                width="10rem"
+                                minScreenWidth="Tablet"
+                                demandPopin="true">
+
+                                <Text text="Direction"/>
+
+                            </Column>
+
+                            <Column  width="10rem"
+                                minScreenWidth="Tablet"
+                                demandPopin="true">
+
+                                <Text text="From"/>
+
+                            </Column>
+
+                            <Column width="10rem"
+                                minScreenWidth="Tablet"
+                                demandPopin="true">
+
+                                <Text text="To"/>
+
+                            </Column>
+
+                            <Column
+                                width="8rem"
+                                hAlign="End"
+                                minScreenWidth="Tablet"
+                                demandPopin="true">
+
+                                <Text text="Submitted"/>
+
+                            </Column>
+
+                            <Column
+                                width="8rem"
+                                hAlign="End"
+                                minScreenWidth="Tablet"
+                                demandPopin="true">
+
+                                <Text text="Received"/>
+
+                            </Column>
+
+                            <Column width="9rem">
+                                <Text text="Status"/>
+                            </Column>
+
+                            <Column
+                                width="10rem"
+                                minScreenWidth="Tablet"
+                                demandPopin="true">
+
+                                <Text text="Submitted Date"/>
+
+                            </Column>
+
+                            <Column
+                                width="5rem"
+                                hAlign="Center">
+
+                                <Text text="Details"/>
+
+                            </Column>
+
+                        </columns>
+
+
+                        <items>
+
+                            <ColumnListItem vAlign="Middle">
+
+                                <cells>
+
+                                    <Text
+                                        text="{history>settlement_number}"
+                                        class="mchReferenceNumber"/>
+
+                                    <Text
+                                        text="{path: 'history>settlement_type', formatter: '.formatDirection'}"
+                                        class="mchDirectionText"/>
+
+                                    <Text
+                                        text="{history>from_user_name}"/>
+
+                                    <Text
+                                        text="{history>to_user_name}"/>
+
+                                    <ObjectNumber
+                                        number="{history>submitted_amount}"
+                                        unit="INR"
+                                        class="mchAmount"/>
+
+                                    <ObjectNumber
+                                        number="{history>received_amount}"
+                                        unit="INR"
+                                        class="mchAmount"/>
+
+                                    <ObjectStatus
+                                        text="{history>settlement_status}"
+                                        state="{path: 'history>settlement_status', formatter: '.formatStatusState'}"
+                                        class="mchStatus"/>
+
+                                    <Text
+                                        text="{history>submitted_at}"/>
+
+                                    <Button
+                                        icon="sap-icon://detail-view"
+                                        type="Transparent"
+                                        tooltip="View Settlement Details"
+                                        press=".onViewDetails"
+                                        class="mchDetailButton"/>
+
+                                </cells>
+
+                            </ColumnListItem>
+
+                        </items>
+
+                    </Table>
+
+
+                    <!-- TABLE FOOTER -->
+
+                    <HBox
+                        alignItems="Center"
+                        class="mchTableFooter">
+
+                        <core:Icon
+                            src="sap-icon://shield"
+                            class="mchFooterIcon"/>
+
+                        <Text
+                            text="All settlement records are maintained for financial tracking and reconciliation."
+                            class="mchFooterText"/>
+
+                    </HBox>
+
+                </VBox>
+
+
+                <!-- =====================================
+                     VAYVA BRAND SIGNATURE
+                ====================================== -->
+
+                <HBox visible="false"
+                    justifyContent="Center"
+                    alignItems="Center"
+                    class="mchBrandFooter">
+
+                    <VBox alignItems="Center">
+
+                        <Text
+                            text="VAYVA"
+                            class="mchBrandName"/>
+
+                        <Text
+                            text="DEVELOPED &amp; MAINTAINED BY VAYVA"
+                            class="mchBrandTagline"/>
+
+                        <Text
+                            text="CRAFTING DIGITAL EXPERIENCES"
+                            class="mchBrandCaption"/>
+
+                    </VBox>
+
+                </HBox>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

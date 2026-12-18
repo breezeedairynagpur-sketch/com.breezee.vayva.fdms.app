@@ -1,0 +1,304 @@
+
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.App"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:tnt="sap.tnt">
+
+    <tnt:ToolPage
+        id="app"
+        class="vayvaStaffAppShell">
+
+        <!-- HEADER -->
+        <tnt:header>
+            <tnt:ToolHeader class="vayvaStaffAppHeader">
+
+                <!-- BRAND -->
+                <HBox
+                    alignItems="Center"
+                    class="vayvaStaffAppBrand">
+                    <!-- MOBILE MENU BUTTON -->
+<Button
+    id="mobileMenuButton"
+    icon="sap-icon://menu2"
+    type="Transparent"
+    tooltip="Open Menu"
+    press=".onToggleSideNavigation"
+    class="vayvaMobileMenuButton"/>
+
+                    <Image
+                        src="../images/logo.png"
+                        densityAware="false"
+                        decorative="false"
+                        alt="Breezee Dairy Farm Logo"
+                        class="vayvaStaffAppLogo"/>
+
+                </HBox>
+
+                <ToolbarSpacer/>
+
+                <!-- APP TITLE -->
+                <Title
+                    text="{i18n>appTitle}"
+                    level="H2"
+                    class="vayvaStaffAppHeaderTitle"/>
+
+                <ToolbarSpacer/>
+                    <Button
+                        visible="{= ${vayvaStaffAddState>/role} === 'admin' }"
+                        press=".onAdmin"
+                        text=""
+                        icon="sap-icon://home"
+                       />
+
+                    <Button
+                        visible="{= ${vayvaStaffAddState>/role} === 'manager' }"
+                        press=".onManager"
+                        text=""
+                        icon="sap-icon://home"/>
+                
+                    <Button
+                        visible="{= ${vayvaStaffAddState>/role} === 'delivery' }"
+                        press=".onDelivery"
+                        text=""
+                        icon="sap-icon://home"
+                       />
+                    <Button
+                        visible="{= ${vayvaStaffAddState>/role} === 'delivery' }"
+                        press=".onDeliveryMyAssignedOrders"
+                        text=""
+                        icon="sap-icon://shipping-status"
+                       />
+                    <Button
+                        visible="{= ${vayvaStaffAddState>/role} === 'delivery' }"
+                        press=".onDeliveryCashManagement"
+                        text=""
+                        icon="sap-icon://money-bills"
+                       />
+
+
+                <!-- NOTIFICATION -->
+                <Button
+                    visible="{vayvaStaffAddState>/isLoggedIn}"
+                    text=" "
+                    icon="sap-icon://bell"
+                    type="Transparent"
+                    press=".onNotificationPress"
+                    class="vayvaStaffHeaderAction"/>
+
+                <!-- PROFILE -->
+                <Button
+                    visible="{vayvaStaffAddState>/isLoggedIn}"
+                    id="userButton"
+                    text=" "
+                    icon="sap-icon://customer"
+                    type="Transparent"
+                    press=".onOpenCustomerProfile"
+                    class="vayvaStaffHeaderAction"/>
+
+                <!-- LOGGED OUT PROFILE PLACEHOLDER -->
+                <Button
+                    visible="{= !${vayvaStaffAddState>/isLoggedIn}}"
+                    text=" "
+                    icon="sap-icon://customer"
+                    type="Transparent"
+                    press=""
+                    class="vayvaStaffHeaderAction"/>
+
+            </tnt:ToolHeader>
+        </tnt:header>
+
+
+        <!-- SIDE NAVIGATION -->
+        <tnt:sideContent>
+
+            <tnt:SideNavigation
+                id="sideNavigation"
+                visible="{vayvaStaffAddState>/isLoggedIn}"
+                expanded="true"
+                class="vayvaStaffSideNav">
+
+                <tnt:NavigationList>
+
+                    <!-- ADMIN -->
+                    <tnt:NavigationListItem
+                        visible="{= ${vayvaStaffAddState>/role} === 'admin' }"
+                        select=".onMenuSelect"
+                        text="Dashboard"
+                        icon="sap-icon://shield"
+                        key="admin"/>
+
+                    <tnt:NavigationListItem
+                        visible="{= ${vayvaStaffAddState>/role} === 'admin' }"
+                        select=".onMenuSelect"
+                        text="Orders"
+                        icon="sap-icon://sales-order"
+                        key="AdminViewOrders"/>
+
+                    <tnt:NavigationListItem
+                        visible="{= ${vayvaStaffAddState>/role} === 'admin' }"
+                        select=".onMenuSelect"
+                        text="Products"
+                        icon="sap-icon://product"
+                        key="ManageProducts"/>
+
+                    <tnt:NavigationListItem
+                        visible="{= ${vayvaStaffAddState>/role} === 'admin' }"
+                        select=".onMenuSelect"
+                        text="COD Settlement"
+                        icon="sap-icon://money-bills"
+                        key="adminCODSettlement"/>
+
+                    <tnt:NavigationListItem
+                        visible="{= ${vayvaStaffAddState>/role} === 'admin' }"
+                        select=".onMenuSelect"
+                        text="COD Settlement History"
+                        icon="sap-icon://history"
+                        key="adminCODSettlementHistory"/>
+
+                    <tnt:NavigationListItem
+                        visible="{= ${vayvaStaffAddState>/role} === 'admin' }"
+                        select=".onMenuSelect"
+                        text="Coupons"
+                        icon="sap-icon://tag"
+                        key="Coupons"/>
+
+                    <tnt:NavigationListItem
+                        visible="{= ${vayvaStaffAddState>/role} === 'admin' }"
+                        select=".onMenuSelect"
+                        text="Employees"
+                        icon="sap-icon://employee"
+                        key="Employees"/>
+
+                    <tnt:NavigationListItem
+                        visible="{= ${vayvaStaffAddState>/role} === 'admin' }"
+                        select=".onMenuSelect"
+                        text="Delivery Persons"
+                        icon="sap-icon://shipping-status"
+                        key="AdminViewDeliveryPersons"/>
+
+                    <tnt:NavigationListItem
+                        visible="{= ${vayvaStaffAddState>/role} === 'admin' }"
+                        select=".onMenuSelect"
+                        text="Manager Persons"
+                        icon="sap-icon://manager"
+                        key="AdminViewManagerPersons"/>
+
+                    <tnt:NavigationListItem
+                        visible="{= ${vayvaStaffAddState>/role} === 'admin' }"
+                        select=".onMenuSelect"
+                        text="Manage Customers"
+                        icon="sap-icon://customer"
+                        key="manageCustomers"/>
+
+                    <tnt:NavigationListItem
+                        visible="{= ${vayvaStaffAddState>/role} === 'admin' }"
+                        select=".onMenuSelect"
+                        text="Site Settings"
+                        icon="sap-icon://action-settings"
+                        key="SiteSettings"/>
+                    <tnt:NavigationListItem
+                        visible="{= ${vayvaStaffAddState>/role} === 'admin' }" 
+                        text="Batch Number Reports"
+                        icon="sap-icon://pdf-attachment"
+                        press=".onOpenBatchNumberReports"/>
+
+
+                    <!-- DELIVERY -->
+                    <tnt:NavigationListItem
+                        visible="{= ${vayvaStaffAddState>/role} === 'delivery' }"
+                        select=".onMenuSelect"
+                        text="Dashboard"
+                        icon="sap-icon://home"
+                        key="delivery"/>
+
+                    <tnt:NavigationListItem
+                        visible="{= ${vayvaStaffAddState>/role} === 'delivery' }"
+                        select=".onMenuSelect"
+                        text="All Orders"
+                        icon="sap-icon://shipping-status"
+                        key="MyAssignedOrders"/>
+
+                    <tnt:NavigationListItem
+                        visible="{= ${vayvaStaffAddState>/role} === 'delivery' }"
+                        select=".onMenuSelect"
+                        text="Delivery History"
+                        icon="sap-icon://history"
+                        key="DeliveryHistory"/>
+
+                    <tnt:NavigationListItem
+                        visible="{= ${vayvaStaffAddState>/role} === 'delivery' }"
+                        select=".onMenuSelect"
+                        text="COD Settlement"
+                        icon="sap-icon://money-bills"
+                        key="deliveryCashManagement"/>
+
+
+                    <!-- MANAGER -->
+                    <tnt:NavigationListItem
+                        visible="{= ${vayvaStaffAddState>/role} === 'manager' }"
+                        select=".onMenuSelect"
+                        text="Dashboard"
+                        icon="sap-icon://home"
+                        key="manager"/>
+
+                    <tnt:NavigationListItem
+                        visible="{= ${vayvaStaffAddState>/role} === 'manager' }"
+                        select=".onMenuSelect"
+                        text="Orders"
+                        icon="sap-icon://sales-order"
+                        key="ManagerOrders"/>
+
+                    <tnt:NavigationListItem
+                        visible="{= ${vayvaStaffAddState>/role} === 'manager' }"
+                        select=".onMenuSelect"
+                        text="Products"
+                        icon="sap-icon://product"
+                        key="managerProducts"/>
+
+                    <tnt:NavigationListItem
+                        visible="{= ${vayvaStaffAddState>/role} === 'manager' }"
+                        select=".onMenuSelect"
+                        text="Delivery Persons"
+                        icon="sap-icon://shipping-status"
+                        key="ManagerDeliveryPersons"/>
+
+                    <tnt:NavigationListItem
+                        visible="{= ${vayvaStaffAddState>/role} === 'manager' }"
+                        select=".onMenuSelect"
+                        text="COD Settlement"
+                        icon="sap-icon://money-bills"
+                        key="ManagerCashSettlement"/>
+
+                    <tnt:NavigationListItem
+                        visible="{= ${vayvaStaffAddState>/role} === 'manager' }"
+                        select=".onMenuSelect"
+                        text="COD Settlement History"
+                        icon="sap-icon://history"
+                        key="ManagerCashHistory"/>
+                    <tnt:NavigationListItem
+                        visible="{= ${vayvaStaffAddState>/role} === 'manager' }" 
+                        text="Batch Number Reports"
+                        icon="sap-icon://pdf-attachment"
+                        press=".onOpenBatchNumberReports"/>
+
+                </tnt:NavigationList>
+
+            </tnt:SideNavigation>
+
+        </tnt:sideContent>
+
+
+        <!-- MAIN WORKSPACE -->
+        <tnt:mainContents>
+
+            <App
+                id="mainContents"
+                class="vayvaStaffAppWorkspace"/>
+
+        </tnt:mainContents>
+
+    </tnt:ToolPage>
+
+</mvc:View>

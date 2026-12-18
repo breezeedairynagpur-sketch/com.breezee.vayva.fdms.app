@@ -1,0 +1,340 @@
+
+/* ==========================================
+   VAYVA CUSTOMER DETAILS
+   PREMIUM NAVY + METALLIC GOLD
+========================================== */
+
+.vayvaCustomerDetailDialog .sapMDialogTitleGroup {
+    background: linear-gradient(120deg, #071A35, #173B74) !important;
+    border-bottom: 2px solid #EAB13B !important;
+}
+
+.vayvaCustomerDetailDialog .sapMDialogTitle {
+    color: #FFFFFF !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.3px;
+}
+
+.vayvaCustomerDetailDialog .sapMDialogSection {
+    background: #F3F6FB !important;
+}
+
+.vayvaCustomerContent {
+    padding: 18px;
+    gap: 17px;
+}
+
+/* Hero */
+
+.vayvaCustomerHero {
+    padding: 22px;
+    gap: 17px;
+    border-radius: 17px;
+    background: linear-gradient(135deg, #071A35, #173B74);
+    box-shadow: 0 9px 22px rgba(7, 26, 53, 0.22);
+}
+
+.vayvaCustomerHeroIcon {
+    color: #F3C45C !important;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(243, 196, 92, 0.5);
+    border-radius: 15px;
+    padding: 16px;
+}
+
+.vayvaCustomerHeroInfo {
+    gap: 5px;
+}
+
+.vayvaCustomerHeroTitle {
+    color: #FFFFFF !important;
+    font-weight: 900 !important;
+}
+
+.vayvaCustomerHeroSubtitle {
+    color: #DCE6F5 !important;
+    font-size: 0.8rem !important;
+}
+
+.vayvaCustomerStatus .sapMObjStatusText {
+    color: #F3C45C !important;
+    font-weight: 800 !important;
+}
+
+/* Main cards */
+
+.vayvaCustomerCard {
+    padding: 18px;
+    gap: 16px;
+    border-radius: 16px;
+    background: #FFFFFF;
+    border: 1px solid #E5E9F0;
+    box-shadow: 0 6px 18px rgba(16, 43, 80, 0.07);
+}
+
+/* Section header */
+
+.vayvaCustomerSectionHeader {
+    gap: 12px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid #EAEFF5;
+}
+
+.vayvaCustomerSectionIcon {
+    color: #B98216 !important;
+    background: #FFF5D9;
+    border: 1px solid #EAD9AD;
+    border-radius: 11px;
+    padding: 11px;
+}
+
+.vayvaCustomerSectionTitle {
+    color: #102B50 !important;
+    font-weight: 900 !important;
+}
+
+.vayvaCustomerSectionSubtitle {
+    color: #64748B !important;
+    font-size: 0.76rem !important;
+}
+
+/* Profile fields */
+
+.vayvaCustomerInfoItem {
+    padding: 12px;
+    min-height: 68px;
+    border-radius: 11px;
+    background: linear-gradient(145deg, #FFFFFF, #F7F9FC);
+    border: 1px solid #E9EDF3;
+    gap: 5px;
+}
+
+.vayvaCustomerInfoItem .sapMLabel {
+    color: #64748B !important;
+    font-size: 0.73rem !important;
+    font-weight: 800 !important;
+}
+
+.vayvaCustomerInfoItem .sapMText {
+    color: #102B50 !important;
+    font-size: 0.88rem !important;
+    font-weight: 700 !important;
+    overflow-wrap: anywhere;
+}
+
+/* Address list */
+
+.vayvaCustomerAddressList {
+    background: transparent !important;
+}
+
+.vayvaCustomerAddressList .sapMLIB {
+    background: transparent !important;
+    border: none !important;
+}
+
+.vayvaCustomerAddressCard {
+    padding: 16px;
+    margin-bottom: 12px;
+    gap: 13px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #FFFFFF, #F8FAFD);
+    border: 1px solid #E1E7F0;
+    box-shadow: 0 5px 14px rgba(16, 43, 80, 0.06);
+}
+
+.vayvaCustomerAddressHeading {
+    gap: 10px;
+}
+
+.vayvaCustomerAddressIcon {
+    color: #B98216 !important;
+    background: #FFF5D9;
+    border-radius: 9px;
+    padding: 9px;
+}
+
+.vayvaCustomerAddressTitle {
+    color: #173B74 !important;
+    font-weight: 900 !important;
+    text-transform: capitalize;
+}
+
+.vayvaCustomerDefaultBadge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #EAF7EF;
+}
+
+.vayvaCustomerDefaultBadge .sapMObjStatusText {
+    font-weight: 800 !important;
+    font-size: 0.72rem !important;
+}
+
+.vayvaCustomerAddressDetails {
+    gap: 7px;
+}
+
+.vayvaCustomerAddressName {
+    color: #102B50 !important;
+    font-size: 0.95rem !important;
+    font-weight: 800 !important;
+}
+
+.vayvaCustomerAddressContact {
+    gap: 8px;
+    align-items: center;
+}
+
+.vayvaCustomerAddressContact .sapUiIcon {
+    color: #B98216 !important;
+}
+
+.vayvaCustomerAddressContact .sapMText {
+    color: #475569 !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+}
+
+.vayvaCustomerAddressText {
+    color: #475569 !important;
+    font-size: 0.83rem !important;
+    line-height: 1.45;
+}
+
+.vayvaCustomerInstructions {
+    padding: 12px;
+    margin-top: 5px;
+    gap: 5px;
+    border-radius: 10px;
+    background: #FFF9E9;
+    border: 1px solid #EAD9AD;
+}
+
+.vayvaCustomerInstructions .sapMLabel {
+    color: #9A6B10 !important;
+    font-weight: 800 !important;
+    font-size: 0.76rem !important;
+}
+
+.vayvaCustomerInstructions .sapMText {
+    color: #475569 !important;
+    font-size: 0.82rem !important;
+}
+
+/* VAYVA branding */
+
+.vayvaCustomerBrandFooter {
+    padding: 15px;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.vayvaCustomerBrandLabel {
+    color: #64748B !important;
+    font-size: 0.67rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 1px;
+}
+
+.vayvaCustomerBrandName {
+    color: #B98216 !important;
+    font-size: 1rem !important;
+    font-weight: 900 !important;
+    letter-spacing: 3px;
+    text-shadow: 0 2px 3px rgba(169, 119, 20, 0.22);
+}
+
+/* Dialog footer */
+
+.vayvaCustomerDetailDialog .sapMDialogFooter {
+    background: #FFFFFF !important;
+    border-top: 1px solid #E5E9F0 !important;
+}
+
+.vayvaCustomerCloseButton .sapMBtnInner {
+    border-radius: 9px !important;
+    background: linear-gradient(135deg, #173B74, #071A35) !important;
+    border: 1px solid #D69A20 !important;
+}
+
+.vayvaCustomerCloseButton .sapMBtnContent,
+.vayvaCustomerCloseButton .sapMBtnIcon {
+    color: #F3C45C !important;
+    font-weight: 800 !important;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .vayvaCustomerContent {
+        padding: 11px;
+        gap: 12px;
+    }
+
+    .vayvaCustomerHero,
+    .vayvaCustomerCard {
+        padding: 13px;
+    }
+
+    .vayvaCustomerHeroTitle {
+        font-size: 1.25rem !important;
+    }
+
+    .vayvaCustomerInfoItem {
+        min-height: auto;
+    }
+
+    .vayvaCustomerAddressCard {
+        padding: 12px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

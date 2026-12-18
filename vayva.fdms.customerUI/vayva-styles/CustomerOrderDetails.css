@@ -1,0 +1,839 @@
+/* =========================================================
+   VAYVA CUSTOMER ORDER DETAILS
+   Premium Navy + Gold Theme
+   Scoped to CustomerOrderDetails only
+========================================================= */
+
+.vayvaCOD-page {
+    --vayvaCOD-primary: #173B74;
+    --vayvaCOD-dark: #102B50;
+    --vayvaCOD-midnight: #071A35;
+
+    --vayvaCOD-gold: #EAB13B;
+    --vayvaCOD-soft-gold: #F3C45C;
+    --vayvaCOD-muted-gold: #D69A20;
+
+    --vayvaCOD-ivory: #FFFDF7;
+    --vayvaCOD-white: #FFFFFF;
+    --vayvaCOD-background: #F5F7FB;
+    --vayvaCOD-border: #E5E9F0;
+
+    --vayvaCOD-text: #334155;
+    --vayvaCOD-muted: #64748B;
+
+    background: var(--vayvaCOD-background);
+}
+
+/* =========================================================
+   PAGE BACKGROUND
+========================================================= */
+
+.vayvaCOD-page .vayvaCOD-content {
+    padding: 8px;
+}
+
+.vayvaCOD-page .vayvaCOD-loaded {
+    width: 100%;
+}
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.vayvaCOD-page .vayvaCOD-loading {
+    padding: 30px;
+}
+
+/* =========================================================
+   ERROR MESSAGE
+========================================================= */
+
+.vayvaCOD-page .vayvaCOD-error {
+    border-radius: 12px;
+}
+
+/* =========================================================
+   ORDER HEADER
+========================================================= */
+
+.vayvaCOD-page .vayvaCOD-order-header {
+    background: linear-gradient(
+        135deg,
+        var(--vayvaCOD-midnight),
+        var(--vayvaCOD-primary)
+    );
+
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 8px 24px rgba(7, 26, 53, 0.12);
+    border: 1px solid rgba(234, 177, 59, 0.25);
+}
+
+.vayvaCOD-page .vayvaCOD-order-header-row {
+    gap: 16px;
+}
+
+.vayvaCOD-page .vayvaCOD-order-label {
+    color: #D9E5F5;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.vayvaCOD-page .vayvaCOD-order-number {
+    color: var(--vayvaCOD-white) !important;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.vayvaCOD-page .vayvaCOD-order-date {
+    color: #D9E5F5;
+    font-size: 13px;
+}
+
+.vayvaCOD-page .vayvaCOD-order-status {
+    background: var(--vayvaCOD-ivory);
+    padding: 10px 16px;
+    border-radius: 30px;
+    border: 1px solid var(--vayvaCOD-gold);
+    font-weight: 700;
+}
+
+/* =========================================================
+   ICON TAB BAR
+========================================================= */
+
+.vayvaCOD-page .vayvaCOD-tabs {
+    background: transparent;
+    border-radius: 18px;
+}
+
+/* Tab header area */
+
+.vayvaCOD-page .vayvaCOD-tabs .sapMITBHead {
+    background: var(--vayvaCOD-white);
+    border-radius: 16px 16px 0 0;
+}
+
+/* Tab text */
+
+.vayvaCOD-page .vayvaCOD-tabs .sapMITBText {
+    color: var(--vayvaCOD-muted);
+    font-weight: 600;
+}
+
+/* Tab icons */
+
+.vayvaCOD-page .vayvaCOD-tabs .sapMITBFilterIcon {
+    color: var(--vayvaCOD-primary);
+}
+
+/* Selected tab */
+
+.vayvaCOD-page .vayvaCOD-tabs .sapMITBSelected .sapMITBText {
+    color: var(--vayvaCOD-primary);
+    font-weight: 700;
+}
+
+.vayvaCOD-page .vayvaCOD-tabs .sapMITBSelected .sapMITBFilterIcon {
+    color: var(--vayvaCOD-muted-gold);
+}
+
+/* Gold selected indicator */
+
+.vayvaCOD-page .vayvaCOD-tabs .sapMITBSelected::after {
+    background: var(--vayvaCOD-gold);
+}
+
+/* Tab content */
+
+.vayvaCOD-page .vayvaCOD-tabs .sapMITBContent {
+    background: transparent;
+    border: none;
+    padding: 16px 0;
+}
+
+/* =========================================================
+   PANELS
+========================================================= */
+
+.vayvaCOD-page .vayvaCOD-panel {
+    background: var(--vayvaCOD-white);
+    border: 1px solid var(--vayvaCOD-border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(16, 43, 80, 0.04);
+}
+
+/* Panel header */
+
+.vayvaCOD-page .vayvaCOD-panel .sapMPanelHdr {
+    background: var(--vayvaCOD-white);
+    color: var(--vayvaCOD-primary);
+    font-size: 16px;
+    font-weight: 700;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--vayvaCOD-border);
+}
+
+/* Panel content */
+
+.vayvaCOD-page .vayvaCOD-panel .sapMPanelContent {
+    background: var(--vayvaCOD-white);
+    border: none;
+}
+
+/* =========================================================
+   ORDER INFORMATION
+========================================================= */
+
+.vayvaCOD-page .vayvaCOD-info-panel {
+    border-left: 4px solid var(--vayvaCOD-primary);
+}
+
+.vayvaCOD-page .vayvaCOD-panel-content {
+    padding: 8px 4px;
+}
+
+.vayvaCOD-page .vayvaCOD-info-row,
+.vayvaCOD-page .vayvaCOD-price-row {
+    gap: 12px;
+    align-items: center;
+}
+
+.vayvaCOD-page .vayvaCOD-label {
+    color: var(--vayvaCOD-muted);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.vayvaCOD-page .vayvaCOD-value {
+    color: var(--vayvaCOD-dark);
+    font-weight: 600;
+    text-align: right;
+}
+
+/* =========================================================
+   PRICE DETAILS
+========================================================= */
+
+.vayvaCOD-page .vayvaCOD-price-panel {
+    border-left: 4px solid var(--vayvaCOD-gold);
+}
+
+.vayvaCOD-page .vayvaCOD-price-divider {
+    margin: 16px 0;
+}
+
+.vayvaCOD-page .vayvaCOD-grand-total-row {
+    padding: 14px;
+    background: var(--vayvaCOD-ivory);
+    border: 1px solid rgba(234, 177, 59, 0.35);
+    border-radius: 12px;
+    margin-top: 10px;
+    gap: 12px;
+}
+
+.vayvaCOD-page .vayvaCOD-grand-total-label {
+    color: var(--vayvaCOD-dark) !important;
+    font-weight: 700;
+}
+
+.vayvaCOD-page .vayvaCOD-grand-total-value {
+    color: var(--vayvaCOD-primary) !important;
+    font-weight: 800;
+}
+
+/* =========================================================
+   ORDER ITEMS
+========================================================= */
+
+.vayvaCOD-page .vayvaCOD-items-panel {
+    border-left: 4px solid var(--vayvaCOD-primary);
+}
+
+.vayvaCOD-page .vayvaCOD-items-list {
+    background: var(--vayvaCOD-white);
+}
+
+.vayvaCOD-page .vayvaCOD-item {
+    background: var(--vayvaCOD-white);
+    transition: background 0.2s ease;
+}
+
+.vayvaCOD-page .vayvaCOD-item:hover {
+    background: #F8FAFD;
+}
+
+.vayvaCOD-page .vayvaCOD-item-row {
+    gap: 16px;
+}
+
+.vayvaCOD-page .vayvaCOD-item-name {
+    color: var(--vayvaCOD-primary) !important;
+    font-weight: 700;
+}
+
+.vayvaCOD-page .vayvaCOD-item-quantity {
+    color: var(--vayvaCOD-muted);
+    font-size: 13px;
+}
+
+.vayvaCOD-page .vayvaCOD-item-price {
+    color: var(--vayvaCOD-text);
+    font-size: 13px;
+}
+
+.vayvaCOD-page .vayvaCOD-item-total {
+    color: var(--vayvaCOD-dark) !important;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   PAYMENT TRANSACTIONS
+========================================================= */
+
+.vayvaCOD-page .vayvaCOD-payments-panel {
+    border-left: 4px solid #D69A20;
+}
+
+.vayvaCOD-page .vayvaCOD-payment-item {
+    border-bottom: 1px solid var(--vayvaCOD-border);
+}
+
+.vayvaCOD-page .vayvaCOD-payment-content {
+    gap: 8px;
+}
+
+.vayvaCOD-page .vayvaCOD-payment-header {
+    gap: 12px;
+}
+
+.vayvaCOD-page .vayvaCOD-payment-attempt {
+    color: var(--vayvaCOD-primary) !important;
+    font-weight: 700;
+}
+
+.vayvaCOD-page .vayvaCOD-payment-amount {
+    color: var(--vayvaCOD-dark) !important;
+    font-weight: 800;
+}
+
+.vayvaCOD-page .vayvaCOD-payment-method {
+    color: var(--vayvaCOD-muted);
+    font-size: 13px;
+}
+
+.vayvaCOD-page .vayvaCOD-gateway-id {
+    color: var(--vayvaCOD-text);
+    font-size: 12px;
+    word-break: break-word;
+}
+
+.vayvaCOD-page .vayvaCOD-payment-date {
+    color: var(--vayvaCOD-muted);
+    font-size: 12px;
+}
+
+.vayvaCOD-page .vayvaCOD-empty-payments {
+    color: var(--vayvaCOD-muted);
+    text-align: center;
+}
+
+/* =========================================================
+   DELIVERY ADDRESS
+========================================================= */
+
+.vayvaCOD-page .vayvaCOD-address-panel {
+    border-left: 4px solid var(--vayvaCOD-gold);
+}
+
+.vayvaCOD-page .vayvaCOD-address-content {
+    gap: 8px;
+}
+
+.vayvaCOD-page .vayvaCOD-address-type-row {
+    background: var(--vayvaCOD-ivory);
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(234, 177, 59, 0.25);
+}
+
+.vayvaCOD-page .vayvaCOD-address-icon,
+.vayvaCOD-page .vayvaCOD-phone-icon {
+    color: var(--vayvaCOD-primary);
+}
+
+.vayvaCOD-page .vayvaCOD-address-type {
+    color: var(--vayvaCOD-primary) !important;
+    font-weight: 700;
+}
+
+.vayvaCOD-page .vayvaCOD-address-name {
+    color: var(--vayvaCOD-dark) !important;
+    font-weight: 700;
+}
+
+.vayvaCOD-page .vayvaCOD-address-line {
+    color: var(--vayvaCOD-text);
+    line-height: 1.6;
+}
+
+.vayvaCOD-page .vayvaCOD-address-landmark {
+    color: var(--vayvaCOD-muted);
+    font-size: 13px;
+}
+
+.vayvaCOD-page .vayvaCOD-address-city {
+    color: var(--vayvaCOD-text);
+    font-weight: 600;
+}
+
+.vayvaCOD-page .vayvaCOD-address-country {
+    color: var(--vayvaCOD-muted);
+}
+
+.vayvaCOD-page .vayvaCOD-address-phone-row {
+    background: #F5F7FB;
+    padding: 12px;
+    border-radius: 12px;
+}
+
+.vayvaCOD-page .vayvaCOD-address-phone {
+    color: var(--vayvaCOD-dark);
+    font-weight: 600;
+}
+
+/* =========================================================
+   MAP BUTTON
+========================================================= */
+
+.vayvaCOD-page .vayvaCOD-map-button {
+    border: 1px solid var(--vayvaCOD-primary);
+    border-radius: 10px;
+    padding: 4px 12px;
+    transition: all 0.2s ease;
+}
+
+.vayvaCOD-page .vayvaCOD-map-button:hover {
+    background: var(--vayvaCOD-primary);
+    color: var(--vayvaCOD-white);
+}
+
+/* =========================================================
+   ORDER HISTORY
+========================================================= */
+
+.vayvaCOD-page .vayvaCOD-history-panel {
+    border-left: 4px solid var(--vayvaCOD-primary);
+}
+
+.vayvaCOD-page .vayvaCOD-history-list {
+    background: var(--vayvaCOD-white);
+}
+
+.vayvaCOD-page .vayvaCOD-history-item {
+    border-bottom: 1px solid var(--vayvaCOD-border);
+}
+
+.vayvaCOD-page .vayvaCOD-history-row {
+    gap: 12px;
+}
+
+.vayvaCOD-page .vayvaCOD-history-icon {
+    margin-top: 4px;
+}
+
+.vayvaCOD-page .vayvaCOD-history-status {
+    color: var(--vayvaCOD-primary) !important;
+    font-weight: 700;
+}
+
+.vayvaCOD-page .vayvaCOD-history-reason {
+    color: var(--vayvaCOD-text);
+}
+
+.vayvaCOD-page .vayvaCOD-history-date {
+    color: var(--vayvaCOD-muted);
+    font-size: 12px;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.vayvaCOD-page .vayvaCOD-footer {
+    background: var(--vayvaCOD-white);
+    border-top: 1px solid var(--vayvaCOD-border);
+    padding: 8px 12px;
+}
+
+/* =========================================================
+   BACK BUTTON
+========================================================= */
+
+.vayvaCOD-page .vayvaCOD-back-button {
+    border-radius: 10px;
+}
+
+/* =========================================================
+   REFRESH BUTTON
+========================================================= */
+
+.vayvaCOD-page .vayvaCOD-refresh-button {
+    background: var(--vayvaCOD-primary);
+    border: 1px solid var(--vayvaCOD-primary);
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+.vayvaCOD-page .vayvaCOD-refresh-button .sapMBtnContent,
+.vayvaCOD-page .vayvaCOD-refresh-button .sapMBtnIcon {
+    color: var(--vayvaCOD-white);
+}
+
+.vayvaCOD-page .vayvaCOD-refresh-button:hover {
+    background: var(--vayvaCOD-dark);
+}
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .vayvaCOD-page .vayvaCOD-content {
+        padding: 4px;
+    }
+
+    .vayvaCOD-page .vayvaCOD-order-header {
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    .vayvaCOD-page .vayvaCOD-order-header-row {
+        gap: 14px;
+    }
+
+    .vayvaCOD-page .vayvaCOD-panel {
+        border-radius: 14px;
+    }
+
+    .vayvaCOD-page .vayvaCOD-panel .sapMPanelHdr {
+        padding: 14px 16px;
+        font-size: 15px;
+    }
+
+    .vayvaCOD-page .vayvaCOD-grand-total-row {
+        padding: 12px;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .vayvaCOD-page .vayvaCOD-content {
+        padding: 2px;
+    }
+
+    .vayvaCOD-page .vayvaCOD-order-header {
+        padding: 16px;
+    }
+
+    .vayvaCOD-page .vayvaCOD-order-number {
+        font-size: 20px;
+    }
+
+    .vayvaCOD-page .vayvaCOD-order-status {
+        margin-top: 12px;
+    }
+
+    .vayvaCOD-page .vayvaCOD-panel .sapMPanelHdr {
+        font-size: 14px;
+    }
+
+    .vayvaCOD-page .vayvaCOD-label,
+    .vayvaCOD-page .vayvaCOD-value {
+        font-size: 13px;
+    }
+
+    .vayvaCOD-page .vayvaCOD-item-row {
+        gap: 8px;
+    }
+
+    .vayvaCOD-page .vayvaCOD-item-name {
+        font-size: 14px;
+    }
+
+    .vayvaCOD-page .vayvaCOD-item-total {
+        font-size: 14px;
+    }
+
+    .vayvaCOD-page .vayvaCOD-grand-total-label {
+        font-size: 15px;
+    }
+
+    .vayvaCOD-page .vayvaCOD-grand-total-value {
+        font-size: 18px;
+    }
+
+    .vayvaCOD-page .vayvaCOD-tabs .sapMITBText {
+        font-size: 12px;
+    }
+
+    .vayvaCOD-page .vayvaCOD-tabs .sapMITBContent {
+        padding: 8px 0;
+    }
+
+    .vayvaCOD-page .vayvaCOD-footer {
+        padding: 6px;
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY - REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vayvaCOD-page .vayvaCOD-item,
+    .vayvaCOD-page .vayvaCOD-map-button,
+    .vayvaCOD-page .vayvaCOD-refresh-button {
+        transition: none;
+    }
+}
+
+
+.vayvaCOD-delivery-date-row {
+    padding: 0.65rem 0.9rem;
+    background: linear-gradient(135deg, #f0f7ff, #e5f0ff);
+    border: 1px solid #d4e5fa;
+    border-radius: 10px;
+    width: fit-content;
+}
+
+.vayvaCOD-delivery-date-icon {
+    color: #1765a8;
+    font-size: 1.25rem;
+}
+
+.vayvaCOD-delivery-date-label {
+    color: #64748b;
+    font-size: 0.7rem;
+    font-weight: 600; 
+}
+
+.vayvaCOD-delivery-date-value {
+    color: #124477;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   VAYVA - COMPLETE ONLINE PAYMENT
+   Premium Navy + Gold Theme
+========================================================= */
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel {
+    border: 1px solid rgba(234, 177, 59, 0.45) !important;
+    border-left: 4px solid #EAB13B !important;
+    border-radius: 18px !important;
+    overflow: hidden;
+    background: #FFFFFF;
+    box-shadow: 0 5px 20px rgba(16, 43, 80, 0.07);
+}
+
+/* HEADER */
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .sapMPanelHdr {
+    background: #FFFDF7 !important;
+    color: #173B74 !important;
+    font-size: 16px;
+    font-weight: 800;
+    padding: 18px 20px;
+    border-bottom: 1px solid #F0E4C9 !important;
+}
+
+/* PANEL CONTENT */
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .sapMPanelContent {
+    background: #FFFFFF !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+/* INNER VBOX */
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .sapMPanelContent > .sapMFlexBox {
+    padding: 20px !important;
+}
+
+/* PAYMENT REQUIRED BADGE */
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .sapMObjStatus {
+    display: inline-flex;
+    width: fit-content;
+    padding: 7px 14px;
+    border-radius: 30px;
+    background: #FFF7E6;
+    border: 1px solid #F0D69C;
+}
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .sapMObjStatusText {
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .sapMObjStatusIcon {
+    color: #C58A16 !important;
+}
+
+/* DESCRIPTION */
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .sapMText {
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* AMOUNT SECTION */
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .vayvaCOD-payment-amount-row {
+    background: #FFFDF7;
+    border: 1px solid rgba(234, 177, 59, 0.4);
+    border-radius: 13px;
+    padding: 15px;
+    margin-top: 16px;
+}
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .sapMTitle {
+    color: #173B74 !important;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+/* =========================================================
+   PAYMENT BUTTON - STRONG OVERRIDE
+========================================================= */
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .vayvaCOD-retry-payment-button.sapMBtn {
+    display: block;
+    width: 100% !important;
+    height: 48px !important;
+    margin-top: 18px;
+}
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .vayvaCOD-retry-payment-button .sapMBtnInner {
+    width: 100% !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    border-radius: 12px !important;
+    border: 1px solid #173B74 !important;
+
+    background: linear-gradient(
+        135deg,
+        #173B74,
+        #102B50
+    ) !important;
+
+    box-shadow: 0 5px 14px rgba(23, 59, 116, 0.18);
+    text-shadow: none !important;
+    transition: all 0.2s ease;
+}
+
+/* BUTTON TEXT */
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .vayvaCOD-retry-payment-button .sapMBtnContent {
+    color: #FFFFFF !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    line-height: 46px !important;
+}
+
+/* BUTTON ICON */
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .vayvaCOD-retry-payment-button .sapMBtnIcon {
+    color: #F3C45C !important;
+}
+
+/* HOVER */
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .vayvaCOD-retry-payment-button:hover .sapMBtnInner {
+    background: #071A35 !important;
+    border-color: #EAB13B !important;
+}
+
+/* ACTIVE */
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .vayvaCOD-retry-payment-button:active .sapMBtnInner {
+    background: #102B50 !important;
+}
+
+/* FOCUS */
+
+.vayvaCOD-page .vayvaCOD-retry-payment-panel .vayvaCOD-retry-payment-button .sapMFocusable:focus {
+    outline: 2px solid #EAB13B;
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .vayvaCOD-page .vayvaCOD-retry-payment-panel {
+        border-radius: 14px !important;
+    }
+
+    .vayvaCOD-page .vayvaCOD-retry-payment-panel .sapMPanelHdr {
+        font-size: 14px;
+        padding: 14px 15px;
+    }
+
+    .vayvaCOD-page .vayvaCOD-retry-payment-panel .sapMPanelContent > .sapMFlexBox {
+        padding: 14px !important;
+    }
+
+    .vayvaCOD-page .vayvaCOD-retry-payment-panel .sapMText {
+        font-size: 13px;
+    }
+
+    .vayvaCOD-page .vayvaCOD-retry-payment-panel .sapMTitle {
+        font-size: 21px;
+    }
+
+    .vayvaCOD-page .vayvaCOD-retry-payment-panel .vayvaCOD-retry-payment-button.sapMBtn,
+    .vayvaCOD-page .vayvaCOD-retry-payment-panel .vayvaCOD-retry-payment-button .sapMBtnInner {
+        height: 46px !important;
+        min-height: 46px !important;
+    }
+
+    .vayvaCOD-page .vayvaCOD-retry-payment-panel .vayvaCOD-retry-payment-button .sapMBtnContent {
+        line-height: 44px !important;
+        font-size: 14px !important;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .vayvaCOD-page .vayvaCOD-retry-payment-button .sapMBtnInner {
+        transition: none;
+    }
+}

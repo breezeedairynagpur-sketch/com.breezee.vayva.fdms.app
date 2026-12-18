@@ -1,0 +1,444 @@
+
+<mvc:View
+    controllerName="vayvaFDMSCustomerUI.controller.Login"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+
+    <Page
+        showHeader="false"
+        enableScrolling="true"
+        class="vayvaLoginPage">
+
+        <content>
+
+            <HBox
+                width="100%"
+                height="100%"
+                alignItems="Stretch"
+                class="vayvaLoginLayout">
+
+                <!-- BRAND PANEL -->
+
+                <VBox
+                    width="45%"
+                    justifyContent="Center"
+                    alignItems="Start"
+                    class="vayvaLoginBrand">
+
+                    
+<VBox class="vayvaLoginBrandContent">
+
+    <HBox
+        alignItems="Center"
+        class="vayvaLoginLogoRow">
+
+        <core:Icon
+            src="sap-icon://business-suite"
+            size="1.7rem"
+            color="#FFFFFF"
+            class="vayvaLoginBrandIcon"/>
+
+        <Title
+            text="Breezee Dairy Farm"
+            level="H1"
+            class="vayvaLoginBrandTitle"/>
+
+    </HBox>
+
+    <Title
+        text="Freshness You Can Trust."
+        level="H2"
+        class="vayvaLoginBrandHeading"/>
+
+    <Text
+        text="Quality dairy products, crafted with care and delivered with freshness."
+        class="vayvaLoginBrandDescription"/>
+
+    <VBox class="vayvaLoginFeatures">
+
+        <HBox alignItems="Center" class="vayvaLoginFeature">
+            <core:Icon src="sap-icon://accept" color="#FFFFFF"/>
+            <Text text="Farm Fresh Quality"/>
+        </HBox>
+
+        <HBox alignItems="Center" class="vayvaLoginFeature">
+            <core:Icon src="sap-icon://favorite" color="#FFFFFF"/>
+            <Text text="Made with Care"/>
+        </HBox>
+
+        <HBox alignItems="Center" class="vayvaLoginFeature">
+            <core:Icon src="sap-icon://shield" color="#FFFFFF"/>
+            <Text text="Quality You Can Trust"/>
+        </HBox>
+
+    </VBox>
+
+</VBox>
+
+ 
+
+
+                    <Text
+                        text="Breezee Dairy Farm || Powered by Vayva Technologies"
+                        class="vayvaLoginBrandFooter"/>
+
+                </VBox>
+
+
+                <!-- AUTH PANEL -->
+
+                <VBox
+                    width="55%"
+                    justifyContent="Center"
+                    alignItems="Center"
+                    class="vayvaLoginAuthPanel">
+
+                    <VBox
+                        width="100%"
+                        class="vayvaLoginAuthContainer">
+
+                        <!-- LOGIN -->
+
+                        <VBox
+                            id="loginSection"
+                            visible="true"
+                            class="vayvaLoginCard">
+
+                            <Title
+                                text="Welcome Back!"
+                                level="H2"
+                                class="vayvaLoginTitle"/>
+
+                            <Text
+                                text="Login to your account"
+                                class="vayvaLoginSubtitle"/>
+
+                            <Label
+                                text="Mobile Number or Email"
+                                required="true"
+                                class="vayvaLoginLabel"/>
+
+                            <Input
+                                id="loginId"
+                                width="100%"
+                                placeholder="Enter mobile number or email"
+                                class="vayvaLoginInput"/>
+
+                            <Label
+                                text="Password"
+                                required="true"
+                                class="vayvaLoginLabel vayvaLoginLabelGap"/>
+
+                            <Input
+                                id="password"
+                                width="100%"
+                                type="Password"
+                                placeholder="Enter your password"
+                                class="vayvaLoginInput"/>
+
+                            <HBox
+                                justifyContent="End"
+                                class="vayvaLoginForgotRow">
+
+                                <Link
+                                    text="Forgot Password?"
+                                    press="onForgotPassword"
+                                    class="vayvaLoginLink"/>
+
+                            </HBox>
+
+                            <Button
+                                id="loginButton"
+                                text="Login"
+                                type="Emphasized"
+                                width="100%"
+                                press="onLogin"
+                                class="vayvaLoginPrimaryButton"/>
+
+                            <HBox
+                                justifyContent="Center"
+                                wrap="Wrap"
+                                class="vayvaLoginBottomText">
+
+                                <Text text="Don't have an account?"/>
+
+                                <Link
+                                    text="Create Account"
+                                    press="onCreateAccount"
+                                    class="vayvaLoginLink vayvaLoginInlineLink"/>
+
+                            </HBox>
+
+                        </VBox>
+
+
+                        <!-- FORGOT PASSWORD -->
+
+                        <VBox
+                            id="forgotSection"
+                            visible="false"
+                            class="vayvaLoginCard">
+
+                            <Title
+                                text="Forgot Password"
+                                level="H2"
+                                class="vayvaLoginTitle"/>
+
+                            <Text
+                                text="Reset your account password"
+                                class="vayvaLoginSubtitle"/>
+
+                            <Label
+                                text="Mobile Number"
+                                class="vayvaLoginLabel"/>
+
+                            <Input
+                                id="forgotMobile"
+                                type="Tel"
+                                maxLength="10"
+                                placeholder="Enter registered mobile number"
+                                class="vayvaLoginInput"/>
+
+                            <Button
+                                id="forgotSendOTPButton"
+                                text="Send OTP"
+                                type="Emphasized"
+                                width="100%"
+                                press=".onForgotSendOTP"
+                                class="vayvaLoginPrimaryButton"/>
+
+                            <VBox
+                                id="forgotOTPSection"
+                                visible="false"
+                                class="vayvaLoginNestedSection">
+
+                                <Label
+                                    text="Enter OTP"
+                                    class="vayvaLoginLabel"/>
+
+                                <Input
+                                    id="forgotOTP"
+                                    type="Number"
+                                    maxLength="6"
+                                    placeholder="Enter 6 digit OTP"
+                                    class="vayvaLoginInput"/>
+
+                                <Button
+                                    id="forgotVerifyOTPButton"
+                                    text="Verify OTP"
+                                    width="100%"
+                                    press=".onForgotVerifyOTP"
+                                    class="vayvaLoginPrimaryButton"/>
+
+                            </VBox>
+
+                            <VBox
+                                id="resetPasswordSection"
+                                visible="false"
+                                class="vayvaLoginNestedSection">
+
+                                <Label
+                                    text="New Password"
+                                    class="vayvaLoginLabel"/>
+
+                                <Input
+                                    id="forgotNewPassword"
+                                    type="Password"
+                                    class="vayvaLoginInput"/>
+
+                                <Label
+                                    text="Confirm Password"
+                                    class="vayvaLoginLabel vayvaLoginLabelGap"/>
+
+                                <Input
+                                    id="forgotConfirmPassword"
+                                    type="Password"
+                                    class="vayvaLoginInput"/>
+
+                                <Button
+                                    id="updatePasswordButton"
+                                    text="Update Password"
+                                    type="Emphasized"
+                                    width="100%"
+                                    press=".onUpdatePassword"
+                                    class="vayvaLoginPrimaryButton"/>
+
+                            </VBox>
+
+                            <Button
+                                text="Back to Login"
+                                width="100%"
+                                press=".onBackToLogin"
+                                class="vayvaLoginSecondaryButton"/>
+
+                        </VBox>
+
+
+                        <!-- SIGNUP -->
+
+                        <VBox
+                            id="signupSection"
+                            visible="false"
+                            class="vayvaLoginCard vayvaLoginSignupCard">
+
+                            <Title
+                                text="Create Account"
+                                level="H2"
+                                class="vayvaLoginTitle"/>
+
+                            <Text
+                                text="Register your customer account"
+                                class="vayvaLoginSubtitle"/>
+
+                            <Label
+                                text="Full Name"
+                                required="true"
+                                class="vayvaLoginLabel"/>
+
+                            <Input
+                                id="signupName"
+                                liveChange="onSignupFieldChange"
+                                placeholder="Enter full name"
+                                class="vayvaLoginInput"/>
+
+                            <Label
+                                text="Mobile Number"
+                                required="true"
+                                class="vayvaLoginLabel vayvaLoginLabelGap"/>
+
+                            <HBox
+                                alignItems="Center"
+                                class="vayvaLoginMobileRow">
+
+                                <Input
+                                    id="signupMobile"
+                                    width="100%" 
+                                maxLength="10"
+                                    type="Tel"
+                                    placeholder="Enter mobile number"
+                                    liveChange="onMobileChange"
+                                    class="vayvaLoginInput"/>
+
+                                <Button
+                                    id="verifyMobileButton"
+                                    text="Verify"
+                                    type="Emphasized"
+                                    press="onSendOTP"
+                                    class="vayvaLoginVerifyButton"/>
+
+                            </HBox>
+
+                            <HBox
+                                id="mobileVerifiedStatus"
+                                visible="false"
+                                alignItems="Center"
+                                class="vayvaLoginVerified">
+
+                                <core:Icon
+                                    src="sap-icon://sys-enter-2"
+                                    color="#16803c"/>
+
+                                <Text text="Mobile number verified"/>
+
+                            </HBox>
+
+                            <VBox
+                                id="otpSection"
+                                visible="false"
+                                class="vayvaLoginNestedSection">
+
+                                <Label
+                                    text="Enter OTP"
+                                    class="vayvaLoginLabel"/>
+
+                                <Input
+                                    id="signupOTP"
+                                    type="Number"
+                                    maxLength="6"
+                                    placeholder="Enter 6 digit OTP"
+                                    class="vayvaLoginInput"/>
+
+                                <Button
+                                    id="verifyOTPButton"
+                                    text="Verify OTP"
+                                    type="Emphasized"
+                                    width="100%"
+                                    press="onVerifyOTP"
+                                    class="vayvaLoginPrimaryButton"/>
+
+                            </VBox>
+
+                            <Label
+                                text="Email Address"
+                                
+                                class="vayvaLoginLabel vayvaLoginLabelGap"/>
+
+                            <Input
+                                id="signupEmail"
+                                liveChange="onSignupFieldChange"
+                                type="Email"
+                                placeholder="Enter email address"
+                                class="vayvaLoginInput"/>
+
+                            <Label
+                                text="Password"
+                                required="true"
+                                class="vayvaLoginLabel vayvaLoginLabelGap"/>
+
+                            <Input
+                                id="signupPassword"
+                                liveChange="onSignupFieldChange"
+                                type="Password"
+                                placeholder="Create password"
+                                class="vayvaLoginInput"/>
+
+                            <Label
+                                text="Confirm Password"
+                                required="true"
+                                class="vayvaLoginLabel vayvaLoginLabelGap"/>
+
+                            <Input
+                                id="confirmPassword"
+                                liveChange="onSignupFieldChange"
+                                type="Password"
+                                placeholder="Confirm password"
+                                class="vayvaLoginInput"/>
+
+                            <Button
+                                id="signupButton"
+                                text="Create Account"
+                                type="Emphasized"
+                                width="100%"   enabled="false"
+                                press="onSignup"
+                                class="vayvaLoginPrimaryButton"/>
+
+                            <HBox
+                                justifyContent="Center"
+                                wrap="Wrap"
+                                class="vayvaLoginBottomText">
+
+                                <Text text="Already have an account?"/>
+
+                                <Link
+                                    text="Login"
+                                    press="onBackToLogin"
+                                    class="vayvaLoginLink vayvaLoginInlineLink"/>
+
+                            </HBox>
+
+                        </VBox>
+
+                    </VBox>
+
+                </VBox>
+
+
+            </HBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

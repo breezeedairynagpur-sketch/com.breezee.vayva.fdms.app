@@ -1,0 +1,653 @@
+<mvc:View
+    controllerName="vayvaFDMSCustomerUI.controller.CustomerOrderDetails"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+
+    <Page
+        id="orderDetailsPage"
+        showHeader="false"
+        title="Order Details"
+        showNavButton="true"
+        navButtonPress=".onNavBack"
+        class="sapUiResponsiveContentPadding vayvaCOD-page">
+
+        <content>
+            <VBox class="sapUiSmallMarginBottom vayvaCOD-content">
+
+                <!-- LOADING -->
+                <BusyIndicator
+                    visible="{detail>/loading}"
+                    size="2rem"
+                    class="vayvaCOD-loading"/>
+
+                <!-- ERROR -->
+                <MessageStrip
+                    visible="{detail>/hasError}"
+                    text="{detail>/error}"
+                    type="Error"
+                    showIcon="true"
+                    class="sapUiSmallMarginBottom vayvaCOD-error"/>
+
+                <VBox
+                    visible="{detail>/loaded}"
+                    class="vayvaCOD-loaded">
+
+                    <!-- ORDER HEADER -->
+                   <!-- ORDER HEADER -->
+<VBox
+    class="sapUiSmallMarginBottom vayvaCOD-order-header">
+
+    <HBox
+        justifyContent="SpaceBetween"
+        alignItems="Center"
+        wrap="Wrap"
+        class="vayvaCOD-order-header-row">
+
+        <VBox class="vayvaCOD-order-title-block">
+
+            <Text
+                text="Order Number"
+                class="vayvaCOD-order-label"/>
+
+            <Title
+                text="{detail>/order/order_number}"
+                level="H3"
+                class="vayvaCOD-order-number"/>
+
+            <Text
+                text="{detail>/order/orderDateText}"
+                class="sapUiTinyMarginTop vayvaCOD-order-date"/>
+
+            <!-- DELIVERY DATE -->
+            <HBox
+                alignItems="Center"
+                class="sapUiSmallMarginTop vayvaCOD-delivery-date-row">
+
+                <core:Icon
+                    src="sap-icon://calendar"
+                    class="vayvaCOD-delivery-date-icon"/>
+
+                <VBox class="sapUiTinyMarginBegin">
+
+                  
+ <Text
+                        text="{= ${detail>/order/statusText} === 'Delivered' ? 'Delivered On' : 'Expected Delivery' }"
+                        class="vayvaCOD-delivery-date-label"/>
+
+                    <Text
+                        text="{= ${detail>/order/statusText} === 'Delivered' ? ${detail>/order/delivery_date} : ${detail>/order/expected_delivery_date} }"
+                        class="vayvaCOD-delivery-date-value"/>
+
+                </VBox>
+
+            </HBox>
+
+        </VBox>
+
+        <ObjectStatus
+            text="{detail>/order/statusText}"
+            state="{detail>/order/statusState}"
+            icon="{detail>/order/statusIcon}"
+            class="vayvaCOD-order-status"/>
+
+    </HBox>
+
+</VBox>
+
+    <!-- RETRY / COMPLETE ONLINE PAYMENT -->
+<Panel
+    headerText="Complete Your Payment"
+    visible="{detail>/order/canRetryPayment}"
+    class="sapUiSmallMarginBottom vayvaCOD-panel vayvaCOD-retry-payment-panel">
+
+    <VBox class="sapUiSmallMargin">
+
+        <ObjectStatus
+            text="Payment Required - Your order is awaiting payment. Complete the payment below to place your order."
+            state="Warning"
+            icon="sap-icon://alert"/>
+ 
+
+        <HBox
+            justifyContent="SpaceBetween"
+            alignItems="Center"
+            class="sapUiSmallMarginTop">
+
+            <Text text="Amount to Pay"/>
+
+            <Title
+                text="{detail>/order/dueText}"
+                level="H3"/>
+        </HBox>
+
+        <Button
+            text="{detail>/order/retryButtonText}"
+            icon="sap-icon://money-bills"
+            type="Emphasized"
+            width="100%"
+            press=".onRetryPayment"
+            class="sapUiSmallMarginTop vayvaCOD-retry-payment-button"/>
+
+    </VBox>
+</Panel>
+
+
+                    <!-- ICON TAB BAR -->
+                    <IconTabBar
+                        id="orderDetailsTabs"
+                        expandable="false"
+                        selectedKey="summary"
+                        class="sapUiResponsiveContentPadding vayvaCOD-tabs">
+
+                        <items>
+
+                            <!-- SUMMARY -->
+                            <IconTabFilter
+                                key="summary"
+                                text="Summary"
+                                icon="sap-icon://detail-view"
+                                class="vayvaCOD-tab-summary">
+
+                                <content>
+
+                                
+                                    <!-- ORDER INFORMATION -->
+                                    <Panel
+                                        headerText="Order Information"
+                                        class="sapUiSmallMarginBottom vayvaCOD-panel vayvaCOD-info-panel">
+
+                                        <VBox class="sapUiSmallMargin vayvaCOD-panel-content">
+
+                                            <HBox
+                                                justifyContent="SpaceBetween"
+                                                class="vayvaCOD-info-row">
+
+                                                <Text
+                                                    text="Payment Method"
+                                                    class="vayvaCOD-label"/>
+
+                                                <Text
+                                                    text="{detail>/order/payment_method}"
+                                                    class="vayvaCOD-value"/>
+                                            </HBox>
+
+                                            <HBox
+                                                justifyContent="SpaceBetween"
+                                                class="sapUiTinyMarginTop vayvaCOD-info-row">
+
+                                                <Text
+                                                    text="Payment Status"
+                                                    class="vayvaCOD-label"/>
+
+                                                <ObjectStatus
+                                                    text="{detail>/order/payment_status}"
+                                                    state="{detail>/order/paymentState}"
+                                                    class="vayvaCOD-payment-status"/>
+                                            </HBox>
+
+                                            <HBox
+                                                justifyContent="SpaceBetween"
+                                                class="sapUiTinyMarginTop vayvaCOD-info-row">
+
+                                                <Text
+                                                    text="Coupon"
+                                                    class="vayvaCOD-label"/>
+
+                                                <Text
+                                                    text="{detail>/order/coupon_code}"
+                                                    class="vayvaCOD-value"/>
+                                            </HBox>
+
+                                        </VBox>
+                                    </Panel>
+
+                                    <!-- PRICE DETAILS -->
+                                    <Panel
+                                        headerText="Price Details"
+                                        class="vayvaCOD-panel vayvaCOD-price-panel">
+
+                                        <VBox class="sapUiSmallMargin vayvaCOD-panel-content">
+
+                                            <HBox
+                                                justifyContent="SpaceBetween"
+                                                class="vayvaCOD-price-row">
+
+                                                <Text
+                                                    text="Subtotal"
+                                                    class="vayvaCOD-label"/>
+
+                                                <Text
+                                                    text="{detail>/order/subtotalText}"
+                                                    class="vayvaCOD-value"/>
+                                            </HBox>
+
+                                            <HBox
+                                                justifyContent="SpaceBetween"
+                                                class="sapUiTinyMarginTop vayvaCOD-price-row">
+
+                                                <Text
+                                                    text="Discount"
+                                                    class="vayvaCOD-label"/>
+
+                                                <ObjectStatus
+                                                    text="{detail>/order/discountText}"
+                                                    state="Success"
+                                                    class="vayvaCOD-discount"/>
+                                            </HBox>
+
+                                            <HBox
+                                                justifyContent="SpaceBetween"
+                                                class="sapUiTinyMarginTop vayvaCOD-price-row">
+
+                                                <Text
+                                                    text="Tax"
+                                                    class="vayvaCOD-label"/>
+
+                                                <Text
+                                                    text="{detail>/order/taxText}"
+                                                    class="vayvaCOD-value"/>
+                                            </HBox>
+
+                                            <HBox
+                                                justifyContent="SpaceBetween"
+                                                class="sapUiTinyMarginTop vayvaCOD-price-row">
+
+                                                <Text
+                                                    text="Delivery Charge"
+                                                    class="vayvaCOD-label"/>
+
+                                                <Text
+                                                    text="{detail>/order/deliveryText}"
+                                                    class="vayvaCOD-value"/>
+                                            </HBox>
+                                            <HBox
+                                                justifyContent="SpaceBetween"
+                                                class="sapUiTinyMarginTop vayvaCOD-price-row">
+
+                                                <Text
+                                                    text="COD Delivery Fee"
+                                                    class="vayvaCOD-label"/>
+
+                                                <Text
+                                                    text="{detail>/order/cod_charge}"
+                                                    class="vayvaCOD-value"/>
+                                            </HBox>
+                                           
+
+                                            <core:HTML
+                                                content="&lt;hr/&gt;"
+                                                class="vayvaCOD-price-divider"/>
+
+                                            <HBox
+                                                justifyContent="SpaceBetween"
+                                                alignItems="Center"
+                                                class="vayvaCOD-grand-total-row">
+
+                                                <Title
+                                                    text="Grand Total"
+                                                    level="H4"
+                                                    class="vayvaCOD-grand-total-label"/>
+
+                                                <Title
+                                                    text="{detail>/order/grandTotalText}"
+                                                    level="H3"
+                                                    class="vayvaCOD-grand-total-value"/>
+                                            </HBox>
+
+                                            <HBox
+                                                justifyContent="SpaceBetween"
+                                                class="sapUiTinyMarginTop vayvaCOD-price-row">
+
+                                                <Text
+                                                    text="Amount Paid"
+                                                    class="vayvaCOD-label"/>
+
+                                                <ObjectStatus
+                                                    text="{detail>/order/paidText}"
+                                                    state="Success"
+                                                    class="vayvaCOD-paid-status"/>
+                                            </HBox>
+
+                                            <HBox
+                                                justifyContent="SpaceBetween"
+                                                class="sapUiTinyMarginTop vayvaCOD-price-row">
+
+                                                <Text
+                                                    text="Amount Due"
+                                                    class="vayvaCOD-label"/>
+
+                                                <ObjectStatus
+                                                    text="{detail>/order/dueText}"
+                                                    state="Warning"
+                                                    class="vayvaCOD-due-status"/>
+                                            </HBox>
+
+                                        </VBox>
+                                    </Panel>
+
+                                </content>
+                            </IconTabFilter>
+
+                            <!-- ORDERED ITEMS -->
+                            <IconTabFilter
+                                key="items"
+                                text="Items"
+                                icon="sap-icon://product"
+                                count="{= ${detail>/items}.length }"
+                                class="vayvaCOD-tab-items">
+
+                                <content>
+
+                                    <Panel
+                                        headerText="Ordered Items"
+                                        class="vayvaCOD-panel vayvaCOD-items-panel">
+
+                                        <List
+                                            items="{detail>/items}"
+                                            showSeparators="Inner"
+                                            class="vayvaCOD-items-list">
+
+                                            <CustomListItem
+                                                class="vayvaCOD-item">
+
+                                                <HBox
+                                                    alignItems="Center"
+                                                    class="sapUiSmallMargin vayvaCOD-item-row"
+                                                    width="100%">
+
+                                                    <VBox
+                                                        width="100%"
+                                                        class="sapUiTinyMarginBegin vayvaCOD-item-info">
+
+                                                        <Title
+                                                            text="{detail>product_name}"
+                                                            level="H5"
+                                                            class="vayvaCOD-item-name"/>
+
+                                                        <Text
+                                                            text="{detail>quantityText}"
+                                                            class="sapUiTinyMarginTop vayvaCOD-item-quantity"/>
+
+                                                        <Text
+                                                            text="{detail>unitPriceText}"
+                                                            class="sapUiTinyMarginTop vayvaCOD-item-price"/>
+                                                    </VBox>
+
+                                                    <VBox
+                                                        alignItems="End"
+                                                        justifyContent="Center"
+                                                        class="vayvaCOD-item-total-container">
+
+                                                        <Title
+                                                            text="{detail>lineTotalText}"
+                                                            level="H5"
+                                                            class="vayvaCOD-item-total"/>
+                                                    </VBox>
+
+                                                </HBox>
+
+                                            </CustomListItem>
+
+                                        </List>
+
+                                    </Panel>
+
+                                </content>
+                            </IconTabFilter>
+
+                            <!-- PAYMENTS -->
+                            <IconTabFilter
+                                key="payments"
+                                text="Payments"
+                                icon="sap-icon://money-bills"
+                                count="{= ${detail>/payments}.length }"
+                                class="vayvaCOD-tab-payments">
+
+                                <content>
+
+                                    <Panel
+                                        headerText="Payment Transactions"
+                                        class="vayvaCOD-panel vayvaCOD-payments-panel">
+
+                                        <List
+                                            items="{detail>/payments}"
+                                            class="vayvaCOD-payments-list">
+
+                                            <CustomListItem
+                                                class="vayvaCOD-payment-item">
+
+                                                <VBox
+                                                    class="sapUiSmallMargin vayvaCOD-payment-content">
+
+                                                    <HBox
+                                                        justifyContent="SpaceBetween"
+                                                        alignItems="Center"
+                                                        class="vayvaCOD-payment-header">
+
+                                                        <Title
+                                                            text="Payment #{detail>attempt_number}"
+                                                            level="H5"
+                                                            class="vayvaCOD-payment-attempt"/>
+
+                                                        <ObjectStatus
+                                                            text="{detail>transaction_status}"
+                                                            state="{detail>paymentState}"
+                                                            class="vayvaCOD-payment-transaction-status"/>
+                                                    </HBox>
+
+                                                    <Title
+                                                        text="{detail>amountText}"
+                                                        level="H4"
+                                                        class="vayvaCOD-payment-amount"/>
+
+                                                    <Text
+                                                        text="{detail>payment_method}"
+                                                        class="vayvaCOD-payment-method"/>
+
+                                                    <Text
+                                                        text="{detail>gateway_payment_id}"
+                                                        wrapping="true"
+                                                        class="vayvaCOD-gateway-id"/>
+
+                                                    <Text
+                                                        text="{detail>completedText}"
+                                                        class="vayvaCOD-payment-date"/>
+
+                                                </VBox>
+
+                                            </CustomListItem>
+
+                                        </List>
+
+                                        <Text
+                                            text="No payment transactions found"
+                                            visible="{= ${detail>/payments}.length === 0 }"
+                                            class="sapUiSmallMargin vayvaCOD-empty-payments"/>
+
+                                    </Panel>
+
+                                </content>
+                            </IconTabFilter>
+
+                            <!-- DELIVERY ADDRESS -->
+                            <IconTabFilter
+                                key="address"
+                                text="Address"
+                                icon="sap-icon://home"
+                                class="vayvaCOD-tab-address">
+
+                                <content>
+
+                                    <Panel
+                                        headerText="Delivery Address"
+                                        class="vayvaCOD-panel vayvaCOD-address-panel">
+
+                                        <VBox
+                                            class="sapUiSmallMargin vayvaCOD-address-content">
+
+                                            <HBox
+                                                alignItems="Center"
+                                                class="vayvaCOD-address-type-row">
+
+                                                <core:Icon
+                                                    src="sap-icon://home"
+                                                    size="1.5rem"
+                                                    class="sapUiTinyMarginEnd vayvaCOD-address-icon"/>
+
+                                                <Title
+                                                    text="{detail>/address/address_type}"
+                                                    level="H4"
+                                                    class="vayvaCOD-address-type"/>
+                                            </HBox>
+
+                                            <Title
+                                                text="{detail>/address/contact_name}"
+                                                level="H5"
+                                                class="sapUiTinyMarginTop vayvaCOD-address-name"/>
+
+                                            <Text
+                                                text="{detail>/address/address_line1}"
+                                                class="vayvaCOD-address-line"/>
+
+                                            <Text
+                                                text="{detail>/address/address_line2}"
+                                                class="vayvaCOD-address-line"/>
+
+                                            <Text
+                                                text="{detail>/address/landmark}"
+                                                class="vayvaCOD-address-landmark"/>
+
+                                            <Text
+                                                text="{detail>/address/city}, {detail>/address/state} - {detail>/address/pincode}"
+                                                class="vayvaCOD-address-city"/>
+
+                                            <Text
+                                                text="{detail>/address/country}"
+                                                class="vayvaCOD-address-country"/>
+
+                                            <HBox
+                                                alignItems="Center"
+                                                class="sapUiSmallMarginTop vayvaCOD-address-phone-row">
+
+                                                <core:Icon
+                                                    src="sap-icon://call"
+                                                    class="sapUiTinyMarginEnd vayvaCOD-phone-icon"/>
+
+                                                <Text
+                                                    text="{detail>/address/contact_mobile}"
+                                                    class="vayvaCOD-address-phone"/>
+                                            </HBox>
+
+                                            <Button
+                                                text="View Location"
+                                                icon="sap-icon://map"
+                                                type="Transparent"
+                                                visible="{detail>/address/hasMap}"
+                                                press=".onOpenMap"
+                                                class="sapUiSmallMarginTop vayvaCOD-map-button"/>
+
+                                        </VBox>
+
+                                    </Panel>
+
+                                </content>
+                            </IconTabFilter>
+
+                            <!-- ORDER HISTORY -->
+                            <IconTabFilter
+                                key="history"
+                                text="History"
+                                icon="sap-icon://history"
+                                class="vayvaCOD-tab-history">
+
+                                <content>
+
+                                    <Panel
+                                        headerText="Order Status History"
+                                        class="vayvaCOD-panel vayvaCOD-history-panel">
+
+                                        <List
+                                            items="{detail>/statusHistory}"
+                                            showSeparators="None"
+                                            class="vayvaCOD-history-list">
+
+                                            <CustomListItem
+                                                class="vayvaCOD-history-item">
+
+                                                <HBox
+                                                    alignItems="Start"
+                                                    class="sapUiSmallMargin vayvaCOD-history-row">
+
+                                                    <core:Icon
+                                                        src="sap-icon://record"
+                                                        color="#0A6ED1"
+                                                        size="1rem"
+                                                        class="sapUiTinyMarginEnd vayvaCOD-history-icon"/>
+
+                                                    <VBox
+                                                        class="vayvaCOD-history-content">
+
+                                                        <Title
+                                                            text="{detail>newStatusText}"
+                                                            level="H5"
+                                                            class="vayvaCOD-history-status"/>
+
+                                                        <Text
+                                                            text="{detail>reason}"
+                                                            class="vayvaCOD-history-reason"/>
+
+                                                        <Text
+                                                            text="{detail>changedDateText}"
+                                                            class="sapUiTinyMarginTop vayvaCOD-history-date"/>
+
+                                                    </VBox>
+
+                                                </HBox>
+
+                                            </CustomListItem>
+
+                                        </List>
+
+                                    </Panel>
+
+                                </content>
+                            </IconTabFilter>
+
+                        </items>
+
+                    </IconTabBar>
+
+                </VBox>
+
+            </VBox>
+        </content>
+
+        <!-- FOOTER -->
+        <footer>
+
+            <Toolbar class="vayvaCOD-footer">
+
+                <Button
+                    text="Back to Orders"
+                    icon="sap-icon://nav-back"
+                    press=".onNavBack"
+                    type="Transparent"
+                    class="vayvaCOD-back-button"/>
+
+                <ToolbarSpacer/>
+
+                <Button
+                    text="Refresh"
+                    icon="sap-icon://refresh"
+                    press=".onRefresh"
+                    class="vayvaCOD-refresh-button"/>
+
+            </Toolbar>
+
+        </footer>
+
+    </Page>
+
+</mvc:View>

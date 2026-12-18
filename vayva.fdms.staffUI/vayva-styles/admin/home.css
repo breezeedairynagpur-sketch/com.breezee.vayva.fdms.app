@@ -1,0 +1,525 @@
+
+/* =========================================================
+   VAYVA FDMS - ADMIN DASHBOARD
+   COMPACT PREMIUM NAVY + METALLIC GOLD
+========================================================= */
+
+.adminHomePage {
+    background: #f4f6fa !important;
+}
+
+.adminHomePage .sapMPageEnableScrolling {
+    background:
+        radial-gradient(circle at 5% 0%, rgba(234,177,59,0.055), transparent 25%),
+        linear-gradient(145deg, #f8f9fc, #f1f4f9) !important;
+}
+
+.adminHomePage .sapMPageCont {
+    background: transparent !important;
+}
+
+/* PAGE CONTENT */
+
+.adminHomePage .ahPageContent {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 13px 20px 18px;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.adminHomePage .ahHeader {
+    padding: 13px 19px;
+    margin-bottom: 12px;
+    border-radius: 13px;
+    gap: 12px;
+
+    background:
+        radial-gradient(circle at 90% 10%, rgba(234,177,59,0.17), transparent 30%),
+        linear-gradient(115deg, #071a35, #102b50 55%, #173b74);
+
+    border: 1px solid rgba(234,177,59,0.23);
+
+    box-shadow:
+        0 5px 15px rgba(7,26,53,0.14),
+        inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+.adminHomePage .ahHeaderLeft {
+    gap: 12px;
+}
+
+.adminHomePage .ahHeaderIcon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+
+    background: linear-gradient(145deg, #f8d77e, #d69a20);
+
+    box-shadow:
+        0 4px 9px rgba(0,0,0,0.23),
+        inset 0 1px 2px rgba(255,255,255,0.65);
+}
+
+.adminHomePage .ahHeaderIcon .sapUiIcon {
+    color: #102b50 !important;
+}
+
+.adminHomePage .ahPageTitle {
+    color: #fffdf7 !important;
+    font-size: 1.22rem !important;
+    font-weight: 800 !important;
+    margin: 0 !important;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.adminHomePage .ahPageSubtitle {
+    color: #d7e1f0 !important;
+    font-size: 0.76rem !important;
+    margin-top: 3px;
+}
+
+.adminHomePage .ahRefreshButton .sapMBtnInner {
+    height: 2.35rem;
+    border-radius: 9px !important;
+    padding: 0 14px;
+
+    background: linear-gradient(145deg, #f8d77e, #eab13b) !important;
+    border: 1px solid #f5d17b !important;
+
+    color: #102b50 !important;
+    font-weight: 800 !important;
+
+    box-shadow:
+        0 3px 8px rgba(0,0,0,0.2),
+        inset 0 1px 2px rgba(255,255,255,0.6);
+}
+
+.adminHomePage .ahRefreshButton .sapMBtnIcon,
+.adminHomePage .ahRefreshButton .sapMBtnContent {
+    color: #102b50 !important;
+    font-weight: 800 !important;
+}
+
+/* =========================================================
+   SECTION HEADING
+========================================================= */
+
+.adminHomePage .ahSectionHeading {
+    gap: 8px;
+    margin: 12px 0 7px;
+}
+
+.adminHomePage .ahHeadingAccent {
+    width: 4px;
+    height: 19px;
+    min-width: 4px;
+    border-radius: 5px;
+
+    background: linear-gradient(180deg, #f3c45c, #c58b19);
+
+    box-shadow: 0 2px 4px rgba(165,112,18,0.2);
+}
+
+.adminHomePage .ahSectionTitle {
+    color: #102b50 !important;
+    font-size: 0.98rem !important;
+    font-weight: 800 !important;
+    margin: 0 !important;
+}
+
+.adminHomePage .ahKpiGrid {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.adminHomePage .ahKpiGrid > div {
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   KPI CARDS
+========================================================= */
+
+.adminHomePage .ahKpiCard {
+    box-sizing: border-box;
+    min-height: 105px;
+    width: 100%;
+    padding: 11px 12px;
+    margin: 3px;
+
+    border-radius: 11px;
+    border: 1px solid #e6eaf0;
+
+    background: linear-gradient(145deg, #ffffff, #fafbfd);
+
+    box-shadow:
+        0 3px 9px rgba(16,43,80,0.055),
+        inset 0 1px 0 #ffffff;
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.adminHomePage .ahKpiCard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 14px rgba(16,43,80,0.09);
+}
+
+.adminHomePage .ahKpiTop {
+    gap: 7px;
+    align-items: center;
+}
+
+.adminHomePage .ahKpiIcon {
+    font-size: 0.95rem !important;
+    flex-shrink: 0;
+}
+
+.adminHomePage .ahBlueIcon {
+    color: #173b74 !important;
+}
+
+.adminHomePage .ahGoldIcon {
+    color: #bd8617 !important;
+}
+
+.adminHomePage .ahGreenIcon {
+    color: #188454 !important;
+}
+
+.adminHomePage .ahOrangeIcon {
+    color: #c47a25 !important;
+}
+
+.adminHomePage .ahKpiLabel {
+    color: #64748b !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    line-height: 1.3;
+}
+
+.adminHomePage .ahKpiNumber {
+    margin-top: 7px;
+}
+
+.adminHomePage .ahKpiNumber .sapMObjectNumberText {
+    color: #102b50 !important;
+    font-size: 1.35rem !important;
+    font-weight: 900 !important;
+}
+
+.adminHomePage .ahKpiNumber .sapMObjectNumberUnit {
+    color: #94630d !important;
+    font-size: 0.78rem !important;
+    font-weight: 800 !important;
+}
+
+.adminHomePage .ahKpiCaption {
+    color: #8490a3 !important;
+    font-size: 0.68rem !important;
+    margin-top: 4px;
+}
+
+/* REVENUE CARD */
+
+.adminHomePage .ahRevenueCard {
+    background:
+        radial-gradient(circle at 95% 5%, rgba(234,177,59,0.12), transparent 38%),
+        linear-gradient(145deg, #ffffff, #fafbfd);
+
+    border-color: #ead9ad;
+}
+
+/* =========================================================
+   RECENT ORDERS HEADER
+========================================================= */
+
+.adminHomePage .ahRecentHeader {
+    margin: 14px 0 8px;
+    gap: 8px;
+}
+
+.adminHomePage .ahRecentTitleGroup {
+    gap: 9px;
+}
+
+.adminHomePage .ahRecentSubtitle {
+    color: #8490a3 !important;
+    font-size: 0.69rem !important;
+    margin-top: 3px;
+}
+
+.adminHomePage .ahRecentBadge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: #eaf1fb;
+}
+
+.adminHomePage .ahRecentBadge .sapMObjStatusText {
+    color: #173b74 !important;
+    font-size: 0.69rem !important;
+    font-weight: 800 !important;
+}
+
+/* =========================================================
+   RECENT ORDERS TABLE
+========================================================= */
+
+.adminHomePage .ahRecentTable {
+    width: 100%;
+    background: #ffffff !important;
+
+    border: 1px solid #e6eaf0;
+    border-radius: 11px;
+    overflow: hidden;
+
+    box-shadow:
+        0 3px 9px rgba(16,43,80,0.045),
+        inset 0 1px 0 #ffffff;
+}
+
+.adminHomePage .ahRecentTable .sapMListTblHeader {
+    background: linear-gradient(110deg, #102b50, #173b74) !important;
+}
+
+.adminHomePage .ahRecentTable .sapMListTblHeaderCell {
+    background: transparent !important;
+    padding: 9px !important;
+    border-bottom: 2px solid #d69a20 !important;
+}
+
+.adminHomePage .ahRecentTable .sapMListTblHeaderCell .sapMText {
+    color: #fff4d7 !important;
+    font-size: 0.72rem !important;
+    font-weight: 800 !important;
+}
+
+.adminHomePage .ahRecentTable .sapMListTblRow:nth-child(even) {
+    background: #f8fafd !important;
+}
+
+.adminHomePage .ahRecentTable .sapMListTblRow:hover {
+    background: #fff9eb !important;
+}
+
+.adminHomePage .ahRecentTable .sapMListTblCell {
+    padding: 9px !important;
+}
+
+.adminHomePage .ahRecentTable .sapMText {
+    color: #475569 !important;
+    font-size: 0.75rem !important;
+}
+
+.adminHomePage .ahOrderNumber {
+    color: #173b74 !important;
+    font-weight: 800 !important;
+}
+
+.adminHomePage .ahRecentTable .sapMObjectNumberText {
+    color: #173b74 !important;
+    font-size: 0.8rem !important;
+    font-weight: 800 !important;
+}
+
+.adminHomePage .ahRecentTable .sapMObjectNumberUnit {
+    color: #94630d !important;
+    font-size: 0.68rem !important;
+    font-weight: 700 !important;
+}
+
+.adminHomePage .ahOrderStatus .sapMObjStatusText {
+    font-size: 0.72rem !important;
+    font-weight: 800 !important;
+}
+
+.adminHomePage .ahOrderStatus .sapUiIcon {
+    font-size: 0.75rem !important;
+}
+
+/* =========================================================
+   BRAND FOOTER
+========================================================= */
+
+.adminHomePage .ahBrandFooter {
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-top: 13px;
+    padding: 10px 12px;
+
+    border-radius: 9px;
+    background: linear-gradient(110deg, #071a35, #102b50);
+
+    box-shadow:
+        0 3px 9px rgba(7,26,53,0.12),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+.adminHomePage .ahBrandLabel {
+    color: #c4d0e0 !important;
+    font-size: 0.58rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px;
+}
+
+.adminHomePage .ahBrandName {
+    color: #f3c45c !important;
+    font-size: 0.85rem !important;
+    font-weight: 900 !important;
+    letter-spacing: 3px;
+
+    text-shadow:
+        0 1px 0 #fff0b0,
+        0 2px 0 #c68a19,
+        0 3px 4px rgba(0,0,0,0.55);
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1024px) {
+
+    .adminHomePage .ahPageContent {
+        padding: 12px 13px 16px;
+    }
+
+    .adminHomePage .ahKpiCard {
+        min-height: 99px;
+        padding: 10px;
+    }
+
+    .adminHomePage .ahKpiLabel {
+        font-size: 0.68rem !important;
+    }
+
+    .adminHomePage .ahKpiNumber .sapMObjectNumberText {
+        font-size: 1.22rem !important;
+    }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .adminHomePage .ahPageContent {
+        padding: 9px 8px 14px;
+    }
+
+    .adminHomePage .ahHeader {
+        padding: 11px;
+        border-radius: 11px;
+    }
+
+    .adminHomePage .ahHeaderIcon {
+        width: 37px;
+        height: 37px;
+    }
+
+    .adminHomePage .ahPageTitle {
+        font-size: 1rem !important;
+    }
+
+    .adminHomePage .ahPageSubtitle {
+        font-size: 0.67rem !important;
+    }
+
+    .adminHomePage .ahRefreshButton .sapMBtnInner {
+        height: 2.1rem;
+        padding: 0 9px;
+    }
+
+    .adminHomePage .ahRefreshButton .sapMBtnContent {
+        font-size: 0.7rem;
+    }
+
+    .adminHomePage .ahKpiCard {
+        min-height: 91px;
+        padding: 8px;
+        margin: 2px;
+        border-radius: 9px;
+    }
+
+    .adminHomePage .ahKpiTop {
+        gap: 5px;
+    }
+
+    .adminHomePage .ahKpiLabel {
+        font-size: 0.64rem !important;
+    }
+
+    .adminHomePage .ahKpiNumber .sapMObjectNumberText {
+        font-size: 1.12rem !important;
+    }
+
+    .adminHomePage .ahKpiCaption {
+        font-size: 0.61rem !important;
+    }
+
+    .adminHomePage .ahSectionTitle {
+        font-size: 0.9rem !important;
+    }
+
+    .adminHomePage .ahRecentHeader {
+        align-items: center;
+    }
+
+    .adminHomePage .ahRecentTable .sapMListTblCell {
+        padding: 8px 6px !important;
+    }
+
+    .adminHomePage .ahRecentTable .sapMListTblHeaderCell {
+        padding: 8px 6px !important;
+    }
+}
+
+/* =========================================================
+   EXTRA SMALL DEVICES
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .adminHomePage .ahPageContent {
+        padding: 7px 5px;
+    }
+
+    .adminHomePage .ahPageTitle {
+        font-size: 0.9rem !important;
+    }
+
+    .adminHomePage .ahPageSubtitle {
+        font-size: 0.62rem !important;
+    }
+
+    .adminHomePage .ahKpiLabel {
+        font-size: 0.59rem !important;
+    }
+
+    .adminHomePage .ahKpiNumber .sapMObjectNumberText {
+        font-size: 1rem !important;
+    }
+
+    .adminHomePage .ahKpiCaption {
+        font-size: 0.57rem !important;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .adminHomePage * {
+        transition: none !important;
+        animation: none !important;
+    }
+}

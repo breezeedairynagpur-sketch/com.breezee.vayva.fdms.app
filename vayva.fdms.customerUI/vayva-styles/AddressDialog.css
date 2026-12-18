@@ -1,0 +1,605 @@
+/* =========================================================
+   VAYVA ADDRESS DIALOG
+   Premium Navy + Gold
+   Scope: .vayvaAddressDialog only
+========================================================= */
+
+.vayvaAddressDialog {
+    --vayva-address-navy: #173B74;
+    --vayva-address-dark: #102B50;
+    --vayva-address-midnight: #071A35;
+    --vayva-address-gold: #EAB13B;
+    --vayva-address-gold-soft: #F3C45C;
+    --vayva-address-gold-muted: #D69A20;
+    --vayva-address-cream: #FFFDF7;
+    --vayva-address-bg: #F5F7FB;
+    --vayva-address-border: #E5E9F0;
+    --vayva-address-text: #334155;
+    --vayva-address-muted: #64748B;
+}
+
+/* =========================================================
+   DIALOG
+========================================================= */
+
+.vayvaAddressDialog .sapMDialog {
+    border-radius: 18px !important;
+    overflow: hidden;
+}
+
+.vayvaAddressDialog .sapMDialogTitle {
+    background: var(--vayva-address-navy) !important;
+    color: #FFFFFF !important;
+}
+
+.vayvaAddressDialog .sapMDialogTitle .sapMTitle {
+    color: #FFFFFF !important;
+    font-weight: 700;
+}
+
+.vayvaAddressDialog .sapMDialogTitleGroup {
+    background: var(--vayva-address-navy) !important;
+}
+
+.vayvaAddressDialog .sapMDialogTitleGroup .sapMTitle {
+    color: #FFFFFF !important;
+}
+
+.vayvaAddressDialog .sapMDialogScrollCont {
+    background: var(--vayva-address-bg);
+}
+
+.vayvaAddressDialog .sapMDialogFooter {
+    background: #FFFFFF;
+    border-top: 1px solid var(--vayva-address-border);
+}
+
+.vayvaAddressDialog .sapMDialogEndButton {
+    padding: 8px 12px;
+}
+
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+
+.vayvaAddressDialog .vayvaAddress-content {
+    background: var(--vayva-address-bg);
+    padding: 1rem;
+}
+
+.vayvaAddressDialog .vayvaAddress-heading {
+    color: var(--vayva-address-dark);
+    font-weight: 700;
+}
+
+.vayvaAddressDialog .vayvaAddress-subtitle {
+    color: var(--vayva-address-muted);
+    font-size: 0.875rem;
+}
+
+/* =========================================================
+   ADDRESS LIST HEADER
+========================================================= */
+
+.vayvaAddressDialog .vayvaAddress-listHeader {
+    padding: 0.75rem 0.25rem 1rem;
+    gap: 1rem;
+}
+
+.vayvaAddressDialog .vayvaAddress-addButton .sapMBtnInner,
+.vayvaAddressDialog .vayvaAddress-locationButton .sapMBtnInner,
+.vayvaAddressDialog .vayvaAddress-saveButton .sapMBtnInner {
+    background: var(--vayva-address-navy) !important;
+    border-color: var(--vayva-address-navy) !important;
+    color: #FFFFFF !important;
+    border-radius: 10px !important;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.vayvaAddressDialog .vayvaAddress-addButton .sapMBtnIcon,
+.vayvaAddressDialog .vayvaAddress-locationButton .sapMBtnIcon,
+.vayvaAddressDialog .vayvaAddress-saveButton .sapMBtnIcon {
+    color: var(--vayva-address-gold) !important;
+}
+
+.vayvaAddressDialog .vayvaAddress-addButton:hover .sapMBtnInner,
+.vayvaAddressDialog .vayvaAddress-locationButton:hover .sapMBtnInner,
+.vayvaAddressDialog .vayvaAddress-saveButton:hover .sapMBtnInner {
+    background: var(--vayva-address-dark) !important;
+    border-color: var(--vayva-address-dark) !important;
+}
+
+/* =========================================================
+   ADDRESS LIST
+========================================================= */
+
+.vayvaAddressDialog .vayvaAddress-list {
+    background: transparent !important;
+    border: none !important;
+}
+
+.vayvaAddressDialog .vayvaAddress-list .sapMListUl {
+    background: transparent !important;
+}
+
+.vayvaAddressDialog .vayvaAddress-listItem {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+.vayvaAddressDialog .vayvaAddress-listItem .sapMLIBContent {
+    padding: 0 !important;
+}
+
+.vayvaAddressDialog .vayvaAddress-card {
+    background: #FFFFFF;
+    border: 1px solid var(--vayva-address-border);
+    border-radius: 15px;
+    margin-bottom: 12px;
+    padding: 1rem !important;
+    box-sizing: border-box;
+    box-shadow: 0 4px 14px rgba(16, 43, 80, 0.045);
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                transform 0.2s ease;
+}
+
+.vayvaAddressDialog .vayvaAddress-card:hover {
+    border-color: var(--vayva-address-gold);
+    box-shadow: 0 6px 20px rgba(16, 43, 80, 0.09);
+    transform: translateY(-1px);
+}
+
+.vayvaAddressDialog .vayvaAddress-cardHeader {
+    gap: 1rem;
+}
+
+.vayvaAddressDialog .vayvaAddress-typeTitle {
+    color: var(--vayva-address-navy);
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.vayvaAddressDialog .vayvaAddress-contactName {
+    color: var(--vayva-address-muted);
+    font-size: 0.875rem;
+}
+
+.vayvaAddressDialog .vayvaAddress-details {
+    border-left: 3px solid var(--vayva-address-gold);
+    padding-left: 0.85rem;
+}
+
+.vayvaAddressDialog .vayvaAddress-line1 {
+    color: var(--vayva-address-text);
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.vayvaAddressDialog .vayvaAddress-line2 {
+    color: var(--vayva-address-text);
+    margin-top: 3px;
+}
+
+.vayvaAddressDialog .vayvaAddress-city {
+    color: var(--vayva-address-text);
+    margin-top: 5px;
+}
+
+.vayvaAddressDialog .vayvaAddress-country {
+    color: var(--vayva-address-muted);
+    font-size: 0.875rem;
+    margin-top: 2px;
+}
+
+.vayvaAddressDialog .vayvaAddress-mobile {
+    color: var(--vayva-address-dark);
+    font-weight: 600;
+}
+
+/* =========================================================
+   DEFAULT ADDRESS
+========================================================= */
+
+.vayvaAddressDialog .vayvaAddress-defaultBadge .sapMObjStatusText {
+    background: rgba(234, 177, 59, 0.15);
+    color: var(--vayva-address-dark) !important;
+    border: 1px solid rgba(214, 154, 32, 0.35);
+    border-radius: 20px;
+    padding: 3px 9px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.vayvaAddressDialog .vayvaAddress-defaultBadge .sapMObjStatusIcon {
+    display: none;
+}
+
+.vayvaAddressDialog .vayvaAddress-card .sapMRbSel .sapMRbBInn {
+    background: var(--vayva-address-gold) !important;
+}
+
+.vayvaAddressDialog .vayvaAddress-card .sapMRbSel .sapMRbBOut {
+    border-color: var(--vayva-address-navy) !important;
+}
+
+/* =========================================================
+   EDIT / DELETE BUTTONS
+========================================================= */
+
+.vayvaAddressDialog .vayvaAddress-actions {
+    gap: 5px;
+}
+
+.vayvaAddressDialog .vayvaAddress-editButton .sapMBtnIcon {
+    color: var(--vayva-address-navy) !important;
+}
+
+.vayvaAddressDialog .vayvaAddress-editButton .sapMBtnInner {
+    border-radius: 8px;
+}
+
+.vayvaAddressDialog .vayvaAddress-deleteButton .sapMBtnIcon {
+    color: #DC2626 !important;
+}
+
+.vayvaAddressDialog .vayvaAddress-deleteButton .sapMBtnInner {
+    border-radius: 8px;
+}
+
+.vayvaAddressDialog .vayvaAddress-editButton:hover .sapMBtnInner {
+    background: rgba(23, 59, 116, 0.07) !important;
+}
+
+.vayvaAddressDialog .vayvaAddress-deleteButton:hover .sapMBtnInner {
+    background: rgba(220, 38, 38, 0.07) !important;
+}
+
+/* =========================================================
+   GOOGLE MAP LINK
+========================================================= */
+
+.vayvaAddressDialog .vayvaAddress-mapLink {
+    margin-top: 10px;
+    display: inline-block;
+}
+
+.vayvaAddressDialog .vayvaAddress-mapLink.sapMLnk {
+    color: var(--vayva-address-navy) !important;
+    font-weight: 600;
+}
+
+.vayvaAddressDialog .vayvaAddress-mapLink.sapMLnk:hover {
+    color: var(--vayva-address-gold-muted) !important;
+}
+
+/* =========================================================
+   ADDRESS FORM
+========================================================= */
+
+.vayvaAddressDialog .vayvaAddress-formView {
+    background: #FFFFFF;
+    border-radius: 16px;
+    border: 1px solid var(--vayva-address-border);
+    padding: 1.25rem;
+    box-shadow: 0 4px 16px rgba(16, 43, 80, 0.04);
+}
+
+.vayvaAddressDialog .vayvaAddress-formHeader {
+    border-bottom: 1px solid var(--vayva-address-border);
+    padding-bottom: 1rem;
+    gap: 0.5rem;
+}
+
+.vayvaAddressDialog .vayvaAddress-backButton .sapMBtnIcon {
+    color: var(--vayva-address-navy) !important;
+}
+
+.vayvaAddressDialog .vayvaAddress-section {
+    margin-bottom: 0.5rem;
+}
+
+.vayvaAddressDialog .vayvaAddress-sectionTitle {
+    color: var(--vayva-address-navy);
+    font-weight: 700;
+    padding-bottom: 8px;
+    border-bottom: 2px solid rgba(234, 177, 59, 0.45);
+}
+
+/* =========================================================
+   LABELS
+========================================================= */
+
+.vayvaAddressDialog .vayvaAddress-formView .sapMLabel {
+    color: var(--vayva-address-dark);
+    font-weight: 600;
+    margin-top: 0.45rem;
+}
+
+/* =========================================================
+   INPUTS
+========================================================= */
+
+.vayvaAddressDialog .vayvaAddress-formView .sapMInputBaseContentWrapper,
+.vayvaAddressDialog .vayvaAddress-formView .sapMTextAreaInner {
+    border-radius: 9px !important;
+    border: 1px solid #DCE3ED !important;
+    background: #FFFFFF !important;
+    box-shadow: none !important;
+}
+
+.vayvaAddressDialog .vayvaAddress-formView .sapMInputBaseContentWrapper:hover {
+    border-color: var(--vayva-address-gold-muted) !important;
+}
+
+.vayvaAddressDialog .vayvaAddress-formView .sapMInputBaseContentWrapper:focus-within,
+.vayvaAddressDialog .vayvaAddress-formView .sapMTextAreaInner:focus {
+    border-color: var(--vayva-address-navy) !important;
+    box-shadow: 0 0 0 2px rgba(23, 59, 116, 0.08) !important;
+}
+
+.vayvaAddressDialog .vayvaAddress-formView .sapMInputBaseInner {
+    color: var(--vayva-address-text);
+    border-radius: 9px !important;
+}
+
+.vayvaAddressDialog .vayvaAddress-formView .sapMInputBaseInner::placeholder,
+.vayvaAddressDialog .vayvaAddress-formView .sapMTextAreaInner::placeholder {
+    color: #94A3B8;
+}
+
+.vayvaAddressDialog .vayvaAddress-formView .sapMTextAreaInner {
+    padding: 0.75rem !important;
+    min-height: 65px;
+}
+
+/* =========================================================
+   ADDRESS TYPE SELECTOR
+========================================================= */
+
+.vayvaAddressDialog .vayvaAddress-typeSelector {
+    border: 1px solid var(--vayva-address-border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #FFFFFF;
+}
+
+.vayvaAddressDialog .vayvaAddress-typeSelector .sapMSegBBtn {
+    color: var(--vayva-address-navy);
+    background: #FFFFFF;
+    font-weight: 600;
+}
+
+.vayvaAddressDialog .vayvaAddress-typeSelector .sapMSegBBtn.sapMSegBBtnSel {
+    background: var(--vayva-address-navy) !important;
+    color: #FFFFFF !important;
+}
+
+.vayvaAddressDialog .vayvaAddress-typeSelector .sapMSegBBtn.sapMSegBBtnSel .sapMSegBBtnInner {
+    color: #FFFFFF !important;
+}
+
+/* =========================================================
+   MAP SECTION
+========================================================= */
+
+.vayvaAddressDialog .vayvaAddress-mapSection {
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 14px;
+    background: var(--vayva-address-cream);
+    border: 1px solid rgba(214, 154, 32, 0.25);
+}
+
+.vayvaAddressDialog .vayvaAddress-mapDescription {
+    color: var(--vayva-address-muted);
+    line-height: 1.5;
+    margin-top: 8px;
+}
+
+.vayvaAddressDialog .vayvaAddress-mapPreview {
+    width: 100%;
+    height: 280px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #E8EDF4;
+    border: 1px solid var(--vayva-address-border);
+    box-sizing: border-box;
+}
+
+.vayvaAddressDialog .vayvaAddress-mapPreview iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.vayvaAddressDialog .vayvaAddress-accuracy {
+    color: var(--vayva-address-muted);
+    font-size: 0.875rem;
+}
+
+.vayvaAddressDialog .vayvaAddress-openMapButton .sapMBtnIcon {
+    color: var(--vayva-address-navy) !important;
+}
+
+.vayvaAddressDialog .vayvaAddress-openMapButton .sapMBtnInner {
+    border-radius: 8px;
+}
+
+/* =========================================================
+   LATITUDE / LONGITUDE
+========================================================= */
+
+.vayvaAddressDialog .vayvaAddress-coordinates {
+    gap: 12px;
+}
+
+.vayvaAddressDialog .vayvaAddress-coordinateField {
+    padding-right: 8px;
+    box-sizing: border-box;
+}
+
+.vayvaAddressDialog .vayvaAddress-coordinateField:last-child {
+    padding-right: 0;
+    padding-left: 8px;
+}
+
+.vayvaAddressDialog .vayvaAddress-coordinateField .sapMLabel {
+    color: var(--vayva-address-muted);
+}
+
+.vayvaAddressDialog .vayvaAddress-coordinateField .sapMInputBaseContentWrapper {
+    background: #F5F7FB !important;
+}
+
+/* =========================================================
+   DEFAULT ADDRESS CHECKBOX
+========================================================= */
+
+.vayvaAddressDialog .vayvaAddress-defaultCheckbox {
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--vayva-address-cream);
+    border: 1px solid rgba(214, 154, 32, 0.25);
+}
+
+.vayvaAddressDialog .vayvaAddress-defaultCheckbox .sapMCbLabel {
+    color: var(--vayva-address-dark);
+    font-weight: 600;
+}
+
+/* =========================================================
+   FORM ACTIONS
+========================================================= */
+
+.vayvaAddressDialog .vayvaAddress-formActions {
+    border-top: 1px solid var(--vayva-address-border);
+    padding-top: 1rem;
+    gap: 8px;
+}
+
+.vayvaAddressDialog .vayvaAddress-cancelButton .sapMBtnInner {
+    border-radius: 9px;
+}
+
+.vayvaAddressDialog .vayvaAddress-saveButton .sapMBtnInner {
+    min-width: 140px;
+}
+
+/* =========================================================
+   CLOSE BUTTON
+========================================================= */
+
+.vayvaAddressDialog .vayvaAddress-closeButton .sapMBtnInner {
+    border-radius: 9px;
+    font-weight: 600;
+    color: var(--vayva-address-navy);
+}
+
+/* =========================================================
+   EMPTY LIST
+========================================================= */
+
+.vayvaAddressDialog .vayvaAddress-list .sapMListNoData {
+    background: #FFFFFF;
+    color: var(--vayva-address-muted);
+    border: 1px dashed var(--vayva-address-border);
+    border-radius: 12px;
+    padding: 2rem 1rem;
+}
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .vayvaAddressDialog .vayvaAddress-content {
+        padding: 0.5rem;
+    }
+
+    .vayvaAddressDialog .vayvaAddress-formView {
+        padding: 1rem;
+    }
+
+    .vayvaAddressDialog .vayvaAddress-card {
+        padding: 0.85rem !important;
+    }
+
+    .vayvaAddressDialog .vayvaAddress-mapPreview {
+        height: 240px;
+    }
+
+}
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .vayvaAddressDialog .vayvaAddress-listHeader {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .vayvaAddressDialog .vayvaAddress-addButton {
+        width: 100%;
+    }
+
+    .vayvaAddressDialog .vayvaAddress-cardHeader {
+        align-items: flex-start;
+    }
+
+    .vayvaAddressDialog .vayvaAddress-details {
+        margin-left: 0 !important;
+    }
+
+    .vayvaAddressDialog .vayvaAddress-mapActions {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .vayvaAddressDialog .vayvaAddress-coordinates {
+        flex-direction: column;
+    }
+
+    .vayvaAddressDialog .vayvaAddress-coordinateField {
+        width: 100% !important;
+        padding: 0 !important;
+        margin-bottom: 0.5rem;
+    }
+
+    .vayvaAddressDialog .vayvaAddress-formActions {
+        flex-wrap: wrap;
+    }
+
+    .vayvaAddressDialog .vayvaAddress-saveButton .sapMBtnInner {
+        min-width: 120px;
+    }
+
+    .vayvaAddressDialog .vayvaAddress-mapPreview {
+        height: 210px;
+    }
+
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vayvaAddressDialog .vayvaAddress-card {
+        transition: none;
+    }
+
+    .vayvaAddressDialog .vayvaAddress-card:hover {
+        transform: none;
+    }
+
+}

@@ -1,0 +1,324 @@
+
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:unified="sap.ui.unified">
+
+    <Dialog
+        id="productFormDialog"
+        title="{products>/dialogTitle}"
+        contentWidth="900px"
+        contentHeight="85%"
+        stretchOnPhone="true"
+        resizable="true"
+        draggable="true"
+        verticalScrolling="false"
+        class="vayvaProductFormDialog">
+
+        <content>
+            <ScrollContainer
+                vertical="true"
+                horizontal="false"
+                height="100%"
+                width="100%">
+
+                <VBox class="vayvaProductForm">
+
+                    <!-- PRODUCT FORM -->
+                    <form:SimpleForm
+                        editable="true"
+                        layout="ResponsiveGridLayout"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="1"
+                        labelSpanXL="3"
+                        labelSpanL="3"
+                        labelSpanM="12"
+                        labelSpanS="12"
+                        adjustLabelSpan="false"
+                        emptySpanXL="0"
+                        emptySpanL="0"
+                        emptySpanM="0"
+                        emptySpanS="0"
+                        singleContainerFullSize="false"
+                        class="vayvaProductSimpleForm">
+
+                        <!-- CATEGORY -->
+                        <core:Title text="Category Information"/>
+
+                        <Label text="Category Name" class="vayvaAdminDisplayProductTextLabelHighlight" required="true"/>
+                        <Input value="{form>/category_name}"/>
+
+                        <Label text="Category Slug" required="true"/>
+                        <Input value="{form>/category_slug}"/>
+
+                        <Label text="Category Code" required="true"/>
+                        <Input value="{form>/category_code}"/>
+
+                        <!-- BASIC PRODUCT -->
+                        <core:Title text="Basic Product Information"/>
+
+                        <Label text="Product Name" class="vayvaAdminDisplayProductTextLabelHighlight" required="true"/>
+                        <Input value="{form>/product_name}"/>
+
+                        <Label text="Product Code" required="true"/>
+                        <Input value="{form>/product_code}"/>
+
+                        <Label text="Slug" required="true"/>
+                        <Input value="{form>/slug}"/>
+
+                        <Label text="SKU"/>
+                        <Input value="{form>/sku}"/>
+
+                        <Label text="Brand"/>
+                        <Input value="{form>/brand}"/>
+
+                        <Label text="Manufacturer"/>
+                        <Input value="{form>/manufacturer}"/>
+
+                        <Label text="Model Number"/>
+                        <Input value="{form>/model_number}"/>
+
+                        <Label text="HSN Code"/>
+                        <Input value="{form>/hsn_code}"/>
+
+                        <Label text="Lab Code"/>
+                        <Input value="{form>/lab_code}"/>
+
+                        <Label text="Unit"/>
+                        <Input value="{form>/unit}"/>
+
+                        <!-- PRICING -->
+                        <core:Title text="Pricing , Tax Information"/>
+
+                        <Label text="MRP"/>
+                        <Input
+                            value="{form>/mrp}"
+                            type="Number"/>
+
+                        <Label text="Selling Price" required="true"/>
+                        <Input
+                            value="{form>/selling_price}"
+                            type="Number"/>
+
+                        <Label text="Discount Type"/>
+                        <Select selectedKey="{form>/discount_type}">
+                            <items>
+                                <core:Item key="none" text="None"/>
+                                <core:Item key="percentage" text="Percentage"/>
+                                <core:Item key="fixed" text="Fixed"/>
+                            </items>
+                        </Select>
+
+                        <Label text="Discount Value"/>
+                        <Input
+                            value="{form>/discount_value}"
+                            type="Number"/>
+
+                        <Label text="Tax Percentage"/>
+                        <Input
+                            value="{form>/tax_percentage}"
+                            type="Number"/>
+
+                        <Label text="Tax Inclusive"/>
+                        <Switch state="{form>/tax_inclusive}"/>
+
+                        <!-- WEIGHT -->
+                        <core:Title text="Weight Information"/>
+
+                        <Label text="Weight"/>
+                        <Input value="{form>/weight}"/>
+
+                        <Label text="Weight Unit"/>
+                        <Input value="{form>/weight_unit}"/>
+
+                        <!-- PRODUCT SETTINGS -->
+                        <core:Title text="Product Settings"/>
+
+                        <Label text="Featured"/>
+                        <Switch state="{form>/is_featured}"/>
+
+                        <Label text="Offer"/>
+                        <Switch state="{form>/is_offer}"/>
+
+                        <Label text="Status"/>
+                        <Select selectedKey="{form>/status}">
+                            <items>
+                                <core:Item key="active" text="Active"/>
+                                <core:Item key="inactive" text="Inactive"/>
+                                <core:Item key="draft" text="Draft"/>
+                            </items>
+                        </Select>
+
+                        <!-- DESCRIPTIONS -->
+                        <core:Title text="Product Descriptions"/>
+
+                        <Label text="Short Description" class="vayvaAdminDisplayProductTextLabelHighlight"/>
+                        <TextArea
+                            value="{form>/short_description}"
+                            rows="2"
+                            growing="true"
+                            growingMaxLines="4"/>
+
+                        <Label text="Description"/>
+                        <TextArea
+                            value="{form>/description}"
+                            rows="3"
+                            growing="true"
+                            growingMaxLines="6"/>
+
+                        <Label text="Specifications (JSON)"/>
+                        <TextArea
+                            value="{form>/specifications}"
+                            rows="3"
+                            growing="true"
+                            growingMaxLines="7"
+                            placeholder='{"key":"value"}'/>
+
+                        <!-- SEO -->
+                        <core:Title text="SEO Information"/>
+
+                        <Label text="Meta Title"/>
+                        <Input value="{form>/meta_title}"/>
+
+                        <Label text="Meta Description"/>
+                        <TextArea
+                            value="{form>/meta_description}"
+                            rows="2"
+                            growing="true"
+                            growingMaxLines="4"/>
+
+                    </form:SimpleForm>
+
+                    <!-- IMAGE UPLOAD -->
+                    <!-- ================================================= -->
+<!-- PRODUCT IMAGE MANAGEMENT                         -->
+<!-- ================================================= -->
+
+<VBox class="vayvaProductUploadSection">
+
+    <HBox
+        alignItems="Center"
+        class="vayvaProductUploadHeading">
+
+        <core:Icon
+            src="sap-icon://picture"
+            size="1.2rem"/>
+
+        <Title
+            text="Product Images"
+            level="H4"/>
+
+    </HBox>
+
+    <Text
+        text="Manage existing product images and upload additional images."
+        wrapping="true"
+        class="vayvaProductUploadHint"/>
+
+    <!-- EXISTING IMAGES -->
+
+    <Title
+        text="Existing Images"
+        level="H5"
+        class="sapUiSmallMarginTop"/>
+
+    <Text
+        text="Select an image as primary or remove unwanted images."
+        wrapping="true"/>
+
+    <FlexBox
+        wrap="Wrap"
+        alignItems="Start"
+        items="{products>/existingImages}"
+        class="vayvaProductExistingImages">
+
+        <VBox
+            width="145px"
+            class="vayvaProductImageCard"
+            alignItems="Center">
+
+            <Image
+                src="{= '/' + ${products>image_path} }"
+                width="125px"
+                height="110px"
+                densityAware="false"
+                decorative="false"
+                alt="{products>image_alt}"
+                class="vayvaProductExistingImage"/>
+
+            <ObjectStatus
+                text="Primary Image"
+                state="Success"
+                visible="{= ${products>is_primary} === 1 || ${products>is_primary} === true }"/>
+
+            <Button
+                text="Set Primary"
+                icon="sap-icon://favorite"
+                type="Transparent"
+                visible="{= ${products>is_primary} !== 1 &amp;&amp; ${products>is_primary} !== true }"
+                press=".onSetPrimaryProductImage"/>
+
+            <Button
+                text="Remove"
+                icon="sap-icon://delete"
+                type="Reject"
+                press=".onRemoveProductImage"/>
+
+        </VBox>
+
+    </FlexBox>
+
+    <!-- NO EXISTING IMAGES -->
+
+    <Text
+        text="No product images available."
+        visible="{= !${products>/existingImages}.length }"
+        class="sapUiSmallMarginTop"/>
+
+    <!-- ADD NEW IMAGES -->
+
+    <Title
+        text="Add New Images"
+        level="H5"
+        class="sapUiMediumMarginTop"/>
+
+    <unified:FileUploader
+        id="productImageUploader"
+        multiple="true"
+        maximumFileSize="5"
+        fileType="jpg,jpeg,png,webp"
+        change=".onImageSelection"
+        placeholder="Select product images"
+        buttonText="Browse Images"
+        class="vayvaProductUploader"/>
+
+    <Text
+        text="{products>/selectedImagesText}"
+        wrapping="true"
+        class="vayvaProductSelectedImages"/>
+
+</VBox>
+
+                </VBox>
+            </ScrollContainer>
+        </content>
+
+        <beginButton>
+            <Button
+                text="Save"
+                icon="sap-icon://save"
+                type="Emphasized"
+                press=".onSaveProduct"/>
+        </beginButton>
+
+        <endButton>
+            <Button
+                text="Cancel"
+                icon="sap-icon://decline"
+                press=".onCloseDialog"/>
+        </endButton>
+
+    </Dialog>
+</core:FragmentDefinition>

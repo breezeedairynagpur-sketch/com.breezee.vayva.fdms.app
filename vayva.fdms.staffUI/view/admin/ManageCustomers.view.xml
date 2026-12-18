@@ -1,0 +1,297 @@
+
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.admin.ManageCustomers"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page showHeader="false"
+        title="Manage Customers"
+        enableScrolling="true"
+        class="vayva-customer-command">
+
+        <content>
+            <VBox class="vayva-customer-page sapUiResponsiveContentPadding">
+
+                <!-- PREMIUM HERO -->
+                <VBox class="vayva-customer-hero">
+
+                    <HBox
+                        justifyContent="SpaceBetween"
+                        alignItems="Center"
+                        wrap="Wrap">
+
+                        <VBox class="vayva-customer-hero-content">
+
+                            
+
+                            <Title
+                                text="Customer Management"
+                                level="H1"
+                                class="vayva-customer-hero-title"/>
+
+                            <Text
+                                text="Manage customer accounts, monitor registration details, review addresses and control account status."
+                                wrapping="true"
+                                class="vayva-customer-hero-description"/>
+
+                        </VBox>
+
+                        <Button
+                            text="Refresh Data"
+                            icon="sap-icon://refresh"
+                            type="Emphasized"
+                            press=".onRefresh"
+                            class="vayva-customer-refresh"/>
+
+                    </HBox>
+ 
+
+                </VBox>
+
+               
+ 
+
+                <!-- CUSTOMER TABLE -->
+                <VBox class="vayva-customer-table-panel">
+
+                     <!-- DIRECTORY HEADER -->
+                <HBox
+                    alignItems="Center"
+                    justifyContent="SpaceBetween"
+                    wrap="Wrap"
+                    class="vayva-customer-section-header">
+
+                    <VBox>
+                        <Title
+                            text="Customer Directory"
+                            level="H2"
+                            class="vayva-customer-section-title"/>
+
+                        <Text
+                            text="Search, filter and manage registered customers."
+                            class="vayva-customer-section-subtitle"/>
+                    </VBox>
+
+                   <VBox class="vayva-customer-search-box sapUiMediumMarginBegin">
+                            <Label text="Search Customers"/>
+
+                            <SearchField
+                                width="80%"
+                                placeholder="Name, mobile, email or customer code"
+                                liveChange=".onSearch"
+                                search=".onSearch"/>
+                        </VBox>
+
+                        <VBox class="vayva-customer-status-box">
+                            <Label text="Account Status"/>
+
+                            <Select
+                                width="100%"
+                                selectedKey="{customers>/filterStatus}"
+                                change=".onFilterChange"
+                                class="vayva-customer-status-select">
+
+                                <items>
+                                    <core:Item key="" text="All Status"/>
+                                    <core:Item key="active" text="Active"/>
+                                    <core:Item key="inactive" text="Inactive"/>
+                                    <core:Item key="blocked" text="Blocked"/>
+                                </items>
+
+                            </Select>
+                        </VBox>
+
+                </HBox>
+
+                    <ScrollContainer
+                        horizontal="true"
+                        vertical="false"
+                        width="100%"
+                        focusable="true">
+
+                        <Table
+                            id="customersTable"
+                            items="{customers>/items}"
+                            growing="true"
+                            growingThreshold="20"
+                            width="100%"
+                            class="vayva-customer-table">
+
+                            <columns>
+
+                                <Column width="8rem">
+                                    <Text text="Customer Code"/>
+                                </Column>
+
+                                <Column width="8rem">
+                                    <Text text="Customer"/>
+                                </Column>
+
+                                <Column width="8rem">
+                                    <Text text="Mobile"/>
+                                </Column>
+
+                                <Column width="11rem">
+                                    <Text text="Email Address"/>
+                                </Column>
+
+                                <Column width="6rem">
+                                    <Text text="Status"/>
+                                </Column>
+
+                                <Column width="11rem">
+                                    <Text text="Registered"/>
+                                </Column>
+
+                                <Column width="10rem" hAlign="Center">
+                                    <Text text="Actions"/>
+                                </Column>
+
+                            </columns>
+
+                            <items>
+
+                                <ColumnListItem
+                                    type="Inactive"
+                                    vAlign="Middle"
+                                    class="vayva-customer-row">
+
+                                    <cells>
+
+                                        <Text
+                                            text="{customers>user_code}"
+                                            class="vayva-customer-code"/>
+
+                                        <VBox class="vayva-customer-identity">
+
+                                            <Text
+                                                text="{customers>full_name}"
+                                                class="vayva-customer-name"/>
+
+                                            <Text
+                                                text="Customer ID: {customers>id}"
+                                                class="vayva-customer-id"/>
+
+                                        </VBox>
+
+                                        <Text
+                                            text="{customers>mobile}"
+                                            class="vayva-customer-mobile"/>
+
+                                        <Text
+                                            text="{customers>email}"
+                                            wrapping="false"
+                                            class="vayva-customer-email"/>
+
+                                        <ObjectStatus
+                                            text="{customers>status}"
+                                            state="{= ${customers>status} === 'active' ? 'Success' : ${customers>status} === 'blocked' ? 'Error' : 'Warning' }"
+                                            class="vayva-customer-status"/>
+
+                                        <Text
+                                            text="{
+        path: 'customers>created_at',
+        formatter: '.formatter.formatDateTime'
+    }"
+                                            class="vayva-customer-date"/>
+
+                                        <HBox
+                                            justifyContent="Center"
+                                            alignItems="Center"
+                                            class="vayva-customer-actions">
+
+                                            <Button
+                                                icon="sap-icon://display"
+                                                tooltip="View Customer"
+                                                type="Transparent"
+                                                press=".onViewCustomer"
+                                                class="vayva-customer-action-button"/>
+
+                                            <Button
+                                                icon="sap-icon://map"
+                                                tooltip="Manage Addresses"
+                                                type="Transparent"
+                                                press=".onManageAddresses"
+                                                class="vayva-customer-action-button"/>
+
+                                            <Button
+                                                icon="sap-icon://edit"
+                                                tooltip="Change Status"
+                                                type="Transparent"
+                                                press=".onChangeStatus"
+                                                class="vayva-customer-action-button"/>
+
+                                        </HBox>
+
+                                    </cells>
+
+                                </ColumnListItem>
+
+                            </items>
+
+                        </Table>
+
+                    </ScrollContainer>
+
+                    <!-- PAGINATION -->
+                    <HBox
+                        justifyContent="SpaceBetween"
+                        alignItems="Center"
+                        wrap="Wrap"
+                        class="vayva-customer-pagination">
+
+                        <Text
+                            text="{customers>/paginationText}"
+                            class="vayva-customer-pagination-text"/>
+
+                        <HBox
+                            alignItems="Center"
+                            class="vayva-customer-pagination-actions">
+
+                            <Button
+                                icon="sap-icon://navigation-left-arrow"
+                                tooltip="Previous Page"
+                                type="Transparent"
+                                press=".onPreviousPage"
+                                enabled="{customers>/hasPrevious}"
+                                class="vayva-customer-page-button"/>
+
+                            <Button
+                                icon="sap-icon://navigation-right-arrow"
+                                tooltip="Next Page"
+                                type="Transparent"
+                                press=".onNextPage"
+                                enabled="{customers>/hasNext}"
+                                class="vayva-customer-page-button"/>
+
+                        </HBox>
+
+                    </HBox>
+
+                </VBox>
+
+                <!-- VAYVA BRAND SIGNATURE -->
+                <VBox class="vayva-customer-brand-footer" visible="false">
+
+                    <Text
+                        text="DEVELOPED &amp; MAINTAINED BY"
+                        class="vayva-customer-footer-caption"/>
+
+                    <Title
+                        text="VAYVA"
+                        level="H2"
+                        class="vayva-customer-footer-brand"/>
+
+                    <Text
+                        text="CRAFTING DIGITAL EXPERIENCES"
+                        class="vayva-customer-footer-tagline"/>
+
+                </VBox>
+
+            </VBox>
+        </content>
+
+    </Page>
+
+</mvc:View>

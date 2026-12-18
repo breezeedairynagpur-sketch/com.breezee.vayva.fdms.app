@@ -1,0 +1,423 @@
+
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.manager.ManagerCashSettlement"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        showHeader="false"
+        enableScrolling="true"
+        class="managerCashSettlementPage">
+
+        <content>
+
+            <VBox
+                width="100%"
+                class="mcsPageContent">
+
+                <!-- PAGE HEADER -->
+                <HBox
+                    alignItems="Center"
+                    justifyContent="SpaceBetween"
+                    wrap="Wrap"
+                    class="mcsPageHeader">
+
+                    <HBox
+                        alignItems="Center"
+                        class="mcsPageHeaderLeft">
+
+                        <VBox class="mcsMainIcon">
+                            <core:Icon
+                                src="sap-icon://money-bills"
+                                size="1.5rem"/>
+                        </VBox>
+
+                        <VBox>
+                            <Title
+                                text="Cash Settlement Management"
+                                level="H1"
+                                class="mcsPageTitle"/>
+
+                            <Text
+                                text="Manage COD cash transfers between Delivery, Manager and Admin."
+                                class="mcsPageSubtitle"/>
+                        </VBox>
+
+                    </HBox>
+
+                    <Button
+                        text="Refresh"
+                        icon="sap-icon://refresh"
+                        type="Emphasized"
+                        press=".onRefresh"
+                        class="mcsRefreshButton"/>
+
+                </HBox>
+
+
+                <!-- PREMIUM TAB NAVIGATION -->
+                <IconTabBar
+                    id="cashSettlementTabBar"
+                    selectedKey="incoming"
+                    expandable="false"
+                    applyContentPadding="false"
+                    class="mcsTabBar">
+
+                    <items>
+
+                        <!-- TAB 1: DELIVERY TO MANAGER -->
+                        <IconTabFilter
+                            key="incoming"
+                            text="Delivery→"
+                            icon="sap-icon://download">
+
+                            <content>
+
+                                <VBox class="mcsSectionCard">
+
+                                    <HBox
+                                        alignItems="Center"
+                                        justifyContent="SpaceBetween"
+                                        wrap="Wrap"
+                                        class="mcsSectionHeader">
+
+                                        <HBox
+                                            alignItems="Center"
+                                            class="mcsSectionHeaderLeft">
+
+                                            <VBox class="mcsSectionIcon">
+                                                <core:Icon
+                                                    src="sap-icon://shipping-status"/>
+                                            </VBox>
+
+                                            <VBox>
+                                                <Title
+                                                    text="Delivery → Manager"
+                                                    level="H2"
+                                                    class="mcsSectionTitle"/>
+
+                                                <Text
+                                                    text="Incoming cash settlements from delivery persons."
+                                                    class="mcsSectionSubtitle"/>
+                                            </VBox>
+
+                                        </HBox>
+
+                                        <ObjectStatus
+                                            text="Incoming Settlements"
+                                            state="Warning"
+                                            icon="sap-icon://inbox"
+                                            class="mcsSectionStatus"/>
+
+                                    </HBox>
+
+                                    <Text
+                                        text="Review COD submitted by delivery persons and confirm the cash received."
+                                        wrapping="true"
+                                        class="mcsDescription"/>
+
+                                    <!-- INCOMING SETTLEMENTS -->
+                                    <Table
+                                        id="incomingSettlementsTable"
+                                        mode="MultiSelect"
+                                        selectionChange=".onIncomingSelectionChange"
+                                        items="{cash>/incoming}"
+                                        growing="true"
+                                        growingScrollToLoad="true"
+                                        class="mcsTable"
+                                        width="100%">
+
+                                        <columns>
+
+                                            <Column width="10rem">
+                                                <Text text="Settlement No"/>
+                                            </Column>
+
+                                            <Column width="11rem">
+                                                <Text text="Delivery Person"/>
+                                            </Column>
+
+                                            <Column
+                                                width="9rem"
+                                                hAlign="End">
+                                                <Text text="Submitted Amount"/>
+                                            </Column>
+
+                                            <Column width="8rem">
+                                                <Text text="Status"/>
+                                            </Column>
+
+                                            <Column width="11rem">
+                                                <Text text="Submitted At"/>
+                                            </Column>
+
+                                        </columns>
+
+                                        <items>
+                                            <ColumnListItem vAlign="Middle">
+                                                <cells>
+
+                                                    <Text
+                                                        text="{cash>settlement_number}"
+                                                        class="mcsReferenceNumber"/>
+
+                                                    <Text
+                                                        text="{cash>from_user_name}"/>
+
+                                                    <ObjectNumber
+                                                        number="{cash>submitted_amount}"
+                                                        unit="INR"
+                                                        class="mcsAmount"/>
+
+                                                    <ObjectStatus
+                                                        text="{cash>settlement_status}"
+                                                        state="Warning"/>
+
+                                                    <Text
+                                                        text="{cash>submitted_at}"/>
+
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+
+                                    </Table>
+
+                                    <!-- INCOMING TOTAL -->
+                                    <HBox
+                                        alignItems="Center"
+                                        justifyContent="SpaceBetween"
+                                        wrap="Wrap"
+                                        class="mcsActionPanel">
+
+                                        <HBox
+                                            alignItems="Center"
+                                            class="mcsTotalBlock">
+
+                                            <VBox class="mcsTotalIcon">
+                                                <core:Icon
+                                                    src="sap-icon://wallet"/>
+                                            </VBox>
+
+                                            <VBox>
+                                                <Label
+                                                    text="Selected Settlement Total"
+                                                    class="mcsTotalLabel"/>
+
+                                                <Title
+                                                    text="{cash>/incomingTotal}"
+                                                    level="H2"
+                                                    class="mcsTotalValue"/>
+                                            </VBox>
+
+                                        </HBox>
+
+                                        <Button
+                                            text="Confirm Cash Received"
+                                            type="Emphasized"
+                                            icon="sap-icon://accept"
+                                            press=".onConfirmIncoming"
+                                            class="mcsPrimaryAction"/>
+
+                                    </HBox>
+
+                                </VBox>
+
+                            </content>
+
+                        </IconTabFilter>
+
+
+                        <!-- TAB 2: MANAGER TO ADMIN -->
+                        <IconTabFilter
+                            key="admin"
+                            text="→ Admin"
+                            icon="sap-icon://upload">
+
+                            <content>
+
+                                <VBox class="mcsSectionCard mcsAdminSection">
+
+                                    <HBox
+                                        alignItems="Center"
+                                        justifyContent="SpaceBetween"
+                                        wrap="Wrap"
+                                        class="mcsSectionHeader">
+
+                                        <HBox
+                                            alignItems="Center"
+                                            class="mcsSectionHeaderLeft">
+
+                                            <VBox class="mcsSectionIcon mcsAdminIcon">
+                                                <core:Icon
+                                                    src="sap-icon://money-bills"/>
+                                            </VBox>
+
+                                            <VBox>
+                                                <Title
+                                                    text="Manager → Admin"
+                                                    level="H2"
+                                                    class="mcsSectionTitle"/>
+
+                                                <Text
+                                                    text="Submit received COD collections to Admin."
+                                                    class="mcsSectionSubtitle"/>
+                                            </VBox>
+
+                                        </HBox>
+
+                                        <ObjectStatus
+                                            text="Available Collections"
+                                            state="Success"
+                                            icon="sap-icon://accept"
+                                            class="mcsSectionStatus"/>
+
+                                    </HBox>
+
+                                    <Text
+                                        text="Select COD collections already received by the manager and submit them to Admin in one settlement."
+                                        wrapping="true"
+                                        class="mcsDescription"/>
+
+                                    <!-- AVAILABLE COLLECTIONS -->
+                                    <Table
+                                        id="managerCollectionsTable"
+                                        mode="MultiSelect"
+                                        selectionChange=".onCollectionSelectionChange"
+                                        items="{cash>/availableCollections}"
+                                        growing="true"
+                                        growingScrollToLoad="true"
+                                        class="mcsTable"
+                                        width="100%">
+
+                                        <columns>
+
+                                            <Column width="10rem">
+                                                <Text text="Collection No"/>
+                                            </Column>
+
+                                            <Column width="8rem">
+                                                <Text text="Order"/>
+                                            </Column>
+
+                                            <Column width="11rem">
+                                                <Text text="Delivery Person"/>
+                                            </Column>
+
+                                            <Column
+                                                width="9rem"
+                                                hAlign="End">
+                                                <Text text="Collected Amount"/>
+                                            </Column>
+
+                                            <Column width="11rem">
+                                                <Text text="Collected At"/>
+                                            </Column>
+
+                                        </columns>
+
+                                        <items>
+                                            <ColumnListItem vAlign="Middle">
+                                                <cells>
+
+                                                    <Text
+                                                        text="{cash>collection_number}"
+                                                        class="mcsReferenceNumber"/>
+
+                                                    <Text
+                                                        text="{cash>order_id}"/>
+
+                                                    <Text
+                                                        text="{cash>delivery_person_name}"/>
+
+                                                    <ObjectNumber
+                                                        number="{cash>collected_amount}"
+                                                        unit="INR"
+                                                        class="mcsAmount"/>
+
+                                                    <Text
+                                                        text="{cash>collected_at}"/>
+
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+
+                                    </Table>
+
+                                    <!-- ADMIN TOTAL -->
+                                    <HBox
+                                        alignItems="Center"
+                                        justifyContent="SpaceBetween"
+                                        wrap="Wrap"
+                                        class="mcsActionPanel">
+
+                                        <HBox
+                                            alignItems="Center"
+                                            class="mcsTotalBlock">
+
+                                            <VBox class="mcsTotalIcon">
+                                                <core:Icon
+                                                    src="sap-icon://wallet"/>
+                                            </VBox>
+
+                                            <VBox>
+                                                <Label
+                                                    text="Selected COD Total"
+                                                    class="mcsTotalLabel"/>
+
+                                                <Title
+                                                    text="{cash>/adminTotal}"
+                                                    level="H2"
+                                                    class="mcsTotalValue"/>
+                                            </VBox>
+
+                                        </HBox>
+
+                                        <Button
+                                            text="Submit to Admin"
+                                            type="Emphasized"
+                                            icon="sap-icon://money-bills"
+                                            press=".onSubmitToAdmin"
+                                            class="mcsPrimaryAction"/>
+
+                                    </HBox>
+
+                                </VBox>
+
+                            </content>
+
+                        </IconTabFilter>
+
+                    </items>
+
+                </IconTabBar>
+
+
+                <!-- BRAND SIGNATURE -->
+                <HBox
+                    visible="false"
+                    justifyContent="Center"
+                    alignItems="Center"
+                    class="mcsBrandFooter">
+
+                    <VBox alignItems="Center">
+
+                        <Text
+                            text="VAYVA"
+                            class="mcsBrandName"/>
+
+                        <Text
+                            text="DEVELOPED &amp; MAINTAINED BY VAYVA"
+                            class="mcsBrandTagline"/>
+
+                    </VBox>
+
+                </HBox>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

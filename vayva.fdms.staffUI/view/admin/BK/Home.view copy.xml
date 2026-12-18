@@ -1,0 +1,397 @@
+
+<mvc:View
+    controllerName="vayvaFDMSStaffUI.controller.admin.Home"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout">
+
+    <Page
+        showHeader="false"
+        enableScrolling="true"
+        class="vayvaAdminDashboard">
+
+        <content>
+
+            <VBox class="vayvaAdminPage">
+
+                <!-- PREMIUM HERO HEADER -->
+                <VBox class="vayvaAdminHero">
+
+                    <HBox
+                        justifyContent="SpaceBetween"
+                        alignItems="Center"
+                        wrap="Wrap">
+
+                        <VBox class="vayvaAdminHeroContent">
+
+                            <Text
+                                text="VAYVA  /  ADMINISTRATION"
+                                class="vayvaAdminEyebrow"/>
+
+                            <Title
+                                text="Welcome to Your Dashboard!"
+                                level="H1"
+                                class="vayvaAdminWelcome"/>
+
+                            <Text
+                                text="Your business command centre. Monitor users, orders, payments, revenue and products."
+                                class="vayvaAdminSubtitle"/>
+
+                            <HBox
+                                alignItems="Center"
+                                class="vayvaAdminLiveStatus">
+
+                                <core:Icon
+                                    src="sap-icon://circle-task-2"
+                                    class="vayvaAdminLiveIcon"/>
+
+                                <Text
+                                    text="BUSINESS OVERVIEW"
+                                    class="vayvaAdminLiveText"/>
+
+                            </HBox>
+
+                        </VBox>
+
+                        <Button
+                            text="Refresh Dashboard"
+                            icon="sap-icon://refresh"
+                            press=".onRefresh"
+                            type="Emphasized"
+                            class="vayvaAdminRefresh"/>
+
+                    </HBox>
+
+                    <HBox class="vayvaAdminHeroDecoration">
+                        <VBox class="vayvaHeroGoldLine"/>
+                        <VBox class="vayvaHeroGoldLineShort"/>
+                    </HBox>
+
+                </VBox>
+
+                <!-- KPI SECTION -->
+                <VBox class="vayvaAdminSection">
+
+                    <HBox
+                        alignItems="Center"
+                        class="vayvaAdminSectionHeading">
+
+                        <VBox class="vayvaSectionIcon">
+                            <core:Icon src="sap-icon://business-objects-experience"/>
+                        </VBox>
+
+                        <VBox>
+                            <Title
+                                text="Business Overview"
+                                level="H3"
+                                class="vayvaSectionTitle"/>
+
+                            <Text
+                                text="Real-time business performance at a glance"
+                                class="vayvaSectionSubtitle"/>
+                        </VBox>
+
+                    </HBox>
+
+                    <l:Grid
+                        defaultSpan="XL3 L3 M6 S12"
+                        hSpacing="1"
+                        vSpacing="1"
+                        class="vayvaAdminKpiGrid">
+
+                        <!-- USERS -->
+                        <VBox class="vayvaKpiCard vayvaKpiBlue">
+                            <HBox justifyContent="SpaceBetween" alignItems="Center">
+                                <VBox class="vayvaKpiIcon">
+                                    <core:Icon src="sap-icon://group"/>
+                                </VBox>
+                                <Text text="01" class="vayvaKpiIndex"/>
+                            </HBox>
+
+                            <Label text="Total Users" class="vayvaKpiLabel"/>
+
+                            <ObjectNumber
+                                number="{adminDashboard>/overview/totalUsers}"
+                                state="Information"
+                                class="vayvaKpiNumber"/>
+
+                            <Text text="Registered users" class="vayvaKpiDescription"/>
+                        </VBox>
+
+                        <!-- ORDERS -->
+                        <VBox class="vayvaKpiCard vayvaKpiGold">
+                            <HBox justifyContent="SpaceBetween" alignItems="Center">
+                                <VBox class="vayvaKpiIcon">
+                                    <core:Icon src="sap-icon://sales-order"/>
+                                </VBox>
+                                <Text text="02" class="vayvaKpiIndex"/>
+                            </HBox>
+
+                            <Label text="Total Orders" class="vayvaKpiLabel"/>
+
+                            <ObjectNumber
+                                number="{adminDashboard>/overview/totalOrders}"
+                                class="vayvaKpiNumber"/>
+
+                            <Text text="All recorded orders" class="vayvaKpiDescription"/>
+                        </VBox>
+
+                        <!-- ACTIVE -->
+                        <VBox class="vayvaKpiCard vayvaKpiOrange">
+                            <HBox justifyContent="SpaceBetween" alignItems="Center">
+                                <VBox class="vayvaKpiIcon">
+                                    <core:Icon src="sap-icon://activity-items"/>
+                                </VBox>
+                                <Text text="03" class="vayvaKpiIndex"/>
+                            </HBox>
+
+                            <Label text="Active Orders" class="vayvaKpiLabel"/>
+
+                            <ObjectNumber
+                                number="{adminDashboard>/overview/activeOrders}"
+                                state="Warning"
+                                class="vayvaKpiNumber"/>
+
+                            <Text text="Currently in progress" class="vayvaKpiDescription"/>
+                        </VBox>
+
+                        <!-- DELIVERED -->
+                        <VBox class="vayvaKpiCard vayvaKpiGreen">
+                            <HBox justifyContent="SpaceBetween" alignItems="Center">
+                                <VBox class="vayvaKpiIcon">
+                                    <core:Icon src="sap-icon://shipping-status"/>
+                                </VBox>
+                                <Text text="04" class="vayvaKpiIndex"/>
+                            </HBox>
+
+                            <Label text="Delivered Orders" class="vayvaKpiLabel"/>
+
+                            <ObjectNumber
+                                number="{adminDashboard>/overview/deliveredOrders}"
+                                state="Success"
+                                class="vayvaKpiNumber"/>
+
+                            <Text text="Successfully delivered" class="vayvaKpiDescription"/>
+                        </VBox>
+
+                        <!-- ONLINE -->
+                        <VBox class="vayvaKpiCard vayvaKpiGreen">
+                            <HBox justifyContent="SpaceBetween" alignItems="Center">
+                                <VBox class="vayvaKpiIcon">
+                                    <core:Icon src="sap-icon://credit-card"/>
+                                </VBox>
+                                <Text text="05" class="vayvaKpiIndex"/>
+                            </HBox>
+
+                            <Label text="Online Payments" class="vayvaKpiLabel"/>
+
+                            <ObjectNumber
+                                number="{adminDashboard>/overview/onlinePayments}"
+                                unit="₹"
+                                state="Success"
+                                class="vayvaKpiNumber"/>
+
+                            <Text text="Online paid orders" class="vayvaKpiDescription"/>
+                        </VBox>
+
+                        <!-- COD -->
+                        <VBox class="vayvaKpiCard vayvaKpiGold">
+                            <HBox justifyContent="SpaceBetween" alignItems="Center">
+                                <VBox class="vayvaKpiIcon">
+                                    <core:Icon src="sap-icon://money-bills"/>
+                                </VBox>
+                                <Text text="06" class="vayvaKpiIndex"/>
+                            </HBox>
+
+                            <Label text="COD Collected" class="vayvaKpiLabel"/>
+
+                            <ObjectNumber
+                                number="{adminDashboard>/overview/codCollected}"
+                                unit="₹"
+                                class="vayvaKpiNumber"/>
+
+                            <Text text="COD collection records" class="vayvaKpiDescription"/>
+                        </VBox>
+
+                        <!-- REVENUE -->
+                        <VBox class="vayvaKpiCard vayvaKpiRevenue">
+                            <HBox justifyContent="SpaceBetween" alignItems="Center">
+                                <VBox class="vayvaKpiIcon">
+                                    <core:Icon src="sap-icon://money-bills"/>
+                                </VBox>
+                                <Text text="07" class="vayvaKpiIndex"/>
+                            </HBox>
+
+                            <Label text="Total Revenue" class="vayvaKpiLabel"/>
+
+                            <ObjectNumber
+                                number="{adminDashboard>/overview/totalRevenue}"
+                                unit="₹"
+                                state="Success"
+                                class="vayvaKpiNumber"/>
+
+                            <Text text="Online + COD collections" class="vayvaKpiDescription"/>
+                        </VBox>
+
+                        <!-- PRODUCTS -->
+                        <VBox class="vayvaKpiCard vayvaKpiBlue">
+                            <HBox justifyContent="SpaceBetween" alignItems="Center">
+                                <VBox class="vayvaKpiIcon">
+                                    <core:Icon src="sap-icon://product"/>
+                                </VBox>
+                                <Text text="08" class="vayvaKpiIndex"/>
+                            </HBox>
+
+                            <Label text="Total Products" class="vayvaKpiLabel"/>
+
+                            <ObjectNumber
+                                number="{adminDashboard>/overview/totalProducts}"
+                                class="vayvaKpiNumber"/>
+
+                            <Text text="Product catalogue" class="vayvaKpiDescription"/>
+                        </VBox>
+
+                    </l:Grid>
+
+                </VBox>
+
+                <!-- RECENT ORDERS -->
+                <VBox class="vayvaAdminOrdersSection">
+
+                    <HBox
+                        justifyContent="SpaceBetween"
+                        alignItems="Center"
+                        wrap="Wrap"
+                        class="vayvaAdminSectionHeading">
+
+                        <HBox alignItems="Center">
+                            <VBox class="vayvaSectionIcon">
+                                <core:Icon src="sap-icon://list"/>
+                            </VBox>
+
+                            <VBox>
+                                <Title
+                                    text="Recent Orders"
+                                    level="H3"
+                                    class="vayvaSectionTitle"/>
+
+                                <Text
+                                    text="Latest five customer transactions"
+                                    class="vayvaSectionSubtitle"/>
+                            </VBox>
+                        </HBox>
+
+                        <ObjectStatus
+                            text="Latest 5"
+                            state="Information"
+                            class="vayvaRecentBadge"/>
+
+                    </HBox>
+
+                    <VBox class="vayvaOrdersCard">
+
+                        <Table
+                            items="{adminDashboard>/recentOrders}"
+                            growing="false"
+                            noDataText="No recent orders available"
+                            class="vayvaAdminOrdersTable">
+
+                            <columns>
+
+                                <Column width="12rem">
+                                    <Text text="Order Number"/>
+                                </Column>
+
+                                <Column width="12rem">
+                                    <Text text="Customer"/>
+                                </Column>
+
+                                <Column width="10rem">
+                                    <Text text="Phone"/>
+                                </Column>
+
+                                <Column hAlign="End" width="9rem">
+                                    <Text text="Amount"/>
+                                </Column>
+
+                                <Column width="9rem">
+                                    <Text text="Payment"/>
+                                </Column>
+
+                                <Column width="10rem">
+                                    <Text text="Status"/>
+                                </Column>
+
+                            </columns>
+
+                            <items>
+
+                                <ColumnListItem
+                                    type="Inactive"
+                                    vAlign="Middle">
+
+                                    <cells>
+
+                                        <Text
+                                            text="{adminDashboard>order_number}"
+                                            class="vayvaOrderNumber"/>
+
+                                        <Text
+                                            text="{adminDashboard>customerName}"/>
+
+                                        <Text
+                                            text="{adminDashboard>contact_mobile}"/>
+
+                                        <ObjectNumber
+                                            number="{adminDashboard>grand_total}"
+                                            unit="₹"/>
+
+                                        <Text
+                                            text="{adminDashboard>payment_method}"/>
+
+                                        <!-- <ObjectStatus
+                                            text="{path: 'adminDashboard>order_status', formatter: '._getStatusIcon'}"
+                                            state="{adminDashboard>statusState}"/> -->
+                                              <ObjectStatus
+    text="{path: 'adminDashboard>order_status', formatter: '._formatStatus'}"
+    state="{path: 'adminDashboard>order_status', formatter: '._getStatusState'}"
+    icon="{path: 'adminDashboard>order_status', formatter: '._getStatusIcon'}"
+    class="vayvaOrderStatus"/>
+
+
+                                    </cells>
+
+                                </ColumnListItem>
+
+                            </items>
+
+                        </Table>
+
+                    </VBox>
+
+                </VBox>
+
+                <!-- BRAND FOOTER -->
+                <VBox class="vayvaAdminFooter" visible="false">
+                    <Text
+                        text="DEVELOPED &amp; MAINTAINED BY"
+                        class="vayvaFooterCaption"/>
+
+                    <Title
+                        text="VAYVA"
+                        level="H2"
+                        class="vayvaFooterBrand"/>
+
+                    <Text
+                        text="CRAFTING DIGITAL EXPERIENCES"
+                        class="vayvaFooterTagline"/>
+                </VBox>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

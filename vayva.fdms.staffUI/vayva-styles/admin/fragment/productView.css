@@ -1,0 +1,233 @@
+
+/* =========================================================
+   VAYVA FDMS - PREMIUM PRODUCT OVERVIEW
+   Unique scope: vayvaProductView
+========================================================= */
+
+.vayvaProductViewDialog .sapMDialogTitle {
+    color: #173B74 !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.3px;
+}
+
+.vayvaProductView {
+    padding: 12px 18px 16px;
+    box-sizing: border-box;
+    background: #F5F7FB;
+    gap: 9px;
+}
+
+/* PRODUCT HEADER */
+
+.vayvaProductHeader {
+    padding: 14px 17px;
+    margin-bottom: 2px;
+    border-radius: 12px;
+    background: linear-gradient(
+        125deg,
+        #102B50,
+        #173B74 70%,
+        #254D82
+    );
+    box-shadow:
+        0 5px 14px rgba(16, 43, 80, 0.20),
+        inset 0 1px 0 rgba(255,255,255,0.13);
+}
+
+.vayvaProductTitle,
+.vayvaProductHeader .sapMTitle {
+    color: #FFFFFF !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.2px;
+}
+
+.vayvaProductCode,
+.vayvaProductSKU {
+    color: #F3C45C !important;
+    font-size: 0.76rem !important;
+    font-weight: 700;
+}
+
+.vayvaProductSeparator {
+    color: #FFFFFF !important;
+    padding: 0 4px;
+}
+
+.vayvaProductStatus {
+    margin: 5px 0;
+}
+
+/* PANELS */
+
+.vayvaProductPanel {
+    border: 1px solid #E4E9F1 !important;
+    border-radius: 10px !important;
+    overflow: hidden;
+    background: #FFFFFF !important;
+    box-shadow: 0 3px 10px rgba(16, 43, 80, 0.055);
+    margin-bottom: 0 !important;
+}
+
+.vayvaProductPanel .sapMPanelHdr,
+.vayvaProductPanel .sapMPanelWrappingDivTb {
+    color: #173B74 !important;
+    background: linear-gradient(
+        110deg,
+        #FFFFFF,
+        #F8F7F2
+    ) !important;
+    font-size: 0.88rem !important;
+    font-weight: 800 !important;
+    border-bottom: 1px solid #E9EDF3 !important;
+}
+
+.vayvaProductPanel .sapMPanelContent {
+    padding: 8px 12px !important;
+    background: #FFFFFF !important;
+}
+
+.vayvaProductPanel .sapMPanelExpandableIcon {
+    color: #C28B20 !important;
+}
+
+/* INFORMATION FIELDS */
+
+.vayvaProductField {
+    padding: 7px 9px;
+    margin: 2px 0;
+    min-height: 48px;
+    box-sizing: border-box;
+    border-radius: 7px;
+    background: #F8FAFD;
+    border-left: 2px solid #EAB13B;
+}
+
+.vayvaProductField .sapMLabel,
+.vayvaProductDescription .sapMLabel {
+    color: #64748B !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 2px;
+}
+
+.vayvaProductField .sapMText,
+.vayvaProductField .sapMObjectNumberText,
+.vayvaProductField .sapMObjectNumberUnit {
+    color: #173B74 !important;
+    font-size: 0.85rem !important;
+    font-weight: 700 !important;
+}
+
+/* DESCRIPTION */
+
+.vayvaProductDescription {
+    padding: 7px 9px;
+    gap: 5px;
+}
+
+.vayvaProductDescriptionText {
+    color: #475569 !important;
+    font-size: 0.84rem !important;
+    line-height: 1.55 !important;
+    margin-bottom: 8px;
+}
+
+/* SPECIFICATIONS */
+
+.vayvaProductSpecifications {
+    padding: 10px;
+    color: #475569 !important;
+    font-size: 0.84rem !important;
+    line-height: 1.6 !important;
+    white-space: pre-wrap;
+}
+
+/* GALLERY */
+
+.vayvaProductGallery {
+    padding: 8px 10px;
+}
+
+.vayvaProductSubTitle {
+    color: #173B74 !important;
+    font-size: 0.85rem !important;
+    font-weight: 800 !important;
+    margin-bottom: 9px !important;
+}
+
+.vayvaProductPrimaryImage {
+    max-width: 100%;
+    object-fit: contain;
+    padding: 8px;
+    box-sizing: border-box;
+    background: #F8FAFD;
+    border: 1px solid #E5E9F0;
+    border-radius: 9px;
+    box-shadow: 0 3px 10px rgba(16, 43, 80, 0.07);
+}
+
+.vayvaProductImageItem {
+    padding: 5px;
+    margin: 0 9px 9px 0;
+    background: #F8FAFD;
+    border: 1px solid #E5E9F0;
+    border-radius: 9px;
+    box-sizing: border-box;
+}
+
+.vayvaProductThumbnail {
+    object-fit: contain;
+    border-radius: 6px;
+    background: #FFFFFF;
+}
+
+.vayvaProductImageStatus {
+    margin-top: 5px;
+}
+
+/* DIALOG FOOTER */
+
+.vayvaProductViewDialog .sapMDialogEndButton .sapMBtnInner {
+    border-radius: 7px !important;
+    background: linear-gradient(
+        135deg,
+        #173B74,
+        #102B50
+    ) !important;
+    border: 1px solid #D69A20 !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    box-shadow: 0 3px 8px rgba(16, 43, 80, 0.18);
+}
+
+.vayvaProductViewDialog .sapMDialogEndButton .sapMBtnIcon {
+    color: #F3C45C !important;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .vayvaProductView {
+        padding: 8px;
+        gap: 7px;
+    }
+
+    .vayvaProductHeader {
+        padding: 11px;
+    }
+
+    .vayvaProductPanel .sapMPanelContent {
+        padding: 6px 8px !important;
+    }
+
+    .vayvaProductField {
+        min-height: 43px;
+        padding: 6px 8px;
+    }
+
+    .vayvaProductPrimaryImage {
+        height: 180px !important;
+    }
+
+}
