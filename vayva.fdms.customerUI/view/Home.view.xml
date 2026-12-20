@@ -693,7 +693,7 @@
                                     <core:Icon src="sap-icon://map" />
                                 </VBox>
                                 <VBox>
-                                    <Text text="VISIT US" />
+                                    <Text text="VISIT FACTORY AT" />
                                     <Text text="{publicDetails>/address}"
                                         class="breezeeContactValue" />
                                 </VBox>
