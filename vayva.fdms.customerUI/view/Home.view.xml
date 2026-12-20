@@ -1,3 +1,4 @@
+
 <mvc:View
     id="homeView"
     controllerName="vayvaFDMSCustomerUI.controller.Home"
@@ -5,532 +6,633 @@
     xmlns:core="sap.ui.core"
     xmlns:mvc="sap.ui.core.mvc">
 
-    <Page enableScrolling="true" showHeader="false"
+    <Page
+        enableScrolling="true"
+        showHeader="false"
         class="publicHomePage breezeeHomePage sapUiNoContentPadding">
+
         <content>
             <VBox class="breezeeHomeRoot">
 
-                <!-- HERO: keep the application-wide logo, navigation, cart and login header outside
-                this view -->
+                <!-- =========================================
+                     HERO SECTION
+                ========================================== -->
                 <VBox class="breezeeHero">
-                    <HBox class="breezeeHeroContent" alignItems="Center"
-                        justifyContent="SpaceBetween" wrap="Wrap">
+                    <VBox class="breezeeHeroInner">
+
                         <VBox class="breezeeHeroCopy">
+
                             <HBox class="breezeePill" alignItems="Center">
-                                <core:Icon src="sap-icon://favorite" />
-                                <Text text="75+ Years of Trust · Since 1950" />
+                                <core:Icon src="sap-icon://favorite"/>
+                                <Text text="75+ Years of Trust · Since 1950"/>
                             </HBox>
-                            <Text text="Where Every Taste Tells a Traditional Story"
-                                class="breezeeEyebrow" />
-                            <Title text="Experience the Rich Taste of " level="H1"
-                                class="breezeeHeroTitle" />
-                            <Title text="Southern Tradition" level="H1" class="breezeeHeroGoldTitle" />
+
+                            <!-- <Text
+                                text="THE ART OF TRADITIONAL DAIRY"
+                                class="breezeeEyebrow"/> -->
+
+                            <Title
+                                text="Experience the Rich Taste of"
+                                level="H1"
+                                class="breezeeHeroTitle"/>
+
+                            <Title
+                                text="Southern Tradition."
+                                level="H1"
+                                class="breezeeHeroGoldTitle"/>
+
                             <Text
-                                text="At Breezee Dairy Farms, we believe quality should be transparent. Use your batch number to access available quality information and lab reports, and learn more about the purity, safety and freshness of every batch."
-                                class="breezeeHeroDescription" />
+                                text="Discover the richness of traditional dairy goodness. Crafted with care, inspired by generations of expertise and brought to your family with a commitment to quality."
+                                class="breezeeHeroDescription"/>
 
                             <!-- BATCH VERIFICATION -->
-
-                            <!-- BATCH VERIFICATION -->
-                            <VBox
-                                class="batchSearchBox vayvaBatchSearchBox"
-                                width="100%">
+                            <VBox class="breezeeBatchCard">
 
                                 <HBox
                                     alignItems="Center"
-                                    class="vayvaBatchTitleRow">
+                                    class="breezeeBatchHeading">
 
-                                    <core:Icon
-                                        src="sap-icon://shield"
-                                        class="batchShieldIcon" />
+                                    <VBox class="breezeeBatchIcon">
+                                        <core:Icon src="sap-icon://shield"/>
+                                    </VBox>
 
                                     <VBox>
                                         <Title
                                             text="Verify Your Butter"
-                                            level="H3" />
+                                            level="H3"/>
 
                                         <Text
                                             text="Product authenticity and quality verification"
-                                            class="batchSubtitle" />
+                                            class="breezeeBatchSubtitle"/>
                                     </VBox>
-
                                 </HBox>
 
                                 <Text
-                                    text="Enter your batch number or manufacturer details to access available quality information and laboratory reports."
-                                    class="batchDescription" />
+                                    text="Enter your batch number to access available quality information and laboratory reports."
+                                    class="breezeeBatchDescription"/>
 
-                                <HBox
-                                    class="batchInputRow"
+                                <HBox width="100%"
                                     alignItems="Center"
-                                    width="100%">
+                                    class="breezeeBatchInputRow">
 
                                     <Input
                                         id="batchInput"
-                                        placeholder="Enter Batch / Manufacturer No..."
+                                        placeholder="Enter Batch Number..."
                                         maxLength="100"
                                         width="100%"
-                                        class="vayvaBatchInput"
-                                        submit=".onBatchSearch" />
+                                        submit=".onBatchSearch"
+                                        class="breezeeBatchInput"/>
 
                                     <Button
-                                        text="Search"
+                                        text="Verify"
                                         icon="sap-icon://search"
                                         type="Emphasized"
                                         press=".onSearchBatchReport"
-                                        class="vayvaBatchSearchButton" />
+                                        class="breezeeBatchButton"/>
+                                </HBox>
 
+                                <HBox
+                                    class="breezeeBatchTrust"
+                                    wrap="Wrap">
+
+                                    <HBox alignItems="Center">
+                                        <core:Icon src="sap-icon://accept"/>
+                                        <Text text="Quality Focused"/>
+                                    </HBox>
+
+                                    <HBox alignItems="Center">
+                                        <core:Icon src="sap-icon://accept"/>
+                                        <Text text="Batch Information"/>
+                                    </HBox>
                                 </HBox>
 
                             </VBox>
 
-                            <HBox class="breezeeTrustRow" alignItems="Center" wrap="Wrap">
-                                <HBox alignItems="Center">
-                                    <core:Icon src="sap-icon://accept" />
-                                    <Text text="Farm Fresh" />
-                                </HBox>
-                                <HBox alignItems="Center">
-                                    <core:Icon src="sap-icon://accept" />
-                                    <Text text="Quality Tested" />
-                                </HBox>
-                                <HBox alignItems="Center">
-                                    <core:Icon src="sap-icon://accept" />
-                                    <Text text="Traditional Method" />
-                                </HBox>
-                            </HBox>
-                        </VBox>
-                        <!-- <VBox class="breezeeHeroVisual" /> -->
-                    </HBox>
-
-                    <!-- <HBox class="breezeeStats" justifyContent="Center" alignItems="Center"
-                        wrap="Wrap">
-                        <VBox class="breezeeStat" alignItems="Center">
-                            <core:Icon src="sap-icon://calendar" />
-                            <Title text="75+" level="H2" />
-                            <Text text="Years of Trust" />
-                        </VBox>
-                        <VBox class="breezeeStat" alignItems="Center">
-                            <core:Icon src="sap-icon://nutrition-activity" />
-                            <Title text="100%" level="H2" />
-                            <Text text="Pure Butter" />
-                        </VBox>
-                        <VBox class="breezeeStat" alignItems="Center">
-                            <core:Icon src="sap-icon://favorite" />
-                            <Title text="1950" level="H2" />
-                            <Text text="Established" />
-                        </VBox>
-                    </HBox> -->
-                </VBox>
-
-                <!-- HERITAGE -->
-                <VBox id="aboutSection" class="breezeeHeritageSection breezeeSectionShell">
-                    <VBox class="breezeeHeritageIntro">
-                        <Text text="OUR HERITAGE" class="breezeeSectionEyebrow" />
-                        <Title text="Why Breezee Dairy?" level="H1" class="breezeeSectionTitle" />
-                        <Text
-                            text="Breezee Dairy Farms is South India's traditional dairy brand, delivering quality dairy products with care, consistency and a heritage spanning more than seven decades."
-                            class="breezeeSectionIntro" />
-                    </VBox>
-                    <HBox class="breezeeHeritageCards" wrap="Wrap" justifyContent="Center">
-                        <VBox class="breezeeHeritageCard" alignItems="Center">
-                            <core:Icon src="sap-icon://trophy" />
-                            <Title text="75+ Years of Legacy" level="H3" />
-                            <Text text="Serving families with trusted dairy products since 1950." />
-                        </VBox>
-                        <VBox class="breezeeHeritageCard" alignItems="Center">
-                            <core:Icon src="sap-icon://shield" />
-                            <Title text="Quality Standards" level="H3" />
-                            <Text
-                                text="Committed to careful production and responsible food-safety practices." />
-                        </VBox>
-                        <VBox class="breezeeHeritageCard" alignItems="Center">
-                            <core:Icon src="sap-icon://shipping-status" />
-                            <Title text="Pan India Wholesale" level="H3" />
-                            <Text
-                                text="Supplying dairy products to customers and business partners across India." />
-                        </VBox>
-                        <VBox class="breezeeHeritageCard" alignItems="Center">
-                            <core:Icon src="sap-icon://group" />
-                            <Title text="4th Generation Expertise" level="H3" />
-                            <Text
-                                text="Traditional dairy knowledge blended with modern quality practices." />
-                        </VBox>
-                    </HBox>
-                </VBox>
-
-                <!-- LIVE PRODUCTS: dedicated full-width section; bindings and controller events
-                retained -->
-                <VBox id="productsSection" class="breezeeProductsSection breezeeSectionShell">
-
-
-                    <VBox class="breezeeProductGridContainer">
-
-
-                        <!-- =========================================
-     FEATURED PRODUCTS SECTION
-========================================= -->
-
-                        <VBox class="vayvaProducts-section" width="100%">
-
-                            <!-- SECTION HEADER -->
+                            <!-- TRUST POINTS -->
                             <HBox
-                                justifyContent="SpaceBetween"
-                                alignItems="Center"
-                                class="vayvaProducts-header">
+                                class="breezeeTrustRow"
+                                wrap="Wrap">
 
-                                <VBox>
+                                <HBox alignItems="Center">
+                                    <core:Icon src="sap-icon://accept"/>
+                                    <Text text="Farm Fresh"/>
+                                </HBox>
 
+                                <HBox alignItems="Center">
+                                    <core:Icon src="sap-icon://accept"/>
+                                    <Text text="Quality Tested"/>
+                                </HBox>
 
-                                    <Text text="OUR COLLECTION" class="breezeeSectionEyebrow" />
+                                <HBox alignItems="Center">
+                                    <core:Icon src="sap-icon://accept"/>
+                                    <Text text="Traditional Expertise"/>
+                                </HBox>
 
-                                    <Title
-                                        text="Explore Our Products"
-                                        level="H2"
-                                        class="vayvaProducts-title" />
-
-                                    <Text
-                                        text="Discover the richness of traditional dairy goodness, prepared with care for your family."
-                                        class="vayvaProducts-subtitle" />
-                                </VBox>
-
-                                <Button text="View Cart" icon="sap-icon://cart" type="Emphasized"
-                                    press=".onOpenCart" class="breezeeCartButton" />
                             </HBox>
 
-                            <!-- PRODUCT GRID -->
-                            <FlexBox
-                                items="{home>/products}"
-                                wrap="Wrap"
-                                justifyContent="Start"
-                                alignItems="Stretch"
-                                class="vayvaProducts-grid">
+                        </VBox>
+                    </VBox>
+                </VBox>
 
-                                <VBox
-                                    width="100%"
-                                    class="vayvaProduct-card">
 
-                                    <!-- PRODUCT IMAGE -->
+                <!-- =========================================
+                     HERITAGE SECTION
+                ========================================== -->
+                <VBox
+                    id="aboutSection"
+                    class="breezeeHeritageSection">
 
-                                    <!-- PRODUCT IMAGE GALLERY -->
+                    <VBox class="breezeeHeritageContent">
 
-                                    <VBox class="vayvaProduct-imageContainer">
+                        <Text
+                            text="OUR HERITAGE"
+                            class="breezeeSectionEyebrow"/>
 
-                                        <Carousel
-                                            pages="{home>images}"
-                                            loop="true"
-                                            showPageIndicator="{= ${home>images}.length > 1 }"
-                                            pageIndicatorPlacement="Bottom"
-                                            class="vayvaProduct-imageCarousel">
+                        <Title
+                            text="Why Breezee Dairy?"
+                            level="H1"
+                            class="breezeeSectionTitle"/>
 
-                                            <VBox
-                                                width="100%"
-                                                height="100%"
-                                                alignItems="Center"
-                                                justifyContent="Center"
-                                                class="vayvaProduct-imagePage">
+                        <Text
+                            text="Inspired by the timeless traditions of South India, Breezee Dairy Farms brings generations of dairy expertise together with a commitment to quality and care."
+                            class="breezeeHeritageDescription"/>
 
-                                                <Image
-                                                    src="{home>image_path}"
-                                                    alt="{home>image_alt}"
-                                                    decorative="false"
-                                                    densityAware="false"
-                                                    width="100%"
-                                                    height="100%"
-                                                    class="vayvaProduct-image" />
+                        <HBox
+                            class="breezeeHeritageDivider"
+                            alignItems="Center">
+                            <VBox/>
+                        </HBox>
 
-                                            </VBox>
+                        <HBox
+                            class="breezeeHeritageCards"
+                            wrap="Wrap">
 
-                                        </Carousel>
+                            <VBox class="breezeeHeritageCard">
+                                <core:Icon src="sap-icon://trophy"/>
+                                <Title text="75+ Years" level="H3"/>
+                                <Text text="A legacy of dairy expertise since 1950."/>
+                            </VBox>
 
-                                    </VBox>
-                                    <!-- PRODUCT OFFER / DISCOUNT BADGE -->
-<!-- <HBox
-    visible="{= Number(${home>mrp}) > Number(${home>selling_price}) || Number(${home>discount_value}) > 0 || Number(${home>is_offer}) === 1 }"
-    class="vayvaProduct-offerBadge"
-    alignItems="Center">
+                            <VBox class="breezeeHeritageCard">
+                                <core:Icon src="sap-icon://shield"/>
+                                <Title text="Quality First" level="H3"/>
+                                <Text text="Careful production and quality-focused practices."/>
+                            </VBox>
 
-    <core:Icon
-        src="sap-icon://tag"
-        size="0.75rem"
-        class="vayvaProduct-offerIcon" />
+                            <VBox class="breezeeHeritageCard">
+                                <core:Icon src="sap-icon://shipping-status"/>
+                                <Title text="Pan India" level="H3"/>
+                                <Text text="Serving customers and wholesale partners across India."/>
+                            </VBox>
 
-    <Text
-        text="{= Number(${home>mrp}) > Number(${home>selling_price}) ? Math.round((Number(${home>mrp}) - Number(${home>selling_price})) / Number(${home>mrp}) * 100) + '% OFF' : 'SPECIAL OFFER' }"
-        class="vayvaProduct-offerText" />
+                            <VBox class="breezeeHeritageCard">
+                                <core:Icon src="sap-icon://group"/>
+                                <Title text="4th Generation" level="H3"/>
+                                <Text text="Traditional knowledge passed through generations."/>
+                            </VBox>
 
-</HBox> -->
+                        </HBox>
+                    </VBox>
+                </VBox>
 
-                                    <!-- PRODUCT DETAILS -->
-                                    <VBox class="vayvaProduct-details">
 
-                                        <Text
-                                            text="{home>category_name}"
-                                            class="vayvaProduct-category" />
+                <!-- =========================================
+                     PRODUCTS SECTION
+                ========================================== -->
+                <VBox
+                    id="productsSection"
+                    class="breezeeProductsSection breezeeSectionShell">
 
-                                        <Title
-                                            text="{home>product_name}"
-                                            level="H4"
-                                            class="vayvaProduct-name" />
+                    <VBox class="breezeeProductsInner">
 
-                                        <Text
-                                            text="{home>short_description}"
-                                            maxLines="2"
-                                            class="vayvaProduct-description" />
+                        <HBox
+                            class="breezeeProductsHeader"
+                            alignItems="End"
+                            justifyContent="SpaceBetween"
+                            wrap="Wrap">
 
-                                        <!-- PRICE -->
-                                        <HBox
-                                            alignItems="Center"
-                                            wrap="Wrap"
-                                            class="vayvaProduct-priceRow">
+                            <VBox>
+                                <Text
+                                    text="OUR COLLECTION"
+                                    class="breezeeSectionEyebrow"/>
 
-                                            <ObjectNumber
-                                                number="{home>selling_price}"
-                                                unit="₹"
-                                                emphasized="true"
-                                                class="vayvaProduct-price" />
+                                <Title
+                                    text="Explore Our Products"
+                                    level="H1"
+                                    class="breezeeSectionTitle"/>
 
-                                            <Text
-                                                text="{= '₹ ' + ${home>mrp} }"
-                                                class="vayvaProduct-mrp" />
+                                <Text
+                                    text="Discover traditional dairy goodness, prepared with care for your family."
+                                    class="breezeeSectionIntro"/>
+                            </VBox>
 
-                                        </HBox>
+                            <Button
+                                text="View Cart"
+                                icon="sap-icon://cart"
+                                type="Emphasized"
+                                press=".onOpenCart"
+                                class="breezeeCartButton"/>
+                        </HBox>
 
-                                        <Text
-                                            text="{= ${home>weight} ? ${home>weight} + ' ' + (${home>weight_unit} || '') : ${home>unit} }"
-                                            class="vayvaProduct-unit" />
 
-                                        <!-- ADD TO CART -->
-                                        <!-- ADD TO CART / QUANTITY CONTROL -->
+                        <!-- PRODUCT COLLECTION -->
+                        <FlexBox
+                            items="{home>/products}"
+                            wrap="Wrap"
+                            justifyContent="Start"
+                            alignItems="Stretch"
+                            class="breezeeProductGrid">
+
+                            <VBox class="breezeeProductCard">
+
+                                <!-- IMAGE -->
+                                <VBox class="breezeeProductImageContainer">
+
+                                    <Carousel
+                                        pages="{home>images}"
+                                        loop="true"
+                                        showPageIndicator="{= ${home>images}.length > 1 }"
+                                        pageIndicatorPlacement="Bottom"
+                                        class="breezeeProductCarousel">
 
                                         <VBox
                                             width="100%"
-                                            class="vayvaProduct-cartActions">
+                                            height="100%"
+                                            alignItems="Center"
+                                            justifyContent="Center">
 
-                                            <!-- ADD TO CART: WHEN QUANTITY IS ZERO -->
-                                            <Button
-                                                text="Add to Cart"
-                                                icon="sap-icon://cart"
-                                                type="Emphasized"
+                                            <Image
+                                                src="{home>image_path}"
+                                                alt="{home>image_alt}"
+                                                decorative="false"
+                                                densityAware="false"
                                                 width="100%"
-                                                visible="{= !${home>cartQuantity} || ${home>cartQuantity} &lt;= 0 }"
-                                                press=".onHomeAddProduct"
-                                                class="vayvaProduct-addButton" />
-
-                                            <!-- QUANTITY CONTROL: WHEN PRODUCT IS IN CART -->
-                                            <HBox
-                                                width="100%"
-                                                alignItems="Center"
-                                                justifyContent="SpaceBetween"
-                                                visible="{= ${home>cartQuantity} > 0 }"
-                                                class="vayvaProduct-quantityControl">
-
-                                                <Button
-                                                    icon="sap-icon://less"
-                                                    type="Transparent"
-                                                    press=".onDecreaseHomeProduct"
-                                                    class="vayvaProduct-quantityButton" />
-
-                                                <Text
-                                                    text="{home>cartQuantity}"
-                                                    class="vayvaProduct-quantityValue" />
-
-                                                <Button
-                                                    icon="sap-icon://add"
-                                                    type="Transparent"
-                                                    press=".onIncreaseHomeProduct"
-                                                    class="vayvaProduct-quantityButton" />
-
-                                            </HBox>
+                                                height="100%"
+                                                class="breezeeProductImage"/>
 
                                         </VBox>
+                                    </Carousel>
+
+                                </VBox>
+
+                                <!-- DETAILS -->
+                                <VBox class="breezeeProductDetails">
+
+                                    <Text
+                                        text="{home>category_name}"
+                                        class="breezeeProductCategory"/>
+
+                                    <Title
+                                        text="{home>product_name}"
+                                        level="H3"
+                                        class="breezeeProductName"/>
+
+                                    <Text
+                                        text="{home>short_description}"
+                                        maxLines="2"
+                                        class="breezeeProductDescription"/>
+
+                                    <!-- <HBox
+                                        alignItems="Center"
+                                        wrap="Wrap"
+                                        class="breezeeProductPriceRow">
+
+                                        <ObjectNumber
+                                            number="{home>selling_price}"
+                                            unit="₹"
+                                            emphasized="true"
+                                            class="breezeeProductPrice"/>
+
+                                        <Text
+                                            text="{= '₹ ' + ${home>mrp} }"
+                                            class="breezeeProductMrp"/>
+
+                                    </HBox> -->
+<!-- PRODUCT PRICE -->
+<VBox class="breezeeProductPriceBox">
+
+    <HBox
+        alignItems="Center"
+        wrap="Wrap"
+        class="breezeeProductPriceRow">
+
+        <!-- SELLING PRICE -->
+        <Text
+            text="{home>displaySellingPrice}"
+            class="breezeeProductSellingPrice"/>
+
+        <!-- ORIGINAL MRP -->
+        <Text
+            text="{home>displayMrp}"
+            class="breezeeProductMrp"
+            visible="{products>displayMrpVisible}"/>
+
+             <HBox
+        alignItems="Center"
+        class="breezeeProductDealRow"
+        visible="{home>hasDiscount}">
+
+        <Text
+            text="{home>discountLabel}"
+            class="breezeeProductDealBadge"/>
+
+        <Text
+            text="{products>savingsLabel}"
+            class="breezeeProductSavings"/>
+
+    </HBox>
+
+    </HBox>
+
+    <!-- GREEN DEAL -->
+   
+
+</VBox>
+                                    <Text
+                                        text="{= ${home>weight} ? ${home>weight} + ' ' + (${home>weight_unit} || '') : ${home>unit} }"
+                                        class="breezeeProductUnit"/>
+
+                                    <!-- CART ACTIONS -->
+                                    <VBox class="breezeeProductActions">
+
+                                        <Button
+                                            text="Add to Cart"
+                                            icon="sap-icon://cart"
+                                            type="Emphasized"
+                                            width="100%"
+                                            visible="{= !${home>cartQuantity} || ${home>cartQuantity} &lt;= 0 }"
+                                            press=".onHomeAddProduct"
+                                            class="breezeeAddButton"/>
+
+                                        <HBox
+                                            width="100%"
+                                            alignItems="Center"
+                                            justifyContent="SpaceBetween"
+                                             visible="{= ${home>cartQuantity} > 0 }"
+                                            class="breezeeQuantityControl">
+
+                                            <Button
+                                                icon="sap-icon://less"
+                                                type="Transparent"
+                                                press=".onDecreaseHomeProduct"/>
+
+                                            <Text
+                                                text="{home>cartQuantity}"
+                                                class="breezeeQuantityValue"/>
+
+                                            <Button
+                                                icon="sap-icon://add"
+                                                type="Transparent"
+                                                press=".onIncreaseHomeProduct"/>
+
+                                        </HBox>
 
                                     </VBox>
-
                                 </VBox>
-
-                            </FlexBox>
-
-                        </VBox>
-
-
+                            </VBox>
+                        </FlexBox>
                     </VBox>
-
                 </VBox>
 
-                <!-- BUTTER BENEFITS: dedicated section -->
+
+                <!-- =========================================
+                     BUTTER BENEFITS
+                ========================================== -->
                 <VBox class="breezeeButterSection breezeeSectionShell">
-                    <VBox class="breezeeSectionHeader" alignItems="Center">
-                        <Text text="PURE TRADITION" class="breezeeSectionEyebrow" />
-                        <Title text="Benefits of Yellow &amp; White Butter" level="H1"
-                            class="breezeeSectionTitle" />
-                        <Text
-                            text="Two traditional favourites, crafted with care. From breakfast to family meals, Breezee butter brings a familiar richness and comforting dairy taste to everyday recipes."
-                            class="breezeeSectionIntro" textAlign="Center" />
-                    </VBox>
-                    <HBox class="breezeeButterCards" wrap="Wrap" alignItems="Stretch">
-                        <VBox class="breezeeButterCard breezeeYellowButter">
-                            <HBox alignItems="Center" class="breezeeButterTitleRow">
-                                <VBox class="breezeeButterIcon yellow">
-                                    <core:Icon src="sap-icon://nutrition-activity" />
-                                </VBox>
-                                <VBox>
-                                    <Title text="Yellow Butter" level="H2" />
-                                    <Text text="Rich • Creamy • Aromatic" />
-                                </VBox>
-                            </HBox>
-                            <Text
-                                text="Naturally rich, creamy and aromatic, Yellow Butter adds a golden touch and satisfying flavour to your favourite dishes. It is a versatile choice for spreading, cooking and baking." />
-                            <VBox class="breezeeBenefitList">
-                                <HBox alignItems="Center">
-                                    <core:Icon src="sap-icon://accept" />
-                                    <Text text="Contains naturally occurring Vitamin A" />
-                                </HBox>
-                                <HBox alignItems="Center">
-                                    <core:Icon src="sap-icon://accept" />
-                                    <Text text="Provides energy from dairy fats" />
-                                </HBox>
-                                <HBox alignItems="Center">
-                                    <core:Icon src="sap-icon://accept" />
-                                    <Text text="Enhances the flavour of breads, rotis and curries" />
-                                </HBox>
-                                <HBox alignItems="Center">
-                                    <core:Icon src="sap-icon://accept" />
-                                    <Text text="A lovely choice for cooking and baking" />
-                                </HBox>
-                                <HBox alignItems="Center">
-                                    <core:Icon src="sap-icon://accept" />
-                                    <Text text="Prepared with traditional dairy expertise" />
-                                </HBox>
-                            </VBox>
-                        </VBox>
-                        <VBox class="breezeeButterCard breezeeWhiteButter">
-                            <HBox alignItems="Center" class="breezeeButterTitleRow">
-                                <VBox class="breezeeButterIcon white">
-                                    <core:Icon src="sap-icon://nutrition-activity" />
-                                </VBox>
-                                <VBox>
-                                    <Title text="White Butter" level="H2" />
-                                    <Text text="Fresh • Soft • Traditional" />
-                                </VBox>
-                            </HBox>
-                            <Text
-                                text="Fresh, soft and traditionally loved, White Butter brings a delicate dairy taste to classic Indian meals. Its creamy texture pairs beautifully with familiar home-style recipes." />
-                            <VBox class="breezeeBenefitList">
-                                <HBox alignItems="Center">
-                                    <core:Icon src="sap-icon://accept" />
-                                    <Text text="Freshly churned traditional butter" />
-                                </HBox>
-                                <HBox alignItems="Center">
-                                    <core:Icon src="sap-icon://accept" />
-                                    <Text text="Natural source of energy from dairy fats" />
-                                </HBox>
-                                <HBox alignItems="Center">
-                                    <core:Icon src="sap-icon://accept" />
-                                    <Text text="Simple, authentic dairy taste" />
-                                </HBox>
-                                <HBox alignItems="Center">
-                                    <core:Icon src="sap-icon://accept" />
-                                    <Text text="Soft and creamy texture" />
-                                </HBox>
-                                <HBox alignItems="Center">
-                                    <core:Icon src="sap-icon://accept" />
-                                    <Text text="Enjoy with parathas, chapatis and Indian dishes" />
-                                </HBox>
-                            </VBox>
-                        </VBox>
-                    </HBox>
-                </VBox>
 
-                <!-- FARM-TO-TABLE PROCESS: four evenly sized circular icon steps -->
-                <VBox class="breezeeProcessSection breezeeSectionShell">
-                    <VBox class="breezeeSectionHeader" alignItems="Center">
-                        <Text text="FROM OUR FARMS TO YOUR HOME" class="breezeeSectionEyebrow" />
-                        <Title text="Our Farm-to-Table Process" level="H1"
-                            class="breezeeSectionTitle" />
+                    <VBox
+                        class="breezeeSectionHeader"
+                        alignItems="Center">
+
                         <Text
-                            text="Care at every step matters. We value careful sourcing, traditional dairy knowledge, quality checks and hygienic packing to bring our products to you with confidence."
-                            class="breezeeSectionIntro" textAlign="Center" />
+                            text="PURE TRADITION"
+                            class="breezeeSectionEyebrow"/>
+
+                        <Title
+                            text="Goodness of Yellow &amp; White Butter"
+                            level="H1"
+                            class="breezeeSectionTitle"/>
+
+                        <Text
+                            text="Two traditional favourites, each with its own character. Discover the rich taste and versatility of Breezee butter."
+                            class="breezeeSectionIntro"
+                            textAlign="Center"/>
                     </VBox>
-                    <HBox class="breezeeProcessSteps" justifyContent="Center" alignItems="Stretch"
+
+                    <HBox
+                        class="breezeeButterCards"
                         wrap="Wrap">
-                        <VBox class="breezeeProcessStep" alignItems="Center">
-                            <VBox class="breezeeProcessIcon">
-                                <core:Icon src="sap-icon://shipping-status" />
+
+                        <!-- YELLOW BUTTER -->
+                        <VBox class="breezeeButterCard breezeeYellowButter">
+
+                            <VBox class="breezeeButterVisual yellow">
+                                <core:Icon src="sap-icon://nutrition-activity"/>
                             </VBox>
-                            <Text text="01" class="breezeeProcessNumber" />
-                            <Title text="Fresh Milk Collection" level="H3" />
+
                             <Text
-                                text="Milk is sourced through trusted local farm relationships, with attention to freshness and careful handling."
-                                textAlign="Center" />
+                                text="THE GOLDEN FAVOURITE"
+                                class="breezeeButterEyebrow"/>
+
+                            <Title
+                                text="Yellow Butter"
+                                level="H2"/>
+
+                            <Text
+                                text="Rich · Creamy · Aromatic"
+                                class="breezeeButterSubtitle"/>
+
+                            <Text
+                                text="Naturally rich and aromatic, Yellow Butter brings a golden touch and satisfying flavour to everyday cooking, spreading and baking."/>
+
+                            <VBox class="breezeeBenefitList">
+
+                                <HBox alignItems="Center">
+                                    <core:Icon src="sap-icon://accept"/>
+                                    <Text text="Contains naturally occurring Vitamin A"/>
+                                </HBox>
+
+                                <HBox alignItems="Center">
+                                    <core:Icon src="sap-icon://accept"/>
+                                    <Text text="Provides energy from dairy fats"/>
+                                </HBox>
+
+                                <HBox alignItems="Center">
+                                    <core:Icon src="sap-icon://accept"/>
+                                    <Text text="Adds flavour to breads, rotis and curries"/>
+                                </HBox>
+
+                                <HBox alignItems="Center">
+                                    <core:Icon src="sap-icon://accept"/>
+                                    <Text text="Versatile for cooking and baking"/>
+                                </HBox>
+
+                            </VBox>
                         </VBox>
-                        <VBox class="breezeeProcessStep" alignItems="Center">
-                            <VBox class="breezeeProcessIcon">
-                                <core:Icon src="sap-icon://refresh" />
+
+
+                        <!-- WHITE BUTTER -->
+                        <VBox class="breezeeButterCard breezeeWhiteButter">
+
+                            <VBox class="breezeeButterVisual white">
+                                <core:Icon src="sap-icon://nutrition-activity"/>
                             </VBox>
-                            <Text text="02" class="breezeeProcessNumber" />
-                            <Title text="Traditional Churning" level="H3" />
+
                             <Text
-                                text="Time-honoured dairy methods help create the familiar texture, richness and taste customers love."
-                                textAlign="Center" />
-                        </VBox>
-                        <VBox class="breezeeProcessStep" alignItems="Center">
-                            <VBox class="breezeeProcessIcon">
-                                <core:Icon src="sap-icon://lab" />
+                                text="THE TRADITIONAL CLASSIC"
+                                class="breezeeButterEyebrow"/>
+
+                            <Title
+                                text="White Butter"
+                                level="H2"/>
+
+                            <Text
+                                text="Fresh · Soft · Traditional"
+                                class="breezeeButterSubtitle"/>
+
+                            <Text
+                                text="Soft and creamy, White Butter brings a delicate dairy taste to classic Indian meals and familiar home-style recipes."/>
+
+                            <VBox class="breezeeBenefitList">
+
+                                <HBox alignItems="Center">
+                                    <core:Icon src="sap-icon://accept"/>
+                                    <Text text="Traditional butter preparation"/>
+                                </HBox>
+
+                                <HBox alignItems="Center">
+                                    <core:Icon src="sap-icon://accept"/>
+                                    <Text text="Natural energy from dairy fats"/>
+                                </HBox>
+
+                                <HBox alignItems="Center">
+                                    <core:Icon src="sap-icon://accept"/>
+                                    <Text text="Simple and authentic dairy taste"/>
+                                </HBox>
+
+                                <HBox alignItems="Center">
+                                    <core:Icon src="sap-icon://accept"/>
+                                    <Text text="Soft and creamy texture"/>
+                                </HBox>
+
                             </VBox>
-                            <Text text="03" class="breezeeProcessNumber" />
-                            <Title text="Quality Testing" level="H3" />
-                            <Text
-                                text="Quality checks help us review product batches and support our commitment to consistent standards."
-                                textAlign="Center" />
-                        </VBox>
-                        <VBox class="breezeeProcessStep" alignItems="Center">
-                            <VBox class="breezeeProcessIcon">
-                                <core:Icon src="sap-icon://dishwasher" />
-                            </VBox>
-                            <Text text="04" class="breezeeProcessNumber" />
-                            <Title text="Hygienic Packaging" level="H3" />
-                            <Text
-                                text="Products are packed with care, helping protect their quality as they make their way to customers."
-                                textAlign="Center" />
                         </VBox>
                     </HBox>
                 </VBox>
 
 
-                <!-- STORES AND DELIVERY COVERAGE -->
-                <VBox id="storeSection" class="breezeeStoreSection breezeeSectionShell">
+                <!-- =========================================
+                     FARM TO TABLE
+                ========================================== -->
+                <VBox class="breezeeProcessSection breezeeSectionShell">
 
-                    <!-- SECTION HEADER -->
-                    <VBox class="breezeeSectionHeader" alignItems="Center">
-                        <Text text="OUR NETWORK" class="breezeeSectionEyebrow" />
+                    <VBox
+                        class="breezeeSectionHeader"
+                        alignItems="Center">
+
+                        <Text
+                            text="FROM OUR FARMS TO YOUR HOME"
+                            class="breezeeSectionEyebrow"/>
+
+                        <Title
+                            text="Our Farm-to-Table Process"
+                            level="H1"
+                            class="breezeeSectionTitle"/>
+
+                        <Text
+                            text="Care at every step matters. Our process reflects traditional knowledge, careful handling and attention to quality."
+                            class="breezeeSectionIntro"
+                            textAlign="Center"/>
+                    </VBox>
+
+                    <HBox
+                        class="breezeeProcessSteps"
+                        wrap="Wrap">
+
+                        <VBox class="breezeeProcessStep" alignItems="Center">
+                            <VBox class="breezeeProcessIcon">
+                                <core:Icon src="sap-icon://shipping-status"/>
+                            </VBox>
+                            <Text text="01" class="breezeeProcessNumber"/>
+                            <Title text="Milk Collection" level="H3"/>
+                            <Text text="Fresh milk sourcing through trusted farm relationships." textAlign="Center"/>
+                        </VBox>
+
+                        <VBox class="breezeeProcessStep" alignItems="Center">
+                            <VBox class="breezeeProcessIcon">
+                                <core:Icon src="sap-icon://refresh"/>
+                            </VBox>
+                            <Text text="02" class="breezeeProcessNumber"/>
+                            <Title text="Traditional Churning" level="H3"/>
+                            <Text text="Time-honoured dairy methods create familiar richness and texture." textAlign="Center"/>
+                        </VBox>
+
+                        <VBox class="breezeeProcessStep" alignItems="Center">
+                            <VBox class="breezeeProcessIcon">
+                                <core:Icon src="sap-icon://lab"/>
+                            </VBox>
+                            <Text text="03" class="breezeeProcessNumber"/>
+                            <Title text="Quality Testing" level="H3"/>
+                            <Text text="Quality checks support our commitment to consistent standards." textAlign="Center"/>
+                        </VBox>
+
+                        <VBox class="breezeeProcessStep" alignItems="Center">
+                            <VBox class="breezeeProcessIcon">
+                                <core:Icon src="sap-icon://shipping-status"/>
+                            </VBox>
+                            <Text text="04" class="breezeeProcessNumber"/>
+                            <Title text="Careful Packaging" level="H3"/>
+                            <Text text="Products are packed with care before reaching our customers." textAlign="Center"/>
+                        </VBox>
+
+                    </HBox>
+                </VBox>
+
+
+                <!-- =========================================
+                     STORES AND DELIVERY NETWORK
+                ========================================== -->
+                <VBox
+                    id="storeSection"
+                    class="breezeeStoreSection breezeeSectionShell">
+
+                    <VBox
+                        class="breezeeSectionHeader"
+                        alignItems="Center">
+
+                        <Text
+                            text="OUR NETWORK"
+                            class="breezeeSectionEyebrow"/>
+
                         <Title
                             text="Find Breezee Near You"
                             level="H1"
-                            class="breezeeSectionTitle" />
+                            class="breezeeSectionTitle"/>
+
                         <Text
                             text="Discover our stores and check whether Breezee delivers to your area."
                             class="breezeeSectionIntro"
-                            textAlign="Center" />
+                            textAlign="Center"/>
                     </VBox>
 
-                    <!-- STORE NETWORK -->
+
+                    <!-- STORES -->
                     <VBox class="breezeeNetworkContainer">
 
-                        <HBox class="breezeeNetworkTitleRow"
+                        <HBox
+                            class="breezeeNetworkTitleRow"
                             alignItems="Center"
-                            justifyContent="SpaceBetween"
-                            wrap="Wrap">
+                            justifyContent="SpaceBetween">
+
                             <VBox>
-                                <Text text="OUR STORES" class="breezeeNetworkEyebrow" />
-                                <Title text="Visit Our Stores" level="H2"
-                                    class="breezeeNetworkTitle" />
+                                <Text text="VISIT US" class="breezeeSectionEyebrow"/>
+                                <Title text="Our Stores" level="H2"/>
                             </VBox>
 
                             <ObjectStatus
                                 text="{= ${home>/stores}.length + ' Stores' }"
                                 state="Information"
-                                icon="sap-icon://shop"
-                                class="breezeeNetworkCount" />
+                                icon="sap-icon://shop"/>
                         </HBox>
 
                         <List
@@ -543,21 +645,24 @@
                             <CustomListItem>
                                 <VBox class="breezeeStoreCard">
 
-                                    <HBox alignItems="Start"
+                                    <HBox
+                                        alignItems="Center"
                                         justifyContent="SpaceBetween"
-                                        class="breezeeStoreCardTop">
+                                        class="breezeeStoreTop">
 
-                                        <HBox alignItems="Center" class="breezeeStoreIdentity">
-                                            <!-- <VBox class="breezeeStoreIcon">
-                                <core:Icon src="sap-icon://shop" size="1.5rem"/>
-                            </VBox> -->
+                                        <HBox alignItems="Center">
+                                            <VBox class="breezeeStoreIcon">
+                                                <core:Icon src="sap-icon://factory"/>
+                                            </VBox>
 
                                             <VBox>
-                                                <Title text="{home>store_name}"
-                                                    level="H3"
-                                                    class="breezeeStoreName" />
-                                                <Text text="{home>store_code}"
-                                                    class="breezeeStoreCode" />
+                                                <Title
+                                                    text="{home>store_name}"
+                                                    level="H3"/>
+
+                                                <Text
+                                                    text="{home>store_code}"
+                                                    class="breezeeStoreCode"/>
                                             </VBox>
                                         </HBox>
 
@@ -565,27 +670,30 @@
                                             text="Default Store"
                                             state="Success"
                                             icon="sap-icon://favorite"
-                                            visible="{= ${home>is_default} === 1 }"
-                                            class="breezeeDefaultStore" />
+                                            visible="{= ${home>is_default} === 1 }"/>
                                     </HBox>
 
-                                    <HBox alignItems="Center" class="breezeeStoreLocation">
-                                        <core:Icon src="sap-icon://map" class="breezeeStoreMetaIcon" />
+                                    <HBox
+                                        alignItems="Start"
+                                        class="breezeeStoreAddressRow">
+
+                                        <core:Icon src="sap-icon://map"/>
                                         <Text
-                                            text="{home>address_line1}, {home>address_line2}, {home>city}, {home>state} - {home>pincode}"
-                                            class="breezeeStoreAddress" />
+                                            text="{home>address_line1}, {home>address_line2}, {home>city}, {home>state} - {home>pincode}"/>
                                     </HBox>
 
-                                    <HBox class="breezeeStoreDetails" wrap="Wrap">
+                                    <HBox
+                                        class="breezeeStoreDetails"
+                                        wrap="Wrap">
 
-                                        <HBox alignItems="Center" class="breezeeStoreDetail">
-                                            <core:Icon src="sap-icon://call" />
-                                            <Text text="{home>contact_phone}" />
+                                        <HBox alignItems="Center">
+                                            <core:Icon src="sap-icon://call"/>
+                                            <Text text="{home>contact_phone}"/>
                                         </HBox>
 
-                                        <HBox alignItems="Center" class="breezeeStoreDetail">
-                                            <core:Icon src="sap-icon://history" />
-                                            <Text text="{home>opening_time} - {home>closing_time}" />
+                                        <HBox alignItems="Center">
+                                            <core:Icon src="sap-icon://history"/>
+                                            <Text text="{home>opening_time} - {home>closing_time}"/>
                                         </HBox>
 
                                     </HBox>
@@ -593,28 +701,35 @@
                                     <Text
                                         text="{home>landmark}"
                                         visible="{= !!${home>landmark} }"
-                                        class="breezeeStoreLandmark" />
-
+                                        class="breezeeStoreLandmark"/>
                                 </VBox>
                             </CustomListItem>
                         </List>
-
                     </VBox>
+
 
                     <!-- DELIVERY COVERAGE -->
                     <VBox class="breezeeCoveragePanel">
 
-                        <HBox alignItems="Center" class="breezeeCoverageHeader">
-                            <!-- <VBox class="breezeeCoverageIcon">
-                <core:Icon src="sap-icon://map-2" size="1.5rem"/>
-            </VBox> -->
+                        <HBox
+                            class="breezeeCoverageHeading"
+                            alignItems="Center">
+
+                            <VBox class="breezeeCoverageHeadingIcon">
+                                <core:Icon src="sap-icon://map-2"/>
+                            </VBox>
 
                             <VBox>
-                                <Text text="DELIVERY NETWORK" class="breezeeNetworkEyebrow" />
-                                <Title text="Where We Deliver" level="H2"
-                                    class="breezeeNetworkTitle" />
-                                <Text text="Check delivery availability in your area."
-                                    class="breezeeCoverageIntro" />
+                                <Text
+                                    text="DELIVERY NETWORK"
+                                    class="breezeeSectionEyebrow"/>
+
+                                <Title
+                                    text="Where We Deliver"
+                                    level="H2"/>
+
+                                <Text
+                                    text="Check delivery availability in your area."/>
                             </VBox>
                         </HBox>
 
@@ -625,193 +740,317 @@
                             class="breezeeCoverageList">
 
                             <CustomListItem>
-                                <HBox alignItems="Center"
-                                    justifyContent="SpaceBetween"
-                                    wrap="Wrap"
-                                    class="breezeeCoverageCard">
+                                <VBox class="breezeeCoverageCard">
 
-                                    <HBox alignItems="Center" class="breezeeCoveragePlace">
+                                    <HBox
+                                        justifyContent="SpaceBetween"
+                                        alignItems="Center">
 
-                                        <VBox class="breezeePincodeIcon">
-                                            <core:Icon src="sap-icon://map" />
+                                        <HBox alignItems="Center">
+                                            <VBox class="breezeePincodeIcon">
+                                                <core:Icon src="sap-icon://map"/>
+                                            </VBox>
+
+                                            <VBox>
+                                                <Title
+                                                    text="{home>area_name}"
+                                                    level="H4"/>
+
+                                                <Text
+                                                    text="{home>city}, {home>state}"/>
+
+                                                <Text
+                                                    text="PIN: {home>pincode}"
+                                                    class="breezeeCoveragePincode"/>
+                                            </VBox>
+                                        </HBox>
+
+                                        <VBox alignItems="End">
+                                            <ObjectStatus
+                                                text="{= ${home>delivery_available} ? 'Available' : 'Unavailable' }"
+                                                state="{= ${home>delivery_available} ? 'Success' : 'Error' }"
+                                                icon="{= ${home>delivery_available} ? 'sap-icon://accept' : 'sap-icon://decline' }"/>
+
+                                            <Text
+                                                text="{= 'Estimated ' + ${home>estimated_delivery_days} + ' day(s)' }"
+                                                visible="{= ${home>delivery_available} === 1 }"
+                                                class="breezeeDeliveryDays"/>
                                         </VBox>
-
-                                        <VBox class="breezeeCoveragePlaceInfo">
-                                            <Title text="{home>area_name}"
-                                                level="H4"
-                                                class="breezeeCoverageArea" />
-                                            <Text text="{home>city}, {home>state}"
-                                                class="breezeeCoverageCity" />
-                                            <Text text="PIN: {home>pincode}"
-                                                class="breezeeCoveragePincode" />
-                                        </VBox>
-
                                     </HBox>
-
-                                    <VBox class="breezeeCoverageRight"
-                                        alignItems="End">
-
-                                        <ObjectStatus
-                                            text="{= ${home>delivery_available} ? 'Delivery Available' : 'Not Available' }"
-                                            state="{= ${home>delivery_available} ? 'Success' : 'Error' }"
-                                            icon="{= ${home>delivery_available} ? 'sap-icon://accept' : 'sap-icon://decline' }"
-                                            class="breezeeDeliveryStatus" />
-
-                                        <Text
-                                            text="{= 'Estimated ' + ${home>estimated_delivery_days} + ' day(s)' }"
-                                            visible="{= ${home>delivery_available} === 1 }"
-                                            class="breezeeDeliveryDays" />
-
-                                    </VBox>
 
                                     <Text
                                         text="{home>delivery_note}"
                                         visible="{= !!${home>delivery_note} }"
-                                        class="breezeeDeliveryNote" />
+                                        class="breezeeDeliveryNote"/>
 
-                                </HBox>
+                                </VBox>
                             </CustomListItem>
-
                         </List>
-
                     </VBox>
-
                 </VBox>
 
 
-                <!-- CONTACT: deliberately placed as its own final content section -->
-                <VBox id="contactSection" class="breezeeContactSection">
+                <!-- =========================================
+                     CONTACT SECTION
+                ========================================== -->
+                <VBox
+                    id="contactSection"
+                    class="breezeeContactSection">
+
                     <VBox class="breezeeContactInner">
-                        <Text text="GET IN TOUCH" class="breezeeContactEyebrow" />
-                        <Title text="Contact Us" level="H1" />
+
                         <Text
-                            text="We are always happy to help. Reach out to us for product enquiries, wholesale opportunities or general assistance."
-                            class="breezeeContactIntro" />
-                        <HBox class="breezeeContactDetails" alignItems="Start" wrap="Wrap">
+                            text="WE WOULD LOVE TO HEAR FROM YOU"
+                            class="breezeeSectionEyebrow"/>
+
+                        <Title
+                            text="Let's Stay Connected."
+                            level="H1"
+                            class="breezeeContactTitle"/>
+
+                        <Text
+                            text="Have a question about our products, wholesale enquiries or business opportunities? Our team is happy to help."
+                            class="breezeeContactIntro"/>
+
+                        <HBox
+                            class="breezeeContactCards"
+                            wrap="Wrap">
+
                             <HBox class="breezeeContactItem" alignItems="Start">
                                 <VBox class="breezeeContactIcon">
-                                    <core:Icon src="sap-icon://map" />
+                                    <core:Icon src="sap-icon://map"/>
                                 </VBox>
                                 <VBox>
-                                    <Text text="VISIT FACTORY AT" />
-                                    <Text text="{publicDetails>/address}"
-                                        class="breezeeContactValue" />
+                                    <Text text="VISIT OUR FACTORY"/>
+                                    <Text
+                                        text="{publicDetails>/address}"
+                                        class="breezeeContactValue"/>
                                 </VBox>
                             </HBox>
+
                             <HBox class="breezeeContactItem" alignItems="Start">
                                 <VBox class="breezeeContactIcon">
-                                    <core:Icon src="sap-icon://call" />
+                                    <core:Icon src="sap-icon://call"/>
                                 </VBox>
                                 <VBox>
-                                    <Text text="CALL US" />
-                                    <Link text="{publicDetails>/phone}"
+                                    <Text text="CALL US"/>
+                                    <Link
+                                        text="{publicDetails>/phone}"
                                         href="{= 'tel:' + ${publicDetails>/phone} }"
-                                        class="breezeeContactValue" />
+                                        class="breezeeContactValue"/>
                                 </VBox>
                             </HBox>
+
                             <HBox class="breezeeContactItem" alignItems="Start">
                                 <VBox class="breezeeContactIcon">
-                                    <core:Icon src="sap-icon://email" />
+                                    <core:Icon src="sap-icon://email"/>
                                 </VBox>
                                 <VBox>
-                                    <Text text="EMAIL US" />
-                                    <Link text="{publicDetails>/email}"
+                                    <Text text="EMAIL US"/>
+                                    <Link
+                                        text="{publicDetails>/email}"
                                         href="{= 'mailto:' + ${publicDetails>/email} }"
-                                        class="breezeeContactValue" />
+                                        class="breezeeContactValue"/>
                                 </VBox>
                             </HBox>
+
                         </HBox>
                     </VBox>
                 </VBox>
 
-                <!-- BRAND SIGNATURE -->
-                <VBox class="breezeeFinalCta" alignItems="Center">
-                    <Title text="Taste the Tradition. Trust the Quality." level="H1" />
-                    <Text text="Discover the richness of traditional dairy, crafted with care." />
-                    <Text text="Breezee Dairy Farm  •  Since 1950" class="breezeeCtaFooter" />
+
+                <!-- =========================================
+                     FINAL BRAND SIGNATURE
+                ========================================== -->
+                <VBox visible="false"
+                    class="breezeeFinalCta"
+                    alignItems="Center">
+
+                    <Text
+                        text="A LEGACY OF QUALITY SINCE 1950"
+                        class="breezeeCtaEyebrow"/>
+
+                    <Title
+                        text="Taste the Tradition."
+                        level="H1"/>
+
+                    <Title
+                        text="Trust the Quality."
+                        level="H1"
+                        class="breezeeCtaGold"/>
+
+                    <Text
+                        text="Discover the richness of traditional dairy, crafted with care."/>
+
+                    <Text
+                        text="Breezee Dairy Farms"
+                        class="breezeeCtaFooter"/>
                 </VBox>
 
 
+                <!-- =========================================
+                     COMPACT FOOTER
+                ========================================== -->
+                <VBox visible="false" class="breezeeFooterCompact">
+
+                    <HBox
+                        class="breezeeFooterInner"
+                        justifyContent="SpaceBetween"
+                        alignItems="Center"
+                        wrap="Wrap">
+
+                        <VBox class="breezeeFooterBrand">
+                            <Title text="Breezee" level="H3"/>
+                            <Text text="DAIRY FARMS"/>
+                            <Text text="Since 1950"/>
+                        </VBox>
+
+                        <VBox
+                            class="breezeeFooterTechnology"
+                            alignItems="Center">
+
+                            <Text
+                                text="A DIGITAL INITIATIVE BY"
+                                class="breezeeFooterDigitalLabel"/>
+
+                            <Image
+                                src="images/vayva_logo.png"
+                                alt="VAYVA TECHNOLOGIES"
+                                width="95px"
+                                densityAware="false"
+                                decorative="false"
+                                class="breezeeFooterTechLogo"
+                                press=".onVayvaLogoPress"/>
+
+                            <Text
+                                text="Engineering a Smarter Tomorrow"
+                                class="breezeeFooterTechSlogan"/>
+                        </VBox>
+
+                        <VBox class="breezeeFooterTagline" alignItems="End">
+                            <Text
+                                text="TASTE THE TRADITION."
+                                class="breezeeFooterSlogan"/>
+
+                            <Text
+                                text="TRUST THE QUALITY."
+                                class="breezeeFooterSince"/>
+                        </VBox>
+                    </HBox>
+
+                    <HBox class="breezeeFooterCopyright" justifyContent="Center">
+                        <Text
+                            text="© Breezee Dairy Farms · All Rights Reserved · Powered by VAYVA Technologies"/>
+                    </HBox>
+                </VBox>
 
 
+<!-- =========================================
+     BREEZEE UNIFIED FOOTER
+========================================== -->
 
+<VBox class="breezeeUnifiedFooter" width="100%" alignItems="Center">
 
- 
+    <!-- BRAND SIGNATURE -->
+    <VBox class="breezeeFinalCta" alignItems="Center">
 
+        <Text
+            text="A LEGACY OF QUALITY SINCE 1950"
+            class="breezeeCtaEyebrow"/>
 
+        <Title text="Taste the Tradition." level="H1"/>
 
+        <Title
+            text="Trust the Quality."
+            level="H1"
+            class="breezeeCtaGold"/>
 
+        <Text
+            text="Discover the richness of traditional dairy, crafted with care."/>
 
+        <Text
+            text="Breezee Dairy Farms"
+            class="breezeeCtaFooter"/>
 
+    </VBox>
 
+    <!-- FOOTER -->
+    <VBox class="breezeeFooterCompact" width="100%">
 
+        <HBox
+            class="breezeeFooterInner"
+            width="100%"
+            justifyContent="SpaceBetween"
+            alignItems="Center"
+            wrap="Wrap">
 
+            <!-- LEFT: BREEZEE BRAND -->
+            <VBox
+                class="breezeeFooterBrand"
+                alignItems="Start">
 
+                <Title text="Breezee" level="H3"/>
+                <Text text="DAIRY FARMS"/>
+                <Text text="Since 1950"/>
 
+            </VBox>
 
-           
+            <!-- CENTER: VAYVA LOGO -->
+            <VBox
+                class="breezeeFooterTechnology"
+                alignItems="Center">
 
+                <Text
+                    text="A DIGITAL INITIATIVE BY"
+                    class="breezeeFooterDigitalLabel"/>
 
+                <Image
+                    src="images/vayva_logo.png"
+                    alt="VAYVA Technologies"
+                    width="110px"
+                    densityAware="false"
+                    decorative="false"
+                    class="breezeeFooterTechLogo"
+                    press=".onVayvaLogoPress"/>
 
+                <Text
+                    text="Engineering a Smarter Tomorrow"
+                    class="breezeeFooterTechSlogan"/>
 
+            </VBox>
 
+            <!-- RIGHT: BRAND TAGLINE -->
+            <VBox
+                class="breezeeFooterTagline"
+                alignItems="End">
 
+                <Text
+                    text="TASTE THE TRADITION."
+                    class="breezeeFooterSlogan"/>
 
+                <Text
+                    text="TRUST THE QUALITY."
+                    class="breezeeFooterSince"/>
 
-                <VBox class="breezeeFooterCompact breezeeBottomFooter" alignItems="Center">
+            </VBox>
 
-    <HBox
-        class="breezeeFooterCompactRow"
-        alignItems="Center"
-        justifyContent="SpaceBetween"
-        width="100%">
+        </HBox>
 
-        <!-- BREEZEE BRAND -->
-        <VBox class="breezeeFooterBrand">
-            <Title text="Breezee" level="H4" />
-            <Text text="Dairy Farms" />
-        </VBox>
+        <!-- COPYRIGHT -->
+        <HBox
+            class="breezeeFooterCopyright"
+            justifyContent="Center"
+            width="100%">
 
-        <!-- VAYVA TECHNOLOGIES BRANDING -->
-<VBox
-    class="breezeeFooterTechnology"
-    alignItems="Center"
-    justifyContent="Center">
+            <Text
+                text="Breezee Dairy Farms · All Rights Reserved"/>
 
-    <Text
-        text="A DIGITAL INITIATIVE BY"
-        class="breezeeFooterDigitalLabel" />
+        </HBox>
 
-    <Image
-        src="images/vayva_logo.png"
-        alt="VAYVA TECHNOLOGIES"
-        width="95px"
-        densityAware="false"
-        decorative="false"
-        class="breezeeFooterTechLogo"
-        press=".onVayvaLogoPress" />
-
-    <Text
-        text="Engineering a Smarter Tomorrow"
-        class="breezeeFooterTechSlogan" />
+    </VBox>
 
 </VBox>
 
-        <!-- FOOTER TAGLINE -->
-        <VBox class="breezeeFooterTagline">
-            <Text
-                text="• Since 1950"
-                class="breezeeFooterSince" />
-            <Text
-                text="Taste the Tradition. Trust the Quality."
-                class="breezeeFooterSlogan" />
-        </VBox>
-
-    </HBox>
-
-</VBox>
-
-                
 
             </VBox>
         </content>

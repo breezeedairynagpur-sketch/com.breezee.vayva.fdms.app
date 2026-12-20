@@ -305,13 +305,18 @@ sap.ui.define([
 				view.getModel("home").setProperty("/stores", stores);
 				view.getModel("home").setProperty("/pincodes", pincodes);
 				view.getModel("home").setProperty("/settings", settings);
-				view.getModel("home").setProperty("/products", data.products);
+				const aPreparedProducts = this._prepareProducts(data.products);
+
+view.getModel("home").setProperty("/products", aPreparedProducts);
+				// view.getModel("home").setProperty("/products", data.products);
 
 				const oGlobalModel = this.getOwnerComponent().getModel("globalHomeData");
 				oGlobalModel.setProperty("/stores", stores);
 				oGlobalModel.setProperty("/pincodes", pincodes);
 				oGlobalModel.setProperty("/settings", settings);
-				oGlobalModel.setProperty("/products", data.products);
+ 
+oGlobalModel.setProperty("/products", aPreparedProducts);
+				// oGlobalModel.setProperty("/products", data.products);
 
 
 				this._loadProducts();
@@ -2484,8 +2489,11 @@ sap.ui.define([
 					: 0;
 
 			}, this);
+			const aPreparedProducts = this._prepareProducts(aProducts);
 
-			oHomeModel.setProperty("/products", aProducts);
+oHomeModel.setProperty("/products", aPreparedProducts);
+
+			// oHomeModel.setProperty("/products", aProducts);
 
 			oHomeModel.refresh(true);
 		},
@@ -2581,8 +2589,47 @@ sap.ui.define([
 		onVayvaLogoPress: function () {
 			window.open("https://vayvatechnologies.github.io/","_blank");
 		}
+,
+_prepareProducts: function (aProducts) {
 
+    return (aProducts || []).map(function (oProduct) {
 
+        const mrp = Number(oProduct.mrp) || 0;
+        const sellingPrice = Number(oProduct.selling_price) || 0;
+
+        const hasDiscount =
+            mrp > 0 && sellingPrice >= 0 && mrp > sellingPrice;
+
+        const savings = hasDiscount ? mrp - sellingPrice : 0;
+
+        const discountPercentage = hasDiscount
+            ? Math.round((savings / mrp) * 100)
+            : 0;
+
+        const formatPrice = function (value) {
+            return "₹" + value.toLocaleString("en-IN", {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 2
+            });
+        };
+
+        return {
+            ...oProduct,
+
+            displaySellingPrice: formatPrice(sellingPrice),
+            displayMrp: formatPrice(mrp),
+
+            hasDiscount: hasDiscount,
+
+            discountLabel: discountPercentage + "% OFF",
+
+            savingsLabel: "Save " + formatPrice(savings),
+
+            displayMrpVisible: hasDiscount
+        };
+
+    });
+},
 
 
 	});

@@ -1,72 +1,73 @@
 
-/* =========================================================
-   BREEZEE Dairy Farms
-   Premium Homepage - Reference Design
-   Mobile First | SAPUI5
-========================================================= */
+/* ============================================================
+   BREEZEE DAIRY FARMS
+   PREMIUM HERITAGE HOMEPAGE
+   SAPUI5 | RESPONSIVE | MOBILE FIRST
+============================================================ */
+
+/* ============================================================
+   01. DESIGN TOKENS
+============================================================ */
 
 :root {
     --breezee-navy: #103b70;
     --breezee-navy-dark: #082d59;
     --breezee-blue: #07519a;
+
     --breezee-gold: #efa900;
+    --breezee-gold-dark: #ce8e00;
     --breezee-gold-light: #ffda76;
+
     --breezee-cream: #fffaf0;
-    --breezee-text: #153967;
-    --breezee-muted: #65758c;
-    --breezee-border: #e9e3d8;
+    --breezee-ivory: #fffdf8;
     --breezee-white: #ffffff;
-    --breezee-shadow: 0 8px 22px rgba(22, 48, 78, .09);
-    --breezee-shadow-hover: 0 16px 34px rgba(22, 48, 78, .15);
+
+    --breezee-text: #173758;
+    --breezee-muted: #718096;
+
+    --breezee-border: #e9e4da;
+
+    --breezee-shadow:
+        0 8px 28px rgba(16, 59, 112, 0.07);
+
+    --breezee-shadow-hover:
+        0 18px 42px rgba(16, 59, 112, 0.13);
+
+    --breezee-radius-sm: 10px;
+    --breezee-radius: 18px;
+    --breezee-radius-lg: 26px;
+
+    --breezee-container: 1220px;
 }
 
-/* =========================================================
-   GLOBAL
-========================================================= */
+
+/* ============================================================
+   02. GLOBAL
+============================================================ */
 
 .breezeeHomePage,
 .breezeeHomePage .sapMPageEnableScrolling {
-    background: #fffdf8 !important;
+    background: var(--breezee-ivory) !important;
 }
 
-.breezeeHomeRoot {
-    display: grid !important;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-auto-flow: row;
-    gap: 0 13px;
-    width: 100%;
-    overflow: hidden;
-    background:
-        radial-gradient(ellipse at 8% 34%, rgba(255, 222, 143, .12), transparent 28%),
-        #fffdf8;
+.breezeeHomePage {
     color: var(--breezee-text);
 }
 
-.breezeeHomeRoot > .breezeeHero,
-.breezeeHomeRoot > .breezeeHeritageSection,
-.breezeeHomeRoot > .breezeeFinalCta,
-.breezeeHomeRoot > .breezeeBottomFooter {
-    grid-column: 1 / -1;
+.breezeeHomeRoot {
+    width: 100%;
+    overflow: hidden;
+    background: var(--breezee-ivory);
 }
 
-.breezeeHomeRoot > .breezeeProductsSection {
-    grid-column: 1 / 5;
+.breezeeHomeRoot,
+.breezeeHomeRoot * {
+    box-sizing: border-box;
 }
 
-.breezeeHomeRoot > .breezeeButterSection {
-    grid-column: 5 / 9;
-}
-
-.breezeeHomeRoot > .breezeeProcessSection {
-    grid-column: 9 / 13;
-}
-
-.breezeeHomeRoot > .breezeeStoreSection {
-    grid-column: 1 / 7;
-}
-
-.breezeeHomeRoot > .breezeeContactSection {
-    grid-column: 7 / 13;
+.breezeeSectionShell {
+    width: 100%;
+    padding: 90px 24px;
 }
 
 .breezeeHomeRoot .sapMTitle {
@@ -74,2938 +75,1816 @@
 }
 
 .breezeeHomeRoot .sapMText {
-    color: var(--breezee-muted);
+    color: var(--breezee-text);
 }
 
-.breezeeSectionShell {
-    width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
+.breezeeHomeRoot .sapUiIcon {
+    color: inherit;
 }
 
 .breezeeHomeRoot .sapMBtnInner {
-    font-weight: 750;
+    border-radius: 11px;
+    font-weight: 700;
 }
 
-/* =========================================================
-   HERO
-========================================================= */
-
-.breezeeHero {
-    position: relative;
-    isolation: isolate;
-    min-height: 390px;
-    padding: 25px 0 52px;
-    overflow: visible;
-    background-color: #fff8e9;
-    background-image:
-        linear-gradient(
-            90deg,
-            rgba(255, 252, 244, .98) 0%,
-            rgba(255, 251, 240, .94) 32%,
-            rgba(255, 250, 239, .30) 57%,
-            rgba(255, 250, 239, 0) 100%
-        ),
-        url("../images/breezee-home-hero.png");
-    background-repeat: no-repeat;
-    background-position: center, center;
-    background-size: cover, cover;
-    border-bottom: 1px solid rgba(238, 206, 137, .35);
+.breezeeHomeRoot .sapMInputBaseContentWrapper {
+    border-radius: 11px;
 }
 
-.breezeeHero::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    left: -5%;
-    right: -5%;
-    bottom: -30px;
-    height: 65px;
-    border-radius: 50% 50% 0 0 / 55% 55% 0 0;
-    background: #fffdf8;
-}
-
-.breezeeHeroInner {
-    position: relative;
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center;
-    width: min(1200px, calc(100% - 48px));
-    min-height: 340px;
-    margin: 0 auto;
-}
-
-.breezeeHeroCopy {
-    width: 49%;
-    max-width: 590px;
-    padding: 8px 0 15px;
-}
-
-.breezeePill {
-    display: inline-flex !important;
-    align-self: flex-start;
-    align-items: center;
-    gap: 8px;
-    width: auto;
-    margin: 0 0 12px;
-    padding: 7px 15px;
-    border-radius: 30px;
-    background: linear-gradient(110deg, #ffd15a, #ffe7a0);
-    box-shadow:
-        inset 0 1px 0 rgba(255,255,255,.75),
-        0 4px 12px rgba(208, 155, 25, .16);
-}
-
-.breezeePill .sapUiIcon {
-    color: #a87809;
-    font-size: 1rem;
-}
-
-.breezeePill .sapMText {
-    color: #173b69 !important;
-    font-size: .76rem;
-    font-weight: 900;
-    letter-spacing: .04em;
-}
-
-.breezeeEyebrow,
 .breezeeSectionEyebrow {
-    color: #c58b12 !important;
-    font-size: .72rem !important;
-    font-weight: 900 !important;
-    letter-spacing: .12em;
-}
-
-.breezeeHeroTitle {
-    margin: 5px 0 0 !important;
-    color: var(--breezee-navy) !important;
-    font-size: clamp(2rem, 3vw, 3rem) !important;
-    font-weight: 900 !important;
-    line-height: 1.08 !important;
-}
-
-.breezeeHeroGoldTitle {
-    margin: -2px 0 8px !important;
-    color: #e9a600 !important;
-    font-size: clamp(2.6rem, 4.1vw, 4rem) !important;
-    font-weight: 950 !important;
-    line-height: 1.02 !important;
-    text-shadow: 0 2px 0 rgba(255,255,255,.5);
-}
-
-.breezeeHeroDescription {
-    max-width: 520px;
-    margin: 8px 0 14px;
-    color: #294766 !important;
-    font-size: .83rem !important;
-    line-height: 1.55 !important;
-}
-
-/* =========================================================
-   BATCH SEARCH - COMPACT HERO VERSION
-========================================================= */
-
-.vayvaBatchSearchBox {
-    display: flex;
-    width: 100%;
-    max-width: 510px;
-    gap: 10px;
-    padding: 9px 11px;
-    border: 1px solid rgba(231, 216, 185, .8);
-    border-radius: 18px;
-    background: rgba(255,255,255,.92);
-    box-shadow: 0 7px 20px rgba(27, 48, 73, .09);
-    backdrop-filter: blur(10px);
-}
-
-.vayvaBatchTitleRow {
-    display: none !important;
-}
-
-.batchDescription {
-    display: none !important;
-}
-
-.batchInputRow {
-    display: flex !important;
-    align-items: center;
-    width: 100%;
-    gap: 8px;
-}
-
-.batchInputRow > .sapMFlexItem:first-child {
-    flex: 1 1 auto;
-    min-width: 0;
-}
-
-.batchInputRow > .sapMFlexItem:last-child {
-    flex: 0 0 auto;
-}
-
-.vayvaBatchInput {
-    width: 100%;
-}
-
-.vayvaBatchInput .sapMInputBaseContentWrapper {
-    height: 40px;
-    border: 0 !important;
-    border-radius: 12px !important;
-    background: #fff !important;
-    box-shadow: none !important;
-}
-
-.vayvaBatchInput .sapMInputBaseInner {
-    height: 38px;
-    padding: 0 10px;
-    color: var(--breezee-text);
-    font-size: .78rem;
-}
-
-.vayvaBatchSearchButton .sapMBtnInner {
-    height: 40px;
-    min-width: 100px;
-    padding: 0 17px;
-    border: 0 !important;
-    border-radius: 22px !important;
-    background: var(--breezee-navy) !important;
-    box-shadow: 0 5px 12px rgba(16,59,112,.2);
-}
-
-.vayvaBatchSearchButton .sapMBtnContent,
-.vayvaBatchSearchButton .sapMBtnIcon {
-    color: #fff !important;
-    font-size: .77rem;
-    font-weight: 800;
-    line-height: 38px;
-}
-
-.vayvaBatchSearchButton:hover .sapMBtnInner {
-    background: #d99c12 !important;
-}
-
-.breezeeTrustRow {
-    display: flex !important;
-    gap: 17px;
-    margin-top: 13px;
-}
-
-.breezeeTrustRow > .sapMFlexItem,
-.breezeeTrustRow .sapMFlexBox {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.breezeeTrustRow .sapUiIcon {
-    color: #e7a700;
-    font-size: .85rem;
-}
-
-.breezeeTrustRow .sapMText {
-    color: #173b68 !important;
-    font-size: .69rem;
-    font-weight: 800;
-}
-
-/* =========================================================
-   FLOATING HERO STATS
-========================================================= */
-
-.breezeeStats {
-    position: absolute !important;
-    z-index: 5;
-    left: 50%;
-    bottom: -67px;
-    display: flex !important;
-    flex-direction: row !important;
-    justify-content: center;
-    align-items: center;
-    width: min(460px, 48%);
-    min-height: 65px;
-    padding: 8px 14px;
-    transform: translateX(-50%);
-    border: 1px solid rgba(255,255,255,.95);
-    border-radius: 24px;
-    background: rgba(255,255,255,.97);
-    box-shadow: 0 12px 28px rgba(29, 49, 72, .13);
-}
-
-.breezeeStat {
-    display: flex !important;
-    flex: 1 1 0;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    min-width: 0;
-    text-align: center;
-}
-
-.breezeeStat:not(:last-child) {
-    border-right: 1px solid #eee9df;
-}
-
-.breezeeStat .sapUiIcon {
-    color: #e8a800;
-    font-size: 1.05rem;
-}
-
-.breezeeStat .sapMTitle {
-    margin: 0 !important;
-    color: var(--breezee-navy) !important;
-    font-size: 1.12rem !important;
-    font-weight: 950 !important;
-}
-
-.breezeeStat .sapMText {
-    color: #334d6d !important;
-    font-size: .62rem !important;
-    font-weight: 650;
-}
-
-/* =========================================================
-   HERITAGE
-========================================================= */
-
-.breezeeHeritageSection {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center;
-    gap: 24px;
-    width: min(1200px, calc(100% - 48px));
-    margin: 0 auto;
-    padding: 74px 0 22px;
-}
-
-.breezeeHeritageIntro {
-    flex: 0 0 36%;
-    min-width: 0;
-}
-
-.breezeeHeritageIntro .breezeeSectionEyebrow {
-    font-size: .76rem !important;
+    color: var(--breezee-gold-dark) !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 2.5px;
+    line-height: 1.6;
+    text-transform: uppercase;
 }
 
 .breezeeSectionTitle {
-    margin: 5px 0 7px !important;
     color: var(--breezee-navy) !important;
-    font-size: clamp(1.55rem, 2vw, 2.15rem) !important;
-    font-weight: 900 !important;
-    line-height: 1.15 !important;
+    font-size: clamp(27px, 3vw, 40px) !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    margin-top: 8px;
 }
 
 .breezeeSectionIntro {
+    color: var(--breezee-muted) !important;
+    font-size: 15px !important;
+    line-height: 1.85 !important;
     max-width: 650px;
-    color: #435b77 !important;
-    font-size: .77rem !important;
-    line-height: 1.55 !important;
-}
-
-.breezeeHeritageCards {
-    display: flex !important;
-    flex: 1 1 auto;
-    flex-direction: row !important;
-    gap: 11px;
-    min-width: 0;
-}
-
-.breezeeHeritageCard {
-    display: flex !important;
-    flex: 1 1 0;
-    align-items: center;
-    justify-content: center;
-    min-width: 0;
-    min-height: 126px;
-    padding: 13px 9px;
-    border: 1px solid #eee7da;
-    border-radius: 17px;
-    background: linear-gradient(145deg, #fff, #fffdf8);
-    box-shadow: var(--breezee-shadow);
-    text-align: center;
-    transition: transform .25s ease, box-shadow .25s ease;
-}
-
-.breezeeHeritageCard > .sapUiIcon {
-    margin-bottom: 7px;
-    color: var(--breezee-navy);
-    font-size: 1.5rem;
-}
-
-.breezeeHeritageCard:first-child > .sapUiIcon {
-    color: #d9a000;
-}
-
-.breezeeHeritageCard .sapMTitle {
-    margin: 0 0 5px !important;
-    color: var(--breezee-navy) !important;
-    font-size: .78rem !important;
-    font-weight: 900 !important;
-    line-height: 1.25 !important;
-    text-align: center;
-}
-
-.breezeeHeritageCard .sapMText {
-    max-width: 175px;
-    color: #50627a !important;
-    font-size: .63rem !important;
-    line-height: 1.4 !important;
-    text-align: center;
-}
-
-/* =========================================================
-   SHARED SECTION PANEL STYLING
-========================================================= */
-
-.breezeeProductsSection,
-.breezeeButterSection,
-.breezeeProcessSection {
-    align-self: stretch;
-    min-width: 0;
-    margin: 0 0 14px;
-    padding: 1px;
-    border: 1px solid #e7eaf0;
-    border-radius: 18px;
-    background: #fff;
-    box-shadow: var(--breezee-shadow);
-}
-
-.breezeeProductsSection {
-    margin-left: 10px;
-    background: linear-gradient(145deg, #fff, #f5f8fc);
-}
-
-.breezeeButterSection {
-    border-color: #f2dda4;
-    background: linear-gradient(145deg, #fff8e1, #ffedb8);
-}
-
-.breezeeProcessSection {
-    margin-right: 10px;
-    background: linear-gradient(145deg, #fff, #f8faff);
 }
 
 .breezeeSectionHeader {
     width: 100%;
-    margin: 0 0 14px;
-    text-align: left;
+    max-width: 760px;
+    margin: 0 auto 48px;
+    text-align: center;
 }
 
-.breezeeSectionHeader .breezeeSectionEyebrow {
-    font-size: .62rem !important;
-    text-align: left;
+.breezeeSectionHeader .sapMText {
+    text-align: center;
 }
 
-.breezeeSectionHeader .breezeeSectionTitle {
-    align-self: flex-start;
-    margin: 3px 0 4px !important;
-    font-size: 1.15rem !important;
-    text-align: left;
-}
 
-.breezeeSectionHeader .breezeeSectionIntro {
-    align-self: flex-start;
-    max-width: 100%;
-    font-size: .69rem !important;
-    text-align: left !important;
-}
+/* ============================================================
+   03. HERO
+============================================================ */
 
-/* =========================================================
-   PRODUCTS
-========================================================= */
-
-.breezeeProductToolbar {
-    display: flex !important;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin: 0 0 10px;
-    padding: 7px 10px;
-    border: 1px solid #e7edf5;
-    border-radius: 11px;
-    background: rgba(255,255,255,.8);
-}
-
-.breezeeProductCount {
-    color: #536b87 !important;
-    font-size: .67rem !important;
-    font-weight: 800 !important;
-}
-
-.breezeeCartButton .sapMBtnInner {
-    min-height: 31px;
-    padding: 0 12px;
-    border: 0 !important;
-    border-radius: 20px !important;
-    background: var(--breezee-navy) !important;
-    color: #fff !important;
-    font-size: .68rem;
-}
-
-.breezeeLiveProductGrid {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: stretch;
-    gap: 9px;
-    width: 100%;
-}
-
-.breezeeLiveProductCard {
-    display: flex !important;
-    flex-direction: column !important;
-    min-width: 0;
-    overflow: hidden;
-    border: 1px solid #e4e7eb;
-    border-radius: 13px;
-    background: #fff;
-    box-shadow: 0 4px 12px rgba(24, 48, 76, .07);
-    transition: transform .22s ease, box-shadow .22s ease;
-}
-
-.breezeeProductImageContainer {
+.breezeeHero {
     position: relative;
-    height: 105px;
-    min-height: 105px;
+    isolation: isolate;
+    width: 100%;
+    min-height: 680px;
+    padding: 65px 24px 80px;
     overflow: hidden;
-    background: #f4f1e7;
+
+    background-color: #fff8e9;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(255, 252, 244, .99) 0%,
+            rgba(255, 251, 240, .97) 34%,
+            rgba(255, 250, 239, .75) 55%,
+            rgba(255, 250, 239, .08) 100%
+        ),
+        url("../images/breezee-home-hero.png");
+
+    background-size: cover;
+    background-position: center right;
+    background-repeat: no-repeat;
 }
 
-.breezeeProductCarousel {
-    width: 100% !important;
-    height: 105px !important;
-    min-height: 105px !important;
-    overflow: hidden;
-    background: #f4f1e7;
-}
-
-.breezeeProductCarousel .sapMCrsl {
-    height: 105px !important;
-    min-height: 105px !important;
-}
-
-.breezeeProductCarousel .sapMCrslItem {
-    height: 105px !important;
-}
-
-.breezeeProductCarousel .sapMImg {
-    width: 100% !important;
-    height: 105px !important;
-    object-fit: cover;
-}
-
-.breezeeProductCarousel .sapMCrslControls {
-    height: 18px;
-    background: rgba(255,255,255,.75);
-}
-
-.breezeeProductCarousel .sapMCrslControls .sapMCrslInd {
-    transform: scale(.75);
-}
-
-.breezeeProductImagePlaceholder {
+.breezeeHero::before {
+    content: "";
     position: absolute;
-    inset: 0;
-    display: flex !important;
+    z-index: -1;
+    width: 380px;
+    height: 380px;
+    right: -150px;
+    bottom: -210px;
+    border-radius: 50%;
+    background: rgba(239, 169, 0, .10);
+    filter: blur(5px);
+}
+
+.breezeeHeroInner {
+    width: 100%;
+    max-width: var(--breezee-container);
+    margin: 0 auto;
+}
+
+.breezeeHeroCopy {
+    width: 100%;
+    max-width: 650px;
+    gap: 13px;
+}
+
+.breezeePill {
+    display: inline-flex;
+    width: fit-content;
+    padding: 9px 16px;
+    gap: 9px;
     align-items: center;
+
+    background: rgba(255,255,255,.88);
+    border: 1px solid rgba(239,169,0,.35);
+    border-radius: 30px;
+
+    box-shadow: var(--breezee-shadow);
+}
+
+.breezeePill .sapUiIcon {
+    color: var(--breezee-gold-dark);
+    font-size: 13px;
+}
+
+.breezeePill .sapMText {
+    color: var(--breezee-navy);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+.breezeeEyebrow {
+    color: var(--breezee-gold-dark) !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 3px;
+    margin-top: 17px;
+}
+
+.breezeeHeroTitle {
+    color: var(--breezee-navy-dark) !important;
+    font-size: clamp(32px, 4.2vw, 53px) !important;
+    font-weight: 800 !important;
+    line-height: 1.14 !important;
+    margin-top: 8px;
+}
+
+.breezeeHeroGoldTitle {
+    color: var(--breezee-gold-dark) !important;
+    font-size: clamp(35px, 4.7vw, 59px) !important;
+    font-weight: 800 !important;
+    line-height: 1.12 !important;
+}
+
+.breezeeHeroDescription {
+    max-width: 580px;
+    color: #53677e !important;
+    font-size: 15px !important;
+    line-height: 1.9 !important;
+    margin-top: 8px;
+}
+
+
+/* BATCH VERIFICATION */
+
+.breezeeBatchCard {
+    width: 100%;
+    max-width: 540px;
+    padding: 23px;
+    margin-top: 18px;
+    gap: 14px;
+
+    background: rgba(255,255,255,.96);
+    border: 1px solid rgba(16,59,112,.10);
+    border-radius: 18px;
+
+    box-shadow: 0 12px 35px rgba(16,59,112,.09);
+    backdrop-filter: blur(12px);
+}
+
+.breezeeBatchHeading {
+    gap: 13px;
+}
+
+.breezeeBatchIcon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
     justify-content: center;
-    background: #f7f3e9;
+    align-items: center;
+    border-radius: 14px;
+    background: #fff5dc;
 }
 
-.breezeeProductImagePlaceholder .sapUiIcon {
-    color: #c79b3a;
-    font-size: 1.7rem;
+.breezeeBatchIcon .sapUiIcon {
+    color: var(--breezee-gold-dark);
+    font-size: 21px;
 }
 
-.breezeeProductImagePlaceholder .sapMText {
-    color: #927a4d !important;
-    font-size: .62rem;
-}
-
-.productBadgeContainer {
-    position: absolute;
-    top: 6px;
-    left: 6px;
-    z-index: 3;
-    display: flex !important;
-    gap: 4px;
-}
-
-.productBadgeContainer .sapMObjStatus {
-    padding: 2px 5px;
-    border-radius: 5px;
-    background: rgba(255,255,255,.94);
-    font-size: .54rem;
+.breezeeBatchHeading .sapMTitle {
+    font-size: 18px;
     font-weight: 800;
 }
 
-.breezeeProductDetails {
-    display: flex !important;
-    flex: 1 1 auto;
-    flex-direction: column !important;
-    padding: 8px 9px 10px;
+.breezeeBatchSubtitle {
+    color: var(--breezee-muted) !important;
+    font-size: 11px !important;
+    line-height: 1.6 !important;
 }
 
-.breezeeProductDetails .productCategory {
-    color: #9b7c3b !important;
-    font-size: .57rem !important;
-    font-weight: 800 !important;
-    letter-spacing: .04em;
-    text-transform: uppercase;
+.breezeeBatchDescription {
+    color: var(--breezee-muted) !important;
+    font-size: 12px !important;
+    line-height: 1.7 !important;
 }
 
-.breezeeProductDetails .productName {
-    margin: 2px 0 !important;
-    color: var(--breezee-navy) !important;
-    font-size: .79rem !important;
-    font-weight: 900 !important;
-}
-
-.breezeeProductDetails .productCode {
-    color: #8793a3 !important;
-    font-size: .55rem !important;
-}
-
-.breezeeProductPriceRow {
-    display: flex !important;
-    align-items: center;
-    gap: 5px;
-    margin: 6px 0 8px;
-}
-
-.breezeeProductPriceRow .productSellingPrice {
-    color: var(--breezee-navy) !important;
-    font-size: .82rem !important;
-    font-weight: 950 !important;
-}
-
-.breezeeProductPriceRow .productMRP {
-    color: #929baa !important;
-    font-size: .62rem !important;
-    text-decoration: line-through;
-}
-
-.breezeeDiscountBadge {
-    padding: 2px 4px;
-    border-radius: 5px;
-    background: #e7f7e9;
-}
-
-.breezeeDiscountBadge .sapMObjStatusText {
-    color: #188344 !important;
-    font-size: .55rem !important;
-    font-weight: 900 !important;
-}
-
-.breezeeDiscountBadge .sapMObjStatusIcon {
-    display: none;
-}
-
-.productCartActions {
-    margin-top: auto;
-}
-
-.breezeeAddButton {
+.breezeeBatchInputRow {
     width: 100%;
-}
-
-.breezeeAddButton .sapMBtnInner {
-    width: 100%;
-    min-height: 31px;
-    padding: 0 6px;
-    border: 0 !important;
-    border-radius: 9px !important;
-    background: var(--breezee-navy) !important;
-    color: #fff !important;
-    font-size: .64rem;
-}
-
-.breezeeQuantityControl {
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 2px 7px;
-    border: 1px solid #dce5ef;
-    border-radius: 20px;
-    background: #f3f7fc;
-}
-
-.breezeeQuantityControl .sapMBtnInner {
-    min-width: 25px;
-    height: 25px;
-    border-radius: 50%;
-}
-
-.breezeeQuantityControl .productQuantity {
-    color: var(--breezee-navy) !important;
-    font-size: .78rem;
-    font-weight: 900;
-}
-
-.breezeeProductLoading,
-.breezeeEmptyProducts {
-    padding: 22px;
-    text-align: center;
-}
-
-.breezeeEmptyProducts .sapUiIcon {
-    color: #d4a02b;
-    font-size: 2rem;
-}
-
-/* =========================================================
-   BUTTER BENEFITS
-========================================================= */
-
-.breezeeButterCards {
-    display: flex !important;
-    flex-direction: column !important;
     gap: 9px;
-    width: 100%;
-    margin-top: 5px;
 }
 
-.breezeeButterCard {
-    display: flex !important;
-    flex-direction: column !important;
-    flex: 1 1 auto;
+.breezeeBatchInput {
     min-width: 0;
-    padding: 12px;
-    border: 1px solid rgba(223, 190, 111, .35);
-    border-radius: 14px;
-    background: rgba(255,255,255,.67);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+    flex: 1;
 }
 
-.breezeeYellowButter {
-    background: linear-gradient(145deg, rgba(255,255,255,.78), rgba(255,245,211,.82));
+.breezeeBatchInput .sapMInputBaseContentWrapper {
+    min-height: 44px;
+    border: 1px solid #dce4ed;
+    background: #fbfcfe;
 }
 
-.breezeeWhiteButter {
-    background: linear-gradient(145deg, rgba(255,255,255,.85), rgba(245,248,252,.85));
+.breezeeBatchInput input {
+    font-size: 13px;
 }
 
-.breezeeButterTitleRow {
-    display: flex !important;
+.breezeeBatchButton {
+    flex-shrink: 0;
+}
+
+.breezeeBatchButton .sapMBtnInner {
+    height: 44px;
+    padding: 0 18px;
+    background: var(--breezee-navy);
+    border-color: var(--breezee-navy);
+}
+
+.breezeeBatchButton .sapMBtnContent,
+.breezeeBatchButton .sapMBtnIcon {
+    color: white;
+}
+
+.breezeeBatchTrust {
+    gap: 18px;
+}
+
+.breezeeBatchTrust .sapMHBox,
+.breezeeTrustRow .sapMHBox {
+    gap: 6px;
     align-items: center;
-    gap: 9px;
-    margin-bottom: 7px;
 }
 
-.breezeeButterIcon {
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 34px;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    box-shadow: inset 0 1px 2px rgba(255,255,255,.8), 0 3px 9px rgba(27,45,68,.1);
+.breezeeBatchTrust .sapUiIcon,
+.breezeeTrustRow .sapUiIcon {
+    color: #26976a;
+    font-size: 12px;
 }
 
-.breezeeButterIcon.yellow {
-    background: linear-gradient(145deg, #ffe98d, #efb318);
-}
-
-.breezeeButterIcon.white {
-    border: 1px solid #dce2e9;
-    background: linear-gradient(145deg, #fff, #dce3ec);
-}
-
-.breezeeButterIcon .sapUiIcon {
-    color: #b47d08;
-    font-size: 1.1rem;
-}
-
-.breezeeButterCard .sapMTitle {
-    margin: 0 !important;
-    color: var(--breezee-navy) !important;
-    font-size: .91rem !important;
-    font-weight: 900 !important;
-}
-
-.breezeeButterTitleRow .sapMText {
-    color: #8c7852 !important;
-    font-size: .58rem !important;
+.breezeeBatchTrust .sapMText,
+.breezeeTrustRow .sapMText {
+    color: #53677e;
+    font-size: 11px;
     font-weight: 700;
 }
 
-.breezeeButterCard > .sapMText {
-    color: #52647a !important;
-    font-size: .65rem !important;
-    line-height: 1.5 !important;
+.breezeeTrustRow {
+    gap: 22px;
+    margin-top: 10px;
+}
+
+
+/* ============================================================
+   04. HERITAGE
+============================================================ */
+
+.breezeeHeritageSection {
+    position: relative;
+    isolation: isolate;
+    padding: 100px 24px;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8, 32, 57, .93) 0%,
+            rgba(8, 32, 57, .84) 48%,
+            rgba(8, 32, 57, .49) 100%
+        ),
+        url("../images/thanjavur-heritage.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.breezeeHeritageContent {
+    max-width: var(--breezee-container);
+    width: 100%;
+    margin: 0 auto;
+}
+
+.breezeeHeritageSection .breezeeSectionEyebrow {
+    color: var(--breezee-gold-light) !important;
+}
+
+.breezeeHeritageSection .breezeeSectionTitle {
+    color: white !important;
+    font-size: clamp(32px, 4vw, 46px) !important;
+}
+
+.breezeeHeritageDescription {
+    max-width: 730px;
+    color: rgba(255,255,255,.88) !important;
+    font-size: 15px !important;
+    line-height: 1.9 !important;
+}
+
+.breezeeHeritageDivider {
+    width: 65px;
+    height: 3px;
+    margin: 26px 0 35px;
+    background: var(--breezee-gold);
+    border-radius: 10px;
+}
+
+.breezeeHeritageCards {
+    width: 100%;
+    gap: 17px;
+}
+
+.breezeeHeritageCard {
+    width: calc(25% - 13px);
+    min-height: 180px;
+    padding: 23px;
+
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.20);
+    border-radius: 17px;
+
+    backdrop-filter: blur(12px);
+    transition: transform .3s ease, background .3s ease;
+}
+
+.breezeeHeritageCard > .sapUiIcon {
+    color: var(--breezee-gold-light);
+    font-size: 26px;
+    margin-bottom: 18px;
+}
+
+.breezeeHeritageCard .sapMTitle {
+    color: white !important;
+    font-size: 17px !important;
+    font-weight: 800 !important;
+}
+
+.breezeeHeritageCard .sapMText {
+    color: rgba(255,255,255,.77) !important;
+    font-size: 12px !important;
+    line-height: 1.7 !important;
+}
+
+
+/* ============================================================
+   05. PRODUCTS
+============================================================ */
+
+.breezeeProductsSection {
+    background:
+        radial-gradient(circle at 10% 10%, #fff2d8 0, transparent 28%),
+        #fffdf8;
+}
+
+.breezeeProductsInner {
+    width: 100%;
+    max-width: var(--breezee-container);
+    margin: 0 auto;
+}
+
+.breezeeProductsHeader {
+    width: 100%;
+    gap: 25px;
+    margin-bottom: 38px;
+}
+
+.breezeeProductsHeader .breezeeSectionTitle {
+    margin-bottom: 9px;
+}
+
+.breezeeCartButton .sapMBtnInner {
+    min-height: 45px;
+    padding: 0 23px;
+    background: var(--breezee-navy);
+    border-color: var(--breezee-navy);
+}
+
+.breezeeCartButton .sapMBtnContent,
+.breezeeCartButton .sapMBtnIcon {
+    color: white;
+}
+
+
+/* PRODUCT GRID */
+
+.breezeeProductGrid {
+    width: 100%;
+    gap: 23px;
+    align-items: stretch;
+}
+
+.breezeeProductCard {
+    width: calc(33.333% - 16px);
+    min-width: 0;
+    overflow: hidden;
+
+    background: white;
+    border: 1px solid #eee9df;
+    border-radius: 19px;
+
+    box-shadow: var(--breezee-shadow);
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        border-color .3s ease;
+}
+
+
+/* PRODUCT IMAGE */
+
+.breezeeProductImageContainer {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+    padding: 14px;
+
+    background: #ffffff;
+    border-bottom: 1px solid #f0ede7;
+}
+
+.breezeeProductCarousel,
+.breezeeProductCarousel .sapMCrsl,
+.breezeeProductCarousel .sapMCrslInner,
+.breezeeProductCarousel .sapMCrslItem {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.breezeeProductCarousel .sapMCrslItemTable {
+    height: 100%;
+}
+
+.breezeeProductImage {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center;
+}
+
+.breezeeProductCarousel .sapMCrslControls {
+    opacity: .9;
+}
+
+.breezeeProductCarousel .sapMCrslControlsBottom {
+    padding-bottom: 2px;
+}
+
+
+/* PRODUCT DETAILS */
+
+.breezeeProductDetails {
+    padding: 20px;
+    gap: 8px;
+    flex: 1;
+}
+
+.breezeeProductCategory {
+    color: var(--breezee-gold-dark) !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.breezeeProductName {
+    color: var(--breezee-navy) !important;
+    font-size: 19px !important;
+    font-weight: 800 !important;
+}
+
+.breezeeProductDescription {
+    color: var(--breezee-muted) !important;
+    font-size: 12px !important;
+    line-height: 1.7 !important;
+    min-height: 40px;
+}
+
+.breezeeProductPriceRow {
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.breezeeProductPrice .sapMObjectNumberText,
+.breezeeProductPrice .sapMObjectNumberUnit {
+    color: var(--breezee-navy) !important;
+    font-size: 20px !important;
+    font-weight: 800 !important;
+}
+
+.breezeeProductMrp {
+    color: #9ca6b1 !important;
+    font-size: 12px !important;
+    text-decoration: line-through;
+}
+
+.breezeeProductUnit {
+    color: var(--breezee-muted) !important;
+    font-size: 11px !important;
+}
+
+.breezeeProductActions {
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+.breezeeAddButton .sapMBtnInner {
+    min-height: 43px;
+    background: var(--breezee-navy);
+    border-color: var(--breezee-navy);
+}
+
+.breezeeAddButton .sapMBtnContent,
+.breezeeAddButton .sapMBtnIcon {
+    color: white;
+}
+
+.breezeeQuantityControl {
+    padding: 5px;
+    background: #fff7e6;
+    border: 1px solid #f4dfb2;
+    border-radius: 12px;
+}
+
+.breezeeQuantityControl .sapMBtnInner {
+    width: 36px;
+    height: 36px;
+    background: white;
+    border: 1px solid #ead9b7;
+    border-radius: 9px;
+}
+
+.breezeeQuantityControl .sapMBtnIcon {
+    color: var(--breezee-navy);
+}
+
+.breezeeQuantityValue {
+    color: var(--breezee-navy) !important;
+    font-size: 17px !important;
+    font-weight: 800 !important;
+}
+
+
+/* ============================================================
+   06. BUTTER BENEFITS
+============================================================ */
+
+.breezeeButterSection {
+    background: #f8f5ed;
+}
+
+.breezeeButterCards {
+    width: 100%;
+    max-width: var(--breezee-container);
+    margin: 0 auto;
+    gap: 25px;
+}
+
+.breezeeButterCard {
+    width: calc(50% - 13px);
+    padding: 34px;
+    border-radius: 23px;
+    gap: 15px;
+    box-shadow: var(--breezee-shadow);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.breezeeYellowButter {
+    background:
+        linear-gradient(140deg, #fff9e9, #ffffff);
+    border: 1px solid #f2dfb4;
+}
+
+.breezeeWhiteButter {
+    background:
+        linear-gradient(140deg, #ffffff, #f4f7fa);
+    border: 1px solid #e2e8ef;
+}
+
+.breezeeButterVisual {
+    width: 64px;
+    height: 64px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 19px;
+}
+
+.breezeeButterVisual.yellow {
+    background: #fff0c3;
+}
+
+.breezeeButterVisual.white {
+    background: #eaf0f6;
+}
+
+.breezeeButterVisual .sapUiIcon {
+    color: var(--breezee-gold-dark);
+    font-size: 28px;
+}
+
+.breezeeWhiteButter .breezeeButterVisual .sapUiIcon {
+    color: var(--breezee-navy);
+}
+
+.breezeeButterEyebrow {
+    color: var(--breezee-gold-dark) !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 2px;
+}
+
+.breezeeButterCard .sapMTitle {
+    font-size: 25px !important;
+    font-weight: 800 !important;
+}
+
+.breezeeButterSubtitle {
+    color: var(--breezee-gold-dark) !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: .6px;
+}
+
+.breezeeButterCard > .sapMText:not(.breezeeButterEyebrow) {
+    color: var(--breezee-muted);
+    font-size: 13px;
+    line-height: 1.9;
 }
 
 .breezeeBenefitList {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 6px;
-    margin-top: 9px;
+    gap: 13px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(16,59,112,.09);
 }
 
-.breezeeBenefitList .sapMFlexBox {
-    display: flex !important;
+.breezeeBenefitList .sapMHBox {
+    gap: 11px;
     align-items: flex-start;
-    gap: 6px;
 }
 
 .breezeeBenefitList .sapUiIcon {
-    flex: 0 0 auto;
-    margin-top: 2px;
-    color: #e5a400;
-    font-size: .69rem;
+    color: #25956c;
+    font-size: 13px;
+    margin-top: 3px;
 }
 
 .breezeeBenefitList .sapMText {
-    color: #344d69 !important;
-    font-size: .62rem !important;
-    line-height: 1.35 !important;
+    color: var(--breezee-text);
+    font-size: 12px;
+    line-height: 1.6;
 }
 
-/* =========================================================
-   FARM TO TABLE PROCESS
-========================================================= */
+
+/* ============================================================
+   07. FARM TO TABLE
+============================================================ */
+
+.breezeeProcessSection {
+    background: white;
+}
 
 .breezeeProcessSteps {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 8px;
+    position: relative;
     width: 100%;
-    margin-top: 7px;
+    max-width: var(--breezee-container);
+    margin: 0 auto;
+    gap: 20px;
 }
 
 .breezeeProcessStep {
-    display: flex !important;
-    flex: 1 1 auto;
-    align-items: center;
-    min-width: 0;
-    padding: 9px;
-    border: 1px solid #e9edf3;
-    border-radius: 13px;
-    background: rgba(255,255,255,.84);
+    position: relative;
+    width: calc(25% - 15px);
+    min-height: 260px;
+    padding: 28px 19px;
     text-align: center;
+    align-items: center;
+
+    background: #fffdf8;
+    border: 1px solid #eee9df;
+    border-radius: 19px;
+
+    transition: transform .3s ease, box-shadow .3s ease;
 }
 
 .breezeeProcessIcon {
-    display: flex !important;
+    width: 75px;
+    height: 75px;
     align-items: center;
     justify-content: center;
-    width: 45px;
-    height: 45px;
-    margin: 0 auto 5px;
-    border: 3px solid #edf1f6;
+
+    background: #fff1ce;
+    border: 1px solid #f4dfac;
     border-radius: 50%;
-    background: radial-gradient(circle at 30% 25%, #fff, #eaf1f9);
-    box-shadow: 0 4px 10px rgba(18,52,88,.08);
 }
 
 .breezeeProcessIcon .sapUiIcon {
     color: var(--breezee-navy);
-    font-size: 1.3rem;
+    font-size: 28px;
 }
 
 .breezeeProcessNumber {
-    margin: 0 0 2px !important;
-    color: #d29b19 !important;
-    font-size: .65rem !important;
-    font-weight: 950 !important;
-    letter-spacing: .1em;
+    color: var(--breezee-gold-dark) !important;
+    font-size: 11px !important;
+    font-weight: 900 !important;
+    letter-spacing: 2px;
+    margin-top: 20px;
 }
 
 .breezeeProcessStep .sapMTitle {
-    margin: 0 0 3px !important;
-    color: var(--breezee-navy) !important;
-    font-size: .74rem !important;
-    font-weight: 900 !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    text-align: center;
+    margin: 8px 0;
+}
+
+.breezeeProcessStep .sapMText:last-child {
+    color: var(--breezee-muted) !important;
+    font-size: 12px !important;
+    line-height: 1.8 !important;
     text-align: center;
 }
 
-.breezeeProcessStep > .sapMText:last-child {
-    max-width: 200px;
-    color: #6c7a8e !important;
-    font-size: .59rem !important;
-    line-height: 1.4 !important;
-}
 
-/* =========================================================
-   STORES AND DELIVERY COVERAGE
-========================================================= */
+/* ============================================================
+   08. STORE NETWORK
+============================================================ */
 
 .breezeeStoreSection {
-    min-width: 0;
-    padding: 10px 0 18px 10px;
-}
-
-.breezeeStoreSection .breezeeSectionHeader {
-    margin-bottom: 9px;
-}
-
-.breezeeStorePanel {
-    width: 100%;
-    padding: 12px 15px;
-    border: 1px solid #e9edf2;
-    border-radius: 17px;
-    background: #fff;
-    box-shadow: var(--breezee-shadow);
-}
-
-.breezeeStoreList,
-.breezeeCoverageList {
-    background: transparent !important;
-}
-
-.breezeeStoreList .sapMLIB,
-.breezeeCoverageList .sapMLIB {
-    background: transparent !important;
-}
-
-.breezeeStoreItem {
-    display: flex !important;
-    gap: 8px;
-    padding: 7px 2px;
-}
-
-.breezeeStoreItem .sapMTitle {
-    margin: 0 0 3px !important;
-    color: var(--breezee-navy) !important;
-    font-size: .78rem !important;
-    font-weight: 850 !important;
-}
-
-.breezeeStoreItem .sapMText {
-    font-size: .65rem !important;
-}
-
-.breezeeStoreItem .sapMObjStatus {
-    font-size: .62rem;
-}
-
-.breezeeCoverageBlock {
-    margin-top: 9px;
-    padding-top: 9px;
-    border-top: 1px solid #edf0f3;
-}
-
-.breezeeCoverageHeading {
-    display: flex !important;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 6px;
-}
-
-.breezeeCoverageHeading .sapUiIcon {
-    color: #c18c20;
-    font-size: .95rem;
-}
-
-.breezeeCoverageHeading .sapMTitle {
-    margin: 0 !important;
-    font-size: .8rem !important;
-    font-weight: 850 !important;
-}
-
-.breezeeCoverageList .sapMSLI {
-    min-height: 2.4rem;
-}
-
-.breezeeCoverageList .sapMSLITitle,
-.breezeeCoverageList .sapMSLIDescription {
-    font-size: .64rem !important;
-}
-
-/* =========================================================
-   CONTACT
-========================================================= */
-
-.breezeeContactSection {
-    min-width: 0;
-    padding: 10px 10px 18px 0;
-    background: transparent;
-}
-
-.breezeeContactInner {
-    position: relative;
-    isolation: isolate;
-    width: 100%;
-    height: 100%;
-    min-height: 190px;
-    overflow: hidden;
-    padding: 19px 23px;
-    border: 1px solid rgba(255,255,255,.25);
-    border-radius: 18px;
     background:
-        radial-gradient(circle at 95% 100%, rgba(77,154,216,.45), transparent 35%),
-        linear-gradient(120deg, #0b3971, #07549b);
-    box-shadow: 0 12px 27px rgba(11,58,115,.2);
+        linear-gradient(180deg, #fffaf0 0%, #ffffff 100%);
 }
-
-.breezeeContactInner::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    right: -35px;
-    bottom: -55px;
-    width: 180px;
-    height: 130px;
-    border-radius: 50%;
-    background: radial-gradient(ellipse, rgba(255,255,255,.22), transparent 68%);
-    pointer-events: none;
-}
-
-.breezeeContactInner .sapMTitle,
-.breezeeContactInner .sapMText,
-.breezeeContactInner .sapMLnk {
-    color: #fff !important;
-}
-
-.breezeeContactInner > .sapMTitle {
-    margin: 3px 0 4px !important;
-    font-size: 1.4rem !important;
-    font-weight: 950 !important;
-}
-
-.breezeeContactEyebrow {
-    color: #ffdc83 !important;
-    font-size: .64rem !important;
-    font-weight: 900 !important;
-    letter-spacing: .13em;
-}
-
-.breezeeContactIntro {
-    max-width: 480px;
-    color: rgba(255,255,255,.83) !important;
-    font-size: .69rem !important;
-    line-height: 1.5 !important;
-}
-
-.breezeeContactDetails {
-    display: flex !important;
-    gap: 13px 18px;
-    margin-top: 17px;
-}
-
-.breezeeContactItem {
-    display: flex !important;
-    flex: 1 1 145px;
-    min-width: 0;
-    gap: 9px;
-}
-
-.breezeeContactIcon {
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 30px;
-    width: 30px;
-    height: 30px;
-    border: 1px solid rgba(255,220,130,.35);
-    border-radius: 9px;
-    background: rgba(255,255,255,.12);
-}
-
-.breezeeContactIcon .sapUiIcon {
-    color: #ffdc83;
-    font-size: .9rem;
-}
-
-.breezeeContactItem .sapMText:first-child {
-    color: #ffdc83 !important;
-    font-size: .57rem !important;
-    font-weight: 900;
-    letter-spacing: .08em;
-}
-
-.breezeeContactItem .sapMText,
-.breezeeContactItem .sapMLnk {
-    color: #fff !important;
-    font-size: .66rem !important;
-    line-height: 1.45 !important;
-    overflow-wrap: anywhere;
-}
-
-.breezeeContactItem .breezeeContactValue {
-    color: #fff !important;
-    font-weight: 700;
-}
-
-/* =========================================================
-   FINAL CTA
-========================================================= */
-
-.breezeeFinalCta {
-    padding: 22px 18px 20px;
-    text-align: center;
-    /* background: linear-gradient(120deg, #fff8e7, #fffdf8); */
-}
-
-.breezeeFinalCta .sapMTitle {
-    margin: 5px 0 !important;
-    color: var(--breezee-navy) !important;
-    font-size: clamp(1.2rem, 2vw, 1.7rem) !important;
-    font-weight: 950 !important;
-    text-align: center;
-}
-
-.breezeeFinalCta > .sapMText {
-    color: #64758a !important;
-    font-size: .73rem !important;
-    text-align: center;
-}
-
-.breezeeFinalCta .breezeeCtaFooter {
-    margin-top: 8px;
-    color: #9c741e !important;
-    font-size: .67rem !important;
-    font-weight: 850;
-}
-
-/* =========================================================
-   FOOTER
-========================================================= */
-
-.breezeeBottomFooter {
-    position: relative;
-    display: flex !important;
-    align-items: center;
-    width: 100%;
-    min-height: 75px;
-    padding: 17px max(4vw, 20px);
-    border-radius: 48% 48% 0 0 / 16px 16px 0 0;
-    background:
-        radial-gradient(ellipse at 50% 0%, rgba(50,106,166,.55), transparent 55%),
-        linear-gradient(120deg, #082b58, #ddd1ac 55%, #082b58);
-
-    /* background:
-        radial-gradient(ellipse at 50% 0%, rgba(50,106,166,.55), transparent 55%),
-        linear-gradient(120deg, #082b58, #103f78 55%, #082b58); */
-}
-
-.breezeeFooterMain {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    width: min(1200px, 100%);
-    margin: 0 auto;
-}
-
-.breezeeFooterBrand .sapMTitle {
-    margin: 0 !important;
-    color: #fff !important;
-    font-size: 1.5rem !important;
-    font-style: italic;
-    font-weight: 950 !important;
-    text-shadow: 0 2px 0 rgba(255,255,255,.25);
-}
-
-.breezeeFooterBrand .sapMText {
-    color: rgba(255,255,255,.9) !important;
-    font-size: .62rem !important;
-    text-align: center;
-}
-
-.breezeeFooterCenter {
-    color: #fff !important;
-    font-size: .68rem !important;
-    font-weight: 700;
-    text-align: center;
-}
-
-.breezeeVayvaSignature {
-    margin-top: 10px;
-    color: #ffdf8b !important;
-    font-size: .65rem !important;
-    font-weight: 750 !important;
-    letter-spacing: .035em;
-    text-align: center;
-}
-
-/* =========================================================
-   HOVER EFFECTS
-========================================================= */
-
-@media (hover: hover) and (pointer: fine) {
-    .breezeeHeritageCard:hover,
-    .breezeeLiveProductCard:hover,
-    .breezeeProcessStep:hover {
-        transform: translateY(-4px);
-        box-shadow: var(--breezee-shadow-hover);
-    }
-
-    .breezeeAddButton .sapMBtnInner:hover,
-    .breezeeCartButton .sapMBtnInner:hover {
-        background: #d69b0b !important;
-    }
-}
-
-/* =========================================================
-   TABLET - 701px to 1050px
-========================================================= */
-
-@media (max-width: 1050px) {
-    .breezeeHero {
-        min-height: 370px;
-        background-position: center, 58% center;
-    }
-
-    .breezeeHeroInner {
-        width: calc(100% - 38px);
-    }
-
-    .breezeeHeroCopy {
-        width: 55%;
-    }
-
-    .breezeeHeritageSection {
-        width: calc(100% - 38px);
-        gap: 16px;
-    }
-
-    .breezeeHeritageIntro {
-        flex-basis: 32%;
-    }
-
-    .breezeeHeritageCards {
-        gap: 7px;
-    }
-
-    .breezeeHeritageCard {
-        padding: 10px 6px;
-    }
-
-    .breezeeHomeRoot > .breezeeProductsSection {
-        grid-column: 1 / 5;
-    }
-
-    .breezeeHomeRoot > .breezeeButterSection {
-        grid-column: 5 / 9;
-    }
-
-    .breezeeHomeRoot > .breezeeProcessSection {
-        grid-column: 9 / 13;
-    }
-
-    .breezeeProductsSection,
-    .breezeeButterSection,
-    .breezeeProcessSection {
-        padding: 12px;
-    }
-
-    .breezeeLiveProductGrid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .breezeeProductImageContainer,
-    .breezeeProductCarousel,
-    .breezeeProductCarousel .sapMCrsl,
-    .breezeeProductCarousel .sapMCrslItem,
-    .breezeeProductCarousel .sapMImg {
-        height: 115px !important;
-        min-height: 115px !important;
-    }
-
-    .breezeeProcessSteps {
-        gap: 6px;
-    }
-
-    .breezeeProcessStep {
-        padding: 7px;
-    }
-
-    .breezeeContactInner {
-        padding: 16px;
-    }
-}
-
-/* =========================================================
-   SMALL TABLET - STACK SHOWCASE
-========================================================= */
-
-@media (max-width: 800px) {
-    .breezeeHomeRoot {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0 10px;
-    }
-
-    .breezeeHomeRoot > .breezeeHero,
-    .breezeeHomeRoot > .breezeeHeritageSection,
-    .breezeeHomeRoot > .breezeeFinalCta,
-    .breezeeHomeRoot > .breezeeBottomFooter {
-        grid-column: 1 / -1;
-    }
-
-    .breezeeHomeRoot > .breezeeProductsSection,
-    .breezeeHomeRoot > .breezeeButterSection {
-        grid-column: auto;
-    }
-
-    .breezeeHomeRoot > .breezeeProcessSection,
-    .breezeeHomeRoot > .breezeeStoreSection,
-    .breezeeHomeRoot > .breezeeContactSection {
-        grid-column: 1 / -1;
-    }
-
-    .breezeeHero {
-        background-position: center, 63% center;
-    }
-
-    .breezeeHeroCopy {
-        width: 60%;
-    }
-
-    .breezeeHeritageSection {
-        align-items: flex-start;
-        flex-direction: column !important;
-        padding-top: 78px;
-    }
-
-    .breezeeHeritageIntro {
-        width: 100%;
-    }
-
-    .breezeeHeritageCards {
-        width: 100%;
-    }
-
-    .breezeeProcessSteps {
-        display: grid !important;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    .breezeeProcessStep {
-        width: 100%;
-    }
-
-    .breezeeStoreSection,
-    .breezeeContactSection {
-        padding: 10px 12px 15px;
-    }
-
-    .breezeeContactDetails {
-        flex-direction: row !important;
-    }
-}
-
-/* =========================================================
-   MOBILE - MAIN LAYOUT
-========================================================= */
-
-@media (max-width: 600px) {
-    .breezeeHomeRoot {
-        display: grid !important;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 0;
-        width: 100%;
-    }
-
-    .breezeeHomeRoot > .breezeeHero,
-    .breezeeHomeRoot > .breezeeHeritageSection,
-    .breezeeHomeRoot > .breezeeProductsSection,
-    .breezeeHomeRoot > .breezeeButterSection,
-    .breezeeHomeRoot > .breezeeProcessSection,
-    .breezeeHomeRoot > .breezeeStoreSection,
-    .breezeeHomeRoot > .breezeeContactSection,
-    .breezeeHomeRoot > .breezeeFinalCta,
-    .breezeeHomeRoot > .breezeeBottomFooter {
-        grid-column: 1 / -1;
-    }
-
-    /* Hero */
-
-    .breezeeHero {
-        min-height: 0;
-        padding: 25px 0 60px;
-        background-image:
-            linear-gradient(
-                180deg,
-                rgba(255,252,244,.99) 0%,
-                rgba(255,251,240,.97) 53%,
-                rgba(255,250,239,.5) 100%
-            ),
-            url("../images/breezee-home-hero.png");
-        background-position: center, center bottom;
-        background-size: cover, auto 48%;
-    }
-
-    .breezeeHero::after {
-        bottom: -23px;
-        height: 45px;
-    }
-
-    .breezeeHeroInner {
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: stretch;
-        width: calc(100% - 30px);
-        min-height: 0;
-    }
-
-    .breezeeHeroCopy {
-        width: 100%;
-        max-width: none;
-        padding: 0;
-    }
-
-    .breezeePill {
-        margin: 0 0 12px;
-        padding: 7px 13px;
-    }
-
-    .breezeeEyebrow {
-        font-size: .61rem !important;
-    }
-
-    .breezeeHeroTitle {
-        margin-top: 5px !important;
-        font-size: clamp(1.8rem, 8vw, 2.3rem) !important;
-    }
-
-    .breezeeHeroGoldTitle {
-        margin-top: 0 !important;
-        font-size: clamp(2.5rem, 11vw, 3.2rem) !important;
-    }
-
-    .breezeeHeroDescription {
-        max-width: 100%;
-        margin: 9px 0 13px;
-        font-size: .79rem !important;
-        line-height: 1.55 !important;
-    }
-
-    /* Batch input */
-
-    .vayvaBatchSearchBox {
-        max-width: 100%;
-        margin-top: 5px;
-        padding: 8px;
-        border-radius: 15px;
-    }
-
-    .batchInputRow {
-        flex-direction: column !important;
-        align-items: stretch !important;
-        gap: 7px;
-    }
-
-    .batchInputRow > .sapMFlexItem {
-        width: 100%;
-        flex: 1 1 auto !important;
-    }
-
-    .vayvaBatchInput .sapMInputBaseContentWrapper {
-        height: 42px;
-        border: 1px solid #e8e2d7 !important;
-    }
-
-    .vayvaBatchInput .sapMInputBaseInner {
-        height: 40px;
-        font-size: .76rem;
-    }
-
-    .vayvaBatchSearchButton,
-    .vayvaBatchSearchButton .sapMBtnInner {
-        width: 100%;
-    }
-
-    .vayvaBatchSearchButton .sapMBtnInner {
-        height: 40px;
-    }
-
-    .vayvaBatchSearchButton .sapMBtnContent,
-    .vayvaBatchSearchButton .sapMBtnIcon {
-        line-height: 38px;
-    }
-
-    .breezeeTrustRow {
-        flex-wrap: wrap !important;
-        gap: 9px 13px;
-        margin-top: 13px;
-    }
-
-    .breezeeTrustRow .sapMText {
-        font-size: .65rem !important;
-    }
-
-    /* Stats */
-
-    .breezeeStats {
-        position: absolute !important;
-        left: 50%;
-        bottom: -43px;
-        width: calc(100% - 24px);
-        min-height: 66px;
-        padding: 7px 5px;
-        transform: translateX(-50%);
-        border-radius: 18px;
-    }
-
-    .breezeeStat .sapUiIcon {
-        font-size: .9rem;
-    }
-
-    .breezeeStat .sapMTitle {
-        font-size: .98rem !important;
-    }
-
-    .breezeeStat .sapMText {
-        font-size: .55rem !important;
-    }
-
-    /* Heritage */
-
-    .breezeeHeritageSection {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 15px;
-        width: calc(100% - 30px);
-        padding: 69px 0 17px;
-    }
-
-    .breezeeHeritageIntro {
-        width: 100%;
-    }
-
-    .breezeeSectionTitle {
-        font-size: 1.55rem !important;
-    }
-
-    .breezeeSectionIntro {
-        font-size: .75rem !important;
-    }
-
-    .breezeeHeritageCards {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 9px;
-        width: 100%;
-    }
-
-    .breezeeHeritageCard {
-        min-height: 125px;
-        padding: 12px 8px;
-        border-radius: 14px;
-    }
-
-    .breezeeHeritageCard > .sapUiIcon {
-        font-size: 1.3rem;
-    }
-
-    .breezeeHeritageCard .sapMTitle {
-        font-size: .74rem !important;
-    }
-
-    .breezeeHeritageCard .sapMText {
-        font-size: .61rem !important;
-    }
-
-    /* Sections */
-
-    .breezeeProductsSection,
-    .breezeeButterSection,
-    .breezeeProcessSection {
-        width: calc(100% - 26px);
-        margin: 0 auto 13px;
-        padding: 15px;
-        border-radius: 17px;
-    }
-
-    .breezeeSectionHeader {
-        margin-bottom: 12px;
-    }
-
-    .breezeeSectionHeader .breezeeSectionTitle {
-        font-size: 1.25rem !important;
-    }
-
-    .breezeeSectionHeader .breezeeSectionIntro {
-        font-size: .71rem !important;
-    }
-
-    /* Product grid */
-
-    .breezeeProductToolbar {
-        padding: 8px 9px;
-    }
-
-    .breezeeLiveProductGrid {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-    }
-
-    .breezeeLiveProductCard {
-        width: 100%;
-        min-width: 0;
-        border-radius: 13px;
-    }
-
-    .breezeeProductImageContainer,
-    .breezeeProductCarousel,
-    .breezeeProductCarousel .sapMCrsl,
-    .breezeeProductCarousel .sapMCrslItem,
-    .breezeeProductCarousel .sapMImg {
-        height: 125px !important;
-        min-height: 125px !important;
-    }
-
-    .breezeeProductDetails {
-        padding: 9px 9px 11px;
-    }
-
-    .breezeeProductDetails .productName {
-        font-size: .82rem !important;
-    }
-
-    .breezeeProductPriceRow .productSellingPrice {
-        font-size: .91rem !important;
-    }
-
-    .breezeeProductPriceRow .productMRP {
-        font-size: .65rem !important;
-    }
-
-    .breezeeAddButton .sapMBtnInner {
-        min-height: 34px;
-        font-size: .66rem;
-    }
-
-    /* Butter */
-
-    .breezeeButterCards {
-        flex-direction: column !important;
-        gap: 10px;
-    }
-
-    .breezeeButterCard {
-        width: 100%;
-        padding: 14px;
-    }
-
-    .breezeeButterCard .sapMTitle {
-        font-size: 1rem !important;
-    }
-
-    .breezeeButterCard > .sapMText {
-        font-size: .71rem !important;
-    }
-
-    .breezeeBenefitList {
-        gap: 8px;
-    }
-
-    .breezeeBenefitList .sapMText {
-        font-size: .68rem !important;
-    }
-
-    /* Process */
-
-    .breezeeProcessSteps {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 9px;
-        margin-top: 13px;
-    }
-
-    .breezeeProcessStep {
-        padding: 13px 8px;
-        border-radius: 13px;
-    }
-
-    .breezeeProcessIcon {
-        width: 59px;
-        height: 59px;
-        margin-bottom: 7px;
-    }
-
-    .breezeeProcessIcon .sapUiIcon {
-        font-size: 1.4rem;
-    }
-
-    .breezeeProcessStep .sapMTitle {
-        font-size: .77rem !important;
-    }
-
-    .breezeeProcessStep > .sapMText:last-child {
-        font-size: .61rem !important;
-    }
-
-    /* Stores */
-
-    .breezeeStoreSection {
-        width: calc(100% - 26px);
-        margin: 0 auto;
-        padding: 10px 0 13px;
-    }
-
-    .breezeeStorePanel {
-        padding: 11px;
-        border-radius: 15px;
-    }
-
-    /* Contact */
-
-    .breezeeContactSection {
-        width: 100%;
-        padding: 17px 13px 20px;
-    }
-
-    .breezeeContactInner {
-        min-height: 0;
-        padding: 21px 17px;
-        border-radius: 17px;
-    }
-
-    .breezeeContactInner > .sapMTitle {
-        font-size: 1.5rem !important;
-    }
-
-    .breezeeContactIntro {
-        font-size: .74rem !important;
-    }
-
-    .breezeeContactDetails {
-        flex-direction: column !important;
-        gap: 16px;
-        margin-top: 18px;
-    }
-
-    .breezeeContactItem {
-        width: 100%;
-        flex: 1 1 auto;
-    }
-
-    .breezeeContactItem .sapMText,
-    .breezeeContactItem .sapMLnk {
-        font-size: .72rem !important;
-    }
-
-    /* CTA */
-
-    .breezeeFinalCta {
-        padding: 24px 15px 21px;
-    }
-
-    .breezeeFinalCta .sapMTitle {
-        font-size: 1.25rem !important;
-    }
-
-    /* Footer */
-
-    .breezeeBottomFooter {
-        min-height: 0;
-        padding: 22px 14px 20px;
-        border-radius: 35% 35% 0 0 / 13px 13px 0 0;
-    }
-
-    .breezeeFooterMain {
-        flex-direction: column !important;
-        justify-content: center;
-        gap: 8px;
-        text-align: center;
-    }
-
-    .breezeeFooterBrand {
-        align-items: center;
-    }
-
-    .breezeeFooterCenter {
-        max-width: 320px;
-        font-size: .65rem !important;
-        line-height: 1.5;
-    }
-
-    .breezeeVayvaSignature {
-        margin-top: 12px;
-        font-size: .62rem !important;
-    }
-}
-
-/* =========================================================
-   VERY SMALL MOBILE
-========================================================= */
-
-@media (max-width: 360px) {
-    .breezeeHeroInner {
-        width: calc(100% - 24px);
-    }
-
-    .breezeeHeroTitle {
-        font-size: 1.7rem !important;
-    }
-
-    .breezeeHeroGoldTitle {
-        font-size: 2.35rem !important;
-    }
-
-    .breezeeStats {
-        width: calc(100% - 16px);
-    }
-
-    .breezeeStat .sapMTitle {
-        font-size: .87rem !important;
-    }
-
-    .breezeeStat .sapMText {
-        font-size: .51rem !important;
-    }
-
-    .breezeeLiveProductGrid {
-        grid-template-columns: 1fr;
-    }
-
-    .breezeeProductImageContainer,
-    .breezeeProductCarousel,
-    .breezeeProductCarousel .sapMCrsl,
-    .breezeeProductCarousel .sapMCrslItem,
-    .breezeeProductCarousel .sapMImg {
-        height: 165px !important;
-        min-height: 165px !important;
-    }
-
-    .breezeeHeritageCard {
-        min-height: 115px;
-    }
-}
-
-/* =========================================================
-   ACCESSIBILITY
-========================================================= */
-
-@media (prefers-reduced-motion: reduce) {
-    .breezeeHeritageCard,
-    .breezeeLiveProductCard,
-    .breezeeProcessStep {
-        transition: none !important;
-    }
-}
-
-
-
-
-
-
-
-
-/* =========================================================
-   BREEZEE HOME - PREMIUM SPACING FIX
-   Add at the bottom of existing CSS
-========================================================= */
-
-/* Global home spacing */
-.breezeeHomePage,
-.breezeeHomePage .sapMPageEnableScrolling {
-    width: 100%;
-    box-sizing: border-box;
-    overflow-x: hidden !important;
-}
-
-.breezeeHomeRoot {
-    box-sizing: border-box;
-    /* padding-left: 18px;
-    padding-right: 18px; */
-}
-
-/* Main content sections */
-.breezeeHomeRoot > .breezeeProductsSection,
-.breezeeHomeRoot > .breezeeButterSection,
-.breezeeHomeRoot > .breezeeProcessSection {
-    margin-left: 0;
-    margin-right: 0;
-}
-
-/* Heritage spacing */
-.breezeeHeritageSection {
-    width: min(1200px, calc(100% - 36px));
-}
-
-/* Store and contact spacing */
-.breezeeStoreSection,
-.breezeeContactSection {
-    box-sizing: border-box;
-}
-
-/* Desktop spacing */
-@media (min-width: 1051px) {
-
-    .breezeeHomeRoot {
-        padding-left: 14px;
-        padding-right: 5px;
-        column-gap: 16px;
-    }
-
-    .breezeeHeroInner {
-        width: min(1200px, calc(100% - 64px));
-    }
-
-    .breezeeHeritageSection {
-        width: min(1200px, calc(100% - 64px));
-        margin-top: 8px;
-        margin-bottom: 16px;
-    }
-
-    .breezeeProductsSection,
-    .breezeeButterSection,
-    .breezeeProcessSection {
-        padding: 18px;
-        margin-bottom: 22px;
-    }
-
-    .breezeeStoreSection {
-        padding-left: 10px;
-        padding-right: 12px;
-    }
-
-    .breezeeContactSection {
-        padding-left: 12px;
-        padding-right: 10px;
-    }
-}
-
-
-
-/* =========================================================
-   BATCH NUMBER - PREMIUM DESKTOP ALIGNMENT
-========================================================= */
-
-@media (min-width: 601px) {
-
-    .vayvaBatchSearchBox {
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: center !important;
-        width: 100%;
-        max-width: 540px;
-        min-height: 62px;
-        padding: 9px 11px;
-        gap: 12px;
-        box-sizing: border-box;
-    }
-
-    .batchInputRow {
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        width: 100%;
-        gap: 12px;
-    }
-
-    .batchInputRow > .sapMFlexItem:first-child {
-        flex: 1 1 0 !important;
-        min-width: 0 !important;
-    }
-
-    .batchInputRow > .sapMFlexItem:last-child {
-        flex: 0 0 125px !important;
-        width: 125px;
-    }
-
-    .vayvaBatchInput {
-        width: 100% !important;
-    }
-
-    .vayvaBatchInput .sapMInputBaseContentWrapper {
-        height: 44px !important;
-        display: flex;
-        align-items: center;
-        border-radius: 12px !important;
-    }
-
-    .vayvaBatchInput .sapMInputBaseInner {
-        height: 42px !important;
-        line-height: 42px !important;
-        box-sizing: border-box;
-        padding: 0 13px !important;
-    }
-
-    .vayvaBatchSearchButton {
-        width: 100% !important;
-        margin: 0 !important;
-    }
-
-    .vayvaBatchSearchButton .sapMBtnInner {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        width: 100% !important;
-        height: 44px !important;
-        min-width: 0 !important;
-        padding: 0 12px !important;
-        border-radius: 22px !important;
-    }
-
-    .vayvaBatchSearchButton .sapMBtnContent,
-    .vayvaBatchSearchButton .sapMBtnIcon {
-        line-height: 42px !important;
-    }
-}
-
-
-/* =========================================================
-   DESKTOP - PRODUCTS & CONTACT AS SEPARATE SECTIONS
-   Mobile layout remains unchanged
-========================================================= */
-
-@media (min-width: 1024px) {
-
-    /* Products section */
-    .breezeeProductsSection {
-        display: block !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        flex: 0 0 100% !important;
-        grid-column: 1 / -1 !important;
-        margin: 45px auto !important;
-        clear: both;
-    }
-
-    /* Contact section */
-    .breezeeContactSection {
-        display: block !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        flex: 0 0 100% !important;
-        grid-column: 1 / -1 !important;
-        margin: 45px auto !important;
-        clear: both;
-    }
-
-}
-
-/* =========================================================
-   BREEZEE Dairy Farms
-   DESKTOP SECTION STRUCTURE & PRODUCT IMAGE FIX
-   Existing theme preserved | Mobile unchanged
-========================================================= */
-
-@media (min-width: 1024px) {
-
-    /* ---------- PRODUCTS SECTION ---------- */
-
-    .breezeeProductsSection {
-        display: block !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        grid-column: 1 / -1 !important;
-        flex: 0 0 100% !important;
-        clear: both;
-        margin: 45px auto !important;
-    }
-
-    /* Product image sizing */
-    .breezeeProductsSection img {
-        width: 100%;
-        height: 220px !important;
-        max-height: 220px !important;
-        object-fit: contain !important;
-        object-position: center;
-        display: block;
-    }
-
-    /* Prevent product cards from stretching */
-    .breezeeProductsSection .sapMFlexItem {
-        min-width: 0;
-    }
-
-    /* ---------- PURE TRADITION ---------- */
-
-    .breezeeHeritageSection {
-        display: block !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        grid-column: 1 / -1 !important;
-        flex: 0 0 100% !important;
-        clear: both;
-        margin: 45px auto !important;
-    }
-
-    /* ---------- STORE & DELIVERY ---------- */
-
-    .breezeeStoreSection {
-        display: block !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        grid-column: 1 / -1 !important;
-        flex: 0 0 100% !important;
-        clear: both;
-        margin: 45px auto !important;
-    }
-
-    /* ---------- CONTACT ---------- */
-
-    .breezeeContactSection {
-        display: block !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        grid-column: 1 / -1 !important;
-        flex: 0 0 100% !important;
-        clear: both;
-        margin: 45px auto !important;
-    }
-
-}
-
-/* =========================================================
-   FINAL DESKTOP FIX
-   HERITAGE: TWO EQUAL COLUMNS
-   ICONS: PERFECT CENTER ALIGNMENT
-   MOBILE: UNCHANGED
-========================================================= */
-
-@media (min-width: 1024px) {
-
-    /* PURE TRADITION + FROM OUR FARMS TO YOUR HOME */
-    .breezeeHeritageSection {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        align-items: stretch !important;
-        gap: 24px !important;
-
-        width: min(1200px, calc(100% - 64px)) !important;
-        max-width: 1200px !important;
-        margin: 35px auto !important;
-        padding: 25px 0 !important;
-    }
-
-    /* Intro and cards occupy the two columns */
-    .breezeeHeritageSection > .breezeeHeritageIntro {
-        grid-column: 1 !important;
-        width: 100% !important;
-        min-width: 0 !important;
-        flex: none !important;
-        align-self: center !important;
-    }
-
-    .breezeeHeritageSection > .breezeeHeritageCards {
-        grid-column: 2 !important;
-        width: 100% !important;
-        min-width: 0 !important;
-        flex: none !important;
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        align-items: stretch !important;
-        gap: 12px !important;
-    }
-
-    .breezeeHeritageSection > .breezeeHeritageIntro,
-    .breezeeHeritageSection > .breezeeHeritageCards {
-        margin: 0 !important;
-    }
-
-    /* HERITAGE CARD ICON CENTER */
-    .breezeeHeritageCard {
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: center !important;
-        justify-content: center !important;
-        text-align: center !important;
-    }
-
-    .breezeeHeritageCard > .sapUiIcon {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        width: 48px !important;
-        height: 48px !important;
-        margin: 0 auto 10px !important;
-        text-align: center !important;
-    }
-
-    /* PROCESS ICON CENTER */
-    .breezeeProcessStep {
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: center !important;
-        justify-content: center !important;
-        text-align: center !important;
-    }
-
-    .breezeeProcessIcon {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        margin: 0 auto 9px !important;
-    }
-
-    /* BUTTER ICON CENTER */
-    .breezeeButterTitleRow {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: flex-start !important;
-    }
-
-    .breezeeButterIcon {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        flex-shrink: 0 !important;
-    }
-
-    .breezeeButterIcon .sapUiIcon {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        margin: 0 auto !important;
-    }
-
-    /* CONTACT ICON CENTER */
-    .breezeeContactIcon {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        flex-shrink: 0 !important;
-    }
-
-    .breezeeContactIcon .sapUiIcon {
-        margin: 0 auto !important;
-    }
-}
-
-
-
-
-/* =========================================================
-   DESKTOP: BUTTER BENEFITS + FARM TO TABLE SIDE BY SIDE
-   Mobile and tablet layouts remain unchanged
-========================================================= */
-
-@media (min-width: 1024px) {
-
-    /* Both sections share the same row */
-    .breezeeHomeRoot > .breezeeButterSection {
-        grid-column: 1 / 7 !important;
-        width: 100% !important;
-        min-width: 0 !important;
-        margin: 0 !important;
-    }
-
-    .breezeeHomeRoot > .breezeeProcessSection {
-        grid-column: 7 / 13 !important;
-        width: 100% !important;
-        min-width: 0 !important;
-        margin: 0 !important;
-    }
-
-    /* Consistent section spacing */
-    .breezeeButterSection,
-    .breezeeProcessSection {
-        align-self: stretch !important;
-        box-sizing: border-box !important;
-        padding: 35px 22px !important;
-    }
-
-    /* Prevent content overflow */
-    .breezeeButterCards,
-    .breezeeProcessSteps {
-        width: 100% !important;
-        min-width: 0 !important;
-        box-sizing: border-box !important;
-    }
-
-    /* Butter cards */
-    .breezeeButterCards {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 15px !important;
-    }
-
-    .breezeeButterCard {
-        width: 100% !important;
-        box-sizing: border-box !important;
-    }
-
-    /* Farm-to-table steps */
-    .breezeeProcessSteps {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 15px !important;
-    }
-
-    .breezeeProcessStep {
-        width: 100% !important;
-        min-width: 0 !important;
-        box-sizing: border-box !important;
-    }
-}
-
-
-
-
-
-
-
-
-.breezeeHomePage .vayvaBatchInput input {
-    caret-color: transparent !important;
-}
-
-.breezeeHomePage .vayvaBatchInput.sapMInputBaseFocused
-.sapMInputBaseContentWrapper {
-    outline: none !important;
-    box-shadow: none !important;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* =========================================================
-   PREMIUM ICON ALIGNMENT FIX
-   SAPUI5 - Desktop, Tablet & Mobile
-========================================================= */
-
-/* Heritage icons */
-.breezeeHeritageCard > .sapUiIcon {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 48px !important;
-    height: 48px !important;
-    line-height: 48px !important;
-    margin: 0 auto 10px !important;
-    text-align: center !important;
-}
-
-/* Process icon container */
-.breezeeProcessIcon {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    position: relative !important;
-    flex-shrink: 0 !important;
-    box-sizing: border-box !important;
-}
-
-/* Process icon itself */
-.breezeeProcessIcon .sapUiIcon {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 100% !important;
-    height: 100% !important;
-    line-height: 1 !important;
-    margin: 0 !important;
-    text-align: center !important;
-}
-
-/* Butter icons */
-.breezeeButterIcon {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    flex-shrink: 0 !important;
-    box-sizing: border-box !important;
-}
-
-.breezeeButterIcon .sapUiIcon {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 100% !important;
-    height: 100% !important;
-    line-height: 1 !important;
-    margin: 0 !important;
-}
-
-/* Contact icons */
-.breezeeContactIcon {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    flex-shrink: 0 !important;
-    box-sizing: border-box !important;
-}
-
-.breezeeContactIcon .sapUiIcon {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 100% !important;
-    height: 100% !important;
-    line-height: 1 !important;
-    margin: 0 !important;
-}
-
-/* Trust row icons */
-.breezeeTrustRow .sapUiIcon {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    flex-shrink: 0 !important;
-    line-height: 1 !important;
-}
-
-/* Benefit list icons */
-.breezeeBenefitList .sapUiIcon {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    flex-shrink: 0 !important;
-    width: 16px !important;
-    min-width: 16px !important;
-    height: 16px !important;
-    line-height: 16px !important;
-}
-
-/* Small screens */
-@media (max-width: 600px) {
-    .breezeeHeritageCard > .sapUiIcon {
-        width: 44px !important;
-        height: 44px !important;
-        line-height: 44px !important;
-    }
-
-    .breezeeProcessIcon {
-        width: 54px !important;
-        height: 54px !important;
-    }
-}
-
-
-@media (max-width: 600px) {
-
-    .breezeeHomePage .breezeeHero {
-        background-color: #fffaf0 !important;
- padding:20px;
-        background-image:
-            linear-gradient(
-                180deg,
-                rgba(255, 252, 244, 0.96) 0%,
-                rgba(255, 251, 240, 0.90) 45%,
-                rgba(255, 250, 239, 0.30) 100%
-            ),
-            url("../images/breezee-home-hero.png") !important;
-
-        background-repeat: no-repeat, no-repeat !important;
-
-        /* Show the complete image */
-        background-size: 100% 100%, 100% 100% !important;
-
-        background-position: center center, center center !important;
-
-        min-height: 0 !important;
-    }
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* =========================================================
-   VAYVA TECHNOLOGIES - CLICKABLE BRAND LINK
-========================================================= */
-
-.breezeeVayvaTitleLink.sapMLnk {
-    margin: 0 !important;
-    font-family: inherit !important;
-    font-size: 15px !important;
-    font-style: italic !important;
-    font-weight: 950 !important;
-    letter-spacing: 1.4px !important;
-    text-transform: uppercase;
-    text-decoration: none !important;
-
-    background: linear-gradient(
-        90deg,
-        #ffffff,
-        #9fffae,
-        #bdffb9,
-        #9fffae,
-        #ffffff
-    );
-
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent !important;
-
-    cursor: pointer;
-    transition: opacity 0.2s ease;
-}
-
-.breezeeVayvaTitleLink.sapMLnk:hover {
-    opacity: 0.8;
-    text-decoration: none !important;
-}
-
-.breezeeVayvaTitleLink.sapMLnk:focus {
-    outline: none !important;
-}
-
-  
-
-.breezeeVayvaOverline {
-    justify-content: center;
-    align-items: center;
-}
-
-.breezeeVayvaOverline .sapUiIcon {
-    display: none !important;
-}
-
-.breezeeVayvaOverline .sapMText {
-    color: #fcfdfd !important;
-    font-size: 9px !important;
-    font-weight: 700 !important;
-    letter-spacing: 1.5px;
-}  
-/* .breezeeVayvaSignature .sapMTitle {
-    font-family: "Arial", sans-serif !important;
-    font-size: 15px !important;
-    font-weight: 950 !important;
-    letter-spacing: 1.4px !important;
-    text-transform: uppercase;
-   background: linear-gradient(
-        90deg,
-        #3affb0, 
-        #007aff,
-        #bef2ff
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent !important;
-    margin: 0 !important;
-}VAYVA - MATCH BREEZEE LOGO TYPOGRAPHY */
-
-.breezeeVayvaSignature .sapMTitle {
-    margin: 0 !important;
-
-    font-family: inherit !important;
-    font-size: 15px !important;
-    font-style: italic !important;
-    font-weight: 950 !important;
-
-    letter-spacing: 1.4px !important;
-    text-transform: uppercase;
-
-    background: linear-gradient(
-        90deg,
-        #ffffff,
-        #9fffae,
-        #bdffb9,
-        #9fffae,
-        #ffffff
-    );
-
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent !important;
-
-    text-shadow: none !important;
-}
-
-.breezeeVayvaTagline { 
-    color: #fcfdfd !important; 
-    font-style: italic !important;
-    font-weight: 500 !important;
-    letter-spacing: 0.5px !important;
-    text-align: center !important;
-}
-
-
-
-/* =========================================================
-   BREEZEE - STORE NETWORK & DELIVERY COVERAGE
-========================================================= */
-
-.breezeeStoreSection {
-    padding-top: 4rem;
-    padding-bottom: 5rem;
-}
-
-/* Main network container */
 
 .breezeeNetworkContainer {
     width: 100%;
-    margin-top: 2.5rem;
+    max-width: var(--breezee-container);
+    margin: 0 auto 55px;
 }
 
 .breezeeNetworkTitleRow {
-    margin-bottom: 1.4rem;
-    gap: 1rem;
+    margin-bottom: 22px;
+    gap: 15px;
 }
 
-.breezeeNetworkEyebrow {
-    color: #d49a13;
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 2px;
-}
-
-.breezeeNetworkTitle {
-    color: #103b70 !important;
+.breezeeNetworkTitleRow .sapMTitle,
+.breezeeCoverageHeading .sapMTitle {
+    font-size: 25px !important;
     font-weight: 800 !important;
-    margin-top: 0.3rem !important;
 }
-
-.breezeeNetworkCount {
-    background: #eef4fb;
-    border-radius: 30px;
-    padding: 0.5rem 0.9rem;
-}
-
-/* Store list */
 
 .breezeeStoreList,
 .breezeeCoverageList {
     background: transparent !important;
-    border: none !important;
 }
 
 .breezeeStoreList .sapMListUl,
 .breezeeCoverageList .sapMListUl {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.2rem;
-    background: transparent !important;
+    gap: 20px;
 }
 
 .breezeeStoreList .sapMLIB,
 .breezeeCoverageList .sapMLIB {
-    background: transparent !important;
-    border: none !important;
+    height: auto;
+    background: transparent;
+    border: 0;
 }
-
-.breezeeStoreList .sapMLIBContent,
-.breezeeCoverageList .sapMLIBContent {
-    padding: 0 !important;
-}
-
-/* Store card */
 
 .breezeeStoreCard {
     height: 100%;
-    padding: 1.5rem;
-    background: #ffffff;
-    border: 1px solid #e8edf4;
+    padding: 24px;
+    gap: 18px;
+
+    background: white;
+    border: 1px solid var(--breezee-border);
     border-radius: 18px;
-    box-shadow: 0 8px 25px rgba(16, 59, 112, 0.07);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: var(--breezee-shadow);
+
+    transition: transform .3s ease, box-shadow .3s ease;
 }
 
-.breezeeStoreCard:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 32px rgba(16, 59, 112, 0.12);
+.breezeeStoreTop {
+    gap: 12px;
 }
 
-.breezeeStoreCardTop {
-    gap: 0.8rem;
+.breezeeStoreTop > .sapMHBox {
+    gap: 13px;
 }
 
-.breezeeStoreIdentity {
-    gap: 0.9rem;
-}
-
-.breezeeStoreIcon,
-.breezeeCoverageIcon {
-    width: 3.2rem;
-    height: 3.2rem;
-    flex-shrink: 0;
-    display: flex;
+.breezeeStoreIcon {
+    width: 48px;
+    height: 48px;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
+    background: #fff2d3;
     border-radius: 13px;
-    background: linear-gradient(135deg, #103b70, #1b659d);
-    color: #ffffff;
 }
 
-.breezeeStoreName {
-    color: #103b70 !important;
-    font-size: 1.1rem !important;
+.breezeeStoreIcon .sapUiIcon {
+    color: var(--breezee-navy);
+    font-size: 21px;
+}
+
+.breezeeStoreCard .sapMTitle {
+    font-size: 18px !important;
     font-weight: 800 !important;
 }
 
 .breezeeStoreCode {
-    color: #8290a3;
-    font-size: 0.76rem;
-    font-weight: 700;
-    letter-spacing: 1px;
+    color: var(--breezee-muted) !important;
+    font-size: 11px !important;
 }
 
-.breezeeDefaultStore {
-    background: #eaf7ee;
-    border-radius: 20px;
-    padding: 0.35rem 0.65rem;
-    font-size: 0.72rem;
-    font-weight: 700;
+.breezeeStoreAddressRow {
+    gap: 11px;
 }
 
-.breezeeStoreLocation {
-    gap: 0.6rem;
-    margin-top: 1.3rem;
-    align-items: flex-start;
+.breezeeStoreAddressRow .sapUiIcon {
+    color: var(--breezee-gold-dark);
+    font-size: 16px;
+    margin-top: 3px;
 }
 
-.breezeeStoreMetaIcon {
-    color: #d49a13;
-    margin-top: 0.15rem;
-}
-
-.breezeeStoreAddress {
-    color: #596b80;
-    font-size: 0.85rem;
-    line-height: 1.5;
+.breezeeStoreAddressRow .sapMText {
+    color: var(--breezee-muted);
+    font-size: 12px;
+    line-height: 1.7;
 }
 
 .breezeeStoreDetails {
-    gap: 0.8rem 1.5rem;
-    margin-top: 1.2rem;
-    padding-top: 1rem;
-    border-top: 1px solid #edf0f4;
+    gap: 18px;
+    padding-top: 15px;
+    border-top: 1px solid #f0eee8;
 }
 
-.breezeeStoreDetail {
-    gap: 0.5rem;
-    color: #103b70;
-    font-size: 0.8rem;
+.breezeeStoreDetails .sapMHBox {
+    gap: 8px;
+    align-items: center;
 }
 
-.breezeeStoreDetail .sapUiIcon {
-    color: #d49a13;
+.breezeeStoreDetails .sapUiIcon {
+    color: var(--breezee-navy);
+    font-size: 13px;
+}
+
+.breezeeStoreDetails .sapMText {
+    color: var(--breezee-muted);
+    font-size: 11px;
 }
 
 .breezeeStoreLandmark {
-    margin-top: 0.8rem;
-    color: #8b96a5;
-    font-size: 0.78rem;
+    color: var(--breezee-gold-dark) !important;
+    font-size: 11px !important;
 }
 
-/* Delivery coverage panel */
+
+/* ============================================================
+   09. DELIVERY COVERAGE
+============================================================ */
 
 .breezeeCoveragePanel {
-    margin-top: 3rem;
-    padding: 2rem;
-    background: linear-gradient(135deg, #fffaf0 0%, #ffffff 65%);
-    border: 1px solid #f0e8d5;
-    border-radius: 22px;
+    width: 100%;
+    max-width: var(--breezee-container);
+    margin: 0 auto;
+    padding: 32px;
+
+    background:
+        linear-gradient(135deg, #f1f6fb, #ffffff);
+
+    border: 1px solid #e0e8f0;
+    border-radius: 23px;
 }
 
-.breezeeCoverageHeader {
-    gap: 1rem;
-    margin-bottom: 1.5rem;
+.breezeeCoverageHeading {
+    gap: 17px;
+    margin-bottom: 25px;
 }
 
-.breezeeCoverageIcon {
-    background: linear-gradient(135deg, #e9a900, #f4c34d);
-    color: #ffffff;
+.breezeeCoverageHeadingIcon {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    background: var(--breezee-navy);
+    border-radius: 17px;
 }
 
-.breezeeCoverageIntro {
-    margin-top: 0.3rem;
-    color: #718096;
-    font-size: 0.85rem;
+.breezeeCoverageHeadingIcon .sapUiIcon {
+    color: #dca019;
+    font-size: 25px;
 }
 
-/* Coverage cards */
+.breezeeCoverageHeading .sapMText:last-child {
+    color: var(--breezee-muted);
+    font-size: 12px;
+}
 
 .breezeeCoverageList .sapMListUl {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .breezeeCoverageCard {
     height: 100%;
-    min-height: 115px;
-    padding: 1.1rem;
-    gap: 0.8rem;
-    background: #ffffff;
-    border: 1px solid #edf0f4;
+    padding: 19px;
+    gap: 15px;
+
+    background: white;
+    border: 1px solid #e4eaf1;
     border-radius: 15px;
-    box-shadow: 0 5px 16px rgba(16, 59, 112, 0.05);
+
+    transition: transform .3s ease, box-shadow .3s ease;
 }
 
-.breezeeCoveragePlace {
-    gap: 0.75rem;
-    flex: 1 1 180px;
+.breezeeCoverageCard > .sapMHBox {
+    gap: 10px;
 }
 
-.breezeePincodeIcon {
-    width: 2.7rem;
-    height: 2.7rem;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #eef4fb;
-    color: #103b70;
-    border-radius: 11px;
-}
-
-.breezeeCoverageArea {
-    color: #103b70 !important;
-    font-size: 0.95rem !important;
+.breezeeCoverageCard .sapMTitle {
+    font-size: 15px !important;
     font-weight: 800 !important;
 }
 
-.breezeeCoverageCity {
-    color: #64748b;
-    font-size: 0.8rem;
+.breezeeCoverageCard .sapMText {
+    color: var(--breezee-muted);
+    font-size: 11px;
+}
+
+.breezeePincodeIcon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    background: #fff3d5;
+    border-radius: 12px;
+}
+
+.breezeePincodeIcon .sapUiIcon {
+    color: var(--breezee-navy);
+    font-size: 18px;
 }
 
 .breezeeCoveragePincode {
-    margin-top: 0.25rem;
-    color: #a0a9b6;
-    font-size: 0.73rem;
-    font-weight: 700;
-}
-
-.breezeeCoverageRight {
-    gap: 0.45rem;
-}
-
-.breezeeDeliveryStatus {
-    font-size: 0.75rem;
-    font-weight: 700;
+    color: var(--breezee-navy) !important;
+    font-weight: 800 !important;
+    margin-top: 5px;
 }
 
 .breezeeDeliveryDays {
-    color: #64748b;
-    font-size: 0.73rem;
+    margin-top: 7px;
+    color: #26976a !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
 }
 
 .breezeeDeliveryNote {
+    padding-top: 12px;
+    border-top: 1px solid #edf0f3;
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   10. CONTACT
+============================================================ */
+
+.breezeeContactSection {
+    position: relative;
+    padding: 90px 24px;
+    background:
+        linear-gradient(135deg, #0b315c, #103f77);
+}
+
+.breezeeContactInner {
     width: 100%;
-    margin-top: 0.5rem;
-    padding-top: 0.65rem;
-    border-top: 1px dashed #e5eaf0;
-    color: #b17b0a;
-    font-size: 0.75rem;
-    font-weight: 700;
+    max-width: var(--breezee-container);
+    margin: 0 auto;
 }
 
-/* Responsive */
+.breezeeContactSection .breezeeSectionEyebrow {
+    color: var(--breezee-gold-light) !important;
+}
 
-@media (max-width: 900px) {
-    .breezeeCoverageList .sapMListUl {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+.breezeeContactTitle {
+    color: white !important;
+    font-size: clamp(34px, 4vw, 47px) !important;
+    font-weight: 800 !important;
+    margin-top: 10px;
+}
+
+.breezeeContactIntro {
+    max-width: 620px;
+    color: rgba(255,255,255,.75) !important;
+    font-size: 14px !important;
+    line-height: 1.9 !important;
+}
+
+.breezeeContactCards {
+    width: 100%;
+    gap: 18px;
+    margin-top: 40px;
+}
+
+.breezeeContactItem {
+    width: calc(33.333% - 12px);
+    min-width: 0;
+    padding: 23px;
+    gap: 15px;
+
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 16px;
+
+    transition: background .3s ease, transform .3s ease;
+}
+
+.breezeeContactIcon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    background: var(--breezee-gold);
+    border-radius: 12px;
+}
+
+.breezeeContactIcon .sapUiIcon {
+    color: var(--breezee-navy);
+    font-size: 18px;
+}
+
+.breezeeContactItem .sapMText:first-child {
+    color: var(--breezee-gold-light) !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.5px;
+}
+
+.breezeeContactValue,
+.breezeeContactValue .sapMLnk {
+    color: white !important;
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   11. FINAL BRAND SIGNATURE
+============================================================ */
+
+.breezeeFinalCta {
+    padding: 65px 24px;
+    gap: 12px;
+    text-align: center;
+
+    background:
+        radial-gradient(circle at center, #fff2d4 0%, #fffaf0 70%);
+}
+
+.breezeeCtaEyebrow {
+    color: var(--breezee-gold-dark) !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 2.5px;
+}
+
+.breezeeFinalCta .sapMTitle {
+    color: var(--breezee-navy) !important;
+    font-size: clamp(27px, 3vw, 39px) !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    text-align: center;
+}
+
+.breezeeFinalCta .breezeeCtaGold {
+    color: var(--breezee-gold-dark) !important;
+}
+
+.breezeeFinalCta > .sapMText:not(.breezeeCtaEyebrow) {
+    color: var(--breezee-muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+.breezeeCtaFooter {
+    color: var(--breezee-navy) !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 2px;
+    margin-top: 10px;
+}
+
+ 
+
+/* ============================================================
+   13. DESKTOP HOVER EFFECTS
+============================================================ */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .breezeeHeritageCard:hover {
+        transform: translateY(-7px);
+        background: rgba(255,255,255,.16);
+    }
+
+    .breezeeProductCard:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--breezee-shadow-hover);
+        border-color: #ecd49f;
+    }
+
+    .breezeeButterCard:hover,
+    .breezeeProcessStep:hover,
+    .breezeeStoreCard:hover,
+    .breezeeCoverageCard:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--breezee-shadow-hover);
+    }
+
+    .breezeeContactItem:hover {
+        transform: translateY(-5px);
+        background: rgba(255,255,255,.14);
     }
 }
 
-@media (max-width: 600px) {
-    .breezeeStoreSection {
-        padding-top: 2.5rem;
-        padding-bottom: 3rem;
+
+/* ============================================================
+   14. SCROLL REVEAL ANIMATIONS
+   Modern browsers: native view-timeline animations.
+   No JavaScript required.
+============================================================ */
+
+@keyframes breezeeReveal {
+    from {
+        opacity: 0;
+        transform: translateY(32px);
     }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes breezeeHeroReveal {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.breezeeHeroCopy > * {
+    animation: breezeeHeroReveal .75s ease both;
+}
+
+.breezeeHeroCopy > *:nth-child(1) {
+    animation-delay: .05s;
+}
+
+.breezeeHeroCopy > *:nth-child(2) {
+    animation-delay: .12s;
+}
+
+.breezeeHeroCopy > *:nth-child(3) {
+    animation-delay: .19s;
+}
+
+.breezeeHeroCopy > *:nth-child(4) {
+    animation-delay: .25s;
+}
+
+.breezeeHeroCopy > *:nth-child(5) {
+    animation-delay: .31s;
+}
+
+.breezeeHeroCopy > *:nth-child(6) {
+    animation-delay: .38s;
+}
+
+.breezeeHeroCopy > *:nth-child(7) {
+    animation-delay: .44s;
+}
+
+
+/* Native scroll-based animation */
+
+@supports (animation-timeline: view()) {
+
+    .breezeeHeritageContent,
+    .breezeeProductsInner,
+    .breezeeButterSection > .breezeeSectionHeader,
+    .breezeeProcessSection > .breezeeSectionHeader,
+    .breezeeStoreSection > .breezeeSectionHeader,
+    .breezeeContactInner,
+    .breezeeFinalCta {
+        animation: breezeeReveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 35%;
+    }
+
+    .breezeeHeritageCard,
+    .breezeeProductCard,
+    .breezeeButterCard,
+    .breezeeProcessStep,
+    .breezeeStoreCard,
+    .breezeeCoverageCard,
+    .breezeeContactItem {
+        animation: breezeeReveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 30%;
+    }
+}
+
+
+/* ============================================================
+   15. TABLET
+============================================================ */
+
+@media (max-width: 1024px) {
+
+    .breezeeHero {
+        min-height: 620px;
+        background-position: 62% center;
+    }
+
+    .breezeeHeroCopy {
+        max-width: 590px;
+    }
+
+    .breezeeProductCard {
+        width: calc(50% - 12px);
+    }
+
+    .breezeeHeritageCard {
+        width: calc(50% - 9px);
+    }
+
+    .breezeeProcessStep {
+        width: calc(50% - 10px);
+    }
+
+    .breezeeSectionShell {
+        padding: 75px 25px;
+    }
+}
+
+
+/* ============================================================
+   16. MOBILE
+============================================================ */
+
+@media (max-width: 767px) {
+
+    .breezeeSectionShell {
+        padding: 55px 15px;
+    }
+
+    .breezeeSectionHeader {
+        margin-bottom: 30px;
+    }
+
+    .breezeeSectionIntro {
+        font-size: 13px !important;
+        line-height: 1.8 !important;
+    }
+
+
+    /* HERO */
+
+    .breezeeHero {
+        min-height: auto;
+        padding: 40px 17px 50px;
+
+        background-image:
+            linear-gradient(
+                180deg,
+                rgba(255,251,240,.94) 0%,
+                rgba(255,251,240,.98) 58%,
+                rgba(255,251,240,1) 100%
+            ),
+            url("../images/breezee-home-hero.png");
+
+        background-position: center top;
+        background-size: auto 430px;
+        background-repeat: no-repeat;
+    }
+
+    .breezeeHeroCopy {
+        max-width: 100%;
+        gap: 11px;
+    }
+
+    .breezeePill {
+        padding: 8px 12px;
+    }
+
+    .breezeePill .sapMText {
+        font-size: 10px;
+    }
+
+    .breezeeEyebrow {
+        font-size: 10px !important;
+        letter-spacing: 2px;
+        margin-top: 13px;
+    }
+
+    .breezeeHeroTitle {
+        font-size: 32px !important;
+    }
+
+    .breezeeHeroGoldTitle {
+        font-size: 36px !important;
+    }
+
+    .breezeeHeroDescription {
+        font-size: 13px !important;
+        line-height: 1.8 !important;
+    }
+
+    .breezeeBatchCard {
+        padding: 17px;
+        border-radius: 16px;
+        gap: 12px;
+    }
+
+    .breezeeBatchHeading .sapMTitle {
+        font-size: 16px;
+    }
+
+    .breezeeBatchSubtitle {
+        font-size: 10px !important;
+    }
+
+    .breezeeBatchDescription {
+        font-size: 11px !important;
+    }
+
+    .breezeeBatchInputRow {
+        align-items: stretch;
+        gap: 7px;
+    }
+
+    .breezeeBatchButton .sapMBtnInner {
+        padding: 0 11px;
+    }
+
+    .breezeeBatchButton .sapMBtnContent {
+        font-size: 11px;
+    }
+
+    .breezeeBatchTrust {
+        gap: 12px;
+    }
+
+    .breezeeBatchTrust .sapMText,
+    .breezeeTrustRow .sapMText {
+        font-size: 10px;
+    }
+
+    .breezeeTrustRow {
+        gap: 13px;
+    }
+
+
+    /* HERITAGE */
+
+    .breezeeHeritageSection {
+        padding: 58px 18px;
+
+        background-position: center;
+        background-image:
+            linear-gradient(
+                180deg,
+                rgba(8,32,57,.88),
+                rgba(8,32,57,.94)
+            ),
+            url("../images/thanjavur-heritage.jpg");
+    }
+
+    .breezeeHeritageSection .breezeeSectionTitle {
+        font-size: 30px !important;
+    }
+
+    .breezeeHeritageDescription {
+        font-size: 13px !important;
+    }
+
+    .breezeeHeritageCards {
+        gap: 12px;
+    }
+
+    .breezeeHeritageCard {
+        width: calc(50% - 6px);
+        min-height: 155px;
+        padding: 16px;
+    }
+
+    .breezeeHeritageCard > .sapUiIcon {
+        font-size: 22px;
+        margin-bottom: 10px;
+    }
+
+    .breezeeHeritageCard .sapMTitle {
+        font-size: 14px !important;
+    }
+
+    .breezeeHeritageCard .sapMText {
+        font-size: 10px !important;
+        line-height: 1.6 !important;
+    }
+
+
+    /* PRODUCTS */
+
+    .breezeeProductsHeader {
+        align-items: flex-start;
+        gap: 17px;
+        margin-bottom: 24px;
+    }
+
+    .breezeeProductsHeader .sapMTitle {
+        font-size: 27px !important;
+    }
+
+    .breezeeProductsHeader .sapMText {
+        font-size: 12px !important;
+        line-height: 1.7 !important;
+    }
+
+    .breezeeCartButton .sapMBtnInner {
+        min-height: 39px;
+        padding: 0 12px;
+    }
+
+    .breezeeProductGrid {
+        gap: 12px;
+    }
+
+    /* Two products per row */
+
+    .breezeeProductCard {
+        width: calc(50% - 6px);
+        min-width: 0;
+        border-radius: 14px;
+    }
+
+    .breezeeProductImageContainer {
+        height: 175px;
+        padding: 8px;
+    }
+
+    .breezeeProductDetails {
+        padding: 12px;
+        gap: 6px;
+    }
+
+    .breezeeProductCategory {
+        font-size: 9px !important;
+        letter-spacing: .8px;
+    }
+
+    .breezeeProductName {
+        font-size: 14px !important;
+        line-height: 1.4 !important;
+    }
+
+    .breezeeProductDescription {
+        font-size: 10px !important;
+        line-height: 1.6 !important;
+        min-height: 32px;
+    }
+
+    .breezeeProductPriceRow {
+        gap: 5px;
+    }
+
+    .breezeeProductPrice .sapMObjectNumberText,
+    .breezeeProductPrice .sapMObjectNumberUnit {
+        font-size: 15px !important;
+    }
+
+    .breezeeProductMrp {
+        font-size: 10px !important;
+    }
+
+    .breezeeProductUnit {
+        font-size: 9px !important;
+    }
+
+    .breezeeProductActions {
+        padding-top: 10px;
+    }
+
+    .breezeeAddButton .sapMBtnInner {
+        min-height: 36px;
+        padding: 0 5px;
+    }
+
+    .breezeeAddButton .sapMBtnContent {
+        font-size: 10px;
+    }
+
+    .breezeeAddButton .sapMBtnIcon {
+        font-size: 11px;
+    }
+
+    .breezeeQuantityControl .sapMBtnInner {
+        width: 29px;
+        height: 29px;
+        min-width: 29px;
+    }
+
+    .breezeeQuantityValue {
+        font-size: 14px !important;
+    }
+
+    .breezeeProductCarousel .sapMCrslControls {
+        transform: scale(.85);
+    }
+
+
+    /* BUTTER */
+
+    .breezeeButterCards {
+        gap: 15px;
+    }
+
+    .breezeeButterCard {
+        width: 100%;
+        padding: 22px;
+        gap: 12px;
+    }
+
+    .breezeeButterVisual {
+        width: 53px;
+        height: 53px;
+    }
+
+    .breezeeButterCard .sapMTitle {
+        font-size: 21px !important;
+    }
+
+    .breezeeButterCard > .sapMText:not(.breezeeButterEyebrow) {
+        font-size: 12px;
+    }
+
+    .breezeeBenefitList {
+        gap: 11px;
+    }
+
+    .breezeeBenefitList .sapMText {
+        font-size: 11px;
+    }
+
+
+    /* PROCESS */
+
+    .breezeeProcessSteps {
+        gap: 12px;
+    }
+
+    .breezeeProcessStep {
+        width: calc(50% - 6px);
+        min-height: 230px;
+        padding: 19px 12px;
+    }
+
+    .breezeeProcessIcon {
+        width: 59px;
+        height: 59px;
+    }
+
+    .breezeeProcessIcon .sapUiIcon {
+        font-size: 23px;
+    }
+
+    .breezeeProcessNumber {
+        margin-top: 12px;
+    }
+
+    .breezeeProcessStep .sapMTitle {
+        font-size: 13px !important;
+    }
+
+    .breezeeProcessStep .sapMText:last-child {
+        font-size: 10px !important;
+        line-height: 1.7 !important;
+    }
+
+
+    /* STORES */
 
     .breezeeNetworkContainer {
-        margin-top: 1.8rem;
+        margin-bottom: 35px;
+    }
+
+    .breezeeNetworkTitleRow .sapMTitle,
+    .breezeeCoverageHeading .sapMTitle {
+        font-size: 21px !important;
     }
 
     .breezeeStoreList .sapMListUl,
     .breezeeCoverageList .sapMListUl {
         grid-template-columns: 1fr;
-        gap: 0.9rem;
+        gap: 13px;
     }
 
     .breezeeStoreCard {
-        padding: 1.15rem;
-        border-radius: 15px;
+        padding: 19px;
+        gap: 14px;
     }
 
-    .breezeeStoreCardTop {
-        flex-wrap: wrap;
+    .breezeeStoreCard .sapMTitle {
+        font-size: 16px !important;
     }
 
-    .breezeeDefaultStore {
-        margin-top: 0.5rem;
+    .breezeeStoreDetails {
+        gap: 12px;
+    }
+
+    .breezeeStoreDetails .sapMText {
+        font-size: 10px;
     }
 
     .breezeeCoveragePanel {
-        margin-top: 2rem;
-        padding: 1.1rem;
+        padding: 19px;
         border-radius: 17px;
     }
 
+    .breezeeCoverageHeading {
+        gap: 12px;
+    }
+
+    .breezeeCoverageHeadingIcon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .breezeeCoverageHeadingIcon .sapUiIcon {
+        font-size: 21px;
+    }
+
     .breezeeCoverageCard {
-        padding: 1rem;
+        padding: 15px;
     }
 
-    .breezeeCoverageRight {
-        align-items: flex-start;
-        margin-left: 3.4rem;
+
+    /* CONTACT */
+
+    .breezeeContactSection {
+        padding: 58px 18px;
     }
 
-    .breezeeCoverageHeader {
-        align-items: flex-start;
+    .breezeeContactTitle {
+        font-size: 32px !important;
+    }
+
+    .breezeeContactIntro {
+        font-size: 12px !important;
+    }
+
+    .breezeeContactCards {
+        gap: 12px;
+        margin-top: 26px;
+    }
+
+    .breezeeContactItem {
+        width: 100%;
+        padding: 17px;
+        gap: 13px;
+    }
+
+
+    /* SIGNATURE */
+
+    .breezeeFinalCta {
+        padding: 48px 17px;
+    }
+
+    .breezeeFinalCta .sapMTitle {
+        font-size: 28px !important;
+    }
+
+
+    /* FOOTER */
+
+    .breezeeFooterCompact {
+        padding: 25px 16px 15px;
+    }
+
+    .breezeeFooterInner {
+        flex-direction: column;
+        gap: 23px;
+        align-items: center;
+        text-align: center;
+    }
+
+    .breezeeFooterBrand,
+    .breezeeFooterTagline {
+        align-items: center;
+        text-align: center;
+    }
+
+    .breezeeFooterBrand .sapMTitle {
+        font-size: 23px !important;
+    }
+
+    .breezeeFooterCopyright {
+        margin-top: 20px;
+    }
+
+    .breezeeFooterCopyright .sapMText {
+        font-size: 9px !important;
     }
 }
 
 
+/* ============================================================
+   17. SMALL MOBILE
+============================================================ */
+
+@media (max-width: 380px) {
+
+    .breezeeHeroTitle {
+        font-size: 28px !important;
+    }
+
+    .breezeeHeroGoldTitle {
+        font-size: 31px !important;
+    }
+
+    .breezeeProductImageContainer {
+        height: 145px;
+    }
+
+    .breezeeProductDetails {
+        padding: 10px;
+    }
+
+    .breezeeProductName {
+        font-size: 12px !important;
+    }
+
+    .breezeeProductPrice .sapMObjectNumberText,
+    .breezeeProductPrice .sapMObjectNumberUnit {
+        font-size: 13px !important;
+    }
+
+    .breezeeBatchCard {
+        padding: 13px;
+    }
+
+    .breezeeHeritageCard {
+        padding: 12px;
+    }
+}
 
 
+/* ============================================================
+   18. ACCESSIBILITY
+============================================================ */
 
+@media (prefers-reduced-motion: reduce) {
+
+    .breezeeHomeRoot *,
+    .breezeeHomeRoot *::before,
+    .breezeeHomeRoot *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
 
 
 
@@ -3052,629 +1931,1816 @@
 
 
 /* =========================================================
-   BREEZEE PRODUCT IMAGE - UNIFORM RESPONSIVE SIZE
-   Same image area for every product card
+   HERO - FIRST SCREEN LAYOUT
 ========================================================= */
 
-.breezeeProductsSection .breezeeProductImageContainer {
-    width: 100% !important;
-    height: 220px !important;
-    min-height: 220px !important;
-    overflow: hidden !important;
+.breezeeHero {
+    min-height: min(760px, calc(100svh - 70px));
+    height: auto;
+    display: flex;
+    align-items: center;
+    padding: 30px 5% 38px;
+    background-position: center right;
+}
+
+.breezeeHeroInner {
+    width: 100%;
+    max-width: 1380px;
+    margin: 0 auto;
+}
+
+.breezeeHeroCopy {
+    max-width: 620px;
+    width: 52%;
+    gap: 9px;
+}
+
+/* Keep headings readable */
+.breezeeHeroTitle,
+.breezeeHeroGoldTitle {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    overflow-wrap: break-word;
+}
+
+/* Trust points */
+.breezeeTrustRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    margin-top: 12px;
+}
+
+.breezeeTrustRow .sapMHBox {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+/* Verification card */
+.breezeeBatchCard {
+    max-width: 510px;
+    padding: 17px 20px;
+    margin-top: 12px;
+    gap: 10px;
+}
+
+.breezeeBatchHeading {
+    align-items: center;
+}
+
+.breezeeBatchInputRow {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 10px;
+}
+
+.breezeeBatchInput {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.breezeeBatchButton {
+    flex: 0 0 auto;
+}
+
+/* Medium desktop and laptop */
+@media (min-width: 768px) and (max-height: 850px) {
+    .breezeeHero {
+        min-height: 650px;
+        padding-top: 22px;
+        padding-bottom: 25px;
+    }
+
+    .breezeeHeroTitle {
+        font-size: clamp(30px, 3.4vw, 43px) !important;
+    }
+
+    .breezeeHeroGoldTitle {
+        font-size: clamp(33px, 3.8vw, 49px) !important;
+    }
+
+    .breezeeHeroDescription {
+        font-size: 13px !important;
+        line-height: 1.65 !important;
+    }
+
+    .breezeeBatchCard {
+        padding: 14px 17px;
+        margin-top: 8px;
+    }
+
+    .breezeeTrustRow {
+        margin-top: 7px;
+    }
+}
+
+/* =========================================================
+   HERO - IMAGE SIDE BALANCE
+========================================================= */
+
+@media (min-width: 768px) {
+    .breezeeHero {
+        background-image:
+            linear-gradient(
+                90deg,
+                rgba(255,252,244,1) 0%,
+                rgba(255,251,240,.98) 34%,
+                rgba(255,250,239,.78) 49%,
+                rgba(255,250,239,.12) 76%,
+                rgba(255,250,239,.02) 100%
+            ),
+            url("../images/breezee-home-hero.png");
+        background-size: cover;
+        background-position: center right;
+    }
+
+    .breezeeHeroCopy {
+        position: relative;
+        z-index: 2;
+    }
+}
+
+/* =========================================================
+   PRODUCTS - COMPACT DESKTOP GRID
+========================================================= */
+
+.breezeeProductsInner {
+    max-width: 1400px;
+}
+
+.breezeeProductGrid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 18px;
+}
+
+@media (min-width: 1100px) {
+    .breezeeProductCard {
+        width: calc(25% - 14px) !important;
+        flex: 0 0 calc(25% - 14px);
+        min-width: 0;
+        min-height: 0;
+        border-radius: 15px;
+    }
+
+    .breezeeProductImageContainer {
+        height: 190px;
+        padding: 10px;
+    }
+
+    .breezeeProductDetails {
+        padding: 14px;
+        gap: 6px;
+    }
+
+    .breezeeProductName {
+        font-size: 16px !important;
+        line-height: 1.35 !important;
+    }
+
+    .breezeeProductDescription {
+        font-size: 11px !important;
+        line-height: 1.55 !important;
+        min-height: 34px;
+    }
+
+    .breezeeProductPrice .sapMObjectNumberText,
+    .breezeeProductPrice .sapMObjectNumberUnit {
+        font-size: 17px !important;
+    }
+
+    .breezeeProductActions {
+        padding-top: 10px;
+    }
+}
+
+/* Tablet: 2 columns */
+@media (min-width: 768px) and (max-width: 1099px) {
+    .breezeeProductCard {
+        width: calc(50% - 9px) !important;
+        flex: 0 0 calc(50% - 9px);
+    }
+
+    .breezeeProductImageContainer {
+        height: 210px;
+    }
+}
+
+/* =========================================================
+   PRODUCT ACTIONS - ALWAYS VISIBLE
+========================================================= */
+
+.breezeeProductCard,
+.breezeeProductDetails {
+    overflow: visible;
+}
+
+.breezeeProductCard {
+    overflow: hidden;
+}
+
+.breezeeProductDetails {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.breezeeProductActions {
+    display: flex;
+    width: 100%;
+    min-height: 42px;
+    margin-top: auto;
+    padding-top: 10px;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.breezeeAddButton,
+.breezeeQuantityControl {
     display: flex !important;
+    width: 100%;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.breezeeAddButton .sapMBtn {
+    width: 100%;
+}
+
+.breezeeAddButton .sapMBtnInner {
+    min-height: 40px;
+    height: 40px;
+    border-radius: 9px;
+}
+
+.breezeeQuantityControl {
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    min-height: 40px;
+}
+
+.breezeeQuantityControl .sapMBtn {
+    flex: 0 0 auto;
+}
+
+.breezeeQuantityControl .sapMBtnInner {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+}
+
+.breezeeQuantityValue {
+    min-width: 22px;
+    text-align: center;
+}
+
+/* Mobile product actions */
+@media (max-width: 767px) {
+    .breezeeProductActions {
+        min-height: 36px;
+        padding-top: 8px;
+    }
+
+    .breezeeAddButton .sapMBtnInner {
+        height: 36px;
+        min-height: 36px;
+    }
+
+    .breezeeQuantityControl {
+        gap: 7px;
+    }
+}
+
+
+/* =========================================================
+   ICON ALIGNMENT - ALL FEATURE CARDS
+========================================================= */
+
+/* Heritage cards */
+.breezeeHeritageCard {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.breezeeHeritageCard > .sapUiIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    margin: 0 0 5px;
+    border-radius: 13px;
+    background: rgba(255,255,255,.13);
+}
+
+/* Process cards */
+.breezeeProcessStep {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+}
+
+.breezeeProcessIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 75px;
+    width: 75px;
+    height: 75px;
+    margin: 0 auto;
+}
+
+.breezeeProcessIcon .sapUiIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+/* Store and coverage icon boxes */
+.breezeeStoreIcon,
+.breezeeCoverageHeadingIcon,
+.breezeePincodeIcon,
+.breezeeContactIcon,
+.breezeeBatchIcon,
+.breezeeButterVisual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.breezeeStoreIcon .sapUiIcon,
+.breezeeCoverageHeadingIcon .sapUiIcon,
+.breezeePincodeIcon .sapUiIcon,
+.breezeeContactIcon .sapUiIcon,
+.breezeeBatchIcon .sapUiIcon,
+.breezeeButterVisual .sapUiIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    margin: 0;
+}
+
+/* Store card content alignment */
+.breezeeStoreTop,
+.breezeeStoreTop > .sapMHBox {
+    display: flex;
+    align-items: center;
+}
+
+.breezeeCoverageHeading {
+    display: flex;
+    align-items: center;
+}
+
+.breezeeContactItem {
+    display: flex;
+    align-items: flex-start;
+}
+
+.breezeeContactIcon {
+    margin-top: 2px;
+}
+
+@media (max-width: 767px) {
+    .breezeeHero {
+        min-height: auto;
+        height: auto;
+        padding: 32px 16px 38px;
+    }
+
+    .breezeeHeroCopy {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .breezeeTrustRow {
+        flex-wrap: wrap;
+        gap: 10px 14px;
+    }
+
+    .breezeeBatchCard {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .breezeeProductGrid {
+        gap: 12px;
+    }
+
+    .breezeeProductCard {
+        width: calc(50% - 6px) !important;
+        flex: 0 0 calc(50% - 6px);
+    }
+
+    .breezeeProductImageContainer {
+        height: 155px;
+    }
+
+    .breezeeHeritageCard {
+        align-items: flex-start;
+    }
+}
+
+
+
+/* =====================================================
+   BREEZEE - COMPACT DESKTOP PRODUCT GRID
+===================================================== */
+
+@media (min-width: 1100px) {
+
+    .breezeeProductGridContainer {
+        max-width: 1220px;
+        margin: 0 auto;
+    }
+
+    .breezeeProductGrid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .breezeeProductCard {
+        min-width: 0;
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .breezeeProductCard .breezeeProductImage {
+        height: 155px !important;
+        min-height: 155px !important;
+        max-height: 155px !important;
+        object-fit: cover;
+    }
+
+    .breezeeProductCard .breezeeProductDetails {
+        padding: 12px 13px !important;
+        gap: 5px;
+    }
+
+    .breezeeProductActions {
+        width: 100%;
+        min-height: 38px;
+        margin-top: 8px;
+    }
+
+    .breezeeAddButton .sapMBtnInner {
+        height: 36px;
+        border-radius: 9px;
+        font-size: 13px;
+    }
+
+    .breezeeQuantityControl {
+        min-height: 36px;
+        border-radius: 9px;
+        align-items: center;
+    }
+
+    .breezeeQuantityControl .sapMBtnInner {
+        min-width: 34px;
+        height: 34px;
+        border-radius: 8px;
+    }
+
+    .breezeeQuantityValue {
+        font-size: 14px;
+        font-weight: 700;
+    }
+}
+
+/* =====================================================
+   BREEZEE / VAYVA - PREMIUM BRAND FOOTER
+===================================================== */
+
+.breezeeFooter {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+
+    background:
+        radial-gradient(
+            ellipse at 0% 50%,
+            rgba(239,169,0,0.18),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 100% 50%,
+            rgba(239,169,0,0.16),
+            transparent 38%
+        ),
+        linear-gradient(
+            110deg,
+            #06172f 0%,
+            #0b2c54 45%,
+            #103b70 50%,
+            #0b2c54 55%,
+            #06172f 100%
+        ) !important;
+
+    padding: 24px 24px 12px !important;
+    color: #fff !important;
+}
+
+/* Gold top line */
+.breezeeFooter::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #bd8300 18%,
+        #ffdb78 50%,
+        #bd8300 82%,
+        transparent
+    );
+}
+
+/* Footer columns */
+.breezeeFooter .sapMTitle {
+    color: #f6ca65 !important;
+    font-size: 13px !important;
+    font-weight: 700;
+}
+
+.breezeeFooter .sapMText {
+    color: rgba(255,255,255,0.76) !important;
+    font-size: 11px !important;
+    line-height: 1.55;
+}
+
+.breezeeFooter .sapMLnk {
+    color: rgba(255,255,255,0.78) !important;
+    font-size: 11px !important;
+}
+
+/* Central brand */
+.breezeeFooterBrand {
+    text-align: center;
     align-items: center !important;
     justify-content: center !important;
-    background: #ffffff;
-    box-sizing: border-box !important;
 }
 
-.breezeeProductsSection .breezeeProductImage,
-.breezeeProductsSection .breezeeProductImageContainer > img {
-    width: 100% !important;
-    height: 100% !important;
-    max-height: 100% !important;
-    object-fit: contain !important;
-    object-position: center center !important;
-    display: block !important;
+.breezeeFooterBrand .sapMTitle {
+    color: #ffffff !important;
+    font-size: 23px !important;
+    letter-spacing: 4px;
+    font-weight: 800;
 }
 
-.breezeeProductsSection .breezeeProductImagePlaceholder {
-    width: 100%;
-    height: 100%;
+.breezeeFooterBrand .sapMText {
+    color: #f5c85e !important;
+    font-size: 10px !important;
+    letter-spacing: 2px;
 }
 
-/* Tablet */
-@media (max-width: 1050px) {
-    .breezeeProductsSection .breezeeProductImageContainer {
-        height: 170px !important;
-        min-height: 170px !important;
+/* Footer bottom strip */
+.breezeeFooterBottom {
+    border-top: 1px solid rgba(255,255,255,0.16);
+    margin-top: 18px;
+    padding-top: 10px;
+}
+
+.breezeeFooterBottom .sapMText {
+    font-size: 10px !important;
+    color: rgba(255,255,255,0.58) !important;
+}
+
+/* Mobile footer */
+@media (max-width: 767px) {
+    .breezeeFooter {
+        padding: 20px 15px 12px !important;
+    }
+
+    .breezeeFooterBrand .sapMTitle {
+        font-size: 20px !important;
+    }
+
+    .breezeeFooterBottom {
+        margin-top: 12px;
     }
 }
-
-/* Mobile */
-@media (max-width: 600px) {
-    .breezeeProductsSection .breezeeProductImageContainer {
-        height: 125px !important;
-        min-height: 125px !important;
-    }
-}
-
-/* Very small mobile */
-@media (max-width: 360px) {
-    .breezeeProductsSection .breezeeProductImageContainer {
-        height: 165px !important;
-        min-height: 165px !important;
-    }
-}
-
 
 
 
 
 /* =====================================================
-   BREEZEE Dairy Farms
-   PREMIUM HOMEPAGE PRODUCT SECTION
+   GLOBAL ICON ALIGNMENT FIX
 ===================================================== */
 
-.vayvaProducts-section {
-    width: 100%;
-    padding: 55px 5%;
-    box-sizing: border-box;
-    background: #fff;
-}
+/* Common icon containers */
+.breezeeIconBox,
+.breezeeHeritageIcon,
+.breezeeProcessIcon,
+.breezeeStoreIcon,
+.breezeeCoverageIcon,
+.breezeeContactIcon,
+.breezeeFeatureIcon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
 
-/* HEADER */
-
-.vayvaProducts-header {
-    margin-bottom: 30px;
-    gap: 15px;
-}
-
-.vayvaProducts-overline {
-    color: #d69a19;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    margin-bottom: 7px;
-}
-
-.vayvaProducts-title {
-    color: #103b70 !important;
-    font-size: 29px !important;
-    font-weight: 800 !important;
-    margin: 0 !important;
-}
-
-.vayvaProducts-subtitle {
-    color: #788495;
-    font-size: 13px;
-    margin-top: 7px;
-}
-
-.vayvaProducts-viewAll {
-    color: #103b70 !important;
-    font-weight: 700;
-}
-
-/* PRODUCT GRID */
-
-.vayvaProducts-grid {
-    width: 100%;
-    gap: 20px;
-}
-
-/* PRODUCT CARD */
-
-.vayvaProduct-card {
-    width: calc(25% - 15px) !important;
-    min-width: 0;
-    overflow: hidden;
-    background: #fff;
-    border: 1px solid #edf0f4;
-    border-radius: 13px;
-    box-shadow: 0 5px 20px rgba(16, 59, 112, 0.06);
-    transition: transform .25s ease, box-shadow .25s ease;
-    box-sizing: border-box;
-}
-
-.vayvaProduct-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 28px rgba(16, 59, 112, 0.13);
-}
-
-/* IMAGE AREA */
-
-.vayvaProduct-imageContainer {
-    width: 100%;
-    height: 205px;
-    padding: 12px;
-    background: #f8fafc;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-}
-
-.vayvaProduct-image {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: contain !important;
-    object-position: center;
-}
-
-/* DETAILS */
-
-.vayvaProduct-details {
-    padding: 15px;
-    gap: 7px;
-    box-sizing: border-box;
-}
-
-.vayvaProduct-category {
-    color: #d49a24;
-    font-size: 10px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-.vayvaProduct-name {
-    color: #103b70 !important;
-    font-size: 16px !important;
-    font-weight: 800 !important;
-    margin: 0 !important;
-}
-
-.vayvaProduct-description {
-    color: #7b8491;
-    font-size: 12px;
-    line-height: 1.5;
-    min-height: 30px;
-}
-
-.vayvaProduct-priceRow {
-    gap: 9px;
-    margin-top: 5px;
-}
-
-.vayvaProduct-price .sapMObjectNumberText,
-.vayvaProduct-price .sapMObjectNumberUnit {
-    color: #103b70 !important;
-    font-size: 18px !important;
-    font-weight: 800 !important;
-}
-
-.vayvaProduct-mrp {
-    color: #9aa2ad;
-    font-size: 12px;
-    text-decoration: line-through;
-}
-
-.vayvaProduct-unit {
-    color: #87909d;
-    font-size: 11px;
-}
-
-/* ADD TO CART */
-
-.vayvaProduct-addButton {
-    margin-top: 9px;
-}
-
-.vayvaProduct-addButton .sapMBtnInner {
-    height: 39px !important;
-    border-radius: 7px !important;
-    background: #103b70 !important;
-    border-color: #103b70 !important;
-    color: #fff !important;
-    font-weight: 700 !important;
-}
-
-.vayvaProduct-addButton .sapMBtnIcon {
-    color: #fff !important;
-}
-
-/* LAPTOP */
-
-@media (max-width: 1200px) {
-    .vayvaProduct-card {
-        width: calc(33.333% - 14px) !important;
-    }
-
-    .vayvaProduct-imageContainer {
-        height: 180px;
-    }
-}
-
-/* TABLET */
-
-@media (max-width: 768px) {
-    .vayvaProducts-section {
-        padding: 35px 4%;
-    }
-
-    .vayvaProduct-card {
-        width: calc(50% - 10px) !important;
-    }
-
-    .vayvaProduct-imageContainer {
-        height: 165px;
-    }
-
-    .vayvaProducts-title {
-        font-size: 23px !important;
-    }
-}
-
-/* MOBILE */
-
-@media (max-width: 480px) {
-    .vayvaProducts-section {
-        padding: 28px 12px;
-    }
-
-    .vayvaProducts-header {
-        align-items: flex-start;
-    }
-
-    .vayvaProducts-title {
-        font-size: 20px !important;
-    }
-
-    .vayvaProducts-subtitle {
-        font-size: 11px;
-    }
-
-    .vayvaProducts-viewAll .sapMBtnInner {
-        font-size: 11px;
-        padding: 0 5px;
-    }
-
-    .vayvaProducts-grid {
-        gap: 10px;
-    }
-
-    .vayvaProduct-card {
-        width: calc(50% - 5px) !important;
-        border-radius: 9px;
-    }
-
-    .vayvaProduct-imageContainer {
-        height: 140px;
-        padding: 8px;
-    }
-
-    .vayvaProduct-details {
-        padding: 10px;
-        gap: 5px;
-    }
-
-    .vayvaProduct-name {
-        font-size: 13px !important;
-    }
-
-    .vayvaProduct-price .sapMObjectNumberText,
-    .vayvaProduct-price .sapMObjectNumberUnit {
-        font-size: 15px !important;
-    }
-
-    .vayvaProduct-addButton .sapMBtnInner {
-        height: 35px !important;
-        font-size: 11px !important;
-    }
-}
-
-
-
-
-/* =========================================
-   PRODUCT IMAGE GALLERY
-========================================= */
-
-.vayvaProduct-imageContainer {
-    width: 100%;
-    height: 205px;
     position: relative;
-    overflow: hidden;
-    padding: 10px;
-    background: #f8fafc;
     box-sizing: border-box;
+    flex-shrink: 0;
+
+    text-align: center !important;
 }
 
-.vayvaProduct-imageCarousel {
-    width: 100%;
-    height: 100%;
-}
-
-.vayvaProduct-imagePage {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-}
-
-.vayvaProduct-image {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: contain !important;
-    object-position: center;
-}
-
-/* Carousel indicators */
-
-.vayvaProduct-imageCarousel .sapMCrslControls {
-    height: 20px;
-}
-
-.vayvaProduct-imageCarousel .sapMCrslControlsBottom {
-    background: transparent;
-}
-
-@media (max-width: 1200px) {
-    .vayvaProduct-imageContainer {
-        height: 180px;
-    }
-}
-
-@media (max-width: 768px) {
-    .vayvaProduct-imageContainer {
-        height: 165px;
-    }
-}
-
-@media (max-width: 480px) {
-    .vayvaProduct-imageContainer {
-        height: 140px;
-        padding: 7px;
-    }
-}
-
-
-
-
-
-/* =========================================
-   PRODUCT DISCOUNT BADGE
-========================================= */
-
-.vayvaProduct-card {
-    position: relative;
-}
-
-.vayvaProduct-offerBadge {
+/* SAPUI5 icons inside icon boxes */
+.breezeeIconBox .sapUiIcon,
+.breezeeHeritageIcon .sapUiIcon,
+.breezeeProcessIcon .sapUiIcon,
+.breezeeStoreIcon .sapUiIcon,
+.breezeeCoverageIcon .sapUiIcon,
+.breezeeContactIcon .sapUiIcon,
+.breezeeFeatureIcon .sapUiIcon {
     display: inline-flex !important;
-    align-items: center;
+    align-items: center !important;
+    justify-content: center !important;
+
+    position: static !important;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    width: 100%;
+    height: 100%;
+    line-height: normal !important;
+    text-align: center !important;
+}
+
+/* Keep icons from overflowing */
+.breezeeIconBox,
+.breezeeHeritageIcon,
+.breezeeProcessIcon,
+.breezeeStoreIcon,
+.breezeeCoverageIcon,
+.breezeeContactIcon,
+.breezeeFeatureIcon {
+    overflow: hidden;
+}
+
+/* Responsive icon sizing */
+@media (max-width: 767px) {
+    .breezeeIconBox,
+    .breezeeHeritageIcon,
+    .breezeeProcessIcon,
+    .breezeeStoreIcon,
+    .breezeeCoverageIcon,
+    .breezeeContactIcon,
+    .breezeeFeatureIcon {
+        flex-shrink: 0;
+    }
+}
+
+
+
+
+/* =====================================================
+   BREEZEE - BUTTER VERIFICATION
+   Full-width input and action button
+===================================================== */
+
+.breezeeVerification,
+.breezeeBatchVerification {
+    width: 100% !important;
+    box-sizing: border-box;
+}
+
+.breezeeVerification .sapMInputBase,
+.breezeeBatchVerification .sapMInputBase {
+    width: 100% !important;
+    max-width: none !important;
+}
+
+.breezeeVerification .sapMBtn,
+.breezeeBatchVerification .sapMBtn {
+    width: 100% !important;
+    display: block !important;
+}
+
+.breezeeVerification .sapMBtnInner,
+.breezeeBatchVerification .sapMBtnInner {
+    width: 100% !important;
     justify-content: center;
-    gap: 5px;
-
-    width: fit-content;
-    padding: 6px 12px;
-
-    background: #e5f7e9;
-    border: 1px solid #a7dfb3;
-    border-radius: 6px;
-
-    margin: 10px 0 0 10px;
+    border-radius: 10px;
+    min-height: 44px;
 }
 
-.vayvaProduct-offerIcon {
-    color: #16803c !important;
+.breezeeVerification .sapMInputBaseContentWrapper,
+.breezeeBatchVerification .sapMInputBaseContentWrapper {
+    width: 100% !important;
+    min-height: 44px;
+    border-radius: 10px;
 }
 
-.vayvaProduct-offerText {
-    color: #16803c !important;
+.breezeeVerification .sapMInputBaseInner,
+.breezeeBatchVerification .sapMInputBaseInner {
+    height: 44px;
+    font-size: 14px;
+}
+
+/* Verification content spacing */
+.breezeeVerification,
+.breezeeBatchVerification {
+    gap: 10px;
+}
+
+@media (max-width: 767px) {
+    .breezeeVerification,
+    .breezeeBatchVerification {
+        width: 100% !important;
+        padding-left: 0;
+        padding-right: 0;
+    }
+}
+
+
+/* =========================================================
+   BREEZEE HOMEPAGE - FINAL SECTION FIXES
+   Add at the VERY BOTTOM of main-page.css
+   Footer intentionally excluded
+========================================================= */
+
+
+/* =========================================================
+   1. BATCH VERIFICATION - FULL WIDTH
+========================================================= */
+
+.breezeeBatchCard {
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box;
+}
+
+.breezeeBatchInputRow {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+}
+
+.breezeeBatchInput {
+    width: 100% !important;
+    min-width: 0 !important;
+    flex: 1 1 100% !important;
+}
+
+.breezeeBatchInput .sapMInputBase {
+    width: 100% !important;
+}
+
+.breezeeBatchInput .sapMInputBaseContentWrapper {
+    width: 100% !important;
+    min-height: 48px !important;
+}
+
+.breezeeBatchInput input {
+    width: 100% !important;
+    height: 46px !important;
+}
+
+.breezeeBatchButton {
+    width: 100% !important;
+    flex: 1 1 100% !important;
+}
+
+.breezeeBatchButton .sapMBtn {
+    width: 100% !important;
+}
+
+.breezeeBatchButton .sapMBtnInner {
+    width: 100% !important;
+    height: 48px !important;
+    justify-content: center !important;
+    background: var(--breezee-navy) !important;
+    border-color: var(--breezee-navy) !important;
+    border-radius: 11px !important;
+}
+
+.breezeeBatchButton .sapMBtnContent,
+.breezeeBatchButton .sapMBtnIcon {
+    color: #ffffff !important;
+}
+
+
+/* =========================================================
+   2. HERITAGE - BACKGROUND IMAGE VISIBILITY
+========================================================= */
+
+.breezeeHeritageSection {
+    position: relative !important;
+    isolation: isolate !important;
+
+    background-color: #082d59 !important;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(5, 28, 52, 0.82) 0%,
+            rgba(8, 40, 72, 0.68) 48%,
+            rgba(8, 40, 72, 0.48) 100%
+        ),
+        url("../images/thanjavur-heritage.jpg") !important;
+
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: scroll !important;
+}
+
+/* Keep heritage content above the background */
+.breezeeHeritageContent {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* =========================================================
+   3. PRODUCT ACTIONS - CENTER ALIGNMENT
+========================================================= */
+
+.breezeeProductActions {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    margin-top: auto !important;
+    padding-top: 16px !important;
+}
+
+.breezeeProductActions .sapMBtn {
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.breezeeAddButton {
+    width: 100% !important;
+    max-width: 220px !important;
+}
+
+.breezeeAddButton .sapMBtnInner {
+    width: 100% !important;
+    min-height: 43px !important;
+    justify-content: center !important;
+    background: var(--breezee-navy) !important;
+    border-color: var(--breezee-navy) !important;
+}
+
+.breezeeAddButton .sapMBtnContent,
+.breezeeAddButton .sapMBtnIcon {
+    color: #ffffff !important;
+}
+
+/* Quantity controls */
+.breezeeQuantityControl {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: fit-content !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    gap: 10px !important;
+}
+
+.breezeeQuantityControl .sapMBtnInner {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.breezeeQuantityValue {
+    min-width: 24px;
+    text-align: center !important;
+}
+
+
+/* =========================================================
+   4. YELLOW & WHITE BUTTER - ICON ALIGNMENT
+========================================================= */
+
+.breezeeButterVisual {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 64px !important;
+    height: 64px !important;
+    min-width: 64px !important;
+    min-height: 64px !important;
+
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+.breezeeButterVisual .sapUiIcon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    line-height: 1 !important;
+    font-size: 27px !important;
+    text-align: center !important;
+    position: static !important;
+}
+
+.breezeeYellowButter .breezeeButterVisual {
+    background: #fff0c3 !important;
+}
+
+.breezeeYellowButter .breezeeButterVisual .sapUiIcon {
+    color: #b77a00 !important;
+}
+
+.breezeeWhiteButter .breezeeButterVisual {
+    background: #e5edf5 !important;
+}
+
+.breezeeWhiteButter .breezeeButterVisual .sapUiIcon {
+    color: var(--breezee-navy) !important;
+}
+
+
+/* =========================================================
+   5. CONTACT - ICON CONTRAST AND VISIBILITY
+========================================================= */
+
+.breezeeContactIcon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 54px !important;
+    height: 54px !important;
+    min-width: 54px !important;
+    min-height: 54px !important;
+
+    flex-shrink: 0 !important;
+    padding: 0 !important;
+    border-radius: 15px !important;
+
+    background: #f0b52e !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    box-sizing: border-box !important;
+}
+
+.breezeeContactIcon .sapUiIcon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    position: static !important;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    color: #082d59 !important;
+    font-size: 23px !important;
+    line-height: 1 !important;
+    text-align: center !important;
+}
+
+/* Contact card text remains readable */
+.breezeeContactSection .breezeeContactIcon + .sapMVBox .sapMTitle {
+    color: #ffffff !important;
+}
+
+.breezeeContactSection .breezeeContactIcon + .sapMVBox .sapMText {
+    color: rgba(255, 255, 255, 0.78) !important;
+}
+
+
+/* =========================================================
+   MOBILE ADJUSTMENTS
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .breezeeBatchCard {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 17px !important;
+    }
+
+    .breezeeBatchInputRow {
+        flex-direction: column !important;
+    }
+
+    .breezeeBatchButton,
+    .breezeeBatchInput {
+        width: 100% !important;
+    }
+
+    .breezeeButterVisual {
+        width: 58px !important;
+        height: 58px !important;
+        min-width: 58px !important;
+        min-height: 58px !important;
+    }
+
+    .breezeeContactIcon {
+        width: 48px !important;
+        height: 48px !important;
+        min-width: 48px !important;
+        min-height: 48px !important;
+    }
+
+    .breezeeContactIcon .sapUiIcon {
+        font-size: 21px !important;
+    }
+}
+
+
+/* =========================================================
+   BREEZEE UNIFIED FOOTER
+   Premium Navy & Gold | SAPUI5 | Responsive
+========================================================= */
+
+/* FOOTER WRAPPER */
+.breezeeUnifiedFooter {
+    width: 100%;
+    overflow: hidden;
+    background: var(--breezee-cream, #fffaf0);
+}
+
+/* =========================================================
+   FINAL BRAND CTA
+========================================================= */
+
+.breezeeFinalCta {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 65px 20px 58px;
+    text-align: center;
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(239, 169, 0, 0.12),
+            transparent 55%
+        ),
+        linear-gradient(180deg, #fffdf8 0%, #fff7e8 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.breezeeFinalCta::before,
+.breezeeFinalCta::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 1px solid rgba(239, 169, 0, 0.16);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.breezeeFinalCta::before {
+    top: -115px;
+    left: -65px;
+}
+
+.breezeeFinalCta::after {
+    right: -65px;
+    bottom: -120px;
+}
+
+/* CTA EYEBROW */
+.breezeeCtaEyebrow {
+    color: #b27a00 !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+/* CTA MAIN TITLES */
+.breezeeFinalCta .sapMTitle {
+    color: #103b70;
+    font-size: clamp(30px, 4vw, 48px) !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+    text-align: center;
+    margin: 2px 0;
+    letter-spacing: -1.2px;
+}
+
+.breezeeFinalCta .breezeeCtaGold {
+    color: #d99a00 !important;
+}
+
+/* CTA DESCRIPTION */
+.breezeeFinalCta .sapMText:not(.breezeeCtaEyebrow):not(.breezeeCtaFooter) {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 15px;
+    text-align: center;
+}
+
+/* BRAND SIGNATURE */
+.breezeeCtaFooter {
+    color: #103b70 !important;
     font-size: 12px !important;
     font-weight: 800 !important;
-    letter-spacing: 0.3px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 22px;
 }
 
-
-
-
-/* =========================================
-   BREEZEE COMPACT RESPONSIVE FOOTER
-   Desktop | Laptop | Tablet | Mobile
-========================================= */
+/* =========================================================
+   COMPACT FOOTER
+========================================================= */
 
 .breezeeFooterCompact {
     width: 100%;
-    padding: 16px 24px;
-     border-top: 1px solid rgba(23, 59, 116, 0.14);
     box-sizing: border-box;
+    padding: 14px 6% 0;
+    background: linear-gradient(
+        135deg,
+        #082d59 0%,
+        #103b70 55%,
+        #0b315f 100%
+    );
+    color: #ffffff;
+    position: relative;
 }
 
-.breezeeFooterCompactRow {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    gap: 16px;
+.breezeeFooterCompact::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 6%;
+    right: 6%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #efa900,
+        #ffda76,
+        #efa900,
+        transparent
+    );
 }
+
+/* FOOTER INNER ROW */
+.breezeeFooterInner {
+    width: 100%;
+    max-width: 1220px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    padding: 5px 0 8px;
+}
+
+/* =========================================================
+   LEFT: BREEZEE BRAND
+========================================================= */
 
 .breezeeFooterBrand {
-    flex: 1 1 0;
+    min-width: 170px;
 }
 
 .breezeeFooterBrand .sapMTitle {
-    color: #fcda82 !important;
-    font-size: 19px !important;
-    font-weight: 800 !important;
-    line-height: 1.2;
+    color: #ffffff !important;
+    font-size: 30px !important;
+    font-weight: 900 !important;
+    letter-spacing: 1px;
+    line-height: 1.1;
 }
 
 .breezeeFooterBrand .sapMText {
-    color: #fcda82 !important;
-    font-size: 11px !important;
+    color: #ffda76 !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 3px;
+    margin-top: 4px;
 }
 
+.breezeeFooterBrand .sapMText:last-child {
+    color: rgba(255, 255, 255, 0.72) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+/* =========================================================
+   CENTER: VAYVA TECHNOLOGY
+========================================================= */
+
 .breezeeFooterTechnology {
-    flex: 0 0 auto;
-    align-items: center;
-    justify-content: center;
+    min-width: 210px;
+    padding: 5px 15px;
+}
+
+.breezeeFooterDigitalLabel {
+    color: #ffda76 !important;
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-bottom: 9px;
 }
 
 .breezeeFooterTechLogo {
-    width: 90px !important;
-    max-height: 38px;
+    width: 110px !important;
+    max-width: 100%;
+    height: auto;
     object-fit: contain;
+    display: block;
+    opacity: 0.95;
+    transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
+.breezeeFooterTechLogo:hover {
+    transform: translateY(-3px);
+    opacity: 1;
+}
+
+.breezeeFooterTechSlogan {
+    color: rgba(255, 255, 255, 0.7) !important;
+    font-size: 10px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.5px;
+    text-align: center;
+    margin-top: 8px;
+}
+
+/* =========================================================
+   RIGHT: TAGLINE
+========================================================= */
+
 .breezeeFooterTagline {
-    flex: 1 1 0;
-    align-items: flex-end;
+    min-width: 190px;
+}
+
+.breezeeFooterSlogan {
+    color: #ffffff !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.6px;
     text-align: right;
 }
 
 .breezeeFooterSince {
-    color: #fbfdfd !important;
+    color: #ffda76 !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.6px;
+    text-align: right;
+    margin-top: 7px;
+}
+
+/* =========================================================
+   COPYRIGHT
+========================================================= */
+
+.breezeeFooterCopyright {
+    width: 100%;
+    max-width: 1220px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 17px 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.13);
+    text-align: center;
+}
+
+.breezeeFooterCopyright .sapMText {
+    color: rgba(255, 255, 255, 0.65) !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.4px;
+    text-align: center;
+}
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes breezeeFooterFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.breezeeFinalCta,
+.breezeeFooterInner {
+    animation: breezeeFooterFadeUp 0.8s ease both;
+}
+
+.breezeeFooterBrand,
+.breezeeFooterTechnology,
+.breezeeFooterTagline {
+    transition: transform 0.3s ease;
+}
+
+.breezeeFooterBrand:hover,
+.breezeeFooterTechnology:hover,
+.breezeeFooterTagline:hover {
+    transform: translateY(-3px);
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+    .breezeeFooterCompact {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .breezeeFooterInner {
+        gap: 25px;
+        justify-content: space-around;
+    }
+
+    .breezeeFooterBrand,
+    .breezeeFooterTagline {
+        min-width: 145px;
+    }
+
+    .breezeeFooterTechnology {
+        min-width: 170px;
+    }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+    .breezeeFinalCta {
+        padding: 45px 18px 40px;
+    }
+
+    .breezeeCtaEyebrow {
+        font-size: 9px !important;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+    }
+
+    .breezeeFinalCta .sapMTitle {
+        font-size: 30px !important;
+        letter-spacing: -0.7px;
+    }
+
+    .breezeeFinalCta .sapMText:not(.breezeeCtaEyebrow):not(.breezeeCtaFooter) {
+        max-width: 310px;
+        font-size: 12px;
+    }
+
+    .breezeeCtaFooter {
+        font-size: 10px !important;
+        margin-top: 17px;
+    }
+
+    .breezeeFooterCompact {
+        padding: 30px 20px 0;
+    }
+
+    .breezeeFooterInner {
+        flex-direction: column;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 28px;
+        padding-bottom: 25px;
+    }
+
+    .breezeeFooterBrand,
+    .breezeeFooterTechnology,
+    .breezeeFooterTagline {
+        width: 100%;
+        min-width: 0;
+        align-items: center !important;
+        text-align: center;
+    }
+
+    .breezeeFooterBrand .sapMTitle {
+        font-size: 27px !important;
+    }
+
+    .breezeeFooterTagline {
+        gap: 4px;
+    }
+
+    .breezeeFooterSlogan,
+    .breezeeFooterSince {
+        text-align: center;
+        font-size: 10px !important;
+    }
+
+    .breezeeFooterTechnology {
+        padding: 0;
+    }
+
+    .breezeeFooterTechLogo {
+        width: 100px !important;
+    }
+
+    .breezeeFooterCopyright {
+        padding: 15px 5px;
+    }
+
+    .breezeeFooterCopyright .sapMText {
+        font-size: 9px !important;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 360px) {
+    .breezeeFinalCta .sapMTitle {
+        font-size: 26px !important;
+    }
+
+    .breezeeFooterBrand .sapMTitle {
+        font-size: 24px !important;
+    }
+
+    .breezeeFooterSlogan,
+    .breezeeFooterSince {
+        font-size: 9px !important;
+        letter-spacing: 1px;
+    }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    .breezeeFinalCta,
+    .breezeeFooterInner {
+        animation: none !important;
+    }
+
+    .breezeeFooterBrand,
+    .breezeeFooterTechnology,
+    .breezeeFooterTagline,
+    .breezeeFooterTechLogo {
+        transition: none !important;
+    }
+}
+
+/* =========================================================
+   MOBILE FOOTER — THREE COLUMNS
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .breezeeFooterCompact {
+        padding: 25px 10px 0;
+    }
+
+    .breezeeFooterInner {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 5px !important;
+        padding-bottom: 22px;
+    }
+
+    .breezeeFooterBrand,
+    .breezeeFooterTechnology,
+    .breezeeFooterTagline {
+        width: 33.333% !important;
+        min-width: 0 !important;
+        flex: 1 1 33.333% !important;
+        align-items: center !important;
+        text-align: center !important;
+    }
+
+    .breezeeFooterBrand .sapMTitle {
+        font-size: 19px !important;
+    }
+
+    .breezeeFooterBrand .sapMText {
+        font-size: 8px !important;
+        letter-spacing: 1px !important;
+        text-align: center;
+    }
+
+    .breezeeFooterDigitalLabel {
+        font-size: 7px !important;
+        letter-spacing: 0.5px !important;
+        text-align: center;
+    }
+
+    .breezeeFooterTechLogo {
+        width: 75px !important;
+    }
+
+    .breezeeFooterTechSlogan {
+        font-size: 7px !important;
+        text-align: center;
+    }
+
+    .breezeeFooterSlogan,
+    .breezeeFooterSince {
+        font-size: 8px !important;
+        letter-spacing: 0.5px !important;
+        text-align: center !important;
+    }
+
+    .breezeeFooterCopyright {
+        padding: 13px 3px;
+    }
+
+    .breezeeFooterCopyright .sapMText {
+        font-size: 9px !important;
+        text-align: center;
+    }
+}
+
+
+
+/* =========================================
+   BREEZEE HERO BACKGROUND — MOBILE FIX
+========================================= */
+
+.breezeeHero {
+    background-image: url("../images/breezee-home-hero.png") !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    min-height: 520px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    .breezeeHero {
+        background-image: url("../images/breezee-home-hero.png") !important;
+        background-repeat: no-repeat !important;
+        background-size: cover !important;
+        background-position: 65% center !important;
+        min-height: 480px;
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .breezeeHero {
+        background-image: url("../images/breezee-home-hero.png") !important;
+        background-size: cover !important;
+        background-position: 65% center !important;
+        min-height: 450px;
+    }
+}
+
+/* =========================================
+   MOBILE HERO — SOFT GREY OVERLAY
+========================================= */
+
+@media (max-width: 768px) {
+
+    .breezeeHero {
+        background-image:
+            linear-gradient(
+                100deg,
+                rgba(238, 242, 247, 0.78) 0%,
+                rgba(238, 242, 247, 0.58) 55%,
+                rgba(238, 242, 247, 0.28) 100%
+            ),
+            url("../images/breezee-home-hero.png") !important;
+
+        background-size: cover !important;
+        background-position: 60% center !important;
+        background-repeat: no-repeat !important;
+    }
+
+    /* Improve heading readability */
+    .breezeeHero .sapMTitle {
+        color: #103b70 !important;
+        text-shadow: 0 1px 2px rgba(255,255,255,0.35);
+    }
+
+    /* Gold heading with stronger contrast */
+    .breezeeHero .sapMTitle[title*="Southern"] {
+        color: #b77c00 !important;
+    }
+
+    /* Paragraph readability */
+    .breezeeHero .sapMText {
+        color: #34465c;
+        text-shadow: 0 1px 2px rgba(255,255,255,0.35);
+    }
+
+    /* Batch verification panel */
+    .breezeeBatchCard {
+        background: rgba(255, 255, 255, 0.78) !important;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255,255,255,0.65);
+        border-radius: 16px;
+        padding: 14px !important;
+        box-shadow: 0 8px 25px rgba(16, 45, 80, 0.12);
+    }
+}
+
+
+
+/* =========================================
+   BREEZEE PRODUCT PRICE & DEAL BADGE
+========================================= */
+
+.breezeeProductPriceBox {
+    width: 100%;
+    margin-top: 10px;
+    gap: 6px;
+}
+
+.breezeeProductPriceRow {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.breezeeProductSellingPrice {
+    color: #103b70 !important;
+    font-size: 23px !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.5px;
+}
+
+.breezeeProductMrp {
+    color: #9299a4 !important;
+    font-size: 13px !important;
+    text-decoration: line-through !important;
+    font-weight: 500 !important;
+}
+
+/* GREEN DEAL LABEL */
+.breezeeProductDealRow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.breezeeProductDealBadge {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #168548;
+    color: #ffffff !important;
+
+    font-size: 10px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.5px;
+
+    padding: 5px 10px;
+    border-radius: 4px 9px 9px 4px;
+
+    box-shadow: 0 2px 6px rgba(22, 133, 72, 0.18);
+}
+
+/* Small deal-tag notch */
+.breezeeProductDealBadge::before {
+    content: "";
+    position: absolute;
+    left: -4px;
+    width: 8px;
+    height: 8px;
+    background: #168548;
+    transform: rotate(45deg);
+    border-radius: 1px;
+}
+
+.breezeeProductSavings {
+    color: #168548 !important;
     font-size: 11px !important;
     font-weight: 700 !important;
 }
 
-.breezeeFooterSlogan {
-    color: #d9e3f8 !important;
-    font-size: 10px !important;
-}
-
-/* =========================================
-   LAPTOP
-========================================= */
-
-@media (min-width: 1025px) {
-    .breezeeFooterCompact {
-        padding: 17px 35px;
-    }
-
-    .breezeeFooterTechLogo {
-        width: 95px !important;
-    }
-}
-
-/* =========================================
-   TABLET
-========================================= */
-
-@media (min-width: 601px) and (max-width: 1024px) {
-    .breezeeFooterCompact {
-        padding: 14px 18px;
-    }
-
-    .breezeeFooterCompactRow {
-        gap: 10px;
-    }
-
-    .breezeeFooterBrand .sapMTitle {
-        font-size: 16px !important;
-    }
-
-    .breezeeFooterTechLogo {
-        width: 76px !important;
-    }
-
-    .breezeeFooterSince {
-        font-size: 9px !important;
-    }
-
-    .breezeeFooterSlogan {
-        font-size: 8px !important;
-    }
-}
-
-/* =========================================
-   MOBILE
-========================================= */
-
-@media (max-width: 600px) {
-    .breezeeFooterCompact {
-        padding: 10px 12px;
-    }
-
-    .breezeeFooterCompactRow {
-        gap: 6px;
-    }
-
-    .breezeeFooterBrand .sapMTitle {
-        font-size: 14px !important;
-    }
-
-    .breezeeFooterBrand .sapMText {
-        font-size: 9px !important;
-    }
-
-    .breezeeFooterTechLogo {
-        width: 68px !important;
-        max-height: 30px;
-    }
-
-    .breezeeFooterSince {
-        font-size: 8px !important;
-    }
-
-    .breezeeFooterSlogan {
-        font-size: 7px !important;
-    }
-}
-
-/* =========================================
-   VAYVA FOOTER BRANDING
-========================================= */
-
-.breezeeFooterTechnology {
-    flex: 0 0 auto;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-}
-
-.breezeeFooterDigitalLabel {
-    color: #00884a !important;
-    font-size: 8px !important;
-    font-weight: 700 !important;
-    letter-spacing: 1.3px;
-    text-align: center;
-}
-
-.breezeeFooterTechLogo {
-    width: 90px !important;
-    max-height: 38px;
-    object-fit: contain;
-}
-
-.breezeeFooterTechSlogan {
-    color: #00884a !important;
-    font-size: 8px !important;
-    font-style: italic;
-    font-weight: 600 !important;
-    text-align: center;
-    white-space: nowrap;
-}
-
-/* TABLET */
-@media (min-width: 601px) and (max-width: 1024px) {
-    .breezeeFooterDigitalLabel {
-        font-size: 7px !important;
-    }
-
-    .breezeeFooterTechLogo {
-        width: 76px !important;
-    }
-
-    .breezeeFooterTechSlogan {
-        font-size: 7px !important;
-    }
-}
-
 /* MOBILE */
 @media (max-width: 600px) {
-    .breezeeFooterDigitalLabel {
-        font-size: 6px !important;
-        letter-spacing: 0.7px;
+    .breezeeProductSellingPrice {
+        font-size: 20px !important;
     }
 
-    .breezeeFooterTechLogo {
-        width: 68px !important;
-        max-height: 30px;
+    .breezeeProductMrp {
+        font-size: 12px !important;
     }
 
-    .breezeeFooterTechSlogan {
-        font-size: 6px !important;
+    .breezeeProductDealBadge {
+        font-size: 9px !important;
+        padding: 4px 8px;
+    }
+
+    .breezeeProductSavings {
+        font-size: 10px !important;
+    }
+}
+
+/* =====================================================
+   BREEZEE DESKTOP HERO — NAVY BLUE PREMIUM LOOK
+===================================================== */
+
+@media (min-width: 769px) {
+
+    .breezeeHero {
+        position: relative;
+        isolation: isolate;
+        background-image:
+            
+             linear-gradient(
+                90deg,
+                 rgb(231 177 19 / 0%) 0%,
+                rgb(132 182 240 / 22%) 45%,
+                rgb(8 45 89 / 2%) 100%
+            ),
+            url("../images/breezee-home-hero.png") !important;
+/* linear-gradient(
+                90deg,
+                rgb(185 212 240 / 81%) 0%,
+                rgb(132 182 240 / 22%) 45%,
+                rgb(8 45 89 / 2%) 100%
+            ), */
+        background-size: cover !important;
+        background-position: center 55% !important;
+        background-repeat: no-repeat !important;
+        min-height: 620px;
+    }
+
+    /* Main headings */
+    .breezeeHero .sapMTitle {
+        color: #103b70 !important;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Highlighted gold heading */
+    .breezeeHero .sapMTitle.breezeeHeroGold,
+    .breezeeHero .breezeeHeroGold {
+        color: #ffd15c !important;
+    }
+
+    /* Hero description */
+    .breezeeHero .sapMText {
+        color: rgb(16 59 112);;
+        text-shadow: 0 1px 5px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Heritage / trust eyebrow */
+    .breezeeHero .breezeeHeroEyebrow {
+        color: #ffda76 !important;
+        font-weight: 800 !important;
+    }
+
+    /* Batch verification card stays light */
+    .breezeeHero .breezeeBatchCard {
+        background: rgba(255, 255, 255, 0.94) !important;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 18px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.22);
+    }
+
+    .breezeeHero .breezeeBatchCard .sapMTitle,
+    .breezeeHero .breezeeBatchCard .sapMText {
+        color: #173b74 !important;
+        text-shadow: none;
     }
 }
