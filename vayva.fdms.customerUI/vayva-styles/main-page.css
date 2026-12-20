@@ -461,7 +461,7 @@
     align-self: stretch;
     min-width: 0;
     margin: 0 0 14px;
-    padding: 15px;
+    padding: 1px;
     border: 1px solid #e7eaf0;
     border-radius: 18px;
     background: #fff;
@@ -1133,7 +1133,7 @@
 .breezeeFinalCta {
     padding: 22px 18px 20px;
     text-align: center;
-    background: linear-gradient(120deg, #fff8e7, #fffdf8);
+    /* background: linear-gradient(120deg, #fff8e7, #fffdf8); */
 }
 
 .breezeeFinalCta .sapMTitle {
@@ -1171,7 +1171,11 @@
     border-radius: 48% 48% 0 0 / 16px 16px 0 0;
     background:
         radial-gradient(ellipse at 50% 0%, rgba(50,106,166,.55), transparent 55%),
-        linear-gradient(120deg, #082b58, #103f78 55%, #082b58);
+        linear-gradient(120deg, #082b58, #ddd1ac 55%, #082b58);
+
+    /* background:
+        radial-gradient(ellipse at 50% 0%, rgba(50,106,166,.55), transparent 55%),
+        linear-gradient(120deg, #082b58, #103f78 55%, #082b58); */
 }
 
 .breezeeFooterMain {
@@ -3424,3 +3428,253 @@
     }
 }
 
+
+
+
+
+/* =========================================
+   PRODUCT DISCOUNT BADGE
+========================================= */
+
+.vayvaProduct-card {
+    position: relative;
+}
+
+.vayvaProduct-offerBadge {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    width: fit-content;
+    padding: 6px 12px;
+
+    background: #e5f7e9;
+    border: 1px solid #a7dfb3;
+    border-radius: 6px;
+
+    margin: 10px 0 0 10px;
+}
+
+.vayvaProduct-offerIcon {
+    color: #16803c !important;
+}
+
+.vayvaProduct-offerText {
+    color: #16803c !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.3px;
+}
+
+
+
+
+/* =========================================
+   BREEZEE COMPACT RESPONSIVE FOOTER
+   Desktop | Laptop | Tablet | Mobile
+========================================= */
+
+.breezeeFooterCompact {
+    width: 100%;
+    padding: 16px 24px;
+     border-top: 1px solid rgba(23, 59, 116, 0.14);
+    box-sizing: border-box;
+}
+
+.breezeeFooterCompactRow {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 16px;
+}
+
+.breezeeFooterBrand {
+    flex: 1 1 0;
+}
+
+.breezeeFooterBrand .sapMTitle {
+    color: #fcda82 !important;
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    line-height: 1.2;
+}
+
+.breezeeFooterBrand .sapMText {
+    color: #fcda82 !important;
+    font-size: 11px !important;
+}
+
+.breezeeFooterTechnology {
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+}
+
+.breezeeFooterTechLogo {
+    width: 90px !important;
+    max-height: 38px;
+    object-fit: contain;
+}
+
+.breezeeFooterTagline {
+    flex: 1 1 0;
+    align-items: flex-end;
+    text-align: right;
+}
+
+.breezeeFooterSince {
+    color: #fbfdfd !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+}
+
+.breezeeFooterSlogan {
+    color: #d9e3f8 !important;
+    font-size: 10px !important;
+}
+
+/* =========================================
+   LAPTOP
+========================================= */
+
+@media (min-width: 1025px) {
+    .breezeeFooterCompact {
+        padding: 17px 35px;
+    }
+
+    .breezeeFooterTechLogo {
+        width: 95px !important;
+    }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (min-width: 601px) and (max-width: 1024px) {
+    .breezeeFooterCompact {
+        padding: 14px 18px;
+    }
+
+    .breezeeFooterCompactRow {
+        gap: 10px;
+    }
+
+    .breezeeFooterBrand .sapMTitle {
+        font-size: 16px !important;
+    }
+
+    .breezeeFooterTechLogo {
+        width: 76px !important;
+    }
+
+    .breezeeFooterSince {
+        font-size: 9px !important;
+    }
+
+    .breezeeFooterSlogan {
+        font-size: 8px !important;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+    .breezeeFooterCompact {
+        padding: 10px 12px;
+    }
+
+    .breezeeFooterCompactRow {
+        gap: 6px;
+    }
+
+    .breezeeFooterBrand .sapMTitle {
+        font-size: 14px !important;
+    }
+
+    .breezeeFooterBrand .sapMText {
+        font-size: 9px !important;
+    }
+
+    .breezeeFooterTechLogo {
+        width: 68px !important;
+        max-height: 30px;
+    }
+
+    .breezeeFooterSince {
+        font-size: 8px !important;
+    }
+
+    .breezeeFooterSlogan {
+        font-size: 7px !important;
+    }
+}
+
+/* =========================================
+   VAYVA FOOTER BRANDING
+========================================= */
+
+.breezeeFooterTechnology {
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+}
+
+.breezeeFooterDigitalLabel {
+    color: #00884a !important;
+    font-size: 8px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1.3px;
+    text-align: center;
+}
+
+.breezeeFooterTechLogo {
+    width: 90px !important;
+    max-height: 38px;
+    object-fit: contain;
+}
+
+.breezeeFooterTechSlogan {
+    color: #00884a !important;
+    font-size: 8px !important;
+    font-style: italic;
+    font-weight: 600 !important;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* TABLET */
+@media (min-width: 601px) and (max-width: 1024px) {
+    .breezeeFooterDigitalLabel {
+        font-size: 7px !important;
+    }
+
+    .breezeeFooterTechLogo {
+        width: 76px !important;
+    }
+
+    .breezeeFooterTechSlogan {
+        font-size: 7px !important;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .breezeeFooterDigitalLabel {
+        font-size: 6px !important;
+        letter-spacing: 0.7px;
+    }
+
+    .breezeeFooterTechLogo {
+        width: 68px !important;
+        max-height: 30px;
+    }
+
+    .breezeeFooterTechSlogan {
+        font-size: 6px !important;
+    }
+}

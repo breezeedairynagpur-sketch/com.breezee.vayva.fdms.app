@@ -94,6 +94,7 @@ sap.ui.define([
             // A controller may be reused when navigating back.
 
             await this._setModels();
+            this.getView().byId("idCheckOutMobilenum").setValue(this._customer.mobile)
         },
 
 
@@ -528,8 +529,61 @@ sap.ui.define([
         // =========================================================
 // SELECT DELIVERY LOCATION
 // =========================================================
-
 onSelectDeliveryLocation: function () {
+
+    var that = this;
+
+    // Breezee Dairy Farms default location
+    var fDefaultLat =21.186353; // Replace with exact coordinates
+    var fDefaultLng = 79.068367; // Replace with exact coordinates
+
+    if (!navigator.geolocation) {
+
+        that._openDeliveryMap(
+            fDefaultLat,
+            fDefaultLng,
+            0,
+            "default"
+        );
+
+        return;
+    }
+
+    BusyIndicator.show(0);
+
+    MapHelper.getCurrentLocation(
+
+        // SUCCESS
+        function (oLocation) {
+
+            BusyIndicator.hide();
+
+            that._openDeliveryMap(
+                oLocation.latitude,
+                oLocation.longitude,
+                oLocation.accuracy,
+                oLocation.source
+            );
+        },
+
+        // ERROR: Open map with default location
+        function (oError) {
+
+            BusyIndicator.hide();
+
+            console.warn("Location unavailable. Opening default map.", oError);
+
+            that._openDeliveryMap(
+                fDefaultLat,
+                fDefaultLng,
+                0,
+                "default"
+            );
+        }
+    );
+},
+
+onSelectDeliveryLocationBK: function () {
 
     var that = this;
 
@@ -645,67 +699,7 @@ getCurrentLocation: function (fnSuccess, fnError) {
         }
     );
 },
-        onSelectDeliveryLocationBK: function () {
-
-            var that = this;
-
-            MapHelper.getCurrentLocation(
-
-                function (oLocation) {
-
-                    that._openDeliveryMap(
-                        oLocation.latitude,
-                        oLocation.longitude,
-                        oLocation.accuracy,
-                        oLocation.source
-                    );
-                },
-
-                function () {
-
-                    var oAddress = that.getView()
-                        .getModel("checkout")
-                        .getProperty("/address") || {};
-
-                    var fLatitude = Number(oAddress.latitude);
-                    var fLongitude = Number(oAddress.longitude);
-
-                    var bValidLocation =
-                        oAddress.latitude !== null &&
-                        oAddress.latitude !== undefined &&
-                        oAddress.latitude !== "" &&
-                        oAddress.longitude !== null &&
-                        oAddress.longitude !== undefined &&
-                        oAddress.longitude !== "" &&
-                        Number.isFinite(fLatitude) &&
-                        Number.isFinite(fLongitude) &&
-                        fLatitude >= -90 &&
-                        fLatitude <= 90 &&
-                        fLongitude >= -180 &&
-                        fLongitude <= 180;
-
-                    if (bValidLocation) {
-
-                        that._openDeliveryMap(
-                            fLatitude,
-                            fLongitude,
-                            Number(oAddress.location_accuracy_meters) || 0,
-                            oAddress.location_source || "saved"
-                        );
-
-                        MessageToast.show(
-                            "Using previously saved location"
-                        );
-
-                    } else {
-
-                        MessageBox.error(
-                            "Unable to detect your location."
-                        );
-                    }
-                }
-            );
-        },
+        
 
 
         // =========================================================
@@ -1163,6 +1157,7 @@ getCurrentLocation: function (fnSuccess, fnError) {
             var that = this;
 
             if (this._bSubmittingOrder) {
+                BusyIndicator.hide()
                 return;
             }
 
@@ -1173,7 +1168,7 @@ getCurrentLocation: function (fnSuccess, fnError) {
                 MessageBox.warning(
                     "An order has already been created. Please check My Orders for its payment status."
                 );
-
+                BusyIndicator.hide()
                 return;
             }
 
@@ -1197,6 +1192,7 @@ getCurrentLocation: function (fnSuccess, fnError) {
                 MessageBox.warning(
                     "Your cart is empty"
                 );
+                BusyIndicator.hide()
 
                 return;
             }
@@ -1288,6 +1284,7 @@ getCurrentLocation: function (fnSuccess, fnError) {
                 MessageBox.error(
                     "Your cart contains an invalid product or quantity. Please refresh your cart."
                 );
+                BusyIndicator.hide()
 
                 return;
             }
@@ -1323,6 +1320,7 @@ getCurrentLocation: function (fnSuccess, fnError) {
                 data: JSON.stringify(oPayload),
 
                 success: function (oResponse) {
+                    BusyIndicator.hide()
                     sap.ui.getCore().setModel([],"checkOutCart");
 
                     if (!oResponse || !oResponse.success || !oResponse.data) {
@@ -1436,6 +1434,7 @@ getCurrentLocation: function (fnSuccess, fnError) {
                 },
 
                 error: function (xhr) {
+                    BusyIndicator.hide()
                     sap.ui.getCore().setModel([],"checkOutCart");
 
                     that._bSubmittingOrder = false;
@@ -1506,12 +1505,13 @@ getCurrentLocation: function (fnSuccess, fnError) {
 
                     ].join(" ").trim(),
 
-                    contact:
+                    contact: this._customer.mobile ||
                         oModel.getProperty("/address/contact_mobile") || "",
 
                     email:
                         this._customer.email || ""
                 },
+                remember_customer: false,
 
                 notes: {
 
@@ -1780,6 +1780,7 @@ getCurrentLocation: function (fnSuccess, fnError) {
         // =========================================================
 
         onSubmitOrder: function () {
+            BusyIndicator.show()
 
             var oModel = this.getView()
                 .getModel("checkout");
@@ -1793,11 +1794,13 @@ getCurrentLocation: function (fnSuccess, fnError) {
                 MessageBox.warning(
                     "Your cart is empty"
                 );
+                BusyIndicator.hide()
 
                 return;
             }
 
             if (!this._validateAddress()) {
+                BusyIndicator.hide()
                 return;
             }
 
@@ -1813,6 +1816,7 @@ getCurrentLocation: function (fnSuccess, fnError) {
                 MessageBox.warning(
                     "Please select a payment method"
                 );
+                BusyIndicator.hide()
 
                 return;
             }

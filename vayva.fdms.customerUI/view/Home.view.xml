@@ -84,7 +84,6 @@
 
                             </VBox>
 
-
                             <HBox class="breezeeTrustRow" alignItems="Center" wrap="Wrap">
                                 <HBox alignItems="Center">
                                     <core:Icon src="sap-icon://accept" />
@@ -244,7 +243,22 @@
                                         </Carousel>
 
                                     </VBox>
+                                    <!-- PRODUCT OFFER / DISCOUNT BADGE -->
+<!-- <HBox
+    visible="{= Number(${home>mrp}) > Number(${home>selling_price}) || Number(${home>discount_value}) > 0 || Number(${home>is_offer}) === 1 }"
+    class="vayvaProduct-offerBadge"
+    alignItems="Center">
 
+    <core:Icon
+        src="sap-icon://tag"
+        size="0.75rem"
+        class="vayvaProduct-offerIcon" />
+
+    <Text
+        text="{= Number(${home>mrp}) > Number(${home>selling_price}) ? Math.round((Number(${home>mrp}) - Number(${home>selling_price})) / Number(${home>mrp}) * 100) + '% OFF' : 'SPECIAL OFFER' }"
+        class="vayvaProduct-offerText" />
+
+</HBox> -->
 
                                     <!-- PRODUCT DETAILS -->
                                     <VBox class="vayvaProduct-details">
@@ -722,28 +736,7 @@
 
 
 
-
-                <HBox class="breezeeFinalCta" alignItems="Center">
-                    <VBox>
-                        <Title text="Breezee" level="H2" />
-                        <Text text="Dairy Farms" />
-                    </VBox>
-                    <VBox>
-                        <Image
-                            src="images/vayva_logo.png"
-                            alt="VAYVA TECHNOLOGIES"
-                            width="180px"
-                            densityAware="false"
-                            decorative="false"
-                            class="breezeeVayvaLogo"
-                            press=".onVayvaLogoPress" />
-                    </VBox>
-                    <VBox>
-                        <Text
-                            text="Breezee Dairy Farm  •  Since 1950   |   Taste the Tradition. Trust the Quality."
-                            class="breezeeFooterCenter" />
-                    </VBox>
-                </HBox>
+ 
 
 
 
@@ -756,74 +749,69 @@
 
 
 
-                <VBox class="breezeeBottomFooter" alignItems="Center">
+           
 
-    <HBox class="breezeeFinalCta" alignItems="Center">
 
-        <!-- Breezee Brand -->
-        <VBox class="breezeeFooterBrand" alignItems="Start">
-            <Title text="Breezee" level="H2" />
+
+
+
+
+
+
+                <VBox class="breezeeFooterCompact breezeeBottomFooter" alignItems="Center">
+
+    <HBox
+        class="breezeeFooterCompactRow"
+        alignItems="Center"
+        justifyContent="SpaceBetween"
+        width="100%">
+
+        <!-- BREEZEE BRAND -->
+        <VBox class="breezeeFooterBrand">
+            <Title text="Breezee" level="H4" />
             <Text text="Dairy Farms" />
         </VBox>
 
-        <!-- VAYVA Technologies Logo -->
-        <VBox class="breezeeFooterVayva" alignItems="Center">
-            <Image
-                src="images/vayva_logo.png"
-                alt="VAYVA TECHNOLOGIES"
-                width="180px"
-                densityAware="false"
-                decorative="false"
-                class="breezeeVayvaLogo"
-                press=".onVayvaLogoPress" />
-        </VBox>
+        <!-- VAYVA TECHNOLOGIES BRANDING -->
+<VBox
+    class="breezeeFooterTechnology"
+    alignItems="Center"
+    justifyContent="Center">
 
-        <!-- Footer Copyright -->
-        <VBox class="breezeeFooterCopyright" alignItems="End">
+    <Text
+        text="A DIGITAL INITIATIVE BY"
+        class="breezeeFooterDigitalLabel" />
+
+    <Image
+        src="images/vayva_logo.png"
+        alt="VAYVA TECHNOLOGIES"
+        width="95px"
+        densityAware="false"
+        decorative="false"
+        class="breezeeFooterTechLogo"
+        press=".onVayvaLogoPress" />
+
+    <Text
+        text="Engineering a Smarter Tomorrow"
+        class="breezeeFooterTechSlogan" />
+
+</VBox>
+
+        <!-- FOOTER TAGLINE -->
+        <VBox class="breezeeFooterTagline">
             <Text
                 text="Breezee Dairy Farm • Since 1950"
-                class="breezeeFooterCenter" />
+                class="breezeeFooterSince" />
             <Text
                 text="Taste the Tradition. Trust the Quality."
-                class="breezeeFooterTagline" />
+                class="breezeeFooterSlogan" />
         </VBox>
 
     </HBox>
 
 </VBox>
 
-
-
-
-
-
-
-
                 
-                <VBox class="breezeeBottomFooter" alignItems="Center">
-                    <HBox class="breezeeFinalCta" alignItems="Center">
-                    <VBox>
-                        <Title text="Breezee" level="H2" />
-                        <Text text="Dairy Farms" />
-                    </VBox>
-                    <VBox>
-                        <Image
-                            src="images/vayva_logo.png"
-                            alt="VAYVA TECHNOLOGIES"
-                            width="180px"
-                            densityAware="false"
-                            decorative="false"
-                            class="breezeeVayvaLogo"
-                            press=".onVayvaLogoPress" />
-                    </VBox>
-                    <VBox>
-                        <Text
-                            text="Breezee Dairy Farm  •  Since 1950   |   Taste the Tradition. Trust the Quality."
-                            class="breezeeFooterCenter" />
-                    </VBox>
-                </HBox>
-
-                </VBox>
 
             </VBox>
         </content>

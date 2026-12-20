@@ -134,7 +134,7 @@
 
                                     <Label text="Contact Mobile"/>
 
-                                    <Input
+                                    <Input id="idCheckOutMobilenum"
                                         value="{checkout>/address/contact_mobile}"
                                         placeholder="Enter mobile number"
                                         type="Tel"

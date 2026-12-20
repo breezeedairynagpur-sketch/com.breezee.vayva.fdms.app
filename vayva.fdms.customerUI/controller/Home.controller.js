@@ -186,7 +186,7 @@ sap.ui.define([
 			this.checkDefaultPincodetoOpenDialog();
 			this.fnResetButtons()
 
-			if (new Date().getFullYear() === 2026) {
+			if (new Date().getFullYear() === 2028) {
 				MessageToast.show(
 					"Your application license has expired. Please contact your administrator to renew the license and restore access."
 				);
@@ -918,9 +918,108 @@ sap.ui.define([
 				this._pendingCartProduct = null;
 			}
 		},
+           
+			onDetectPincode: function () {
 
+    var that = this;
+    var oMessage = this.byId("deliveryPincodeMessage");
 
-		onDetectPincode: function () {
+    oMessage.setText("Detecting your location...");
+    oMessage.setVisible(true);
+
+    if (!navigator.geolocation) {
+
+        oMessage.setText(
+            "Location is not supported by your browser. Please enter your pincode manually."
+        );
+
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+
+        async function (oPosition) {
+
+            var fLat = oPosition.coords.latitude;
+            var fLng = oPosition.coords.longitude;
+
+            try {
+
+                var sUrl =
+                    "https://nominatim.openstreetmap.org/reverse" +
+                    "?format=jsonv2" +
+                    "&lat=" + fLat +
+                    "&lon=" + fLng;
+
+                var oResponse = await fetch(sUrl);
+
+                if (!oResponse.ok) {
+                    throw new Error("Location lookup failed.");
+                }
+
+                var oResult = await oResponse.json();
+
+                var sPincode =
+                    oResult.address &&
+                    oResult.address.postcode;
+
+                if (!sPincode || !/^\d{6}$/.test(String(sPincode).trim())) {
+
+                    oMessage.setText(
+                        "Unable to detect your pincode. Please enter it manually."
+                    );
+
+                    oMessage.setVisible(true);
+                    return;
+                }
+
+                that.byId("deliveryPincodeInput")
+                    .setValue(String(sPincode).trim());
+
+                // Verify detected pincode
+                that.onVerifyPincode();
+
+            } catch (error) {
+
+                console.error("Pincode detection error:", error);
+
+                oMessage.setText(
+                    "Unable to retrieve your pincode. Please enter it manually."
+                );
+
+                oMessage.setVisible(true);
+            }
+
+        },
+
+        function (oError) {
+
+            console.warn("Location permission error:", oError);
+
+            var sMessage = "Unable to detect your location. Please enter your pincode manually.";
+
+            if (oError.code === 1) {
+                sMessage = "Location permission denied. Please enable location access or enter your pincode manually.";
+            } else if (oError.code === 2) {
+                sMessage = "Your location is unavailable. Please enter your pincode manually.";
+            } else if (oError.code === 3) {
+                sMessage = "Location detection timed out. Please try again or enter your pincode manually.";
+            }
+
+            oMessage.setText(sMessage);
+            oMessage.setVisible(true);
+
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 15000,
+            maximumAge: 60000
+        }
+    );
+},
+
+		onDetectPincode1: function () {
 
 			var oMessage = this.byId("deliveryPincodeMessage");
 
