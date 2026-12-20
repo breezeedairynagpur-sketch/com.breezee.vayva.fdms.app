@@ -15,7 +15,7 @@
             <VBox class="vayvaStaffLoginRoot">
 
                 <!-- TEMP TEST BUTTONS -->
-                <HBox
+                <!-- <HBox
                     justifyContent="End"
                     alignItems="Center"
                     class="vayvaStaffTestButtons">
@@ -38,7 +38,7 @@
                         type="Transparent"
                         press="delivery"/>
 
-                </HBox>
+                </HBox> -->
 
                 <!-- MAIN LOGIN LAYOUT -->
                 <HBox

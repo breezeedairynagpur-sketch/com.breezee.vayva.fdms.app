@@ -800,7 +800,7 @@
         <!-- FOOTER TAGLINE -->
         <VBox class="breezeeFooterTagline">
             <Text
-                text="Breezee Dairy Farm • Since 1950"
+                text="• Since 1950"
                 class="breezeeFooterSince" />
             <Text
                 text="Taste the Tradition. Trust the Quality."
