@@ -17,14 +17,14 @@
                         justifyContent="SpaceBetween" wrap="Wrap">
                         <VBox class="breezeeHeroCopy">
                             <HBox class="breezeePill" alignItems="Center">
-                                <core:Icon src="sap-icon://nutrition-activity" />
-                                <Text text="100% PURE BUTTER" />
+                                <core:Icon src="sap-icon://favorite" />
+                                <Text text="75+ Years of Trust · Since 1950" />
                             </HBox>
-                            <Text text="EXPERIENCE THE TASTE OF PURE TRADITION"
+                            <Text text="Where Every Taste Tells a Traditional Story"
                                 class="breezeeEyebrow" />
-                            <Title text="Experience the Taste of" level="H1"
+                            <Title text="Experience the Rich Taste of " level="H1"
                                 class="breezeeHeroTitle" />
-                            <Title text="Pure Tradition" level="H1" class="breezeeHeroGoldTitle" />
+                            <Title text="Southern Tradition" level="H1" class="breezeeHeroGoldTitle" />
                             <Text
                                 text="At Breezee Dairy Farms, we believe quality should be transparent. Use your batch number to access available quality information and lab reports, and learn more about the purity, safety and freshness of every batch."
                                 class="breezeeHeroDescription" />
@@ -102,7 +102,7 @@
                         <!-- <VBox class="breezeeHeroVisual" /> -->
                     </HBox>
 
-                    <HBox class="breezeeStats" justifyContent="Center" alignItems="Center"
+                    <!-- <HBox class="breezeeStats" justifyContent="Center" alignItems="Center"
                         wrap="Wrap">
                         <VBox class="breezeeStat" alignItems="Center">
                             <core:Icon src="sap-icon://calendar" />
@@ -119,7 +119,7 @@
                             <Title text="1950" level="H2" />
                             <Text text="Established" />
                         </VBox>
-                    </HBox>
+                    </HBox> -->
                 </VBox>
 
                 <!-- HERITAGE -->

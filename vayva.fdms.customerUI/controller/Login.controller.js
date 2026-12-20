@@ -535,7 +535,37 @@ sap.ui.define([
             this.getOwnerComponent()
                 .getRouter()
                 .navTo("Login");
-        }
+        },
+        _togglePasswordVisibility: function (oEvent, sInputId) {
+            const oInput = this.byId(sInputId);
+            const oButton = oEvent.getSource();
+
+            const bShow = oInput.getType() === "Password";
+
+            oInput.setType(bShow ? "Text" : "Password");
+
+            oButton.setIcon(
+                bShow ? "sap-icon://hide" : "sap-icon://show"
+            );
+        },
+
+        onTogglePassword: function (oEvent) {
+            this._togglePasswordVisibility(oEvent, "password");
+        },
+
+        onToggleForgotNewPassword: function (oEvent) {
+            this._togglePasswordVisibility(oEvent, "forgotNewPassword");
+        },
+        onToggleforgotConfirmPassword: function (oEvent) {
+            this._togglePasswordVisibility(oEvent, "forgotConfirmPassword");
+        },
+        onTogglesignupPassword: function (oEvent) {
+            this._togglePasswordVisibility(oEvent, "signupPassword");
+        },
+        onToggleconfirmPassword: function (oEvent) {
+            this._togglePasswordVisibility(oEvent, "confirmPassword");
+        },
+
 
     });
 });

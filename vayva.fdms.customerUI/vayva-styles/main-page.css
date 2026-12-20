@@ -187,7 +187,7 @@
 .breezeeHeroGoldTitle {
     margin: -2px 0 8px !important;
     color: #e9a600 !important;
-    font-size: clamp(2.7rem, 4.1vw, 4rem) !important;
+    font-size: clamp(2.6rem, 4.1vw, 4rem) !important;
     font-weight: 950 !important;
     line-height: 1.02 !important;
     text-shadow: 0 2px 0 rgba(255,255,255,.5);

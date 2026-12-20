@@ -918,3 +918,34 @@
         font-size: 1.4rem !important;
     }
 }
+ 
+.vayvaPasswordWrapper {
+    position: relative !important;
+    width: 100% !important;
+    display: block !important;
+}
+
+.vayvaPasswordWrapper .vayvaLoginInput,
+.vayvaPasswordWrapper .sapMInputBase {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.vayvaPasswordWrapper .sapMInputBaseContentWrapper {
+    padding-right: 2.5rem !important;
+    box-sizing: border-box !important;
+}
+
+.vayvaPasswordToggle {
+    position: absolute !important;
+    right: 4px !important;
+    top: 50% !important;
+    transform: translateY(-80%) !important;
+    z-index: 10 !important;
+}
+
+.vayvaPasswordToggle .sapMBtnInner {
+    border: none !important;
+    background: transparent !important;
+}
