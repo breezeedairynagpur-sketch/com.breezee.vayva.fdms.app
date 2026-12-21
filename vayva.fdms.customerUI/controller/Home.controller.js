@@ -37,6 +37,9 @@ sap.ui.define([
 			}
 
 		},
+		onAfterRendering :function(){
+			this._initBreezeeScrollAnimations();
+		},
 		onInit: function () {
 			this._removeBatchAutoFocus();
 
@@ -2630,6 +2633,120 @@ _prepareProducts: function (aProducts) {
 
     });
 },
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   BREEZEE SCROLL REVEAL
+   Independent controller methods
+========================================================= */
+
+_initBreezeeScrollAnimations: function () {
+
+    var oPage = document.querySelector(".breezeeHomePage");
+
+    if (!oPage) {
+        return;
+    }
+
+    // Disconnect previous observer if already initialized
+    if (this._breezeeScrollObserver) {
+        this._breezeeScrollObserver.disconnect();
+    }
+
+    var aElements = oPage.querySelectorAll(
+        ".breezeeScrollReveal"
+    );
+
+    if (!aElements.length) {
+        return;
+    }
+
+    // Accessibility: show all content without animation
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        aElements.forEach(function (oElement) {
+            oElement.classList.add("breezeeScrollVisible");
+        });
+        return;
+    }
+
+    // Browser fallback
+    if (!("IntersectionObserver" in window)) {
+        aElements.forEach(function (oElement) {
+            oElement.classList.add("breezeeScrollVisible");
+        });
+        return;
+    }
+
+    var that = this;
+
+    // Only prepare elements that have not already been revealed
+    aElements.forEach(function (oElement) {
+        if (!oElement.classList.contains("breezeeScrollVisible")) {
+            oElement.classList.remove("breezeeScrollVisible");
+        }
+    });
+
+    // Enable animation after elements are prepared
+    oPage.classList.add("breezeeScrollAnimationEnabled");
+
+    this._breezeeScrollObserver = new IntersectionObserver(
+        function (aEntries, oObserver) {
+
+            aEntries.forEach(function (oEntry) {
+
+                if (oEntry.isIntersecting) {
+
+                    oEntry.target.classList.add(
+                        "breezeeScrollVisible"
+                    );
+
+                    // Animate only once
+                    oObserver.unobserve(oEntry.target);
+                }
+
+            });
+
+        },
+        {
+            root: null,
+            threshold: 0.12,
+            rootMargin: "0px 0px -40px 0px"
+        }
+    );
+
+    aElements.forEach(function (oElement) {
+
+        if (!oElement.classList.contains("breezeeScrollVisible")) {
+            that._breezeeScrollObserver.observe(oElement);
+        }
+
+    });
+},
+
+/* Call this after dynamically loaded content is rendered */
+_refreshBreezeeScrollAnimations: function () {
+
+    this._initBreezeeScrollAnimations();
+
+},
+
+/* Cleanup when leaving the controller */
+_destroyBreezeeScrollAnimations: function () {
+
+    if (this._breezeeScrollObserver) {
+        this._breezeeScrollObserver.disconnect();
+        this._breezeeScrollObserver = null;
+    }
+
+}
+
 
 
 	});

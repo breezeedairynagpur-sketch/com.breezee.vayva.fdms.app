@@ -1,0 +1,605 @@
+
+/* ============================================================
+   BREEZEE DAIRY FARMS
+   PREMIUM INTERACTION & SCROLL ANIMATION SYSTEM
+   SAPUI5 | MOBILE FIRST
+============================================================ */
+
+/* ------------------------------------------------------------
+   01. ANIMATION TOKENS
+------------------------------------------------------------ */
+
+:root {
+    --breezee-motion-fast: 180ms;
+    --breezee-motion-normal: 350ms;
+    --breezee-motion-slow: 650ms;
+    --breezee-ease: cubic-bezier(.22, 1, .36, 1);
+    --breezee-ease-soft: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* ------------------------------------------------------------
+   02. KEYFRAMES
+------------------------------------------------------------ */
+
+@keyframes breezeeFadeUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 28px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes breezeeFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes breezeeFadeLeft {
+    from {
+        opacity: 0;
+        transform: translate3d(-28px, 0, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes breezeeFadeRight {
+    from {
+        opacity: 0;
+        transform: translate3d(28px, 0, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes breezeeSoftScale {
+    from {
+        opacity: 0;
+        transform: scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes breezeeFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+@keyframes breezeeShimmer {
+    from { background-position: 150% 0; }
+    to { background-position: -150% 0; }
+}
+
+@keyframes breezeePulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(239,169,0,0); }
+    50% { box-shadow: 0 0 0 5px rgba(239,169,0,.09); }
+}
+
+/* ------------------------------------------------------------
+   03. HERO ENTRANCE
+------------------------------------------------------------ */
+
+.breezeeHeroCopy > * {
+    animation: breezeeFadeUp .75s var(--breezee-ease) both;
+}
+
+.breezeeHeroCopy > *:nth-child(1) { animation-delay: .05s; }
+.breezeeHeroCopy > *:nth-child(2) { animation-delay: .12s; }
+.breezeeHeroCopy > *:nth-child(3) { animation-delay: .19s; }
+.breezeeHeroCopy > *:nth-child(4) { animation-delay: .26s; }
+.breezeeHeroCopy > *:nth-child(5) { animation-delay: .33s; }
+.breezeeHeroCopy > *:nth-child(6) { animation-delay: .40s; }
+.breezeeHeroCopy > *:nth-child(7) { animation-delay: .47s; }
+
+.breezeePill {
+    transition:
+        transform var(--breezee-motion-normal) var(--breezee-ease),
+        box-shadow var(--breezee-motion-normal) ease;
+}
+
+.breezeeBatchCard {
+    transition:
+        transform var(--breezee-motion-normal) var(--breezee-ease),
+        box-shadow var(--breezee-motion-normal) ease;
+}
+
+.breezeeBatchIcon {
+    transition: transform var(--breezee-motion-normal) var(--breezee-ease);
+}
+
+@media (hover: hover) {
+    .breezeePill:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(16,59,112,.10);
+    }
+
+    .breezeeBatchCard:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 38px rgba(16,59,112,.12);
+    }
+
+    .breezeeBatchCard:hover .breezeeBatchIcon {
+        transform: scale(1.05);
+    }
+}
+
+/* ------------------------------------------------------------
+   04. SECTION HEADINGS
+------------------------------------------------------------ */
+
+.breezeeSectionHeader,
+.breezeeProductsHeader,
+.breezeeNetworkTitleRow,
+.breezeeCoverageHeading {
+    transition: transform var(--breezee-motion-normal) var(--breezee-ease);
+}
+
+.breezeeSectionEyebrow {
+    transition: letter-spacing var(--breezee-motion-normal) ease;
+}
+
+.breezeeSectionTitle,
+.breezeeContactTitle {
+    transition: color var(--breezee-motion-normal) ease;
+}
+
+/* ------------------------------------------------------------
+   05. HERITAGE CARDS
+------------------------------------------------------------ */
+
+.breezeeHeritageCard {
+    transition:
+        transform var(--breezee-motion-normal) var(--breezee-ease),
+        background var(--breezee-motion-normal) ease,
+        border-color var(--breezee-motion-normal) ease;
+}
+
+.breezeeHeritageCard > .sapUiIcon {
+    transition:
+        transform var(--breezee-motion-normal) var(--breezee-ease),
+        color var(--breezee-motion-normal) ease;
+}
+
+@media (hover: hover) {
+    .breezeeHeritageCard:hover {
+        transform: translateY(-5px);
+        background: rgba(255,255,255,.15);
+        border-color: rgba(255,255,255,.35);
+    }
+
+    .breezeeHeritageCard:hover > .sapUiIcon {
+        transform: scale(1.10);
+    }
+}
+
+/* ------------------------------------------------------------
+   06. PRODUCT CARDS
+------------------------------------------------------------ */
+
+.breezeeProductCard {
+    transition:
+        transform var(--breezee-motion-normal) var(--breezee-ease),
+        box-shadow var(--breezee-motion-normal) ease,
+        border-color var(--breezee-motion-normal) ease;
+}
+
+.breezeeProductImageContainer {
+    overflow: hidden;
+}
+
+.breezeeProductImage {
+    transition: transform .65s var(--breezee-ease);
+}
+
+.breezeeProductCategory,
+.breezeeProductName,
+.breezeeProductDescription {
+    transition: color var(--breezee-motion-normal) ease;
+}
+
+@media (hover: hover) {
+    .breezeeProductCard:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 16px 35px rgba(16,59,112,.11);
+        border-color: #e8d7b3;
+    }
+
+    .breezeeProductCard:hover .breezeeProductImage {
+        transform: scale(1.035);
+    }
+}
+
+/* ------------------------------------------------------------
+   07. PRODUCT BUTTONS
+------------------------------------------------------------ */
+
+.breezeeAddButton .sapMBtnInner,
+.breezeeCartButton .sapMBtnInner,
+.breezeeBatchButton .sapMBtnInner {
+    transition:
+        background var(--breezee-motion-fast) ease,
+        transform var(--breezee-motion-fast) ease,
+        box-shadow var(--breezee-motion-fast) ease;
+}
+
+.breezeeAddButton .sapMBtnInner:active,
+.breezeeCartButton .sapMBtnInner:active,
+.breezeeBatchButton .sapMBtnInner:active {
+    transform: scale(.97);
+}
+
+.breezeeQuantityControl .sapMBtnInner {
+    transition:
+        transform var(--breezee-motion-fast) ease,
+        background var(--breezee-motion-fast) ease;
+}
+
+.breezeeQuantityControl .sapMBtnInner:active {
+    transform: scale(.91);
+}
+
+.breezeeQuantityValue {
+    transition: transform var(--breezee-motion-fast) ease;
+}
+
+/* ------------------------------------------------------------
+   08. BUTTER BENEFIT CARDS
+------------------------------------------------------------ */
+
+.breezeeButterCard {
+    transition:
+        transform var(--breezee-motion-normal) var(--breezee-ease),
+        box-shadow var(--breezee-motion-normal) ease;
+}
+
+.breezeeButterVisual {
+    transition: transform var(--breezee-motion-normal) var(--breezee-ease);
+}
+
+@media (hover: hover) {
+    .breezeeButterCard:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 16px 34px rgba(16,59,112,.10);
+    }
+
+    .breezeeButterCard:hover .breezeeButterVisual {
+        transform: scale(1.06);
+    }
+}
+
+/* ------------------------------------------------------------
+   09. FARM TO TABLE
+------------------------------------------------------------ */
+
+.breezeeProcessStep {
+    transition:
+        transform var(--breezee-motion-normal) var(--breezee-ease),
+        box-shadow var(--breezee-motion-normal) ease,
+        border-color var(--breezee-motion-normal) ease;
+}
+
+.breezeeProcessIcon {
+    transition: transform var(--breezee-motion-normal) var(--breezee-ease);
+}
+
+@media (hover: hover) {
+    .breezeeProcessStep:hover {
+        transform: translateY(-5px);
+        border-color: #ead8b1;
+        box-shadow: 0 14px 30px rgba(16,59,112,.09);
+    }
+
+    .breezeeProcessStep:hover .breezeeProcessIcon {
+        transform: scale(1.07);
+    }
+}
+
+/* ------------------------------------------------------------
+   10. STORES & DELIVERY COVERAGE
+------------------------------------------------------------ */
+
+.breezeeStoreCard,
+.breezeeCoverageCard {
+    transition:
+        transform var(--breezee-motion-normal) var(--breezee-ease),
+        box-shadow var(--breezee-motion-normal) ease,
+        border-color var(--breezee-motion-normal) ease;
+}
+
+.breezeeStoreIcon,
+.breezeeCoverageHeadingIcon,
+.breezeePincodeIcon {
+    transition: transform var(--breezee-motion-normal) var(--breezee-ease);
+}
+
+@media (hover: hover) {
+    .breezeeStoreCard:hover,
+    .breezeeCoverageCard:hover {
+        transform: translateY(-4px);
+        border-color: #dce4ed;
+        box-shadow: 0 14px 30px rgba(16,59,112,.09);
+    }
+
+    .breezeeStoreCard:hover .breezeeStoreIcon,
+    .breezeeCoverageCard:hover .breezeePincodeIcon {
+        transform: scale(1.06);
+    }
+}
+
+/* ------------------------------------------------------------
+   11. CONTACT CARDS
+------------------------------------------------------------ */
+
+.breezeeContactItem {
+    transition:
+        transform var(--breezee-motion-normal) var(--breezee-ease),
+        background var(--breezee-motion-normal) ease,
+        border-color var(--breezee-motion-normal) ease;
+}
+
+.breezeeContactIcon {
+    transition: transform var(--breezee-motion-normal) var(--breezee-ease);
+}
+
+@media (hover: hover) {
+    .breezeeContactItem:hover {
+        transform: translateY(-4px);
+        background: rgba(255,255,255,.13);
+        border-color: rgba(255,255,255,.30);
+    }
+
+    .breezeeContactItem:hover .breezeeContactIcon {
+        transform: scale(1.07);
+    }
+}
+
+/* ------------------------------------------------------------
+   12. FINAL BRAND SIGNATURE
+------------------------------------------------------------ */
+
+.breezeeFinalCta {
+    transition: background var(--breezee-motion-slow) ease;
+}
+
+.breezeeFinalCta .breezeeCtaGold {
+    transition: color var(--breezee-motion-normal) ease;
+}
+
+.breezeeCtaFooter {
+    transition: letter-spacing var(--breezee-motion-normal) ease;
+}
+
+/* ------------------------------------------------------------
+   13. FOOTER
+------------------------------------------------------------ */
+
+.breezeeFooter,
+.breezeeFooterCompact {
+    transition: background-color var(--breezee-motion-normal) ease;
+}
+
+.breezeeFooter .sapMLnk,
+.breezeeFooterCompact .sapMLnk {
+    transition:
+        color var(--breezee-motion-fast) ease,
+        opacity var(--breezee-motion-fast) ease;
+}
+
+.breezeeFooter .sapMLnk:hover,
+.breezeeFooterCompact .sapMLnk:hover {
+    opacity: .8;
+}
+
+/* ------------------------------------------------------------
+   14. INPUTS AND INTERACTION FEEDBACK
+------------------------------------------------------------ */
+
+.breezeeBatchInput .sapMInputBaseContentWrapper {
+    transition:
+        border-color var(--breezee-motion-fast) ease,
+        box-shadow var(--breezee-motion-fast) ease;
+}
+
+.breezeeBatchInput .sapMInputBaseContentWrapper:focus-within {
+    border-color: var(--breezee-navy);
+    box-shadow: 0 0 0 3px rgba(16,59,112,.09);
+}
+
+.breezeeHomeRoot .sapMBtn:focus-visible,
+.breezeeHomeRoot .sapMLnk:focus-visible {
+    outline: 3px solid rgba(239,169,0,.65);
+    outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------
+   15. SCROLL REVEAL
+   Native browser view-timeline support
+------------------------------------------------------------ */
+
+@supports (animation-timeline: view()) {
+
+    .breezeeHeritageContent,
+    .breezeeProductsInner,
+    .breezeeButterCards,
+    .breezeeProcessSteps,
+    .breezeeNetworkContainer,
+    .breezeeCoveragePanel,
+    .breezeeContactInner,
+    .breezeeFinalCta {
+        animation: breezeeFadeUp linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 28%;
+    }
+
+    .breezeeHeritageCard,
+    .breezeeProductCard,
+    .breezeeButterCard,
+    .breezeeProcessStep,
+    .breezeeStoreCard,
+    .breezeeCoverageCard,
+    .breezeeContactItem {
+        animation: breezeeFadeUp linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 22%;
+    }
+}
+
+/* ------------------------------------------------------------
+   16. MOBILE REFINEMENTS
+------------------------------------------------------------ */
+
+@media (max-width: 767px) {
+
+    .breezeeProductCard,
+    .breezeeButterCard,
+    .breezeeProcessStep,
+    .breezeeStoreCard,
+    .breezeeCoverageCard,
+    .breezeeContactItem {
+        transition-duration: 250ms;
+    }
+
+    .breezeeProductCard:hover,
+    .breezeeButterCard:hover,
+    .breezeeProcessStep:hover,
+    .breezeeStoreCard:hover,
+    .breezeeCoverageCard:hover,
+    .breezeeContactItem:hover {
+        transform: none;
+    }
+
+    .breezeeProductImage {
+        transition-duration: 400ms;
+    }
+}
+
+/* ------------------------------------------------------------
+   17. REDUCED MOTION ACCESSIBILITY
+------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .breezeeHomeRoot *,
+    .breezeeHomeRoot *::before,
+    .breezeeHomeRoot *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+        transform: none !important;
+    }
+}
+
+/* =========================================================
+   BREEZEE DAIRY - PREMIUM SCROLL REVEAL SYSTEM
+   Independent feature | SAPUI5 | Mobile + Desktop
+   Trigger: Only when scrolling into viewport
+========================================================= */
+
+/* Default state: visible, so initial page load is unaffected */
+.breezeeScrollReveal {
+    opacity: 1;
+    transform: none;
+}
+
+/* Animation preparation */
+.breezeeScrollAnimationEnabled .breezeeScrollReveal {
+    opacity: 0;
+    transform: translate3d(0, 38px, 0);
+    transition:
+        opacity 750ms ease,
+        transform 750ms cubic-bezier(0.22, 0.68, 0, 1.05);
+    will-change: opacity, transform;
+}
+
+/* Reveal */
+.breezeeScrollAnimationEnabled
+.breezeeScrollReveal.breezeeScrollVisible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+/* Slide from left */
+.breezeeScrollAnimationEnabled .breezeeScrollFromLeft {
+    transform: translate3d(-45px, 0, 0);
+}
+
+/* Slide from right */
+.breezeeScrollAnimationEnabled .breezeeScrollFromRight {
+    transform: translate3d(45px, 0, 0);
+}
+
+/* Soft zoom */
+.breezeeScrollAnimationEnabled .breezeeScrollZoom {
+    transform: scale(0.94);
+}
+
+/* Final states */
+.breezeeScrollAnimationEnabled
+.breezeeScrollFromLeft.breezeeScrollVisible,
+.breezeeScrollAnimationEnabled
+.breezeeScrollFromRight.breezeeScrollVisible {
+    transform: translate3d(0, 0, 0);
+}
+
+.breezeeScrollAnimationEnabled
+.breezeeScrollZoom.breezeeScrollVisible {
+    transform: scale(1);
+}
+
+/* Stagger timing */
+.breezeeScrollAnimationEnabled .breezeeScrollDelay1 {
+    transition-delay: 100ms;
+}
+
+.breezeeScrollAnimationEnabled .breezeeScrollDelay2 {
+    transition-delay: 200ms;
+}
+
+.breezeeScrollAnimationEnabled .breezeeScrollDelay3 {
+    transition-delay: 300ms;
+}
+
+.breezeeScrollAnimationEnabled .breezeeScrollDelay4 {
+    transition-delay: 400ms;
+}
+
+/* Mobile performance */
+@media (max-width: 767px) {
+    .breezeeScrollAnimationEnabled .breezeeScrollReveal {
+        transform: translate3d(0, 25px, 0);
+        transition-duration: 600ms;
+    }
+
+    .breezeeScrollAnimationEnabled
+    .breezeeScrollReveal.breezeeScrollVisible {
+        transform: translate3d(0, 0, 0);
+    }
+
+    .breezeeScrollAnimationEnabled .breezeeScrollFromLeft {
+        transform: translate3d(-25px, 0, 0);
+    }
+
+    .breezeeScrollAnimationEnabled .breezeeScrollFromRight {
+        transform: translate3d(25px, 0, 0);
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .breezeeScrollAnimationEnabled .breezeeScrollReveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        will-change: auto !important;
+    }
+}

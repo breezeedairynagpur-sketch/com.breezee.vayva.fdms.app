@@ -140,7 +140,7 @@
                 ========================================== -->
                 <VBox
                     id="aboutSection"
-                    class="breezeeHeritageSection">
+                    class="breezeeHeritageSection breezeeScrollReveal">
 
                     <VBox class="breezeeHeritageContent">
 
@@ -201,7 +201,7 @@
                 ========================================== -->
                 <VBox
                     id="productsSection"
-                    class="breezeeProductsSection breezeeSectionShell">
+                    class="breezeeProductsSection breezeeScrollReveal breezeeSectionShell">
 
                     <VBox class="breezeeProductsInner">
 
@@ -243,7 +243,7 @@
                             alignItems="Stretch"
                             class="breezeeProductGrid">
 
-                            <VBox class="breezeeProductCard">
+                            <VBox class="breezeeProductCard breezeeScrollReveal breezeeScrollDelay1">
 
                                 <!-- IMAGE -->
                                 <VBox class="breezeeProductImageContainer">
@@ -398,7 +398,7 @@
                 <!-- =========================================
                      BUTTER BENEFITS
                 ========================================== -->
-                <VBox class="breezeeButterSection breezeeSectionShell">
+                <VBox class="breezeeButterSection breezeeScrollReveal breezeeSectionShell">
 
                     <VBox
                         class="breezeeSectionHeader"
@@ -524,7 +524,7 @@
                 <!-- =========================================
                      FARM TO TABLE
                 ========================================== -->
-                <VBox class="breezeeProcessSection breezeeSectionShell">
+                <VBox class="breezeeProcessSection breezeeScrollReveal breezeeSectionShell">
 
                     <VBox
                         class="breezeeSectionHeader"
@@ -594,7 +594,7 @@
                 ========================================== -->
                 <VBox
                     id="storeSection"
-                    class="breezeeStoreSection breezeeSectionShell">
+                    class="breezeeStoreSection breezeeScrollReveal breezeeSectionShell">
 
                     <VBox
                         class="breezeeSectionHeader"
@@ -709,7 +709,7 @@
 
 
                     <!-- DELIVERY COVERAGE -->
-                    <VBox class="breezeeCoveragePanel">
+                    <VBox class="breezeeCoveragePanel breezeeScrollReveal">
 
                         <HBox
                             class="breezeeCoverageHeading"
@@ -795,7 +795,7 @@
                 ========================================== -->
                 <VBox
                     id="contactSection"
-                    class="breezeeContactSection">
+                    class="breezeeContactSection breezeeScrollReveal">
 
                     <VBox class="breezeeContactInner">
 
@@ -949,7 +949,7 @@
      BREEZEE UNIFIED FOOTER
 ========================================== -->
 
-<VBox class="breezeeUnifiedFooter" width="100%" alignItems="Center">
+<VBox class="breezeeUnifiedFooter breezeeScrollReveal" width="100%" alignItems="Center">
 
     <!-- BRAND SIGNATURE -->
     <VBox class="breezeeFinalCta" alignItems="Center">
