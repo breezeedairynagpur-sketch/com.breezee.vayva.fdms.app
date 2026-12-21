@@ -92,7 +92,7 @@ sap.ui.define([
 
             this._get("mobileVerifiedStatus").setVisible(false);
             this._get("otpSection").setVisible(false);
-            this._get("signupButton").setEnabled(false);
+            this._get("signupButton").setEnabled(true);
         },
 
         // =====================================
@@ -254,7 +254,7 @@ sap.ui.define([
             this._get("mobileVerifiedStatus").setVisible(true);
 
             this._get("signupButton").setEnabled(
-                this._isSignupValid()
+                true
             );
             // console.log("Sin up complete -"+ this._isSignupValid())
 
@@ -286,17 +286,93 @@ sap.ui.define([
         // SIGNUP
         // POST /api/auth/signup
         // =====================================
+        _isSignupValidValidation: function () {
+    const name = this._value("signupName").trim();
+    const mobile = this._value("signupMobile").trim();
+    const email = this._value("signupEmail").trim();
 
-        onSignup: async function () {
-            if (!this._isSignupValid()) {
-                MessageBox.warning(
-                    "Complete all fields and verify your mobile number."
-                );
-                return;
-            }
+    const password = this._get("signupPassword").getValue();
+    const confirm = this._get("confirmPassword").getValue();
+
+    // Name validation
+    if (!name) {
+        MessageBox.warning("Please enter your name.");
+        return false;
+    }
+
+    if (name.length < 2) {
+        MessageBox.warning("Name must contain at least 2 characters.");
+        return false;
+    }
+
+    // Mobile validation
+    if (!mobile) {
+        MessageBox.warning("Please enter your mobile number.");
+        return false;
+    }
+
+    if (!/^[0-9]{10}$/.test(mobile)) {
+        MessageBox.warning("Mobile number must contain exactly 10 digits.");
+        return false;
+    }
+
+    // Email validation
+    // if (!email) {
+    //     MessageBox.warning("Please enter your email address.");
+    //     return false;
+    // }
+
+    // if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    //     MessageBox.warning("Please enter a valid email address.");
+    //     return false;
+    // }
+
+    // Password validation
+    if (!password) {
+        MessageBox.warning("Please enter your password.");
+        return false;
+    }
+
+    if (password.length < 8) {
+        MessageBox.warning("Password must contain at least 8 characters.");
+        return false;
+    }
+
+    if (password.length > 128) {
+        MessageBox.warning("Password cannot exceed 128 characters.");
+        return false;
+    }
+
+    // Confirm password validation
+    if (!confirm) {
+        MessageBox.warning("Please confirm your password.");
+        return false;
+    }
+
+    if (password !== confirm) {
+        MessageBox.warning("Password and confirm password do not match.");
+        return false;
+    }
+ 
+
+    return true;
+},
+
+// =====================================
+// SIGNUP
+// POST /api/auth/signup
+// =====================================
+
+onSignup: async function () {
+    if (!this._isSignupValidValidation()) {
+        return;
+    }
+    // await this.onSendOTP();
+    // await this.onVerifyOTP();
+ 
 
             const button = this._get("signupButton");
-            button.setEnabled(false);
+            button.setEnabled(true);
             button.setText("Creating Account...");
 
             try {
@@ -514,11 +590,11 @@ sap.ui.define([
 
         onSignupFieldChange: function () {
             this._get("signupButton").setEnabled(
-                this._isSignupValid()
+                true
             );
         },
 
-        // =====================================
+        // ===================================== this._isSignupValid()
         // LOGOUT
         // =====================================
 

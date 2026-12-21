@@ -19,13 +19,21 @@ const hashResetToken = (token) => crypto.createHash("sha256").update(token).dige
 // ==========================================
 // CUSTOMER SIGNUP
 // ==========================================
-
 const signup = async (data) => {
     const full_name = data.full_name || data.name;
     const { email, mobile, password } = data;
 
-    if (!full_name || !mobile || !password) throw new Error("Required registration fields are missing");
-    if (password.length < 8) throw new Error("Password must contain at least 8 characters");
+    if (!full_name || !mobile || !password) {
+        throw new Error("Required registration fields are missing");
+    }
+
+    if (password.length < 8) {
+        throw new Error("Password must contain at least 8 characters");
+    }
+
+    if (!/^[0-9]{10}$/.test(mobile)) {
+        throw new Error("Mobile number must contain exactly 10 digits");
+    }
 
     const passwordHash = await hashPassword(password);
     const connection = await pool.getConnection();
@@ -36,40 +44,40 @@ const signup = async (data) => {
         // CHECK EXISTING CUSTOMER
         const [existingUsers] = await connection.execute(
             `SELECT id FROM users
-             WHERE (email = ? AND email IS NOT NULL) OR mobile = ?
+             WHERE (email = ? AND email IS NOT NULL)
+             OR mobile = ?
              LIMIT 1 FOR UPDATE`,
             [email || null, mobile]
         );
 
-        if (existingUsers.length > 0) throw new Error("Email or mobile already registered");
-
-        // CHECK VERIFIED OTP
-        const [verifiedOTP] = await connection.execute(
-            `SELECT id FROM user_otp_logs
-             WHERE mobile = ? AND purpose = 'registration' AND status = 'verified' AND expires_at > NOW()
-             ORDER BY verified_at DESC LIMIT 1 FOR UPDATE`,
-            [mobile]
-        );
-
-        if (!verifiedOTP.length) throw new Error("Please verify your mobile number first");
-
-        const otpId = verifiedOTP[0].id;
+        if (existingUsers.length > 0) {
+            throw new Error("Email or mobile already registered");
+        }
 
         // GENERATE CUSTOMER CODE
         const userCode = `CUS${Date.now()}`;
 
         // INSERT CUSTOMER
         const [result] = await connection.execute(
-            `INSERT INTO users (user_code, full_name, email, mobile, password_hash, status, email_verified, mobile_verified, user_role)
-             VALUES (?, ?, ?, ?, ?, 'active', 0, 1, 'customer')`,
-            [userCode, full_name.trim(), email || null, mobile, passwordHash]
-        );
-
-        // CONSUME VERIFIED OTP
-        await connection.execute(
-            `UPDATE user_otp_logs SET status = 'consumed', user_id = ?
-             WHERE id = ? AND status = 'verified'`,
-            [result.insertId, otpId]
+            `INSERT INTO users (
+                user_code,
+                full_name,
+                email,
+                mobile,
+                password_hash,
+                status,
+                email_verified,
+                mobile_verified,
+                user_role
+            )
+            VALUES (?, ?, ?, ?, ?, 'active', 0, 1, 'customer')`,
+            [
+                userCode,
+                full_name.trim(),
+                email || null,
+                mobile,
+                passwordHash
+            ]
         );
 
         await connection.commit();
@@ -84,6 +92,7 @@ const signup = async (data) => {
             mobile_verified: 1,
             user_role: "customer"
         };
+
     } catch (error) {
         await connection.rollback();
         throw error;
@@ -91,8 +100,6 @@ const signup = async (data) => {
         connection.release();
     }
 };
-
-
 // ==========================================
 // Staff LOGIN
 //  EMPLOYEE

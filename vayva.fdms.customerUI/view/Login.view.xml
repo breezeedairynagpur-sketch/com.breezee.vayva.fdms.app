@@ -340,12 +340,7 @@
                                 text="Mobile Number"
                                 required="true"
                                 class="vayvaLoginLabel vayvaLoginLabelGap" />
-
-                            <HBox
-                                alignItems="Center"
-                                class="vayvaLoginMobileRow">
-
-                                <Input
+                             <Input
                                     id="signupMobile"
                                     width="100%"
                                     maxLength="10"
@@ -353,8 +348,13 @@
                                     placeholder="Enter mobile number"
                                     liveChange="onMobileChange"
                                     class="vayvaLoginInput" />
+                            <HBox
+                                alignItems="Center"
+                                class="vayvaLoginMobileRow">
 
-                                <Button
+                               
+
+                                <Button visible="false"
                                     id="verifyMobileButton"
                                     text="Verify"
                                     type="Emphasized"
