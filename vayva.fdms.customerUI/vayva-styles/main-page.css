@@ -1799,7 +1799,7 @@
     /* FOOTER */
 
     .breezeeFooterCompact {
-        padding: 25px 16px 15px;
+        padding: 3px 6px 5px;
     }
 
     .breezeeFooterInner {
@@ -3085,7 +3085,7 @@
 .breezeeFooterCompact {
     width: 100%;
     box-sizing: border-box;
-    padding: 14px 6% 0;
+    /* padding: 14px 6% 0; */
     background: linear-gradient(
         135deg,
         #082d59 0%,
@@ -3164,7 +3164,7 @@
 }
 
 .breezeeFooterDigitalLabel {
-    color: #ffda76 !important;
+    color: #1da355 !important;
     font-size: 9px !important;
     font-weight: 800 !important;
     letter-spacing: 2px;
@@ -3173,6 +3173,9 @@
 }
 
 .breezeeFooterTechLogo {
+     /* background-color: #ffffff; */
+    border-radius: 10px;
+    padding: 5px;
     width: 110px !important;
     max-width: 100%;
     height: auto;
@@ -3230,13 +3233,13 @@
     max-width: 1220px;
     box-sizing: border-box;
     margin: 0 auto;
-    padding: 17px 10px;
+    padding: 1.5px 10px;
     border-top: 1px solid rgba(255, 255, 255, 0.13);
     text-align: center;
 }
 
 .breezeeFooterCopyright .sapMText {
-    color: rgba(255, 255, 255, 0.65) !important;
+    color: rgb(15 60 114) !important;
     font-size: 11px !important;
     font-weight: 500 !important;
     letter-spacing: 0.4px;
@@ -3480,7 +3483,7 @@
     }
 
     .breezeeFooterCopyright {
-        padding: 13px 3px;
+        padding: 5px 3px;
     }
 
     .breezeeFooterCopyright .sapMText {
@@ -3742,5 +3745,110 @@
     .breezeeHero .breezeeBatchCard .sapMText {
         color: #173b74 !important;
         text-shadow: none;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   BREEZEE COMPACT TECHNOLOGY FOOTER
+========================================= */
+ 
+.breezeeFooterCompact {
+    width: 100%;
+    box-sizing: border-box;
+    /* padding: 14px 6% 0; */
+   background: linear-gradient(
+        135deg,
+        #eab13b3b 0%,
+        #fff9ef 55%,
+        #eab13b3b 100%
+    );
+    color: #ffffff;
+    position: relative;
+}
+
+.breezeeFooterCompact::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 6%;
+    right: 6%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #efa900,
+        #ffda76,
+        #efa900,
+        transparent
+    );
+}
+
+/* FOOTER INNER ROW */
+.breezeeFooterInner {
+    width: 100%;
+    max-width: 1220px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    padding: 5px 0 8px;
+}
+
+.breezeeFooterTechnologyRow {
+    gap: 9px;
+    min-height: 38px;
+}
+ 
+
+.breezeeFooterTechLogo {
+    width: 90px !important;
+    height: auto !important;
+    object-fit: contain;
+}
+  
+.breezeeFooterCopyrightText {
+    font-size: 9px !important;
+    color: #8993a2 !important;
+    text-align: center !important;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+
+    .breezeeFooterCompact {
+        padding: 1.5px 10px 3px;
+    }
+
+    .breezeeFooterTechnologyRow {
+        gap: 6px;
+        justify-content: center;
+    }
+
+    .breezeeFooterDigitalLabel {
+        font-size: 7px !important;
+        letter-spacing: 0.7px !important;
+    }
+
+    .breezeeFooterTechLogo {
+        width: 76px !important;
+    }
+
+    .breezeeFooterTechSlogan {
+        font-size: 8px !important;
+        text-align: center !important;
+    }
+
+    .breezeeFooterCopyrightText {
+        font-size: 8px !important;
     }
 }

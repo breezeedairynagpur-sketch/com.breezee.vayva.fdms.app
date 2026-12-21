@@ -975,79 +975,57 @@
     </VBox>
 
     <!-- FOOTER -->
-    <VBox class="breezeeFooterCompact" width="100%">
 
-        <HBox
-            class="breezeeFooterInner"
-            width="100%"
-            justifyContent="SpaceBetween"
-            alignItems="Center"
-            wrap="Wrap">
+    <!-- =========================================
+     BREEZEE COMPACT FOOTER
+========================================== -->
 
-            <!-- LEFT: BREEZEE BRAND -->
-            <VBox
-                class="breezeeFooterBrand"
-                alignItems="Start">
+<VBox class="breezeeFooterCompact" width="100%">
 
-                <Title text="Breezee" level="H3"/>
-                <Text text="DAIRY FARMS"/>
-                <Text text="Since 1950"/>
+    <!-- TECHNOLOGY SIGNATURE -->
+    <HBox
+        class="breezeeFooterTechnologyRow sapUiTinyMarginTop"
+        width="100%"
+        justifyContent="Center"
+        alignItems="Center"
+        wrap="Wrap">
 
-            </VBox>
+        <Text
+            text="DIGITAL EXPERIENCE BY"
+            class="breezeeFooterDigitalLabel"/>
 
-            <!-- CENTER: VAYVA LOGO -->
-            <VBox
-                class="breezeeFooterTechnology"
-                alignItems="Center">
+        <Image
+            src="images/vayva_logo.png"
+            alt="VAYVA Technologies"
+            width="90px"
+            densityAware="false"
+            decorative="false"
+            class="breezeeFooterTechLogo"
+            press=".onVayvaLogoPress"/>
 
-                <Text
-                    text="A DIGITAL INITIATIVE BY"
-                    class="breezeeFooterDigitalLabel"/>
+        <!-- <Text
+            text="From Concept to Continuous Care."
+            class="breezeeFooterTechSlogan"/> -->
 
-                <Image
-                    src="images/vayva_logo.png"
-                    alt="VAYVA Technologies"
-                    width="110px"
-                    densityAware="false"
-                    decorative="false"
-                    class="breezeeFooterTechLogo"
-                    press=".onVayvaLogoPress"/>
+    </HBox>
 
-                <Text
-                    text="Engineering a Smarter Tomorrow"
-                    class="breezeeFooterTechSlogan"/>
+    <!-- COPYRIGHT -->
+    <HBox
+        class="breezeeFooterCopyright"
+        width="100%"
+        justifyContent="Center"
+        alignItems="Center">
 
-            </VBox>
+        <Text
+            text="© Breezee Dairy Farms · All Rights Reserved"
+            class="breezeeFooterCopyrightText"/>
 
-            <!-- RIGHT: BRAND TAGLINE -->
-            <VBox
-                class="breezeeFooterTagline"
-                alignItems="End">
+    </HBox>
 
-                <Text
-                    text="TASTE THE TRADITION."
-                    class="breezeeFooterSlogan"/>
+</VBox>
 
-                <Text
-                    text="TRUST THE QUALITY."
-                    class="breezeeFooterSince"/>
 
-            </VBox>
-
-        </HBox>
-
-        <!-- COPYRIGHT -->
-        <HBox
-            class="breezeeFooterCopyright"
-            justifyContent="Center"
-            width="100%">
-
-            <Text
-                text="Breezee Dairy Farms · All Rights Reserved"/>
-
-        </HBox>
-
-    </VBox>
+ 
 
 </VBox>
 
